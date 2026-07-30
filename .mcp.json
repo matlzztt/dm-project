@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "v5-rules": {
+      "command": "C:\\Users\\mvlaz\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "args": ["phase-2-queries/mcp_server.py"],
+      "env": {}
+    }
+  }
+}

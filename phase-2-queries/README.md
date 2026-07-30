@@ -44,8 +44,85 @@ coincidence.
 | `v5index.py` | Loads the corpus, builds the BM25 index, fuses the three passes |
 | `semantic.py` | Embeds the corpus; cosine pass at query time |
 | `definitions.py` | Scores whether a section defines a term or merely uses it |
+| `mcp_server.py` | MCP endpoint: search, clan lookup, coverage declaration |
 | `ask.py` | Command-line query, formatted per content kind |
 | `evaluate.py` | Tuning and two held-out question sets with expected answers |
+
+## MCP endpoint
+
+`mcp_server.py` exposes the corpus as MCP tools. `.mcp.json` in the repo root
+wires it up for Claude Code; the interpreter path there is absolute and
+machine-specific, so change it if the environment moves.
+
+```bash
+python3 mcp_server.py     # stdio transport
+```
+
+| Tool | Purpose |
+|---|---|
+| `search_rules(query, limit, kind, book, include_fiction)` | Retrieval, with a citation and provenance on every result |
+| `get_clan(name)` | Exact lookup of in-clan Disciplines and Bane — no ranking involved |
+| `coverage()` | What is and is not indexed, plus the measured hit rates |
+
+### What changes when the consumer is a model
+
+A Storyteller who gets a wrong hit sees the citation, opens the book, and
+notices in five seconds. A model gets a well-formed record with a real book and
+a real page and has no way to doubt it. The standing rule that a plausible wrong
+answer beats no answer inverts here, so three things are built in:
+
+**Citations on every result.** The only thing that lets a caller notice a
+question about Chicago was answered out of *Cults of the Blood Gods*.
+
+**Coverage is declared, not implied.** Five of ~30 books are indexed, and the
+limit is repeated in every tool description, because tool descriptions are what
+a model actually reads. `coverage()` also reports the measured hit rates,
+including the 0% paraphrase hit@1, so the caller can weight its own trust.
+
+**Confidence is graded, never asserted.** The fused ranking score carries *no*
+confidence information — reciprocal rank fusion uses ordering only, so the top
+result scores ~0.035 whether the answer is present or absent. The band comes
+from the best embedding similarity instead.
+
+### Why there is no automatic refusal
+
+Best cosine was measured over the 60 evaluation questions (all answerable)
+against 8 whose subjects were first confirmed absent from the extracted text.
+The distributions overlap:
+
+| | range |
+|---|---|
+| answerable | 0.620 – 0.852 |
+| absent | 0.543 – 0.704 |
+
+| Threshold | Absent queries still answered | Answerable queries refused |
+|---|---|---|
+| 0.62 | 4 / 8 | 1 / 60 |
+| 0.66 | 3 / 8 | 5 / 60 |
+| 0.70 | 1 / 8 | 11 / 60 |
+
+There is no cut that separates them. A gate at 0.62 would still admit half the
+unanswerable questions while already refusing a real one, so the score is
+reported as a band with its caveat attached rather than used to refuse. Treat
+`low` as a reason to check the book field, not as a verdict.
+
+**The subtler risk is partial coverage, which no threshold can catch.** The
+five indexed books *mention* most of the V5 line — Chicago appears 28 times,
+the Sabbat 106 — so a question about the Chicago sourcebook finds genuine
+Chicago text that simply isn't the sourcebook. Similarity is high because the
+similar text really is there. Only the declared coverage and the book on each
+citation protect against this.
+
+### Protocol note
+
+MCP speaks JSON-RPC over stdout, so anything else printed there corrupts the
+session. sentence-transformers announces its device and `huggingface_hub` logs
+every HTTP HEAD it makes while resolving the model, all onto stdout via rich's
+default handler — enough to break the transport outright. `mcp_server.py` sets
+the relevant environment variables and rebinds logging to stderr *before*
+importing those modules, and runs with `HF_HUB_OFFLINE=1`, since the model is
+cached and the vectors are prebuilt and nothing should need the network at the
+table.
 
 ## What's indexed
 

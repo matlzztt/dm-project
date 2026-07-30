@@ -49,8 +49,16 @@ cd ../phase-2-queries
 python3 v5index.py              # build the search index               (~3s)
 python3 semantic.py             # embed the corpus, once               (~6 min)
 python3 ask.py "how does hunger frenzy work"
-python3 evaluate.py --compare   # measured retrieval quality, lexical vs hybrid
+python3 evaluate.py --ablate    # measured retrieval quality, one pass at a time
+python3 mcp_server.py           # MCP endpoint (wired up by ../.mcp.json)
 ```
+
+**Never print to stdout from `mcp_server.py` or anything it imports.** MCP
+frames JSON-RPC on stdout and a stray line kills the session. The HF and
+transformers loggers default there via rich, so the environment variables and
+the stderr logging rebind at the top of that file must stay *above* the
+imports. `python mcp_server.py` should emit zero bytes on stdout until a client
+speaks to it.
 
 ## Regression baseline — check these after any change to `v5extract.py`
 
