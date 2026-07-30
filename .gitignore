@@ -13,6 +13,10 @@ phase-1-extraction/out/crops/
 phase-1-extraction/out/table_crops/
 phase-1-extraction/out/tables_review.html
 phase-2-queries/index.pkl
+# Embeddings: 6.3 MB of float32, rebuilt by `python3 semantic.py` in ~6 min.
+# Binary and derived, so it would make every diff useless while proving nothing
+# a rerun cannot. The fingerprint inside it guards against a stale copy.
+phase-2-queries/vectors.npz
 
 # --- but keep the hand-verified table data: this is SOURCE, not output. ---
 # It was transcribed by hand and checked against the printed book; nothing

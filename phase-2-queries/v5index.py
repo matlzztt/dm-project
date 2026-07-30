@@ -43,6 +43,11 @@ PHRASE_BOOST = 3.5    # ...and an adjacent word pair, which is usually the term
 PREFIX_BOOST = 2.0    # ...and a stem-level match against a heading
 PREFIX_LEN = 4        # 'rouse' and 'rousing' share 'rous'
 
+# Weight of the embedding pass in the rank fusion. See `_blend`.
+SEMANTIC_WEIGHT = 0.5
+SEMANTIC_POOL = 150   # documents the embedding pass may add on its own merit
+RRF_K = 60            # the standard constant from the rank-fusion literature
+
 def bigrams(tokens: list[str]) -> list[str]:
     """Adjacent token pairs.
 
@@ -154,6 +159,8 @@ def _glob(d: str, suffix: str) -> list[str]:
 # ------------------------------------------------------------------ indexing
 
 class Index:
+    semantic = None   # set by `load`/`attach_semantic` when vectors are built
+
     def __init__(self, docs: list[dict]):
         self.docs = docs
         self.text_post: dict[str, list[tuple[int, int]]] = defaultdict(list)
@@ -201,8 +208,56 @@ class Index:
             denom = tf + K1 * (1 - B + B * (lengths[i] / (avg or 1)))
             scores[i] += weight * idf * (tf * (K1 + 1)) / (denom or 1)
 
+    def _blend(self, lex: dict[int, float], query: str,
+               weight: float) -> tuple[dict[int, float], dict[int, tuple[int, int]]]:
+        """Fuse the lexical and embedding passes by *rank*, not by score.
+
+        Combining the raw scores does not work, and the way it fails is worth
+        recording. BM25 is unbounded and query-dependent; bge cosines are
+        squeezed into roughly [0.30, 0.79], where even an unrelated document
+        scores 0.5. Normalising each side against its own maximum -- the
+        obvious fix -- still failed, because BM25's top scores are densely
+        packed: dividing by the maximum leaves a crowd of loosely-related
+        documents sitting at 0.7-1.0, which outvotes a genuine semantic hit at
+        0.88. On 'does the blood taste different depending on the person's
+        mood' the embedding pass ranked *Resonance* (p.226) second and the
+        blend still discarded it for a power called *A Taste for Blood*, which
+        scored 1.0 on the word 'taste' alone.
+
+        Reciprocal rank fusion sidesteps the calibration problem entirely: only
+        each pass's ordering is used, so neither score's scale or spread can
+        dominate. Held-out paraphrase hit@3 went 11% -> 33% on the same
+        embeddings purely by changing how the two were combined.
+
+        RRF_K controls how sharply rank 1 is favoured over rank 10; 60 is the
+        standard value and is deliberately not tuned here, since the evaluation
+        set is far too small to justify fitting a second parameter to it.
+        """
+        import numpy as np
+
+        sem = self.semantic.scores(query)
+        lex_rank = {i: r for r, (i, _) in
+                    enumerate(sorted(lex.items(), key=lambda kv: -kv[1]), 1)}
+        pool = min(SEMANTIC_POOL, len(sem))
+        sem_rank = {int(i): r for r, i in
+                    enumerate(np.argsort(-sem)[:pool], 1)}
+
+        combined: dict[int, float] = {}
+        ranks: dict[int, tuple[int, int]] = {}
+        # A document the embedding pass ranks highly joins the candidate set
+        # even with no lexical match at all -- that is the entire point. 'Quell
+        # the Beast' shares no word with 'calm down a frenzying vampire', so
+        # its BM25 score is exactly zero and it can only arrive this way.
+        for i in set(lex_rank) | set(sem_rank):
+            lr, sr = lex_rank.get(i), sem_rank.get(i)
+            combined[i] = ((1.0 / (RRF_K + lr)) if lr else 0.0) + \
+                          ((weight / (RRF_K + sr)) if sr else 0.0)
+            ranks[i] = (lr or 0, sr or 0)
+        return combined, ranks
+
     def search(self, query: str, k: int = 8, kind: str | None = None,
-               book: str | None = None, exclude_flavour: bool = True) -> list[dict]:
+               book: str | None = None, exclude_flavour: bool = True,
+               semantic_weight: float | None = None) -> list[dict]:
         qs = tokenize(query)
         if not qs:
             return []
@@ -216,6 +271,11 @@ class Index:
         for w in bigrams(qs):
             self._bm25(self.phrase_post, w, self.dl, self.avgdl, scores, PHRASE_BOOST)
 
+        weight = SEMANTIC_WEIGHT if semantic_weight is None else semantic_weight
+        parts: dict[int, tuple[int, int]] = {}
+        if getattr(self, "semantic", None) is not None and weight:
+            scores, parts = self._blend(scores, query, weight)
+
         out = []
         for i, s in scores.items():
             d = self.docs[i]
@@ -225,9 +285,18 @@ class Index:
                 continue
             if exclude_flavour and d["kind"] == "flavour":
                 continue
-            out.append((s, d))
-        out.sort(key=lambda x: (-x[0], x[1]["id"]))
-        return [{"score": round(s, 3), **d} for s, d in out[:k]]
+            out.append((s, i, d))
+        out.sort(key=lambda x: (-x[0], x[2]["id"]))
+        res = []
+        for s, i, d in out[:k]:
+            r = {"score": round(s, 5), **d}
+            if i in parts:
+                # Which pass found it, and where each ranked it (0 = not found
+                # by that pass). Kept so a bad result can be attributed to a
+                # side rather than guessed at.
+                r["lex_rank"], r["sem_rank"] = parts[i]
+            res.append(r)
+        return res
 
 
     # Persisted as plain data rather than a pickled instance: a pickled class
@@ -263,9 +332,25 @@ def build(corpus: str = CORPUS, path: str = INDEX_PATH) -> Index:
     return idx
 
 
-def load(path: str = INDEX_PATH) -> Index:
+def load(path: str = INDEX_PATH, semantic: bool = True) -> Index:
     with open(path, "rb") as fh:
-        return Index.from_dict(pickle.load(fh))
+        ix = Index.from_dict(pickle.load(fh))
+    if semantic:
+        attach_semantic(ix)
+    return ix
+
+
+def attach_semantic(ix: Index) -> Index:
+    """Attach the embedding pass if vectors have been built.
+
+    Only the 6 MB vector file is read here. The model itself is loaded lazily
+    on the first query, so importing the index stays instant for anything that
+    does not search -- and a machine that never ran `semantic.py` keeps working
+    lexically instead of failing.
+    """
+    import semantic as _semantic
+    ix.semantic = _semantic.load(docs=ix.docs)
+    return ix
 
 
 if __name__ == "__main__":

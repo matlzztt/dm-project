@@ -110,15 +110,25 @@ No OCR was needed anywhere — every V5 PDF has a real text layer. The official
 errata is applied as a patch layer, so the knowledge base is correct by
 construction rather than shipping known-wrong rules.
 
-**Phase 2 — query interface: working baseline.** See
+**Phase 2 — query interface: hybrid retrieval.** See
 [`phase-2-queries/README.md`](phase-2-queries/README.md). 3,751 documents
-indexed; keyword lookups 80% hit@1 / 100% hit@3, paraphrase 20% / 40%. Lexical
-only — semantic retrieval is the clear next addition, and the gap is measured
-rather than assumed.
+indexed, searched by BM25 over five weighted passes fused with an embedding
+pass (`bge-small-en-v1.5`) by reciprocal rank.
+
+Quality is reported against two question sets, because the original 20 were used
+to tune the weights and so overstate the result. On **18 held-out questions**
+never used to choose a parameter, adding embeddings moved paraphrase hit@3 from
+11% to 33% and left keyword lookups untouched at 100%. Paraphrase hit@1 is still
+0%: the tool is now much better at surfacing the right rule in the top three for
+a question phrased in a player's words, and no better at putting it first.
+
+Both passes fail identically on one class of question — a page that *uses* a
+term outranks the page that *defines* it — so a definitions index, not a bigger
+model, is the next build.
 
 **Phase 3 — generators** and **Phase 4 — dashboard** not started.
 
 ---
 
-**Status:** Phase 1 complete, Phase 2 baseline  
+**Status:** Phase 1 complete, Phase 2 hybrid retrieval  
 **Last updated:** 2026-07-30

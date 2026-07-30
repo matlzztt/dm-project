@@ -21,8 +21,13 @@ reasoning, not changelog, and are worth reading before editing.
 ## Setup
 
 ```bash
-pip install pymupdf wordfreq
+pip install pymupdf wordfreq                                          # Phase 1
+pip install torch --index-url https://download.pytorch.org/whl/cpu    # Phase 2, CPU wheel
+pip install sentence-transformers
 ```
+
+Use the CPU torch index. The default PyPI wheel bundles CUDA for ~2.5 GB and
+buys nothing: the corpus is embedded once and only the query is encoded live.
 
 The V5 PDFs are **not** in the repo (copyrighted, 1.5 GB). Extract
 `V5E - All Official Assets.7z` to `pdfs/V5E - All Official Assets/`, or point
@@ -41,8 +46,9 @@ python3 resolve_xrefs.py        # '(see p. N)' -> links between records
 
 cd ../phase-2-queries
 python3 v5index.py              # build the search index               (~3s)
+python3 semantic.py             # embed the corpus, once               (~6 min)
 python3 ask.py "how does hunger frenzy work"
-python3 evaluate.py             # measured retrieval quality
+python3 evaluate.py --compare   # measured retrieval quality, lexical vs hybrid
 ```
 
 ## Regression baseline — check these after any change to `v5extract.py`
@@ -54,12 +60,18 @@ python3 evaluate.py             # measured retrieval quality
 | `extract_statblocks.py` | 345 blocks total, **0 flagged** |
 | `chunk_book.py` | 3,250 chunks across 5 books |
 | `resolve_xrefs.py` | `references=89 resolved=89` |
-| `evaluate.py` | keyword 80% hit@1 / 100% hit@3 |
+| `evaluate.py --compare` | tuning: keyword 87% hit@1 / 100% hit@3, paraphrase 40% / 80% |
+| `evaluate.py --compare` | held out: keyword 100% / 100%, paraphrase 0% / 33% |
 
 `v5extract.py` is shared by everything. A change to `role()` or the profiler
-will move all six numbers. If any of them shifts, find out why before moving on —
-several of today's bugs were caught exactly this way and would otherwise have
-been silent.
+will move all six extraction numbers. If any of them shifts, find out why before
+moving on — several of today's bugs were caught exactly this way and would
+otherwise have been silent.
+
+The two `evaluate.py` rows are not interchangeable. The tuning row is fitted and
+therefore optimistic; **the held-out row is the one to judge a retrieval change
+by**. Changing the corpus invalidates `vectors.npz` — the fingerprint check in
+`semantic.py` will refuse to load it, which is intended. Re-run `semantic.py`.
 
 ## How to verify work here
 
@@ -82,6 +94,27 @@ that could not return a negative:
 - "100% of tables verified" — before the human check found four errors.
 
 If a metric cannot fail, it is not measuring.
+
+**A metric you tuned against is not evidence.** Adding the semantic pass moved
+paraphrase hit@3 from 40% to 80% on the 20-question set — and from 11% to 33% on
+18 questions written afterwards and never used to pick a parameter. hit@1 on
+those went 0% to 0%. Both numbers are real; only the second is a measurement.
+The tuning set had been used to choose four boosts before it was used to
+evaluate a fifth, and at 20 questions a weight that rescues one case looks
+exactly like a genuine improvement. Keep the two sets separate, pick parameters
+on the tuning set, and quote the held-out one. When adding held-out questions,
+find the answer by searching the corpus text for the defining passage and
+reading it — never by looking at what the ranker returned, which makes the set
+agree with the tool by construction.
+
+**Suspect your combination before your components.** The semantic pass looked
+useless on held-out paraphrase until the fusion was fixed. It had in fact ranked
+*Resonance* second for "does the blood taste different depending on the person's
+mood"; the score blend then discarded it, because max-normalised BM25 leaves a
+dense pack of loosely-related documents at 0.7–1.0 that outvotes a good semantic
+hit at 0.88. Switching to reciprocal rank fusion tripled held-out paraphrase
+hit@3 **on identical embeddings**. Before concluding a signal is weak, check
+that the thing consuming it is not throwing it away.
 
 **Suspect the harness before the data.** Three "extraction failures" turned out
 to be bugs in the check: reading order differs from raw page order (columns), a
@@ -134,17 +167,22 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
 
 ## Next steps
 
-1. **Add a semantic retrieval pass.** The single highest-value item. Paraphrase
-   queries sit at 20% hit@1 because lexical search cannot bridge "calm down a
-   frenzying vampire" to *Quell the Beast*. `Index.search` already combines
-   weighted passes, so an embedding score joins as one more term. This was
-   blocked in the previous environment by no model-download access.
-2. **A definitions index.** `Rouse Check` appears in nearly every power, so term
-   frequency cannot separate the page that *defines* it from the hundreds that
-   *use* it. Headings-as-glossary, scored apart from usages.
-3. **Use the resolved cross-references at query time** — records carry `xrefs`;
+1. **A definitions index.** Now the top item. `Rouse Check` appears in nearly
+   every power, so term frequency cannot separate the page that *defines* it
+   from the hundreds that *use* it — and the semantic pass turns out to fail the
+   same way, ranking powers whose *Cost* is a Rouse Check above the definition.
+   Both passes are similarity measures, and a page that uses a term genuinely is
+   similar to a question about it. Headings-as-glossary, scored apart from
+   usages. A better embedding model will not fix this.
+2. **Harder held-out keyword questions.** The nine in `evaluate.py` are
+   near-exact heading matches, so they score 100% and cannot fail. That column
+   is not currently measuring anything.
+3. **Get paraphrase hit@1 off zero.** Rank fusion moved held-out paraphrase
+   hit@3 from 11% to 33% but left hit@1 at 0%. A cross-encoder rerank over the
+   fused top ~20 is the standard next step and needs no new install.
+4. **Use the resolved cross-references at query time** — records carry `xrefs`;
    a result could pull in the rule it depends on.
-4. **Extend to the remaining books** — city books and story modules are
+5. **Extend to the remaining books** — city books and story modules are
    unextracted. Art-heavy layouts (Fall of London, 20 images/page) are the most
    likely place for column detection to break.
 

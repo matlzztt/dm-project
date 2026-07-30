@@ -37,7 +37,18 @@ def render(hits: list[dict], full: bool) -> str:
             page = f"pp.{h['page']}-{h['page_end']}"
         head = f"{n}. {h['name'] or '(untitled)'}  [{KIND_LABEL.get(h['kind'], h['kind'])}]"
         out.append(head)
-        out.append(f"   {h['book']}, {page}   score {h['score']}")
+        # Which pass found it is more use than the fused score, which is a
+        # rank-fusion number with no meaning on its own. 'keyword only' is a
+        # standing hint that a result may be a vocabulary coincidence.
+        if "lex_rank" in h:
+            lr, sr = h["lex_rank"], h["sem_rank"]
+            via = ("keyword+meaning" if lr and sr else
+                   "keyword only" if lr else "meaning only")
+            where = ", ".join(x for x in (f"kw #{lr}" if lr else "",
+                                          f"sem #{sr}" if sr else "") if x)
+            out.append(f"   {h['book']}, {page}   [{via}: {where}]")
+        else:
+            out.append(f"   {h['book']}, {page}   score {h['score']}")
         if h.get("breadcrumb"):
             out.append(f"   {h['breadcrumb']}")
 
