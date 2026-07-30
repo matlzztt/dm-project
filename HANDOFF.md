@@ -6,64 +6,72 @@ standing guide and is current; **read it first**. This file covers only what is
 
 ---
 
-## 1. There is unfinished work with a background job attached
+## 1. Nothing is running. One experiment is parked, unstarted.
 
-An embedding-model A/B was launched and **had not finished** when the previous
-session ended. It may have died with that session.
-
-**Check first:**
+**State is clean.** No background job, no half-written files. `vectors.npz` is
+the live bge-small set and the system works exactly as measured. Confirm with:
 
 ```bash
-ls phase-2-queries/vectors*.npz
+ls phase-2-queries/vectors*.npz        # expect only vectors.npz
 ```
 
-| What you see | What it means | What to do |
-|---|---|---|
-| only `vectors.npz` | the bge-base build never completed | re-run it (below) |
-| also `vectors.baai-bge-base-en-v1-5.npz` | it finished | run `compare_models.py` |
+An embedding-model upgrade (bge-small → **bge-base**) was attempted twice and
+produced **no result**. It reached 16% and was killed. Nothing was learned; no
+conclusion about bge-base should be drawn from the attempt.
 
-Re-run in the background. **Budget 2–3 hours, not the 50 minutes first
-estimated** — bge-base is ~3× the parameters of bge-small and the observed rate
-was ~56 s per batch of 64 over 188 batches. Some of that was self-inflicted:
-running `evaluate.py` concurrently loads the same model and competes for the
-same cores, so leave it alone while it encodes.
+### The parked experiment, and whether to bother
+
+**The bet:** paraphrased questions are the one real weakness — 0% hit@1, 11%
+hit@3 held out. A larger encoder is the standard fix. It is **unproven**, and
+the honest position is that it may buy nothing.
+
+**The cost:** ~2h15m of wall clock. Measured rate is ~48 s per batch of 64 over
+188 batches — roughly 9× bge-small, more than the 3× parameter ratio suggests.
+That is genuine CPU cost, not contention.
 
 ```bash
 cd phase-2-queries
-V5_EMBED_MODEL=BAAI/bge-base-en-v1.5 PYTHONUNBUFFERED=1 python3 semantic.py > embed_base.log 2>&1 &
-tail -f embed_base.log     # progress is visible; do not pipe through tail at launch, it buffers
+V5_EMBED_MODEL=BAAI/bge-base-en-v1.5 PYTHONUNBUFFERED=1 nohup python3 semantic.py > embed_base.log 2>&1 &
+tail -f embed_base.log
+python3 compare_models.py     # once vectors.baai-bge-base-en-v1-5.npz exists
 ```
 
-Then:
+**How to judge it — read `recall@20`, not `hit@3`.** The reason a bigger encoder
+was chosen over a cross-encoder rerank is a specific measurement: held-out
+paraphrase recall is 56% at *both* @20 and @50. Four of nine answers are never
+retrieved at all, though all four are in the corpus. Reranking reorders the top
+20 and cannot reach them. **A model that lifts hit@3 while leaving recall@20 at
+56% has reordered rather than retrieved, and has not addressed the constraint.**
+Say that plainly rather than quoting the flattering number.
 
-```bash
-python3 compare_models.py
-```
+Keep bge-base only if recall@20 improves. If it does: set `MODEL_NAME` in
+`semantic.py`, re-run `evaluate.py --ablate`, confirm nothing else regressed. If
+it does not: delete its vector file and record the negative in
+`phase-2-queries/README.md`. This repo keeps measured negatives.
 
-### What this experiment is testing, and how to judge it
+**Recommendation: do the stat blocks first (§4.1).** That work is certain,
+smaller, and was blocked only while a build held the machine. An hour of compute
+has already gone into this experiment for zero information.
 
-**Read `recall@20`, not `hit@3`.** The reason a larger encoder was chosen over
-a cross-encoder rerank is a specific measurement: held-out paraphrase recall is
-56% at *both* @20 and @50. Four of nine answers are never retrieved at all,
-though all four are in the corpus. Reranking reorders the top 20 and therefore
-cannot reach them.
+### Two operational traps this cost real time to learn
 
-So a model that improves hit@3 while leaving recall@20 at 56% has reordered
-what was already found and **has not addressed the binding constraint**. Say so
-plainly rather than quoting the flattering number.
+**Never pipe a long background job through `tail`.** It buffers until the
+process exits, so a *failed* build and a *running* build look identical — both
+produce an empty output file. That single unreadable signal caused two wrong
+conclusions in a row: first "still running", later "died with the session",
+which led to launching a duplicate. Redirect to a log file instead.
 
-**Decision rule.** Keep bge-base only if it improves recall@20 on HELD OUT
-paraphrase. If it does, promote its vectors to the default by setting
-`MODEL_NAME` in `semantic.py`, rebuild, and re-run `evaluate.py --ablate` to
-confirm nothing else regressed. If it does not, delete its vector file and
-record the negative result in `phase-2-queries/README.md` — a measured negative
-is worth keeping, and this repo keeps them.
+**Verify a background job by its process, not its output.** A Python process
+running a transformer holds hundreds of MB and burns CPU continuously. The
+build that looked alive had **0.3 CPU-minutes and 1 MB** — it had failed almost
+immediately. Check with `Get-Process python | Select Id,CPU,WorkingSet64`
+before concluding anything about what is or is not running.
 
-### Hard constraint while any vector build is running
+### If a build *is* running when you arrive
 
 **Do not change the corpus.** Vectors carry a fingerprint of the documents they
 were built from and `semantic.py` refuses to load a stale set (intended). Any
-edit to Phase 1 extraction invalidates *every* vector file and throws away the
+edit to Phase 1 extraction invalidates *every* vector file and discards the
 encode. Ranking changes (`v5index.py`, `definitions.py`) are safe; extraction
 changes are not.
 
@@ -108,7 +116,9 @@ with: run it as a subprocess and assert zero bytes on stdout.
 
 **Four evaluation sets, and they are not interchangeable.** TUNING is fitted.
 HELD OUT was spent developing the definitions pass. HELD OUT 2 was spent on
-`CORE_BOOK_BONUS`. **HELD OUT 3 is the only unspent set.** Judge a change by the
+`CORE_BOOK_BONUS`. HELD OUT 3 was corrected mid-session (below) and re-used to
+re-validate that bonus. **All four have now been touched** — write a fresh set
+before trusting a new retrieval change. Judge a change by the
 newest one; when you spend it, write another. Never source a new question's
 answer from what the ranker returned — search the corpus text for the defining
 passage and read it.
@@ -154,12 +164,16 @@ against a raw text layer still holding `Bane Se-\nverity`.
 
 ## 4. Next steps, in the order they were judged worth doing
 
-1. **Finish the embedding A/B** (§1). In flight.
-2. **Recover the 51 quarantined stat blocks.** Mostly the running head read as
-   a name — `LET THE STREETS RUN RED` names 7 blocks. This is the documented
-   Blood Sigils bug recurring in books whose chrome the profiler has not
-   learned. Fixing it is a `v5extract.py` profiler change, so it **changes the
-   corpus** and forces a re-embed; do it before or well clear of a vector build.
+1. **Recover the 51 quarantined stat blocks.** Now first: it is certain work,
+   and nothing is holding the machine. 51 of 679 blocks are flagged and
+   therefore excluded from the index; ~24 are the running head read as a name
+   (`LET THE STREETS RUN RED` names 7 blocks), which is the documented Blood
+   Sigils bug recurring in books whose chrome the profiler has not learned. The
+   rest are fields cut mid-word at a column break, and names too long to be
+   headings. Fix is in `v5extract.py`'s furniture detection. It **changes the
+   corpus**, so re-run `v5index.py` and `semantic.py` afterwards, and do not
+   start it while a vector build is running.
+2. **The parked embedding upgrade** (§1) — optional, ~2h15m, unproven.
 3. **Three source PDFs are damaged.** Boston by Night, The Fall of London and
    In Memoriam open to zero pages (`is_repaired=True`, no page tree) despite
    valid headers and 148 MB / 82 MB sizes. Try re-extracting from
