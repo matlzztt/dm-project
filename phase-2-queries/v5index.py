@@ -127,6 +127,16 @@ def load_docs(corpus: str) -> list[dict]:
                 fields={k: r[k] for k in ("type", "blood_resonance", "nicknames")
                         if r.get(k)})
 
+    clans = os.path.join(corpus, "clans.json")
+    if os.path.exists(clans):
+        for r in json.load(open(clans, encoding="utf-8")):
+            disc = ", ".join(d["name"] for d in r["disciplines"])
+            add(id=r["id"], book=r["book"], kind="clan", name=r["clan"],
+                breadcrumb=r["chapter"], page=r["printed_page"],
+                text=" ".join([disc, r.get("bane") or ""] +
+                              [d["note"] for d in r["disciplines"]]),
+                fields={"disciplines": disc, "bane": r.get("bane") or ""})
+
     for f in sorted(_glob(corpus, ".statblocks.json")):
         for r in json.load(open(f, encoding="utf-8")):
             add(id=r["id"], book=r["book"], kind=r["kind"], name=r["name"],

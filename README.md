@@ -101,6 +101,7 @@ DMProject/
 | Asset | Count | Verification |
 |---|---|---|
 | CORE Discipline records | 121 | 0 warnings; every heading reconciled |
+| CORE clan records | 9 | 87/87 fragments trace to their page |
 | Stat blocks (4 books) | 345 | all names traceable to the printed page |
 | Verified tables | 24 (180 rows) | checked against the book by hand |
 | Prose chunks (5 books) | 3,250 (3.2M chars) | 99.89% of words trace to their page span |

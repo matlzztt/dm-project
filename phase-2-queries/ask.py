@@ -21,7 +21,7 @@ import v5index
 
 KIND_LABEL = {
     "power": "Discipline power", "ritual": "Ritual", "formula": "Alchemy formula",
-    "discipline": "Discipline", "npc": "NPC / character", "table": "Table",
+    "discipline": "Discipline", "clan": "Clan", "npc": "NPC / character", "table": "Table",
     "outcome_table": "Outcome table", "prose": "Rules text", "sidebar": "Sidebar",
     "flavour": "Fiction",
 }

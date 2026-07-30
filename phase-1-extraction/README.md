@@ -22,6 +22,11 @@ residual hyphenation). Nothing questionable is shipped silently — see
 prose/flavour/sidebar tagging. 99.89% of sampled words trace to their chunk's
 own page span.
 
+**CORE clans (complete, verified).** 9 clan records — 7 clans plus Caitiff and
+the Thin-Blooded — with in-clan Disciplines, the clan's note on each, and the
+Bane. **87/87 extracted fragments trace to the page they are attributed to.**
+See [Clans](#clans).
+
 **CORE tables (complete, human-verified).** 28 detected regions resolved into
 **24 tables (180 rows)** and 4 false positives. All 24 checked against the
 printed book. 371 of 372 text fragments trace to the source text; the single
@@ -52,6 +57,7 @@ Override with `V5_PDF_DIR=/some/path`. Full pipeline runs in ~40 s.
 |---|---|
 | `v5extract.py` | Reusable core: style profiling, reading order, normalisation |
 | `parse_disciplines.py` | Disciplines chapter -> typed records + prose chunks |
+| `parse_clans.py` | Clans chapter -> typed records (Disciplines, Bane) |
 | `apply_errata.py` | Parses the 1-page errata and patches records |
 | `extract_statblocks.py` | Book-agnostic stat block extraction by label clustering |
 | `queue_tables.py` | Table candidates -> crops + drafts for human review |
@@ -195,6 +201,73 @@ now samples *consecutive pairs* of pages so both parities are always covered.
 
 Names now resolve to things like `AMBER FREEMAN (THRIVEHIVE)`,
 `DR. JAMES “MORTIUS” HOWITT` and `“PORCELAIN” PATRICIA MONTGOMERY`.
+
+## Clans
+
+`parse_clans.py` extracts the CORE Clans chapter: in-clan Disciplines, the
+clan's own note on each, and the Bane. This was the one gap that blocked
+anything downstream from generating a legal vampire, since "in-clan Discipline"
+is the constraint that makes a stat block valid.
+
+| Clan | Disciplines |
+|---|---|
+| Brujah | Celerity, Potence, Presence |
+| Gangrel | Animalism, Fortitude, Protean |
+| Malkavian | Auspex, Dominate, Obfuscate |
+| Nosferatu | Animalism, Obfuscate, Potence |
+| Toreador | Auspex, Celerity, Presence |
+| Tremere | Auspex, Blood Sorcery, Dominate |
+| Ventrue | Dominate, Fortitude, Presence |
+| Caitiff | *(none — by rule)* |
+| Thin-Blood | *(none — by rule)* |
+
+**The Disciplines are exact because the vocabulary is closed.** An entry counts
+only when the word before the colon is one of the eleven Discipline names
+`disciplines.json` already contains. That matters because the chapter is full
+of colon-led text that is not a field — the Gangrel Bane alone contributes
+`Gangrel:` and `animal features:`, both promoted to `label` by the layout.
+Reading the vocabulary from the previous stage's output rather than listing it
+here also means it cannot drift away from what was actually extracted.
+
+The clan name is **derived, not hardcoded**: it comes from the `<Clan>
+Archetypes` heading that precedes every clan's mechanics. A hardcoded list
+would silently yield nothing against a book that names its clans differently.
+
+### Every bug here was a field that would not stop
+
+Not one was a wrong string. All four were a Bane running past its end into the
+next clan, which is invisible to any check that samples the start of a value —
+a runaway field still begins perfectly.
+
+| Symptom | Cause | Rule added |
+|---|---|---|
+| Brujah Bane ended `...below one die The Clan of the Beast Animals Ferals Savages` | the Gangrel title spread follows it | a heading ends the field |
+| Tremere Bane ran to 5,371 chars and absorbed Ventrue's lore | nothing between them is styled as a heading | a field is one page unless it stops mid-sentence |
+| Ventrue Bane crossed a full-page illustration into Caitiff prose | its last line ends `...Bane Severity`, so it read as mid-sentence | a gap of more than one page ends the field regardless |
+| Tremere Bane still took `The Clan of Kings / Blue Bloods / Tyrants Warlords Patricians` | title spreads set nicknames in Bodoni, body prose is Cormorant, and neither is a heading | a field stays in one font family |
+
+The last one is the same font-continuity test the pipeline already uses to find
+sidebars. The length column in `clans_report.md` is what makes this class of bug
+visible at a glance: Brujah at 231 characters beside Tremere at 5,371 is
+obviously wrong, while both read perfectly if you only look at their first line.
+
+### Verification
+
+Two independent checks, both in `clans_report.md`:
+
+1. **Traceability** — head, middle and tail of every Bane and Discipline note
+   checked against the pages the record claims. **87/87 trace.** Treat that
+   number as earned rather than assumed only because the same check returned
+   13, then 8, then 1 failures as the bugs above were fixed; it has repeatedly
+   demonstrated it can fail. Note that it compares *de-hyphenated* text —
+   without that it reported 13 fragments missing that were all in the book,
+   because the raw text layer still had `Bane Se-\nverity` split across lines.
+2. **Cross-check against published NPCs** — 25 extracted stat blocks name both
+   a clan and Disciplines; **66% of their Discipline mentions are in-clan.**
+   This is reported, never enforced: out-of-clan Disciplines are legal and
+   common in V5, so a low number is only meaningful in bulk. It is the same
+   trick the errata layer plays — an independent part of the corpus naming the
+   same facts.
 
 ## Whole-book prose chunking
 

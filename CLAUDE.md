@@ -38,6 +38,7 @@ The V5 PDFs are **not** in the repo (copyrighted, 1.5 GB). Extract
 ```bash
 cd phase-1-extraction
 python3 parse_disciplines.py    # CORE Disciplines -> typed records   (~2s)
+python3 parse_clans.py          # CORE Clans -> typed records         (~8s)
 python3 apply_errata.py         # patch records with official errata
 python3 extract_statblocks.py   # stat blocks, any book               (~25s)
 python3 chunk_book.py           # whole-book prose chunks             (~12s)
@@ -56,6 +57,7 @@ python3 evaluate.py --compare   # measured retrieval quality, lexical vs hybrid
 | Command | Expected |
 |---|---|
 | `parse_disciplines.py` | `powers=121 disciplines=11 chunks=29 warnings=0` |
+| `parse_clans.py` | `clans=9 traced=87/87 warnings=0` |
 | `apply_errata.py` | `in_scope=4 -> {'already-fixed': 3, 'applied': 1}` |
 | `extract_statblocks.py` | 345 blocks total, **0 flagged** |
 | `chunk_book.py` | 3,250 chunks across 5 books |
@@ -128,7 +130,17 @@ that the thing consuming it is not throwing it away.
 **Suspect the harness before the data.** Three "extraction failures" turned out
 to be bugs in the check: reading order differs from raw page order (columns), a
 soft hyphen tokenises `reach­ing` as two words, and a fresh directory was
-missing hand-verified input. Fix the harness, then re-measure.
+missing hand-verified input. Fix the harness, then re-measure. The clan
+verifier repeated the lesson exactly: it reported 13 untraceable fragments that
+were all in the book, because it compared de-hyphenated extraction output
+against a raw text layer that still had `Bane Se-\nverity` broken across lines.
+
+**Check the tail, not just the head.** The clan Banes' failure mode was never a
+wrong string — it was a field that did not stop, absorbing the next clan's
+lore. A runaway field still *begins* perfectly, so a check that samples the
+start of a value cannot see it. `parse_clans.verify` samples head, middle and
+tail, and a length column in the report makes a runaway obvious at a glance
+(Brujah 231 chars against Tremere's 5,371 was the tell).
 
 **The errata is a free correctness test.** `apply_errata.py` reports
 `applied` vs `already-fixed`. It independently names powers, pages and
@@ -195,6 +207,32 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
 5. **Extend to the remaining books** — city books and story modules are
    unextracted. Art-heavy layouts (Fall of London, 20 images/page) are the most
    likely place for column detection to break.
+
+## Phase 3 — what it is blocked on
+
+The generators are the point of the project, and an NPC generator is the
+obvious first one. It needs mechanically-valid output, which means it needs
+data it can be *checked* against rather than prose it can imitate.
+
+`parse_clans.py` supplied the first missing piece: in-clan Disciplines are the
+single constraint that makes a vampire stat block legal. Still missing, in
+rough order of how much they block generation:
+
+1. **The other clans.** CORE holds 7 plus Caitiff and the Thin-Blooded; Banu
+   Haqim, Ministry, Hecata, Lasombra, Ravnos, Salubri and Tzimisce are in the
+   Player's Guide and Companion, both already extracted as prose. Same parser
+   shape, different chapter — check the marker vocabulary before assuming.
+2. **Character-creation limits** — attribute and skill dot spreads, starting
+   Discipline dots. Mostly in the Characters chapter (printed p.135+).
+3. **Predator types** (printed p.175) — they set feeding, and adjust
+   Disciplines and Backgrounds.
+
+The 143 extracted NPC stat blocks are the natural test set: a validator that
+flags published NPCs as illegal is wrong about the rules, which makes it a
+check that can fail rather than a rubber stamp. Note that 25 of them name both
+a clan and Disciplines, and only 66% of those Discipline mentions are in-clan —
+out-of-clan Disciplines are legal and common, so a validator must report rather
+than enforce.
 
 ## Style
 

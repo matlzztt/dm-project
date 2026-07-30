@@ -1,8 +1,9 @@
 # Phase 2 — Query interface
 
-Retrieval over the Phase 1 corpus. **3,751 documents** in one index: Discipline
+Retrieval over the Phase 1 corpus. **3,760 documents** in one index: Discipline
 records, stat blocks, verified tables and prose chunks from all five mechanics
-books. Hybrid: BM25 over five weighted passes, fused with an embedding pass.
+books, plus typed clan records. Hybrid: BM25 over five weighted passes, fused
+with an embedding pass and a definitions pass by reciprocal rank.
 
 ## Install
 
@@ -12,7 +13,7 @@ pip install sentence-transformers
 ```
 
 The CPU index matters: the default PyPI `torch` bundles CUDA and pulls ~2.5 GB
-for no benefit here, since 4,443 vectors encode once and only the query is
+for no benefit here, since 4,456 vectors encode once and only the query is
 embedded at query time.
 
 ## Run
@@ -24,7 +25,7 @@ python3 ask.py "how does hunger frenzy work"
 python3 ask.py "quell the beast" --kind power
 python3 ask.py "blood potency" --full          # full text and table markdown
 python3 ask.py "tremere" --book "player's guide" -k 5
-python3 evaluate.py --compare         # measured quality, not vibes
+python3 evaluate.py --ablate          # measured quality, one pass at a time
 ```
 
 `semantic.py` is optional. Without `vectors.npz` the index loads and answers
@@ -40,10 +41,11 @@ coincidence.
 
 | File | Purpose |
 |---|---|
-| `v5index.py` | Loads the corpus, builds the BM25 index, fuses the two passes |
+| `v5index.py` | Loads the corpus, builds the BM25 index, fuses the three passes |
 | `semantic.py` | Embeds the corpus; cosine pass at query time |
+| `definitions.py` | Scores whether a section defines a term or merely uses it |
 | `ask.py` | Command-line query, formatted per content kind |
-| `evaluate.py` | Tuning and held-out question sets with expected answers |
+| `evaluate.py` | Tuning and two held-out question sets with expected answers |
 
 ## What's indexed
 
@@ -56,6 +58,7 @@ coincidence.
 | sidebar | 73 |
 | table | 24 |
 | discipline | 11 |
+| clan | 9 |
 | outcome_table | 10 |
 
 Fiction is indexed but excluded from results by default: useful for tone, noise
@@ -89,7 +92,7 @@ the Blood*. Matching the first four characters of heading tokens bridges
 
 ## The semantic pass
 
-`bge-small-en-v1.5` (384 dims, 4,443 vectors, 6.3 MB) over the same 3,751
+`bge-small-en-v1.5` (384 dims, 4,456 vectors, 6.4 MB) over the same 3,760
 documents. Three decisions were not obvious:
 
 **Embed the name and breadcrumb with the body.** A power's identity is its
@@ -101,7 +104,7 @@ actually reach.
 limit — prose chunks are heading-bounded, so a chunk runs as long as its
 section. Truncating would silently drop the tail of exactly the long rules
 sections most worth retrieving. Documents are split into overlapping windows
-and score as their best window: 4,443 vectors for 3,751 documents.
+and score as their best window: 4,456 vectors for 3,760 documents.
 
 **Fuse by rank, not by score.** This is the part that took two attempts, and
 the failed one is more instructive. BM25 is unbounded; bge cosines sit in
