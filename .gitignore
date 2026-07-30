@@ -36,3 +36,4 @@ __pycache__/
 venv/
 .DS_Store
 Thumbs.db
+phase-2-queries/embed_base.log

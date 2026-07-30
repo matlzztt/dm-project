@@ -22,10 +22,16 @@ ls phase-2-queries/vectors*.npz
 | only `vectors.npz` | the bge-base build never completed | re-run it (below) |
 | also `vectors.baai-bge-base-en-v1-5.npz` | it finished | run `compare_models.py` |
 
-Re-run, roughly 50 minutes on CPU — run it in the background:
+Re-run in the background. **Budget 2–3 hours, not the 50 minutes first
+estimated** — bge-base is ~3× the parameters of bge-small and the observed rate
+was ~56 s per batch of 64 over 188 batches. Some of that was self-inflicted:
+running `evaluate.py` concurrently loads the same model and competes for the
+same cores, so leave it alone while it encodes.
 
 ```bash
-cd phase-2-queries && V5_EMBED_MODEL=BAAI/bge-base-en-v1.5 python3 semantic.py
+cd phase-2-queries
+V5_EMBED_MODEL=BAAI/bge-base-en-v1.5 PYTHONUNBUFFERED=1 python3 semantic.py > embed_base.log 2>&1 &
+tail -f embed_base.log     # progress is visible; do not pipe through tail at launch, it buffers
 ```
 
 Then:
