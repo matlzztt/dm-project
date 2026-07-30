@@ -35,13 +35,28 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VECTOR_PATH = os.path.join(HERE, "vectors.npz")
 
-MODEL_NAME = "BAAI/bge-small-en-v1.5"
+# Overridable so a different encoder can be built and measured without editing
+# code, and so both files survive side by side for an honest A/B. The vector
+# file is named after the model: two encoders' vectors are not interchangeable,
+# and silently loading the wrong ones would look like a retrieval regression
+# rather than a mistake.
+MODEL_NAME = os.environ.get("V5_EMBED_MODEL", "BAAI/bge-small-en-v1.5")
+
+
+def vector_path(model: str = "") -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", (model or MODEL_NAME).lower()).strip("-")
+    return os.path.join(HERE, f"vectors.{slug}.npz")
+
+
+# The historical filename, kept so an existing build keeps working.
+LEGACY_PATH = os.path.join(HERE, "vectors.npz")
+VECTOR_PATH = vector_path()
 
 # bge is an asymmetric retrieval model: passages are embedded bare, queries are
 # embedded behind this instruction. Omitting it is not a crash, just quietly
@@ -159,16 +174,20 @@ class Semantic:
         return out
 
 
-def load(path: str = VECTOR_PATH, docs: list[dict] | None = None) -> Semantic | None:
+def load(path: str = "", docs: list[dict] | None = None) -> Semantic | None:
     """Load vectors if they exist; None otherwise.
 
     Returning None rather than raising keeps the lexical index usable on a
     machine that has not built vectors -- the tool still answers, just without
     the semantic pass.
+
+    Prefers the file named for the active model, falling back to the historical
+    `vectors.npz` so an existing build is not orphaned by the rename.
     """
-    if not os.path.exists(path):
-        return None
-    return Semantic.load(path, docs)
+    for candidate in ([path] if path else [VECTOR_PATH, LEGACY_PATH]):
+        if candidate and os.path.exists(candidate):
+            return Semantic.load(candidate, docs)
+    return None
 
 
 if __name__ == "__main__":
@@ -177,7 +196,8 @@ if __name__ == "__main__":
 
     docs = v5index.load_docs(v5index.CORPUS)
     t = time.time()
-    sem = build(docs)
+    print(f"model: {MODEL_NAME}")
+    sem = build(docs, path=VECTOR_PATH)
     size = os.path.getsize(VECTOR_PATH) / 1e6
     print(f"{sem.vectors.shape[0]} vectors x {sem.vectors.shape[1]} dims "
           f"-> {VECTOR_PATH} ({size:.1f} MB) in {time.time() - t:.0f}s")

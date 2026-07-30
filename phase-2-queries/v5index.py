@@ -282,6 +282,18 @@ class Index:
 
         scored: list[tuple[float, int]] = []
         for i in candidates:
+            # A section that defines a multi-word term must at least *mention*
+            # every word of it. Without this, 'who is the prince of chicago'
+            # promoted a section headed 'The Prince' that contains the word
+            # Chicago nowhere at all -- it is Milwaukee's prince, in a book
+            # whose title happens to say Chicago. Heading centrality scored it
+            # 0.5 on 'prince' alone and never noticed the other half of the
+            # query was absent.
+            if len(stems) > 1:
+                hay = ((self.docs[i].get("name") or "") + " " +
+                       (self.docs[i].get("text") or "")).lower()
+                if not all(s in hay for s in stems):
+                    continue
             c = definitions.centrality(self.head_tokens[i], stems)
             p = definitions.phrase_score(self.docs[i].get("text") or "", phrase)
             # A weak heading overlap is not evidence of anything; only the
