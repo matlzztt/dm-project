@@ -23,8 +23,13 @@ import sys
 
 import v5index
 
+# The core rulebook's prose chunks. Named because the definition group scores
+# on book+page, and page numbers are only meaningful per book.
+CORE = "Vampire The Masquerade 5th Edition"
+
 # (question, group, expectation) where expectation matches a result if any
 # 'name' substring matches case-insensitively, or the page is in 'pages'.
+# An optional 'book' substring is required of any match when present.
 CASES = [
     ("how does hunger frenzy work", "keyword",
      {"name": ["frenzy"], "pages": [220]}),
@@ -114,13 +119,92 @@ HELDOUT = [
      "paraphrase", {"name": ["willpower"], "pages": [158]}),
     ("running a long term goal that spans several sessions", "paraphrase",
      {"name": ["project"], "pages": [214]}),
+
+    # 'definition' is its own group because it is its own failure mode, and the
+    # keyword group above cannot expose it: those nine are near-exact heading
+    # matches, so lexical search scores 100% and the metric cannot fail.
+    #
+    # Each of these asks for the meaning of a term the corpus uses constantly.
+    # The count is how many of the 3,751 documents contain the term at all, and
+    # it is the whole problem -- BM25 has 416 documents mentioning 'Rouse Check'
+    # to rank, and the embedding pass agrees with it that a power *costing* one
+    # is relevant to a question *about* one. Both are similarity measures, and a
+    # page that uses a term genuinely is similar to a question about it.
+    # These are scored on book+page alone, with no name fallback. A name
+    # substring is far too generous here and made the group unfalsifiable on
+    # first run: 'what is a touchstone' scored a hit on *Stains from Touchstone
+    # Actions* (p.240), 'what is a haven' on a Player's Guide merits section
+    # (p.111), 'what does humanity mean' on the torpor table (p.241). All three
+    # contain the word and none of them is the definition. The group reported
+    # 83% hit@1 before the pages were made to matter, and 33% after.
+    ("what is a rouse check", "definition",                       # 416 docs
+     {"name": [], "pages": [211], "book": CORE}),
+    ("what is willpower", "definition",                           # 456 docs
+     {"name": [], "pages": [157, 158], "book": CORE}),
+    ("what does humanity mean", "definition",                     # 286 docs
+     {"name": [], "pages": [236, 237], "book": CORE}),
+    ("what is aggravated damage", "definition",                   # 228 docs
+     {"name": [], "pages": [126, 127], "book": CORE}),
+    ("what is a haven", "definition",                             # 254 docs
+     {"name": [], "pages": [188], "book": CORE}),
+    ("what is a stain", "definition",                             # 187 docs
+     {"name": [], "pages": [239], "book": CORE}),
+    ("what is blood potency", "definition",                       # 165 docs
+     {"name": [], "pages": [215, 216], "book": CORE}),
+    ("what is a touchstone", "definition",                        # 150 docs
+     {"name": [], "pages": [173], "book": CORE}),
+    ("what is a conviction", "definition",                        # 134 docs
+     {"name": [], "pages": [172], "book": CORE}),
+    ("what is a desire", "definition",                            # 135 docs
+     {"name": [], "pages": [174, 175], "book": CORE}),
+    ("what is a chronicle tenet", "definition",                   # 40 docs
+     {"name": [], "pages": [172, 173], "book": CORE}),
+    ("what is prestation", "definition",                          # 8 docs
+     {"name": [], "pages": [314], "book": CORE}),
+]
+
+# ------------------------------------------------------- second held-out batch
+#
+# The twelve definition questions above stopped being held out the moment the
+# definitions pass was developed against them: MAX_TERM_TOKENS, the pass weight
+# and the exact-title bonus were all chosen while watching them. That is the
+# same trap the original 20 fell into, one level down.
+#
+# These ten were written after the pass was finished and nothing was changed in
+# response to them. Same construction as before -- scored on book and page with
+# no name fallback, answers located by reading the corpus text. This is the
+# number that says whether the pass generalises or was fitted.
+HELDOUT2 = [
+    ("what is generation", "definition", {"name": [], "pages": [214], "book": CORE}),
+    ("what is hunger", "definition", {"name": [], "pages": [205], "book": CORE}),
+    ("what is a boon", "definition", {"name": [], "pages": [314], "book": CORE}),
+    ("what is a herd", "definition", {"name": [], "pages": [189], "book": CORE}),
+    ("what is a domain", "definition", {"name": [], "pages": [319], "book": CORE}),
+    ("what is the camarilla", "definition", {"name": [], "pages": [49], "book": CORE}),
+    ("what is the mask", "definition", {"name": [], "pages": [190], "book": CORE}),
+    ("what is the blush of life", "definition", {"name": [], "pages": [218], "book": CORE}),
+    ("what is diablerie", "definition", {"name": [], "pages": [234, 235], "book": CORE}),
+    ("what is torpor", "definition", {"name": [], "pages": [223], "book": CORE}),
 ]
 
 
 def matches(hit: dict, exp: dict) -> bool:
+    """Does this result satisfy the expectation?
+
+    Name OR page, because for most questions several chunks are a fair answer
+    and pinning one page would score a good result as a miss.
+
+    `book` tightens that, and the definition group needs it. Printed page
+    numbers collide across books -- p.157 is Willpower in the core rulebook and
+    something else entirely in the Player's Guide -- so a page-based
+    expectation without a book is not actually an expectation.
+    """
+    if exp.get("book") and exp["book"].lower() not in hit["book"].lower():
+        return False
     name = (hit.get("name") or "").lower()
     crumb = (hit.get("breadcrumb") or "").lower()
-    if any(s.lower() in name or s.lower() in crumb for s in exp["name"]):
+    if exp["name"] and any(s.lower() in name or s.lower() in crumb
+                           for s in exp["name"]):
         return True
     if exp["pages"]:
         lo, hi = hit["page"], hit.get("page_end") or hit["page"]
@@ -133,11 +217,11 @@ def at(ranks, k):
     return sum(1 for r in ranks if 0 < r <= k) / len(ranks) if ranks else 0.0
 
 
-def run(ix, cases, weight=None):
+def run(ix, cases, weight=None, dweight=None):
     groups: dict[str, list[int]] = {}
     rows = []
     for q, group, exp in cases:
-        hits = ix.search(q, k=5, semantic_weight=weight)
+        hits = ix.search(q, k=5, semantic_weight=weight, definition_weight=dweight)
         rank = next((i + 1 for i, h in enumerate(hits) if matches(h, exp)), 0)
         groups.setdefault(group, []).append(rank)
         rows.append((q, group, rank, hits[0]["name"] if hits else "-",
@@ -163,6 +247,33 @@ def report(title, groups, rows, verbose):
             print(f"  rank {r or '-':>2}  [{g[:4]}] {q[:44]:46} -> {str(n)[:34]} p.{p}")
 
 
+def ablate(ix) -> int:
+    """Each pass's contribution, per group, on every question set.
+
+    Turning one pass off at a time is the only way to say what any of them is
+    worth. Running everything at once and comparing to the old lexical numbers
+    credits whichever pass was added most recently with the whole difference --
+    which is exactly what an earlier `--compare` run did, since it toggled the
+    semantic pass while leaving the definitions pass on in both columns.
+    """
+    configs = [("lexical only", 0.0, 0.0), ("+ semantic", None, 0.0),
+               ("+ definitions", 0.0, None), ("all three", None, None)]
+    sets = [("TUNING", CASES), ("HELD OUT", HELDOUT), ("HELD OUT 2", HELDOUT2)]
+
+    for title, cases in sets:
+        present = sorted({g for _q, g, _e in cases})
+        print(f"\n{title}")
+        print(f"{'':16}" + "".join(f"{g[:11] + ' @1/@3':>18}" for g in present))
+        for label, sw, dw in configs:
+            row = f"{label:16}"
+            for g in present:
+                groups, _ = run(ix, [c for c in cases if c[1] == g], sw, dw)
+                r = groups[g]
+                row += f"{at(r,1):>9.0%}{at(r,3):>9.0%}"
+            print(row)
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("-v", "--verbose", action="store_true")
@@ -170,11 +281,17 @@ def main() -> int:
                     help="lexical only, for a before/after comparison")
     ap.add_argument("--compare", action="store_true",
                     help="run both with and without the semantic pass")
+    ap.add_argument("--ablate", action="store_true",
+                    help="one line per pass combination, per question group")
     a = ap.parse_args()
 
     ix = v5index.load(semantic=not a.no_semantic)
+    if a.ablate:
+        return ablate(ix)
     sets = [("TUNING (weights were chosen on these -- read as optimistic)", CASES),
-            ("HELD OUT (never used to choose a parameter)", HELDOUT)]
+            ("HELD OUT (used to develop the definitions pass)", HELDOUT),
+            ("HELD OUT 2 (written after the pass; nothing tuned on these)",
+             HELDOUT2)]
 
     weights = [(None, "with semantic")] if not a.compare else \
               [(0.0, "lexical only"), (None, "with semantic")]

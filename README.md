@@ -112,19 +112,21 @@ construction rather than shipping known-wrong rules.
 
 **Phase 2 — query interface: hybrid retrieval.** See
 [`phase-2-queries/README.md`](phase-2-queries/README.md). 3,751 documents
-indexed, searched by BM25 over five weighted passes fused with an embedding
-pass (`bge-small-en-v1.5`) by reciprocal rank.
+indexed and searched by three passes fused on rank: BM25 over five weighted
+fields, an embedding pass (`bge-small-en-v1.5`), and a definitions pass that
+scores whether a section *defines* a term or merely uses it.
 
-Quality is reported against two question sets, because the original 20 were used
-to tune the weights and so overstate the result. On **18 held-out questions**
-never used to choose a parameter, adding embeddings moved paraphrase hit@3 from
-11% to 33% and left keyword lookups untouched at 100%. Paraphrase hit@1 is still
-0%: the tool is now much better at surfacing the right rule in the top three for
-a question phrased in a player's words, and no better at putting it first.
+Quality is reported against three question sets, ordered by how much each has
+been spent — parameters were fitted on the first, the definitions pass was
+developed against the second, and the third was written afterwards and never
+tuned against. Judged on that last set, the definitions pass moves definition
+hit@1 from 60% to 80%. On the second, embeddings moved paraphrase hit@3 from 11%
+to 33%. The passes are close to independent and neither costs the other
+anything.
 
-Both passes fail identically on one class of question — a page that *uses* a
-term outranks the page that *defines* it — so a definitions index, not a bigger
-model, is the next build.
+Paraphrase hit@1 remains 0%: the tool is much better at surfacing the right rule
+in the top three for a question phrased in a player's words, and no better at
+putting it first. That is the next target.
 
 **Phase 3 — generators** and **Phase 4 — dashboard** not started.
 

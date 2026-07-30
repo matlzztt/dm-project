@@ -48,6 +48,11 @@ SEMANTIC_WEIGHT = 0.5
 SEMANTIC_POOL = 150   # documents the embedding pass may add on its own merit
 RRF_K = 60            # the standard constant from the rank-fusion literature
 
+# Weight of the definitions pass. See definitions.py for why neither of the
+# other two passes can answer 'what is a Rouse Check'.
+DEFINITION_WEIGHT = 0.7
+DEFINITION_POOL = 40
+
 def bigrams(tokens: list[str]) -> list[str]:
     """Adjacent token pairs.
 
@@ -175,7 +180,14 @@ class Index:
         self.dl: list[int] = []
         self.nl: list[int] = []
 
+        # The heading alone, stemmed the same way query terms are. Kept apart
+        # from `name_post` (which folds in the breadcrumb) because the
+        # definitions pass measures how completely a heading *is* the term, and
+        # an inherited breadcrumb would dilute every heading with its chapter.
+        self.head_tokens: list[set[str]] = []
+
         for i, d in enumerate(docs):
+            self.head_tokens.append({t[:PREFIX_LEN] for t in tokenize(d["name"] or "")})
             toks = tokenize(d["text"])
             name_toks = tokenize(f"{d['name']} {d.get('breadcrumb','')}")
             for w, c in Counter(bigrams(toks) + bigrams(name_toks)).items():
@@ -208,9 +220,51 @@ class Index:
             denom = tf + K1 * (1 - B + B * (lengths[i] / (avg or 1)))
             scores[i] += weight * idf * (tf * (K1 + 1)) / (denom or 1)
 
-    def _blend(self, lex: dict[int, float], query: str,
-               weight: float) -> tuple[dict[int, float], dict[int, tuple[int, int]]]:
-        """Fuse the lexical and embedding passes by *rank*, not by score.
+    def _definition_ranks(self, qs: list[str], lex: dict[int, float],
+                          query: str = "") -> dict[int, int]:
+        """Rank documents by how much they look like *the definition* of the term.
+
+        Restricted to documents the lexical pass already found, plus any whose
+        heading overlaps the term. Scanning all 3,751 documents with the phrase
+        regex would cost more than the whole query and could only add documents
+        that mention the term nowhere.
+        """
+        import definitions
+
+        term = definitions.term_tokens(qs)
+        if not term:
+            return {}
+        stems = {t[:PREFIX_LEN] for t in term}
+        phrase = " ".join(term)
+        bare = definitions.bare_term(query)
+
+        candidates = set(lex)
+        for i, ht in enumerate(self.head_tokens):
+            if ht & stems:
+                candidates.add(i)
+
+        scored: list[tuple[float, int]] = []
+        for i in candidates:
+            c = definitions.centrality(self.head_tokens[i], stems)
+            p = definitions.phrase_score(self.docs[i].get("text") or "", phrase)
+            # A weak heading overlap is not evidence of anything; only the
+            # strong 'To make a Rouse Check...' frame earns a place on its own,
+            # and it has to, since no heading in the corpus is 'Rouse Check'.
+            if c < definitions.MIN_CENTRALITY and p < 1.0:
+                continue
+            # Centrality dominates: a section titled with the term is the
+            # likeliest definition, and the phrase check mainly rescues terms
+            # that have no heading of their own at all. An exact title match
+            # outranks both -- it is the least ambiguous evidence available.
+            e = 1.5 if definitions.exact_title(self.docs[i].get("name") or "", bare) else 0.0
+            scored.append((2.0 * c + p + e, i))
+        scored.sort(key=lambda x: (-x[0], self.docs[x[1]]["id"]))
+        return {i: r for r, (_s, i) in enumerate(scored[:DEFINITION_POOL], 1)}
+
+    def _blend(self, lex: dict[int, float], query: str, weight: float,
+               def_rank: dict[int, int], def_weight: float
+               ) -> tuple[dict[int, float], dict[int, tuple[int, int, int]]]:
+        """Fuse the ranked passes by *rank*, not by score.
 
         Combining the raw scores does not work, and the way it fails is worth
         recording. BM25 is unbounded and query-dependent; bge cosines are
@@ -233,31 +287,32 @@ class Index:
         standard value and is deliberately not tuned here, since the evaluation
         set is far too small to justify fitting a second parameter to it.
         """
-        import numpy as np
-
-        sem = self.semantic.scores(query)
         lex_rank = {i: r for r, (i, _) in
                     enumerate(sorted(lex.items(), key=lambda kv: -kv[1]), 1)}
-        pool = min(SEMANTIC_POOL, len(sem))
-        sem_rank = {int(i): r for r, i in
-                    enumerate(np.argsort(-sem)[:pool], 1)}
+        sem_rank: dict[int, int] = {}
+        if self.semantic is not None and weight:
+            import numpy as np
+            sem = self.semantic.scores(query)
+            pool = min(SEMANTIC_POOL, len(sem))
+            sem_rank = {int(i): r for r, i in enumerate(np.argsort(-sem)[:pool], 1)}
 
+        passes = [(lex_rank, 1.0), (sem_rank, weight), (def_rank, def_weight)]
         combined: dict[int, float] = {}
-        ranks: dict[int, tuple[int, int]] = {}
-        # A document the embedding pass ranks highly joins the candidate set
-        # even with no lexical match at all -- that is the entire point. 'Quell
-        # the Beast' shares no word with 'calm down a frenzying vampire', so
-        # its BM25 score is exactly zero and it can only arrive this way.
-        for i in set(lex_rank) | set(sem_rank):
-            lr, sr = lex_rank.get(i), sem_rank.get(i)
-            combined[i] = ((1.0 / (RRF_K + lr)) if lr else 0.0) + \
-                          ((weight / (RRF_K + sr)) if sr else 0.0)
-            ranks[i] = (lr or 0, sr or 0)
+        ranks: dict[int, tuple[int, int, int]] = {}
+        # A document any single pass ranks highly joins the candidate set even
+        # with no lexical match at all -- that is the entire point. 'Quell the
+        # Beast' shares no word with 'calm down a frenzying vampire', so its
+        # BM25 score is exactly zero and it can only arrive this way.
+        for i in set().union(*(set(p) for p, _ in passes)):
+            combined[i] = sum((w / (RRF_K + p[i])) if i in p else 0.0
+                              for p, w in passes)
+            ranks[i] = tuple(p.get(i, 0) for p, _ in passes)
         return combined, ranks
 
     def search(self, query: str, k: int = 8, kind: str | None = None,
                book: str | None = None, exclude_flavour: bool = True,
-               semantic_weight: float | None = None) -> list[dict]:
+               semantic_weight: float | None = None,
+               definition_weight: float | None = None) -> list[dict]:
         qs = tokenize(query)
         if not qs:
             return []
@@ -272,9 +327,14 @@ class Index:
             self._bm25(self.phrase_post, w, self.dl, self.avgdl, scores, PHRASE_BOOST)
 
         weight = SEMANTIC_WEIGHT if semantic_weight is None else semantic_weight
-        parts: dict[int, tuple[int, int]] = {}
-        if getattr(self, "semantic", None) is not None and weight:
-            scores, parts = self._blend(scores, query, weight)
+        dweight = DEFINITION_WEIGHT if definition_weight is None else definition_weight
+        if getattr(self, "semantic", None) is None:
+            weight = 0.0
+
+        parts: dict[int, tuple[int, int, int]] = {}
+        if weight or dweight:
+            drank = self._definition_ranks(qs, scores, query) if dweight else {}
+            scores, parts = self._blend(scores, query, weight, drank, dweight)
 
         out = []
         for i, s in scores.items():
@@ -293,8 +353,8 @@ class Index:
             if i in parts:
                 # Which pass found it, and where each ranked it (0 = not found
                 # by that pass). Kept so a bad result can be attributed to a
-                # side rather than guessed at.
-                r["lex_rank"], r["sem_rank"] = parts[i]
+                # pass rather than guessed at.
+                r["lex_rank"], r["sem_rank"], r["def_rank"] = parts[i]
             res.append(r)
         return res
 
@@ -318,6 +378,11 @@ class Index:
         self.phrase_post = defaultdict(list, d.get("phrase_post", {}))
         self.prefix_post = defaultdict(list, d.get("prefix_post", {}))
         self.dl, self.nl = d["dl"], d["nl"]
+        # Recomputed rather than persisted: it is ~0.2s over 3,751 headings,
+        # it keeps index.pkl files written before the definitions pass loadable,
+        # and it cannot go stale against the docs it is derived from.
+        self.head_tokens = [{t[:PREFIX_LEN] for t in tokenize(x["name"] or "")}
+                            for x in self.docs]
         self.N = len(self.docs)
         self.avgdl = (sum(self.dl) / self.N) if self.N else 1
         self.avgnl = (sum(self.nl) / self.N) if self.N else 1

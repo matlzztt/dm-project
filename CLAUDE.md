@@ -60,17 +60,26 @@ python3 evaluate.py --compare   # measured retrieval quality, lexical vs hybrid
 | `extract_statblocks.py` | 345 blocks total, **0 flagged** |
 | `chunk_book.py` | 3,250 chunks across 5 books |
 | `resolve_xrefs.py` | `references=89 resolved=89` |
-| `evaluate.py --compare` | tuning: keyword 87% hit@1 / 100% hit@3, paraphrase 40% / 80% |
-| `evaluate.py --compare` | held out: keyword 100% / 100%, paraphrase 0% / 33% |
+| `evaluate.py --ablate` | tuning: keyword 87% hit@1 / 100% hit@3, paraphrase 40% / 80% |
+| `evaluate.py --ablate` | held out: keyword 100% / 100%, paraphrase 0% / 33%, definition 67% / 100% |
+| `evaluate.py --ablate` | held out 2: definition 80% / 100% |
 
 `v5extract.py` is shared by everything. A change to `role()` or the profiler
 will move all six extraction numbers. If any of them shifts, find out why before
 moving on — several of today's bugs were caught exactly this way and would
 otherwise have been silent.
 
-The two `evaluate.py` rows are not interchangeable. The tuning row is fitted and
-therefore optimistic; **the held-out row is the one to judge a retrieval change
-by**. Changing the corpus invalidates `vectors.npz` — the fingerprint check in
+The three `evaluate.py` rows are not interchangeable, and the ordering is the
+point: TUNING is fitted, HELD OUT was spent developing the definitions pass, and
+**HELD OUT 2 is the only set nothing has been tuned against**. Judge a retrieval
+change by the last one, and when you spend it, write another.
+
+Use `--ablate`, not `--compare`, to attribute a change to a pass. `--compare`
+toggles only the semantic weight, so it once appeared to show the definitions
+pass was worthless on unseen questions while leaving that pass switched on in
+both columns.
+
+Changing the corpus invalidates `vectors.npz` — the fingerprint check in
 `semantic.py` will refuse to load it, which is intended. Re-run `semantic.py`.
 
 ## How to verify work here
@@ -167,19 +176,20 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
 
 ## Next steps
 
-1. **A definitions index.** Now the top item. `Rouse Check` appears in nearly
-   every power, so term frequency cannot separate the page that *defines* it
-   from the hundreds that *use* it — and the semantic pass turns out to fail the
-   same way, ranking powers whose *Cost* is a Rouse Check above the definition.
-   Both passes are similarity measures, and a page that uses a term genuinely is
-   similar to a question about it. Headings-as-glossary, scored apart from
-   usages. A better embedding model will not fix this.
+1. **Definition questions whose answer is not in the core rulebook.** Three of
+   the four remaining definition misses are the same shape: the term has an
+   equally-titled section in both the core book and the Player's Guide, and the
+   supplement wins. Preferring the core book for definitional queries is
+   defensible and would fix all three — but all 22 definition questions expect a
+   core answer, so implementing it now would measure the rule against the
+   assumption it came from. Write the questions first.
 2. **Harder held-out keyword questions.** The nine in `evaluate.py` are
    near-exact heading matches, so they score 100% and cannot fail. That column
    is not currently measuring anything.
-3. **Get paraphrase hit@1 off zero.** Rank fusion moved held-out paraphrase
-   hit@3 from 11% to 33% but left hit@1 at 0%. A cross-encoder rerank over the
-   fused top ~20 is the standard next step and needs no new install.
+3. **Get paraphrase hit@1 off zero.** Two passes have now moved held-out
+   paraphrase hit@3 (11% → 33%) and neither has moved hit@1 off 0%. A
+   cross-encoder rerank over the fused top ~20 is the standard next step and
+   needs no new install.
 4. **Use the resolved cross-references at query time** — records carry `xrefs`;
    a result could pull in the rule it depends on.
 5. **Extend to the remaining books** — city books and story modules are

@@ -121,62 +121,96 @@ never the problem; the calibration was.
 
 ## Measured quality
 
-Two question sets, reported separately and for a specific reason.
+Three question sets, because each was compromised by being used and the next
+one exists to replace it. That progression is the honest history of this file:
 
-The original 20 are a **tuning** set: `NAME_BOOST`, `PHRASE_BOOST`,
-`PREFIX_BOOST` and now `SEMANTIC_WEIGHT` were all chosen by watching them move.
-Quoting them as the quality of the tool overstates it. The other 18 were
-written afterwards and **never used to choose a parameter** — answers located by
-searching the extracted corpus text for the defining passage and reading it to
-confirm it defines the thing rather than mentioning it, not by looking at what
-the ranker returned.
+| Set | n | Status |
+|---|---|---|
+| **TUNING** | 20 | `NAME_BOOST`, `PHRASE_BOOST`, `PREFIX_BOOST`, `SEMANTIC_WEIGHT` all fitted here. Optimistic. |
+| **HELD OUT** | 30 | Written to evaluate the semantic pass — then used to develop the *definitions* pass, so its `definition` group is now fitted too. |
+| **HELD OUT 2** | 10 | Written after the definitions pass was finished. Nothing was changed in response to it. |
 
-**Tuning set (optimistic — weights were fitted here):**
+Run `evaluate.py --ablate` to reproduce all of the below.
 
-| Group | n | hit@1 | hit@3 | hit@5 |
+**Each pass's contribution, hit@1 / hit@3:**
+
+| | definition (H2, unseen) | definition (H1) | keyword (H1) | paraphrase (H1) |
 |---|---|---|---|---|
-| keyword | 15 | 80% → **87%** | 100% → 100% | 100% → 100% |
-| paraphrase | 5 | 20% → **40%** | 40% → **80%** | 60% → **100%** |
-| **total** | 20 | 65% → **75%** | 85% → **95%** | 90% → **100%** |
+| lexical only | 60% / 100% | 42% / 83% | 100% / 100% | 0% / 11% |
+| + semantic | 60% / 100% | 50% / 83% | 100% / 100% | 0% / **33%** |
+| + definitions | **80%** / 100% | 50% / **100%** | 100% / 100% | 0% / 11% |
+| **all three** | **80%** / 100% | **67%** / **100%** | 100% / 100% | 0% / **33%** |
 
-**Held-out set (the honest number):**
+The two passes are close to independent: semantic buys paraphrase, definitions
+buys definition lookups, and neither costs the other anything. On the set that
+was never tuned against, the definitions pass moves definition hit@1 from 60% to
+80% — so it generalises rather than having been fitted.
 
-| Group | n | hit@1 | hit@3 | hit@5 |
-|---|---|---|---|---|
-| keyword | 9 | 100% → 100% | 100% → 100% | 100% → 100% |
-| paraphrase | 9 | 0% → **0%** | 11% → **33%** | 22% → **33%** |
-| **total** | 18 | 50% → 50% | 56% → **67%** | 61% → **67%** |
+**Ablate one pass at a time.** An earlier `--compare` run appeared to show the
+definitions pass was worth nothing on unseen questions, because it toggled the
+*semantic* weight while leaving definitions on in both columns. Comparing
+everything-at-once against an old baseline credits the most recently added pass
+with the whole difference.
 
-*(lexical → hybrid; run `evaluate.py --compare` to reproduce both columns.)*
-
-### What the held-out set changed about the conclusion
+### What the held-out sets changed about the conclusion
 
 On the tuning set the semantic pass looks transformative — paraphrase hit@3
-doubles to 80%, and every question now hits within five. On questions it was
-not fitted to, **paraphrase hit@1 does not move at all: 0% before, 0% after.**
-Most of the apparent gain was fitting 20 questions.
-
-The real, reproducible improvement is narrower and worth stating plainly: the
-semantic pass roughly triples the chance a paraphrase lands in the top three
-(11% → 33%), and costs nothing on keyword lookups. It does not yet put the
-right answer first for a question phrased in a player's words.
+doubles to 80%. On questions it was not fitted to, **paraphrase hit@1 does not
+move at all: 0% before, 0% after.** Most of the apparent gain was fitting 20
+questions. The real improvement is narrower: the semantic pass roughly triples
+the chance a paraphrase lands in the top three, and costs nothing elsewhere. It
+still does not put the right answer *first* for a question in a player's words.
 
 **Read the 100% on held-out keyword as a property of the questions, not the
 tool.** Those nine are near-exact heading matches (`messy critical`,
 `blood surge`, `obfuscate`), so lexical search was always going to find them.
-A metric that cannot fail is not measuring anything — the set needs harder
-keyword questions before that column means much.
+A metric that cannot fail is not measuring anything — that column is the reason
+the `definition` group exists, and it needs harder questions before it means
+much on its own.
 
-### Embeddings do not fix the definition problem
+**The definition group had to be rebuilt before it measured anything.** As first
+written it scored a hit on any name substring, and reported 42% → **83%** hit@1
+for lexical search alone. Inspecting what it had counted: *"what is a
+touchstone"* matched **Stains from Touchstone Actions** (p.240) rather than
+*Touchstones* (p.173); *"what is a haven"* matched a Player's Guide merits
+section; *"what does humanity mean"* matched the torpor table. Every one
+contains the word and none is the definition. Scoring on book **and** page with
+no name fallback dropped it to a real 42% — and page without book is not an
+expectation either, since p.157 is Willpower in the core rulebook and something
+else entirely in the Player's Guide.
 
-*"What does a Rouse Check do"* still fails, and it now fails twice over. The
-embedding pass ranks **Blurred Momentum** and **Blood Aegis** — Discipline
-powers whose *Cost* is "One Rouse Check" — above the page that defines it.
-That is the same definition-versus-usage failure BM25 has, arrived at
-independently: a page that *uses* a term is genuinely similar to a question
-about it, both lexically and semantically. Adding meaning to the search does
-not add the notion of "this is the definition". That remains a separate build
-(below), not something a better model would have solved.
+### Embeddings do not fix the definition problem — so there is a third pass
+
+*"What does a Rouse Check do"* fails twice over. The embedding pass ranks
+**Blurred Momentum** and **Blood Aegis** — Discipline powers whose *Cost* is
+"One Rouse Check" — above the page that defines it. That is the same
+definition-versus-usage failure BM25 has, arrived at independently: a page that
+*uses* a term genuinely *is* similar to a question about it, both lexically and
+semantically. Neither pass has any notion of "this one is the definition", and
+no larger model supplies one.
+
+`definitions.py` supplies it, from two properties of how rulebooks are written:
+
+**Heading centrality**, scored as Jaccard rather than overlap count. That is
+what separates `Touchstones` from `Stains from Touchstone Actions` — extra
+words in a heading mean the section is *about* something else that merely
+involves the term. Counting shared tokens ranks them equally.
+
+**Definitional phrasing.** "Willpower measures…", "Desire reflects…", "To make
+a Rouse Check, the player rolls a single die." The last frame is load-bearing:
+`Rouse Check` has no heading anywhere in the corpus, so heading centrality
+alone can never reach it.
+
+Plus an **exact-title** test, which exists because of one bug worth recording.
+Both token-set tests drop stop words, so *Blood of Potency* — a Blood Sorcery
+ritual — and *Blood Potency*, the mechanic, both reduce to `{blood, potency}`.
+They tied at perfect centrality and the ritual won on id order. Comparing the
+full normalised strings is the only test that separates them.
+
+The pass is **gated to queries of three content words or less**. Ungated it ran
+on everything and cut held-out paraphrase hit@3 from 33% to 11%, injecting forty
+weakly-matching documents into questions that never asked what a word meant. A
+term is one to three words; past that the query is describing a situation.
 
 ### Read hit@1, not hit@3
 
@@ -188,8 +222,8 @@ reflects using this**, and on held-out paraphrase it is still 0%.
 
 ### Caveats on the numbers
 
-Both sets are small: on 20 questions one case is five percentage points, on 18
-it is 5.6. Treat every figure as a baseline to improve against, not a
+Every set is small: one case is five percentage points on the tuning set and ten
+on HELD OUT 2. Treat every figure as a baseline to improve against, not a
 measurement.
 
 `PREFIX_BOOST` is a genuine trade: at 2.0 keyword hit@3 is 100% and paraphrase
@@ -204,18 +238,36 @@ regresses *nothing* on the tuning set. `RRF_K` is left at the literature's
 default of 60 and deliberately not tuned — fitting a second constant to 20
 questions would manufacture a number rather than measure one.
 
+`DEFINITION_WEIGHT = 0.7` sits on a plateau — 0.5 through 0.9 give identical
+results on every group — so it is not balanced on a lucky point.
+
+### The remaining definition failures are one problem
+
+Four of the twelve HELD OUT definition questions still miss at rank 1, and three
+are the same thing: the term has an equally-titled section in both the core
+rulebook and the Player's Guide, and the supplement wins.
+*"What is a touchstone"* returns **Touchstones** (Player's Guide p.207) ahead of
+**Touchstones** (core p.173); the same for *haven* and *conviction*.
+
+Preferring the core rulebook for definitional questions is defensible — a game
+line defines its vocabulary in the core book and supplements assume it — and it
+would fix all three at once. **It has deliberately not been implemented**, because
+all 22 definition questions here expect a core-rulebook answer, so adding that
+preference and reporting the gain would be measuring the rule against the
+assumption it was built from. It needs definition questions whose answer is
+*not* in the core rulebook before it can be tested rather than merely asserted.
+
 ## What's next
 
-The seam stayed clean: `Index.search` fuses ranked passes, so a third joins the
+The seam stayed clean: `Index.search` fuses ranked passes, so a fourth joins the
 same way.
 
-- **Build a definitions index.** Now the clear top item, and the one thing both
-  passes independently fail at. Headings as glossary entries, scored apart from
-  usages, would fix the Rouse Check ranking properly rather than by boost.
-- **Harder held-out keyword questions.** The current nine are near-exact
-  heading matches and cannot fail. Until they can, that 100% is not evidence.
-- **Get paraphrase hit@1 off zero.** Top-3 recall improved; first-rank did not.
-  Reranking the fused top ~20 with a cross-encoder is the standard next move and
-  runs on the same CPU install.
+- **Definition questions whose answer is not in the core rulebook**, so the
+  book-canonicity rule above can be tested instead of assumed.
+- **Harder keyword questions.** The current nine are near-exact heading matches
+  and cannot fail. Until they can, that 100% is not evidence.
+- **Get paraphrase hit@1 off zero.** Top-3 recall improved across two passes;
+  first-rank has never moved. Reranking the fused top ~20 with a cross-encoder
+  is the standard next move and runs on the same CPU install.
 - **Use the cross-reference links.** Every record carries resolved `xrefs`;
   a result could pull in the rule it depends on.

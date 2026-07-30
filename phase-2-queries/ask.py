@@ -41,12 +41,13 @@ def render(hits: list[dict], full: bool) -> str:
         # rank-fusion number with no meaning on its own. 'keyword only' is a
         # standing hint that a result may be a vocabulary coincidence.
         if "lex_rank" in h:
-            lr, sr = h["lex_rank"], h["sem_rank"]
-            via = ("keyword+meaning" if lr and sr else
-                   "keyword only" if lr else "meaning only")
+            lr, sr, dr = h["lex_rank"], h["sem_rank"], h.get("def_rank", 0)
+            found = [n for n, r in (("keyword", lr), ("meaning", sr),
+                                    ("definition", dr)) if r]
             where = ", ".join(x for x in (f"kw #{lr}" if lr else "",
-                                          f"sem #{sr}" if sr else "") if x)
-            out.append(f"   {h['book']}, {page}   [{via}: {where}]")
+                                          f"sem #{sr}" if sr else "",
+                                          f"def #{dr}" if dr else "") if x)
+            out.append(f"   {h['book']}, {page}   [{'+'.join(found)}: {where}]")
         else:
             out.append(f"   {h['book']}, {page}   score {h['score']}")
         if h.get("breadcrumb"):
