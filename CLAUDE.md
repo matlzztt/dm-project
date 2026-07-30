@@ -47,7 +47,7 @@ python3 resolve_xrefs.py        # '(see p. N)' -> links between records
 
 cd ../phase-2-queries
 python3 v5index.py              # build the search index               (~3s)
-python3 semantic.py             # embed the corpus, once               (~6 min)
+python3 semantic.py             # embed the corpus, once              (~16 min)
 python3 ask.py "how does hunger frenzy work"
 python3 evaluate.py --ablate    # measured retrieval quality, one pass at a time
 python3 mcp_server.py           # MCP endpoint (wired up by ../.mcp.json)
@@ -67,22 +67,38 @@ speaks to it.
 | `parse_disciplines.py` | `powers=121 disciplines=11 chunks=29 warnings=0` |
 | `parse_clans.py` | `clans=9 traced=87/87 warnings=0` |
 | `apply_errata.py` | `in_scope=4 -> {'already-fixed': 3, 'applied': 1}` |
-| `extract_statblocks.py` | 345 blocks total, **0 flagged** |
-| `chunk_book.py` | 3,250 chunks across 5 books |
+| `extract_statblocks.py` | 679 blocks total, 628 clean, **51 flagged** |
+| `chunk_book.py` | 8,592 chunks across 19 books |
 | `resolve_xrefs.py` | `references=89 resolved=89` |
-| `evaluate.py --ablate` | tuning: keyword 87% hit@1 / 100% hit@3, paraphrase 40% / 80% |
-| `evaluate.py --ablate` | held out: keyword 100% / 100%, paraphrase 0% / 33%, definition 67% / 100% |
-| `evaluate.py --ablate` | held out 2: definition 80% / 100% |
+| `evaluate.py --ablate` | tuning: keyword 87% hit@1 / 100% hit@3, paraphrase 20% / 40% |
+| `evaluate.py --ablate` | held out: keyword 100% / 100%, paraphrase 0% / 11%, definition 67% / 100% |
+| `evaluate.py --ablate` | held out 2: definition 70% / 100% |
+| `evaluate.py --ablate` | held out 3 (supplement answers): 25% / 50% |
+
+The 51 flagged blocks are **excluded from the Phase 2 index** — quarantined
+means not shipped as fact. That filter was missing until the setting books were
+added, and the omission was invisible because the first four books flagged
+nothing. Any check whose input has only ever taken one value has not been
+tested.
 
 `v5extract.py` is shared by everything. A change to `role()` or the profiler
 will move all six extraction numbers. If any of them shifts, find out why before
 moving on — several of today's bugs were caught exactly this way and would
 otherwise have been silent.
 
-The three `evaluate.py` rows are not interchangeable, and the ordering is the
-point: TUNING is fitted, HELD OUT was spent developing the definitions pass, and
-**HELD OUT 2 is the only set nothing has been tuned against**. Judge a retrieval
-change by the last one, and when you spend it, write another.
+The `evaluate.py` rows are not interchangeable, and the ordering is the point:
+TUNING is fitted, HELD OUT was spent developing the definitions pass, HELD OUT 2
+was spent on `CORE_BOOK_BONUS`, and **HELD OUT 3 is the only set nothing has
+been tuned against**. Judge a retrieval change by the newest one, and when you
+spend it, write another.
+
+HELD OUT 3 exists as a *falsifier*, which is the pattern worth copying. Every
+other definition question expects a core-rulebook answer, so a rule that prefers
+the core book could not fail against them. Its eight questions name things only
+supplements define (Lasombra, the Beckoning, the Rack), so an over-aggressive
+core preference breaks them visibly. `CORE_BOOK_BONUS` recovered core
+definitions (60% -> 70% hit@1) while leaving that set untouched at 25% / 50% —
+which is what makes it evidence rather than a fitted number.
 
 Use `--ablate`, not `--compare`, to attribute a change to a pass. `--compare`
 toggles only the semantic weight, so it once appeared to show the definitions
@@ -196,25 +212,31 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
 
 ## Next steps
 
-1. **Definition questions whose answer is not in the core rulebook.** Three of
-   the four remaining definition misses are the same shape: the term has an
-   equally-titled section in both the core book and the Player's Guide, and the
-   supplement wins. Preferring the core book for definitional queries is
-   defensible and would fix all three — but all 22 definition questions expect a
-   core answer, so implementing it now would measure the rule against the
-   assumption it came from. Write the questions first.
-2. **Harder held-out keyword questions.** The nine in `evaluate.py` are
-   near-exact heading matches, so they score 100% and cannot fail. That column
-   is not currently measuring anything.
-3. **Get paraphrase hit@1 off zero.** Two passes have now moved held-out
-   paraphrase hit@3 (11% → 33%) and neither has moved hit@1 off 0%. A
-   cross-encoder rerank over the fused top ~20 is the standard next step and
-   needs no new install.
-4. **Use the resolved cross-references at query time** — records carry `xrefs`;
-   a result could pull in the rule it depends on.
-5. **Extend to the remaining books** — city books and story modules are
-   unextracted. Art-heavy layouts (Fall of London, 20 images/page) are the most
-   likely place for column detection to break.
+1. **Recover the paraphrase loss from the corpus expansion.** Going from 5 to
+   19 books cost held-out paraphrase hit@3 (33% → 11%) and tuning paraphrase
+   hit@3 (80% → 40%): more documents, more competition. Definitions were
+   recovered by `CORE_BOOK_BONUS`; paraphrase was not. The measured fix is a
+   larger embedding model, **not** a cross-encoder rerank — recall, not
+   ranking, is the binding constraint. Held-out paraphrase recall is 56% at
+   *both* @20 and @50, so four of nine answers are never retrieved at all and
+   reranking the top 20 cannot reach them.
+2. **Supplement-only definitions rank badly** — 25% hit@1 / 50% hit@3 on
+   HELD OUT 3. Terms defined only outside the core book (Lasombra, the
+   Beckoning, the Rack) are the weakest group in the corpus.
+3. **Ranking across 19 books has new confusions.** 'Who is the prince of
+   chicago' returns Milwaukee's prince from Let the Streets Run Red at *high*
+   confidence, though Chicago by Night names Prince Jackson. More books make
+   near misses closer, so the confidence signal got less useful as coverage
+   grew.
+4. **Recover the 51 quarantined stat blocks.** Most are the running head read
+   as a name (`LET THE STREETS RUN RED` names 7 blocks) — the documented Blood
+   Sigils bug recurring in books whose chrome the profiler has not learned.
+5. **Harder held-out keyword questions.** The nine in `evaluate.py` are
+   near-exact heading matches, so they score 100% and cannot fail.
+6. **Use the resolved cross-references at query time** — records carry `xrefs`.
+7. **Three source PDFs are damaged** — Boston by Night, The Fall of London and
+   In Memoriam open to zero pages (`is_repaired=True`, no page tree) despite
+   valid headers and 148 MB / 82 MB sizes. Try re-extracting from the `.7z`.
 
 ## Phase 3 — what it is blocked on
 

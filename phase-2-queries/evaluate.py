@@ -187,6 +187,39 @@ HELDOUT2 = [
     ("what is torpor", "definition", {"name": [], "pages": [223], "book": CORE}),
 ]
 
+# ------------------------------------------- definitions NOT in the core book
+#
+# Every definition question above expects a core-rulebook answer, which makes
+# them useless for testing the one rule they most obviously suggest: that a
+# definitional query should prefer the core book when several books have an
+# equally-titled section. Measured only against core-expecting questions, that
+# rule cannot fail.
+#
+# These eight are the falsifier. Each names something the core rulebook does
+# not define at all -- clans introduced in the Player's Guide, a Gehenna War
+# concept, a Chicago location -- so a core preference that is too aggressive
+# breaks them and shows up here immediately. Answers were located by finding
+# headings absent from the core book and reading the section to confirm it
+# defines rather than mentions.
+HELDOUT3 = [
+    ("what is the beckoning", "definition-supplement",
+     {"name": [], "pages": [14, 15], "book": "Gehenna War"}),
+    ("what is the rack", "definition-supplement",
+     {"name": [], "pages": [65], "book": "Chicago by Night"}),
+    ("who are the banu haqim", "definition-supplement",
+     {"name": [], "pages": [179, 180], "book": "Player's Guide"}),
+    ("who are the lasombra", "definition-supplement",
+     {"name": [], "pages": [182, 183], "book": "Player's Guide"}),
+    ("who are the tzimisce", "definition-supplement",
+     {"name": [], "pages": [188, 189], "book": "Player's Guide"}),
+    ("who are the ravnos", "definition-supplement",
+     {"name": [], "pages": [185, 186], "book": "Player's Guide"}),
+    ("who are the salubri", "definition-supplement",
+     {"name": [], "pages": [186, 187], "book": "Player's Guide"}),
+    ("what is the ministry clan", "definition-supplement",
+     {"name": ["ministry"], "pages": [], "book": "Player's Guide"}),
+]
+
 
 def matches(hit: dict, exp: dict) -> bool:
     """Does this result satisfy the expectation?
@@ -258,7 +291,8 @@ def ablate(ix) -> int:
     """
     configs = [("lexical only", 0.0, 0.0), ("+ semantic", None, 0.0),
                ("+ definitions", 0.0, None), ("all three", None, None)]
-    sets = [("TUNING", CASES), ("HELD OUT", HELDOUT), ("HELD OUT 2", HELDOUT2)]
+    sets = [("TUNING", CASES), ("HELD OUT", HELDOUT), ("HELD OUT 2", HELDOUT2),
+            ("HELD OUT 3 (supplement answers)", HELDOUT3)]
 
     for title, cases in sets:
         present = sorted({g for _q, g, _e in cases})
@@ -291,7 +325,8 @@ def main() -> int:
     sets = [("TUNING (weights were chosen on these -- read as optimistic)", CASES),
             ("HELD OUT (used to develop the definitions pass)", HELDOUT),
             ("HELD OUT 2 (written after the pass; nothing tuned on these)",
-             HELDOUT2)]
+             HELDOUT2),
+            ("HELD OUT 3 (answers are NOT in the core rulebook)", HELDOUT3)]
 
     weights = [(None, "with semantic")] if not a.compare else \
               [(0.0, "lexical only"), (None, "with semantic")]

@@ -17,10 +17,12 @@ word-for-word** to the page it came from (7 fragments of 879 differ, all
 residual hyphenation). Nothing questionable is shipped silently — see
 [Quality gating](#quality-gating).
 
-**Whole-book prose chunking (complete, verified).** 3,250 retrieval chunks,
-3.2M characters, across all 5 mechanics books, with breadcrumbs, page spans and
-prose/flavour/sidebar tagging. 99.89% of sampled words trace to their chunk's
-own page span.
+**Whole-book prose chunking (complete, verified).** **8,592 retrieval chunks
+across 19 books** — the 5 mechanics books plus the setting, city and cult
+supplements — with breadcrumbs, page spans and prose/flavour/sidebar tagging.
+99.89% of sampled words trace to their chunk's own page span on the original
+five; the 14 added books sampled at **100%** (0 untraceable words of 17,812 on
+Anarch and Camarilla). See [Coverage](#coverage).
 
 **CORE clans (complete, verified).** 9 clan records — 7 clans plus Caitiff and
 the Thin-Blooded — with in-clan Disciplines, the clan's note on each, and the
@@ -297,6 +299,70 @@ span, not just where it began. That also matters for verification: checking a
 chunk against its start page alone reported 0.64% of words as untraceable;
 checking against its true span cut that to **0.11%** (107 words of 95,322
 sampled), which is residual hyphenation rather than error.
+
+## Coverage
+
+19 of the 30 files in the asset set are extracted. What is left is either
+unusable or not a book.
+
+| Group | Books | Chunks |
+|---|---|---|
+| Core mechanics | core rulebook, Player's Guide, Companion | 1,788 |
+| Cults | Cults of the Blood Gods + 3 supplements | 1,983 |
+| Chicago | Chicago by Night, Let the Streets Run Red, The Chicago Folios, The Folios Follow-up | 2,373 |
+| Sects | Anarch, Camarilla | 695 |
+| Other | Blood Sigils, Gehenna War, Blood-Stained Love, Book of Nod (+Apocrypha), Storyteller's Toolkit | 1,753 |
+
+**Three books cannot be extracted: the PDFs are damaged.** Boston by Night,
+The Fall of London and In Memoriam all open to *zero pages* — PyMuPDF reports
+`is_repaired=True` with no page tree, despite valid headers and plausible file
+sizes (148 MB and 82 MB for two of them). This is a source-file problem, not an
+extraction one; re-extracting them from the `.7z` is the thing to try. They are
+named explicitly in the MCP coverage declaration, because "not indexed" and
+"could not be indexed" are different facts.
+
+The remainder are the Storyteller's Screen, the character sheet, the errata
+(already applied as a patch layer), the starter-set material and the loose
+one-page handouts — none of which is a rules source.
+
+**The Book of Nod yields little, and correctly so**: 60 chunks from 138 pages.
+It is verse set over full-page art at ~766 characters per page, so there is
+genuinely almost no prose to chunk. Yield is a property of the book.
+
+### Stat blocks from the new books
+
+334 further blocks, 285 of them NPCs — the city books are where the named
+characters live.
+
+| Book | Blocks | Clean | Flagged |
+|---|---|---|---|
+| Chicago by Night | 102 | 84 | 18 |
+| Let the Streets Run Red | 105 | 91 | 14 |
+| The Chicago Folios | 71 | 62 | 9 |
+| Gehenna War | 40 | 33 | 7 |
+| Blood-Stained Love | 14 | 11 | 3 |
+| Camarilla | 2 | 2 | 0 |
+| Anarch | 0 | 0 | 0 |
+
+**This is the first time the quality gate has fired** — the original four books
+flagged nothing at all. 51 of 679 blocks are now quarantined, and the reasons
+are the failure modes the gate was built for:
+
+| Reason | n |
+|---|---|
+| a field cut off mid-word at a column break | 17 |
+| a name shared by 3–8 blocks | 24 |
+| a name too long to be a heading | 10 |
+
+The shared-name cases are the running head being read as a name — `LET THE
+STREETS RUN RED` names 7 blocks — which is exactly the Blood Sigils bug
+described above, recurring in books whose chrome the profiler has not learned.
+Worth fixing to recover ~24 blocks; until then they are quarantined rather than
+shipped.
+
+**Anarch yielding zero is correct**, for the same reason the Companion does: it
+is a prose sourcebook whose characters are described in paragraphs rather than
+labelled fields. Its 331 chunks are where its content is.
 
 ## Cross-references
 

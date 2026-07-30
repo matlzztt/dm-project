@@ -80,22 +80,41 @@ CONF_HIGH = 0.70
 INDEXED_BOOKS = [
     "Vampire: The Masquerade 5th Edition (core rulebook)",
     "Player's Guide",
-    "Cults of the Blood Gods",
-    "Blood Sigils",
     "Vampire: The Masquerade Companion",
+    "Cults of the Blood Gods",
+    "Cults: Children of the Blood",
+    "Cults: Forbidden Religions",
+    "Cults: Trails of Ash and Bone",
+    "Blood Sigils",
+    "Anarch",
+    "Camarilla",
+    "Chicago by Night",
+    "Chicago: Let the Streets Run Red",
+    "Chicago: The Chicago Folios",
+    "Chicago: The Folios Follow-up",
+    "Gehenna War",
+    "Blood-Stained Love",
+    "The Book of Nod",
+    "The Book of Nod Apocrypha",
+    "Storyteller's Toolkit",
 ]
 
+# Three source PDFs are damaged -- PyMuPDF repairs them to zero pages, so there
+# is nothing to extract. They are named explicitly because 'not indexed' and
+# 'could not be indexed' are different facts and a caller may want to know it is
+# a file problem rather than a decision.
 NOT_INDEXED = (
-    "Anarch, Camarilla, Chicago by Night and its supplements, Boston by Night, "
-    "The Fall of London, Gehenna War, Blood-Stained Love, In Memoriam, "
-    "the Book of Nod, the Cults supplements, and the other city and story books"
+    "Boston by Night, The Fall of London and In Memoriam (the source PDFs for "
+    "these three are damaged and cannot be read), plus the Storyteller's "
+    "Screen, the starter-set material and the loose one-page handouts"
 )
 
 COVERAGE_NOTE = (
-    "Covers 5 of ~30 V5 books: core rulebook, Player's Guide, Cults of the "
-    "Blood Gods, Blood Sigils, Companion. Setting and city books are NOT "
-    "indexed. A question they would answer still returns results here, drawn "
-    "from the five books above -- check the book and page on every result."
+    "Covers 19 V5 books, including the core rulebook, Player's Guide, "
+    "Companion, Anarch, Camarilla, Chicago by Night and its supplements, "
+    "Cults of the Blood Gods and its supplements, Blood Sigils, Gehenna War, "
+    "Blood-Stained Love and the Book of Nod. NOT covered: Boston by Night, "
+    "The Fall of London, In Memoriam. Check the book and page on every result."
 )
 
 mcp = FastMCP("v5-rules", instructions=(
@@ -265,12 +284,18 @@ def coverage() -> dict:
         "content_kinds": dict(kinds.most_common()),
         "semantic_pass": ix.semantic is not None,
         "measured_quality": {
-            "keyword lookups": "100% hit@3 (9 held-out questions)",
-            "definition lookups": "80% hit@1, 100% hit@3 (10 held-out questions)",
-            "paraphrased questions": "0% hit@1, 33% hit@3 (9 held-out questions)",
-            "note": ("Paraphrase is the known weak spot: a question in a "
-                     "player's words often does not surface the right rule "
-                     "first. Prefer looking up V5 terms by name."),
+            "keyword lookups": "100% hit@1, 100% hit@3 (9 held-out questions)",
+            "definition lookups (core rulebook terms)":
+                "70% hit@1, 100% hit@3 (10 held-out questions)",
+            "definition lookups (terms only in supplements)":
+                "25% hit@1, 50% hit@3 (8 held-out questions)",
+            "paraphrased questions": "0% hit@1, 11% hit@3 (9 held-out questions)",
+            "note": ("Two known weak spots. Paraphrase: a question in a "
+                     "player's own words often does not surface the right "
+                     "rule at all -- prefer looking up V5 terms by name. "
+                     "Supplement-only terms (clans such as Lasombra or "
+                     "Tzimisce, or concepts like the Beckoning) rank worse "
+                     "than core-rulebook terms, so check the book on those."),
         },
         "caveat": ("Extraction is verified against the printed pages, but "
                    "retrieval can still return a passage that merely mentions "

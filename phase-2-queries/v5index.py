@@ -53,6 +53,21 @@ RRF_K = 60            # the standard constant from the rank-fusion literature
 DEFINITION_WEIGHT = 0.7
 DEFINITION_POOL = 40
 
+# A tie-break, not a filter. When several books have an equally-titled section,
+# a *definitional* question wants the core rulebook: a game line defines its
+# vocabulary once in the core book and its supplements assume it. Without this,
+# 'what is diablerie' returns Gehenna War's discussion of diablerie in wartime
+# ahead of the rules that define it, and 'what is a herd' returns a Player's
+# Guide merits page ahead of the Background.
+#
+# Deliberately small, and added only inside the definitions pass. It decides
+# ties; it does not let a weak core match beat a strong supplement one, which
+# matters because plenty of terms -- the Lasombra, the Beckoning, the Rack --
+# are defined *only* in supplements and must still win outright there.
+CORE_BOOK_BONUS = 0.5
+CORE_BOOKS = ("vampire the masquerade 5th edition",
+              "vampire: the masquerade 5th edition (core)")
+
 def bigrams(tokens: list[str]) -> list[str]:
     """Adjacent token pairs.
 
@@ -137,8 +152,20 @@ def load_docs(corpus: str) -> list[dict]:
                               [d["note"] for d in r["disciplines"]]),
                 fields={"disciplines": disc, "bane": r.get("bane") or ""})
 
+    # Quarantined blocks are excluded. Phase 1 flags a block when its name or
+    # fields look wrong -- a name shared by several blocks (a running head read
+    # as a name), a value cut off mid-word at a column break -- and the whole
+    # point of that gate is that the result is not trustworthy enough to state
+    # as fact. Indexing them anyway would serve exactly the plausible-but-wrong
+    # answers the gate exists to catch.
+    #
+    # This had no effect until the setting books were added: the first four
+    # books flagged nothing, so the omission was invisible. It is live now, at
+    # 51 blocks of 679.
     for f in sorted(_glob(corpus, ".statblocks.json")):
         for r in json.load(open(f, encoding="utf-8")):
+            if r.get("needs_review"):
+                continue
             add(id=r["id"], book=r["book"], kind=r["kind"], name=r["name"],
                 breadcrumb=" > ".join(x for x in (r.get("chapter"), r.get("section")) if x),
                 page=r["printed_page"],
@@ -267,7 +294,8 @@ class Index:
             # that have no heading of their own at all. An exact title match
             # outranks both -- it is the least ambiguous evidence available.
             e = 1.5 if definitions.exact_title(self.docs[i].get("name") or "", bare) else 0.0
-            scored.append((2.0 * c + p + e, i))
+            core = CORE_BOOK_BONUS if (self.docs[i]["book"] or "").lower() in CORE_BOOKS else 0.0
+            scored.append((2.0 * c + p + e + core, i))
         scored.sort(key=lambda x: (-x[0], self.docs[x[1]]["id"]))
         return {i: r for r, (_s, i) in enumerate(scored[:DEFINITION_POOL], 1)}
 

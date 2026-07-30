@@ -56,7 +56,11 @@ def toc_chapter_map(doc: fitz.Document) -> dict[int, str]:
     for i, (_lvl, title, page) in enumerate(lv2):
         end = lv2[i + 1][2] if i + 1 < len(lv2) else len(doc) + 1
         for p in range(page, end):
-            out[p] = title.strip()
+            # Outline titles carry the line breaks of the printed contents page
+            # ('New Thin-Blood \nAlchemy Formulae'). They end up in breadcrumbs,
+            # which are indexed and displayed, so collapse the whitespace here
+            # rather than leaving every consumer to cope with it.
+            out[p] = " ".join(title.split())
     return out
 
 

@@ -1,6 +1,6 @@
 # Phase 2 — Query interface
 
-Retrieval over the Phase 1 corpus. **3,760 documents** in one index: Discipline
+Retrieval over the Phase 1 corpus. **9,385 documents across 19 books** in one index: Discipline
 records, stat blocks, verified tables and prose chunks from all five mechanics
 books, plus typed clan records. Hybrid: BM25 over five weighted passes, fused
 with an embedding pass and a definitions pass by reciprocal rank.
@@ -13,14 +13,14 @@ pip install sentence-transformers
 ```
 
 The CPU index matters: the default PyPI `torch` bundles CUDA and pulls ~2.5 GB
-for no benefit here, since 4,456 vectors encode once and only the query is
+for no benefit here, since 11,971 vectors encode once and only the query is
 embedded at query time.
 
 ## Run
 
 ```bash
 python3 v5index.py                    # build the lexical index (~3s)
-python3 semantic.py                   # embed the corpus  (~6 min, once)
+python3 semantic.py                   # embed the corpus  (~16 min, once)
 python3 ask.py "how does hunger frenzy work"
 python3 ask.py "quell the beast" --kind power
 python3 ask.py "blood potency" --full          # full text and table markdown
@@ -74,10 +74,11 @@ answer beats no answer inverts here, so three things are built in:
 **Citations on every result.** The only thing that lets a caller notice a
 question about Chicago was answered out of *Cults of the Blood Gods*.
 
-**Coverage is declared, not implied.** Five of ~30 books are indexed, and the
-limit is repeated in every tool description, because tool descriptions are what
-a model actually reads. `coverage()` also reports the measured hit rates,
-including the 0% paraphrase hit@1, so the caller can weight its own trust.
+**Coverage is declared, not implied.** 19 books are indexed and three named
+ones cannot be, and the limit is repeated in every tool description, because
+tool descriptions are what a model actually reads. `coverage()` also reports the
+measured hit rates, including the 0% paraphrase hit@1, so the caller can weight
+its own trust.
 
 **Confidence is graded, never asserted.** The fused ranking score carries *no*
 confidence information — reciprocal rank fusion uses ordering only, so the top
@@ -106,12 +107,16 @@ unanswerable questions while already refusing a real one, so the score is
 reported as a band with its caveat attached rather than used to refuse. Treat
 `low` as a reason to check the book field, not as a verdict.
 
-**The subtler risk is partial coverage, which no threshold can catch.** The
-five indexed books *mention* most of the V5 line — Chicago appears 28 times,
-the Sabbat 106 — so a question about the Chicago sourcebook finds genuine
-Chicago text that simply isn't the sourcebook. Similarity is high because the
-similar text really is there. Only the declared coverage and the book on each
-citation protect against this.
+**The subtler risk is near-miss content, which no threshold can catch, and
+which got *worse* as coverage grew.** Before the city books were added, *"who is
+the prince of chicago"* returned Prince Vaughn from Cults of the Blood Gods at
+`low` confidence. It now returns *The Prince* from Let the Streets Run Red at
+`high` — and it is still wrong, because that section is **Milwaukee's** prince.
+Chicago by Night does name Prince Jackson, so the answer is in the corpus and
+this is a ranking failure rather than a coverage one. More books make the near
+misses closer, which raises similarity and *lowers* the signal's value. The
+book and breadcrumb on every result are what expose it: the citation reads
+`Milwaukee's Hierarchy > The Prince`.
 
 ### Protocol note
 
@@ -128,15 +133,21 @@ table.
 
 | Kind | Count |
 |---|---|
-| prose | 2,978 |
-| power / ritual / formula | 313 |
-| flavour (fiction) | 199 |
-| npc | 143 |
-| sidebar | 73 |
+| prose | 7,912 |
+| flavour (fiction) | 456 |
+| npc | 390 |
+| power / ritual / formula | 349 |
+| sidebar | 224 |
 | table | 24 |
 | discipline | 11 |
-| clan | 9 |
 | outcome_table | 10 |
+| clan | 9 |
+
+Stat blocks Phase 1 flagged for review are **excluded** — 51 of 679. Quarantined
+means not shipped as fact, and serving them would produce exactly the
+plausible-but-wrong answers the gate exists to catch. That filter was missing
+until the setting books were added, and the omission was invisible while the
+flagged count was zero.
 
 Fiction is indexed but excluded from results by default: useful for tone, noise
 for a rules lookup.
@@ -169,7 +180,7 @@ the Blood*. Matching the first four characters of heading tokens bridges
 
 ## The semantic pass
 
-`bge-small-en-v1.5` (384 dims, 4,456 vectors, 6.4 MB) over the same 3,760
+`bge-small-en-v1.5` (384 dims, 11,971 vectors, 17.1 MB) over the same 9,385
 documents. Three decisions were not obvious:
 
 **Embed the name and breadcrumb with the body.** A power's identity is its
@@ -181,7 +192,7 @@ actually reach.
 limit — prose chunks are heading-bounded, so a chunk runs as long as its
 section. Truncating would silently drop the tail of exactly the long rules
 sections most worth retrieving. Documents are split into overlapping windows
-and score as their best window: 4,456 vectors for 3,760 documents.
+and score as their best window: 11,971 vectors for 9,385 documents.
 
 **Fuse by rank, not by score.** This is the part that took two attempts, and
 the failed one is more instructive. BM25 is unbounded; bge cosines sit in
