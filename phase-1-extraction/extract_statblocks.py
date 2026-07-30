@@ -128,6 +128,27 @@ PROSE_FIELDS = {
 }
 
 
+def dangles(value: str, text: str) -> bool:
+    """Is the value *obviously* mid-phrase, whatever else this item looks like?
+
+    The strict half of `continues`, without the prose-field exemption, and it
+    exists to settle a precedence question. `System:` values are prose and may
+    continue across anything, so asking `continues` whether a body item extends
+    one always says yes -- which swallowed every power name in Chicago by
+    Night's Oblivion appendix, since each follows a System paragraph. Only the
+    positive evidence can outrank a name: the value breaks off on a connective,
+    or the item starts mid-sentence.
+    """
+    v, t = value.rstrip(), text.strip()
+    if not v or not t:
+        return False
+    if v.endswith(_TERMINAL):
+        return False
+    return (t[:1].islower()
+            or v.endswith(_CONNECTIVE)
+            or v.split()[-1].lower() in _DANGLING)
+
+
 def continues(field: str, value: str, text: str) -> bool:
     """True if a body item is the tail of `value` rather than the next paragraph.
 
@@ -162,7 +183,35 @@ def continues(field: str, value: str, text: str) -> bool:
         return False
     if v.endswith(_CONNECTIVE) or v.split()[-1].lower() in _DANGLING:
         return True
-    return len(t) <= MAX_CONTINUATION_CHARS and t[:1].islower()
+    # A lowercase start means mid-sentence, but that alone is not enough to
+    # lift the length cap, and the pair of cases that proves it is worth
+    # keeping. Both look identical at the join:
+    #
+    #   Skills: ...Persuasion (Lovebomb | ing) 5, Subterfuge 3; Academics...
+    #   Clan:   Lasombra              | ed in history books as one of the...
+    #
+    # The first is a Skills list broken mid-word across a column, 119
+    # characters of it. The second is a stranded suffix at the head of a
+    # paragraph of clan lore, and letting it through put 190 characters of
+    # prose in a `Clan:` field. Capping both truncated the Skills list;
+    # capping neither re-broke the Clan field.
+    #
+    # What separates them is what the continuation *is*. An enumerated field
+    # continues as more enumeration -- 'Subterfuge 3; Academics (Psychology)
+    # 3' -- and prose does not carry ratings. So past the cap, require the
+    # continuation to keep counting.
+    if t[:1].islower():
+        return len(t) <= MAX_CONTINUATION_CHARS or _enumerated(t)
+    return len(t) <= MAX_CONTINUATION_CHARS and not t[:1].isupper()
+
+
+def _enumerated(text: str) -> bool:
+    """Does this read as more of a rated list rather than as prose?"""
+    toks = text.split()
+    if len(toks) < 4:
+        return False
+    rated = sum(1 for w in toks if re.fullmatch(r"\(?\d+[.,;)]?", w))
+    return rated / len(toks) >= 0.15
 
 # V5's long character write-ups are divided by all-caps section markers --
 # 'MORTAL DAYS: SELFIES AND BRUNCH', 'KINDRED NIGHTS: ...', 'PLOTS AND
@@ -369,7 +418,22 @@ def statblocks(doc: fitz.Document, prof: V.BookProfile, book_title: str) -> tupl
             continue
 
         # body / italic
-        if namelike(it, body_family) and text.strip() not in chrome:
+        #
+        # Continuation is tested first, and the order is load-bearing. V5
+        # italicises book titles inside running text, so Blood Sigils'
+        # `Equipment: Dogeared copied fragments of` / *The Book of Nod* /
+        # `, preserved Kindred heart, ritual knife` arrives as three items --
+        # and the middle one satisfies every test in `namelike`. Claiming it as
+        # a name lost the rest of the field and closed the block on top of a
+        # dangling 'of'. A value that is still obviously mid-phrase outranks any
+        # guess about what the item might otherwise be.
+        open_value = (cur["fields"][cur["last"]]
+                      if cur is not None and cur["last"] is not None
+                      and cur["last"] in cur["fields"] else None)
+        continuing = open_value is not None and continues(cur["last"], open_value, text)
+
+        if (not (open_value is not None and dangles(open_value, text))
+                and namelike(it, body_family) and text.strip() not in chrome):
             # A name in body clothing: it neither continues the open block's
             # last field nor belongs to it, so close and record it as the next
             # block's candidate.
@@ -383,11 +447,7 @@ def statblocks(doc: fitz.Document, prof: V.BookProfile, book_title: str) -> tupl
             # a column break. Test for the key's presence, not truthiness: a
             # label whose value starts on the next line arrives as an empty
             # string, and `if value` would drop the continuation entirely.
-            if (
-                cur["last"] is not None
-                and cur["last"] in cur["fields"]
-                and continues(cur["last"], cur["fields"][cur["last"]], text)
-            ):
+            if continuing:
                 cur["fields"][cur["last"]] = V.join_lines(
                     [cur["fields"][cur["last"]], text], prof.real_compounds
                 ).strip()

@@ -58,6 +58,20 @@ python3 evaluate.py --ablate    # measured retrieval quality, one pass at a time
 python3 mcp_server.py           # MCP endpoint (wired up by ../.mcp.json)
 ```
 
+**The MCP server caches the index at startup and never reloads it.** Rebuilding
+the corpus does not reach a running server: it will keep answering from the
+index it loaded, and `coverage()` will keep reporting the old document count.
+Restart it after any Phase 1 change. Worse, a rebuilt `index.pkl` with stale
+vectors makes `v5index.load()` *raise* on the fingerprint check, so the server
+does not start at all and simply disappears from the client's tool list. Re-run
+`semantic.py` before restarting.
+
+**`.mcp.json` registers the server for Claude Code in this repo only.** Claude
+Desktop reads `%APPDATA%\Claude\claude_desktop_config.json`, which is a
+separate file and does not have `v5-rules` in it. The project entry also uses a
+relative script path, which only resolves when the working directory is the
+repo root; a Desktop entry needs absolute paths.
+
 **Never print to stdout from `mcp_server.py` or anything it imports.** MCP
 frames JSON-RPC on stdout and a stray line kills the session. The HF and
 transformers loggers default there via rich, so the environment variables and
@@ -186,6 +200,16 @@ start of a value cannot see it. `parse_clans.verify` samples head, middle and
 tail, and a length column in the report makes a runaway obvious at a glance
 (Brujah 231 chars against Tremere's 5,371 was the tell).
 
+**When a change deletes text, check the deletions are recoverable.** The stat
+block numbers do not move when a field stops swallowing prose, so nothing in
+the regression table can see whether the change cut too much. The check that
+can: take every span the change removed and look for it in that book's prose
+chunks. It found three real defects the extraction counts were blind to — an
+italicised book title mid-value being read as a block name, a Skills list cut
+at a column break, and a `Clan:` field that swallowed 190 characters of lore
+after the first fix over-corrected. Ask what a change *removed*, not only what
+it changed.
+
 **The same bug was still live in a different parser, for a year, unflagged.**
 `extract_statblocks` appended any body text following a label onto that
 label's value, on the theory that values wrap across column breaks. They do —
@@ -279,7 +303,19 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
 5. **Harder held-out keyword questions.** The nine in `evaluate.py` are
    near-exact heading matches, so they score 100% and cannot fail.
 6. **Use the resolved cross-references at query time** — records carry `xrefs`.
-7. **Three source PDFs are damaged** — Boston by Night, The Fall of London and
+7. **`chunk_book.py` truncates its output filename to 40 characters**
+   (`slug(title)[:40]`) while `extract_statblocks.py` does not truncate at all.
+   Only one title is long enough to hit it, and it is
+   `chicago-supplement-let-the-streets-run-red` (42), which lands on disk as
+   `...run-r.chunks.jsonl`. `resolve_xrefs.build_index` derives the book slug
+   from the filename, so that book exists there as *two* books and a reference
+   inside it can never resolve against its own 689 prose chunks. `v5index` is
+   unaffected — it reads the book name from inside the file.
+8. **`chunk_book.py`'s `DEFAULT_BOOKS` is still the original five.** The
+   documented `python3 chunk_book.py` therefore rebuilds a quarter of the
+   corpus and leaves the other fourteen books' chunk files untouched. The same
+   trap was fixed in `extract_statblocks.py`; this one is still open.
+9. **Three source PDFs are damaged** — Boston by Night, The Fall of London and
    In Memoriam open to zero pages (`is_repaired=True`, no page tree) despite
    valid headers and 148 MB / 82 MB sizes. Try re-extracting from the `.7z`.
 

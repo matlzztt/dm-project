@@ -18,7 +18,7 @@ Label-cluster detection applied across books with no per-book code.
 
 ## Most common fields per book
 
-- **Player's Guide**: `system`×85, `cost`×66, `duration`×56, `dice_pools`×46, `prerequisites`×40, `ingredients`×31, `amalgam`×23, `process`×21
+- **Player's Guide**: `system`×86, `cost`×66, `duration`×56, `dice_pools`×46, `prerequisites`×40, `ingredients`×31, `amalgam`×23, `process`×21
 - **Blood Sigils**: `difficulty`×47, `secondary_attributes`×47, `standard_dice_pools`×46, `exceptional_dice_pools`×46, `system`×45, `ingredients`×44, `disciplines`×32, `equipment`×32
 - **Cults of the Blood Gods**: `secondary_attributes`×67, `difficulty`×58, `disciplines`×42, `attributes`×37, `skills`×37, `clan`×35, `humanity`×35, `generation`×35
 - **VtM Companion**: `amalgam`×2, `system`×2

@@ -105,9 +105,18 @@ the one real weakness.
 
 Matheus wants the MCP endpoint usable as a **reliable information source** —
 that is the active priority and everything else was put on hold for it. He is a
-Storyteller with deep lore knowledge and thin mechanical knowledge. He had not
-yet reported results from testing it when the session ended. **Ask how testing
-went before starting new work.**
+Storyteller with deep lore knowledge and thin mechanical knowledge.
+
+**He has never been able to test it, and now we know why.** The server is
+registered in this repo's `.mcp.json`, which is read by Claude Code when the
+working directory is this project. It is *not* in
+`%APPDATA%\Claude\claude_desktop_config.json`, which is what the Claude desktop
+app reads and which currently lists only the two DFProject servers. That is why
+no v5-rules option appears in the GUI. A desktop entry also needs an **absolute**
+path to `phase-2-queries/mcp_server.py`; the project entry's relative path only
+resolves because Claude Code runs with the repo as its working directory.
+
+This has not been changed — editing the desktop app's config is his call.
 
 ---
 
@@ -166,7 +175,18 @@ trusting what it does not do.
 
 **Suspect the harness before the data.** Most "extraction failures" here were
 bugs in the check — most recently a verifier comparing de-hyphenated extraction
-against a raw text layer still holding `Bane Se-\nverity`.
+against a raw text layer still holding `Bane Se-\nverity`. It happened twice
+more on 2026-07-30: a name verifier reported one failure that was a heading
+printed on three lines *and* doubled for the knockout effect, and a check for
+stranded word fragments returned a clean zero because `wordfreq` scores the
+bare string `ing` at 3.95 and the guard skipped the only real case.
+
+**This machine has 7.8 GB of RAM and that is a real constraint.** With a game
+running, free commit dropped to 536 MB, and `torch` could not load its DLLs at
+all — `semantic.py` died with `WinError 1455` and `ask.py` with an OpenBLAS
+allocation failure. Neither is a code fault. Check free memory before starting
+a build, and treat the parked bge-base experiment (§1) as needing the machine
+to itself.
 
 **A quality gate is code, and nothing was checking it.** The stat block
 quarantine list was audited on 2026-07-30 and was wrong in both directions at
@@ -186,7 +206,7 @@ its firings one by one against the source before trusting its count.
    of it that were not on anyone's list, both written up in the Phase 1
    README: the mid-word-cut check was wrong all 17 times it fired and has been
    removed, and 86 blocks had a field that had swallowed the prose after the
-   block — 53,565 characters of it — almost all unflagged and therefore
+   block — 44,465 characters of it — almost all unflagged and therefore
    already being served. The corpus changed, so `v5index.py` and `semantic.py`
    were re-run.
 2. **The parked embedding upgrade** (§1) — optional, ~2h15m, unproven.

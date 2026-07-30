@@ -417,8 +417,33 @@ in sentence punctuation, the item must be a line remainder rather than a
 paragraph, and it must not open a sentence of its own. Prose fields
 (`System:`, `Process:`) are exempt, because they legitimately run to several
 sentences; applying the strict rule to them cut 19 genuine continuations in
-the Player's Guide, which is what made the distinction necessary. **53,565
-characters of foreign prose came out of 97 field values.**
+the Player's Guide, which is what made the distinction necessary. **44,465
+characters of foreign prose came out of 69 field values.**
+
+Three cases took a second pass to get right, and each one is a boundary the
+first version put in the wrong place:
+
+| Case | What went wrong |
+|---|---|
+| `Equipment: Dogeared copied fragments of` / *The Book of Nod* / `, preserved Kindred heart` | V5 italicises book titles *inside* running text, so the value arrives in three items and the middle one satisfies every test in `namelike`. Naming it truncated the field. Continuation is now tested before namehood. |
+| `Skills: ...Persuasion (Lovebomb` + `ing) 5, Subterfuge 3; Academics...` | A column break mid-word, with 119 characters after it. The 60-character cap cut it. |
+| `Clan: Lasombra` + `ed in history books as one of the most tactically brilliant soldiers...` | Lifting the cap for lowercase continuations put 190 characters of lore back in a `Clan:` field. |
+
+The last two are indistinguishable at the join — both are a lowercase
+fragment following a value. What separates them is what the continuation *is*:
+an enumerated field continues as more enumeration (`Subterfuge 3; Academics
+(Psychology) 3`) and prose does not carry ratings. Past the length cap, a
+lowercase continuation now has to keep counting.
+
+**The check that caught all three** was not the extraction numbers, which
+never moved: it was asking whether every span the change *removed* could still
+be found somewhere in that book's prose chunks. 63 of 65 can. One is a correct
+removal (`THIN-BLOOD MERITS:` values that had been glued onto `Disciplines`),
+and one is a genuine loss of about 70 characters — a Malkavian loresheet whose
+opening `chunk_book` also drops, so the corrupted field had been its only copy
+in the index. That is a `chunk_book` gap, not an extraction one: the chunk on
+Chicago by Night p.270 begins mid-sentence at "to be. The Cobweb catches" and
+ends mid-sentence too.
 
 ### Names: uniqueness is the repair, not just the alarm
 
@@ -498,9 +523,19 @@ labelled fields. Its 331 chunks are where its content is.
 `resolve_xrefs.py` turns V5's constant `(see p. N)` pointers into links between
 records, using the per-book printed-page offset. **92 references found, 92
 resolved, 40 of them pointing at a different book** — the sourcebooks cite the
-core rulebook constantly (`Vampire: The Masquerade, p. 298`). It was 89/89/37
-before the stat block naming fixes; the three extra references come from
-blocks that are now split and named rather than merged into a neighbour.
+core rulebook constantly (`Vampire: The Masquerade, p. 298`).
+
+The committed report used to read 89/89/37, and it is worth being exact about
+why it moved, because the obvious explanation was wrong. It was not the stat
+block changes: **the old report was simply stale**, written when `out/` held
+only five books' extraction, so its own coverage table listed five. Re-running
+the resolver against the current corpus with the *pre-change* stat blocks gives
+94 references and 92 resolved; with the current ones, 92 and 92. The change's
+real effect is **−2 references, both of them unresolved** — spurious `p. N`
+citations that lived inside the lore prose a field had swallowed.
+
+Which means the 100% deserves the usual suspicion: it is 100% because the only
+two failures were deleted. The rate before was 92/94.
 
 Resolution went 66% → 100% purely because whole-book chunking gave the
 references something to point at; the resolver itself is unchanged. Verified:
