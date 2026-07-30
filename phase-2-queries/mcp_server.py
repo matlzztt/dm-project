@@ -17,12 +17,17 @@ Three things follow, and they are the whole design:
 it is the only thing that lets a caller notice that a question about Chicago was
 answered out of Cults of the Blood Gods.
 
-**Coverage is declared, not implied.** Five of roughly thirty V5 books are
-indexed. Silence about that would read as absence of evidence -- if the tool
-never says what it does not know, a model will assume a confident answer means
-the source was consulted. `coverage()` exists to be called, and the limitation
-is repeated in every tool description because tool descriptions are what a model
-actually reads.
+**Coverage is declared, not implied.** 19 of the V5 line's books are indexed and
+three more cannot be (damaged source PDFs). Silence about that would read as
+absence of evidence -- if the tool never says what it does not know, a model
+will assume a confident answer means the source was consulted. `coverage()`
+exists to be called, and the limitation is repeated in every tool description
+because tool descriptions are what a model actually reads.
+
+Keep those descriptions in step with the corpus. After the corpus grew from 5
+books to 19, this file still told callers that Anarch, Camarilla and Chicago
+were *not* indexed -- a stale declaration is worse than none, because it is
+believed.
 
 **Confidence is graded, never asserted.** See `_confidence`. The signal is weak
 and the docstring says so rather than dressing it up as a verdict.
@@ -172,11 +177,14 @@ def search_rules(query: str, limit: int = 5, kind: str | None = None,
                  book: str | None = None, include_fiction: bool = False) -> dict:
     """Search the V5 rules corpus. Returns passages with book and page citations.
 
-    COVERAGE: core rulebook, Player's Guide, Cults of the Blood Gods, Blood
-    Sigils, Companion. City and setting books (Anarch, Camarilla, Chicago,
-    Fall of London, ...) are NOT indexed -- a question about them will still
-    return results, drawn from the five books above. Always check the `book`
-    field before citing, and call `coverage()` if unsure.
+    COVERAGE: 19 books -- core rulebook, Player's Guide, Companion, Anarch,
+    Camarilla, Chicago by Night and its three supplements, Cults of the Blood
+    Gods and its three supplements, Blood Sigils, Gehenna War, Blood-Stained
+    Love, both Books of Nod, Storyteller's Toolkit. NOT indexed: Boston by
+    Night, The Fall of London, In Memoriam (damaged source files). A question
+    those would answer still returns results here, drawn from the 19 above.
+    Always check the `book` field before citing, and call `coverage()` if
+    unsure.
 
     Args:
         query: a natural-language question or a term to look up.
@@ -288,14 +296,15 @@ def coverage() -> dict:
             "definition lookups (core rulebook terms)":
                 "70% hit@1, 100% hit@3 (10 held-out questions)",
             "definition lookups (terms only in supplements)":
-                "25% hit@1, 50% hit@3 (8 held-out questions)",
+                "100% hit@1, 100% hit@3 (8 held-out questions)",
             "paraphrased questions": "0% hit@1, 11% hit@3 (9 held-out questions)",
             "note": ("Two known weak spots. Paraphrase: a question in a "
                      "player's own words often does not surface the right "
                      "rule at all -- prefer looking up V5 terms by name. "
-                     "Supplement-only terms (clans such as Lasombra or "
-                     "Tzimisce, or concepts like the Beckoning) rank worse "
-                     "than core-rulebook terms, so check the book on those."),
+                     "Ranking across 19 books: a term with equally-titled "
+                     "sections in several books can return the wrong book's "
+                     "section, so check the book and breadcrumb on every "
+                     "result."),
         },
         "caveat": ("Extraction is verified against the printed pages, but "
                    "retrieval can still return a passage that merely mentions "

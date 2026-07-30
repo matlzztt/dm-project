@@ -206,18 +206,29 @@ HELDOUT3 = [
      {"name": [], "pages": [14, 15], "book": "Gehenna War"}),
     ("what is the rack", "definition-supplement",
      {"name": [], "pages": [65], "book": "Chicago by Night"}),
+    # Each clan is described in more than one verified place. The Player's
+    # Guide gives every clan its own chapter *and* a later 'Clans and Coteries'
+    # entry, and the Companion, Camarilla and Anarch each carry their own
+    # write-ups. All were checked by reading the section; any of them answers
+    # the question, so all are accepted.
     ("who are the banu haqim", "definition-supplement",
-     {"name": [], "pages": [179, 180], "book": "Player's Guide"}),
+     {"name": [], "pages": [], "loc": [("Player's Guide", [17, 179, 180]),
+                                       ("Camarilla", [161])]}),
     ("who are the lasombra", "definition-supplement",
-     {"name": [], "pages": [182, 183], "book": "Player's Guide"}),
+     {"name": [], "pages": [], "loc": [("Player's Guide", [29, 182, 183]),
+                                       ("Companion", [33])]}),
     ("who are the tzimisce", "definition-supplement",
-     {"name": [], "pages": [188, 189], "book": "Player's Guide"}),
+     {"name": [], "pages": [], "loc": [("Player's Guide", [52, 53, 188, 189]),
+                                       ("Companion", [17])]}),
     ("who are the ravnos", "definition-supplement",
-     {"name": [], "pages": [185, 186], "book": "Player's Guide"}),
+     {"name": [], "pages": [], "loc": [("Player's Guide", [41, 185, 186]),
+                                       ("Companion", [7])]}),
     ("who are the salubri", "definition-supplement",
-     {"name": [], "pages": [186, 187], "book": "Player's Guide"}),
+     {"name": [], "pages": [], "loc": [("Player's Guide", [46, 47, 48, 186, 187]),
+                                       ("Companion", [13])]}),
     ("what is the ministry clan", "definition-supplement",
-     {"name": ["ministry"], "pages": [], "book": "Player's Guide"}),
+     {"name": [], "pages": [], "loc": [("Player's Guide", [184]),
+                                       ("Anarch", [179, 180])]}),
 ]
 
 
@@ -232,6 +243,21 @@ def matches(hit: dict, exp: dict) -> bool:
     something else entirely in the Player's Guide -- so a page-based
     expectation without a book is not actually an expectation.
     """
+    # `loc` accepts several verified locations, any of which answers the
+    # question. Needed because a term is often described properly in more than
+    # one place: the Player's Guide gives each clan a chapter ('Tzimisce > Who
+    # Are the Tzimisce?', p.52) *and* a later entry ('Clans and Coteries >
+    # Tzimisce', p.188). Pinning one and rejecting the other measured an
+    # arbitrary choice between two correct answers, not the tool.
+    if exp.get("loc"):
+        for book, pages in exp["loc"]:
+            if book.lower() not in hit["book"].lower():
+                continue
+            lo, hi = hit["page"], hit.get("page_end") or hit["page"]
+            if any(lo <= p <= hi for p in pages):
+                return True
+        return False
+
     if exp.get("book") and exp["book"].lower() not in hit["book"].lower():
         return False
     name = (hit.get("name") or "").lower()

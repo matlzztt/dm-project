@@ -75,8 +75,9 @@ Phases 1 and 2 are built and measured. Phase 3 has not started.
 | Interface | CLI (`ask.py`) and an MCP endpoint (`mcp_server.py`, wired by `.mcp.json`) |
 
 Current measured quality is in the `CLAUDE.md` regression table. The headline
-honest numbers: keyword 100% hit@3, core definitions 70% hit@1, **paraphrase 0%
-hit@1 / 11% hit@3**, supplement-only definitions 25% hit@1.
+honest numbers: keyword 100% hit@3, core definitions 70% hit@1, supplement-only
+definitions 100% hit@1, and **paraphrase 0% hit@1 / 11% hit@3** — paraphrase is
+the one real weakness.
 
 ### The user's immediate goal
 
@@ -122,6 +123,23 @@ project, always the same shape: a check that could not return a negative. The
 clan verifier is trustworthy *only* because it returned 13, then 8, then 1
 failures as real bugs were fixed.
 
+**A low score is equally a claim to investigate — and this one was wrong.**
+HELD OUT 3 read 25% hit@1 and was reported, in three files and in the MCP
+endpoint's own quality declaration, as the corpus's weakest area. It was a bug
+in the *expectations*: the Player's Guide gives each clan a chapter
+(`Tzimisce > Who Are the Tzimisce?`, p.52) **and** a later `Clans and Coteries`
+entry (p.188). The expectations accepted only the second, so the retriever was
+returning the better answer and being scored as a miss. Corrected, the set reads
+**100%**. Expectations need every location that genuinely answers the question,
+not the first one you find.
+
+**A falsifier near the floor proves nothing.** `CORE_BOOK_BONUS` was originally
+validated by "HELD OUT 3 unchanged at 25%" — which was not evidence at all, since
+a set already near zero has nowhere left to fall. Re-checked against the
+corrected set the conclusion held (100% at bonus 0.0, 0.5 and 1.0), and only
+*then* did "unchanged" carry information. Check a falsifier has headroom before
+trusting what it does not do.
+
 **Suspect the harness before the data.** Most "extraction failures" here were
 bugs in the check — most recently a verifier comparing de-hyphenated extraction
 against a raw text layer still holding `Bane Se-\nverity`.
@@ -136,13 +154,11 @@ against a raw text layer still holding `Bane Se-\nverity`.
    Blood Sigils bug recurring in books whose chrome the profiler has not
    learned. Fixing it is a `v5extract.py` profiler change, so it **changes the
    corpus** and forces a re-embed; do it before or well clear of a vector build.
-3. **Supplement-only definitions are the weakest group** — 25% hit@1 on
-   HELD OUT 3. Terms defined outside the core book rank badly.
-4. **Three source PDFs are damaged.** Boston by Night, The Fall of London and
+3. **Three source PDFs are damaged.** Boston by Night, The Fall of London and
    In Memoriam open to zero pages (`is_repaired=True`, no page tree) despite
    valid headers and 148 MB / 82 MB sizes. Try re-extracting from
    `V5E - All Official Assets.7z`. This is the only remaining coverage gap.
-5. **Phase 3 (generators)** is the project's actual goal and is blocked on
+4. **Phase 3 (generators)** is the project's actual goal and is blocked on
    data, not code — see the "Phase 3 — what it is blocked on" section of
    `CLAUDE.md`. The 7 non-core clans, character-creation dot limits and
    predator types are the missing pieces. The 143 extracted NPC stat blocks are

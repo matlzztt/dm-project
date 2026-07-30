@@ -78,7 +78,7 @@ speaks to it.
 | `evaluate.py --ablate` | tuning: keyword 87% hit@1 / 100% hit@3, paraphrase 20% / 40% |
 | `evaluate.py --ablate` | held out: keyword 100% / 100%, paraphrase 0% / 11%, definition 67% / 100% |
 | `evaluate.py --ablate` | held out 2: definition 70% / 100% |
-| `evaluate.py --ablate` | held out 3 (supplement answers): 25% / 50% |
+| `evaluate.py --ablate` | held out 3 (supplement answers): 100% / 100% |
 
 The 51 flagged blocks are **excluded from the Phase 2 index** — quarantined
 means not shipped as fact. That filter was missing until the setting books were
@@ -102,8 +102,15 @@ other definition question expects a core-rulebook answer, so a rule that prefers
 the core book could not fail against them. Its eight questions name things only
 supplements define (Lasombra, the Beckoning, the Rack), so an over-aggressive
 core preference breaks them visibly. `CORE_BOOK_BONUS` recovered core
-definitions (60% -> 70% hit@1) while leaving that set untouched at 25% / 50% —
-which is what makes it evidence rather than a fitted number.
+definitions (60% -> 70% hit@1) while leaving that set at 100% — which is what
+makes it evidence rather than a fitted number.
+
+**A falsifier sitting near the floor proves nothing.** HELD OUT 3 first read
+25% / 50%, and `CORE_BOOK_BONUS` "not harming it" was recorded as evidence. It
+was not: a set already near zero cannot demonstrate the absence of harm, because
+it has nowhere left to fall. The 25% turned out to be a bug in the *expectations*
+(below), and only once the set genuinely sat at 100% did "unchanged" carry
+information. Check that a falsifier has headroom before trusting it.
 
 Use `--ablate`, not `--compare`, to attribute a change to a pass. `--compare`
 toggles only the semantic weight, so it once appeared to show the definitions
@@ -225,10 +232,7 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
    ranking, is the binding constraint. Held-out paraphrase recall is 56% at
    *both* @20 and @50, so four of nine answers are never retrieved at all and
    reranking the top 20 cannot reach them.
-2. **Supplement-only definitions rank badly** — 25% hit@1 / 50% hit@3 on
-   HELD OUT 3. Terms defined only outside the core book (Lasombra, the
-   Beckoning, the Rack) are the weakest group in the corpus.
-3. **Ranking across 19 books has new confusions.** 'Who is the prince of
+2. **Ranking across 19 books has new confusions.** 'Who is the prince of
    chicago' returns Milwaukee's prince from Let the Streets Run Red at *high*
    confidence, though Chicago by Night names Prince Jackson. More books make
    near misses closer, so the confidence signal got less useful as coverage

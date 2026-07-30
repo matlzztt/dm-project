@@ -219,23 +219,48 @@ one exists to replace it. That progression is the honest history of this file:
 |---|---|---|
 | **TUNING** | 20 | `NAME_BOOST`, `PHRASE_BOOST`, `PREFIX_BOOST`, `SEMANTIC_WEIGHT` all fitted here. Optimistic. |
 | **HELD OUT** | 30 | Written to evaluate the semantic pass — then used to develop the *definitions* pass, so its `definition` group is now fitted too. |
-| **HELD OUT 2** | 10 | Written after the definitions pass was finished. Nothing was changed in response to it. |
+| **HELD OUT 2** | 10 | Written to evaluate the definitions pass — then spent validating `CORE_BOOK_BONUS`. |
+| **HELD OUT 3** | 8 | Definitions whose answers are **not** in the core rulebook. The falsifier for `CORE_BOOK_BONUS`, and the only unspent set. |
 
 Run `evaluate.py --ablate` to reproduce all of the below.
 
 **Each pass's contribution, hit@1 / hit@3:**
 
-| | definition (H2, unseen) | definition (H1) | keyword (H1) | paraphrase (H1) |
-|---|---|---|---|---|
-| lexical only | 60% / 100% | 42% / 83% | 100% / 100% | 0% / 11% |
-| + semantic | 60% / 100% | 50% / 83% | 100% / 100% | 0% / **33%** |
-| + definitions | **80%** / 100% | 50% / **100%** | 100% / 100% | 0% / 11% |
-| **all three** | **80%** / 100% | **67%** / **100%** | 100% / 100% | 0% / **33%** |
+| | definition (H2) | definition (H1) | supplement (H3) | keyword (H1) | paraphrase (H1) |
+|---|---|---|---|---|---|
+| lexical only | 40% / 80% | 33% / 75% | 88% / 100% | 100% / 100% | 0% / 0% |
+| + semantic | 40% / 100% | 42% / 83% | 100% / 100% | 100% / 100% | 0% / **11%** |
+| + definitions | 70% / 100% | 42% / **100%** | 100% / 100% | 100% / 100% | 0% / 0% |
+| **all three** | **70%** / 100% | **67%** / **100%** | **100%** / 100% | 100% / 100% | 0% / **11%** |
+
+Measured on the 19-book corpus. Paraphrase is the one real weakness and the
+corpus expansion made it worse (held-out hit@3 was 33% at 5 books).
 
 The two passes are close to independent: semantic buys paraphrase, definitions
 buys definition lookups, and neither costs the other anything. On the set that
 was never tuned against, the definitions pass moves definition hit@1 from 60% to
 80% — so it generalises rather than having been fitted.
+
+### A low score is a claim to investigate, exactly like a high one
+
+HELD OUT 3 first read **25% hit@1** and was written up — here, in `CLAUDE.md`,
+and in the MCP endpoint's own quality declaration — as the corpus's weakest
+area. It was wrong, and the bug was in the expectations rather than the
+retriever.
+
+The Player's Guide describes each clan **twice**: a dedicated chapter
+(`Tzimisce > Who Are the Tzimisce?`, p.52) and a later `Clans and Coteries`
+entry (p.188). The expectations pinned the second and rejected the first, so
+the ranker was returning the *better* of two correct answers and scoring zero
+for it. With every verified location accepted, the set reads **100%**.
+
+Two things follow. An expectation needs every location that genuinely answers
+the question, not the first one found while writing it. And **a falsifier
+sitting near the floor cannot demonstrate the absence of harm** — the original
+"`CORE_BOOK_BONUS` leaves HELD OUT 3 untouched at 25%" was not evidence, because
+a set near zero has nowhere to fall. Re-run against the corrected set the
+conclusion did hold (100% at bonus 0.0, 0.5 and 1.0), and only then did it mean
+anything.
 
 **Ablate one pass at a time.** An earlier `--compare` run appeared to show the
 definitions pass was worth nothing on unseen questions, because it toggled the
