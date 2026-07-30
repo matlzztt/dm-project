@@ -1,0 +1,51 @@
+# Cross-reference resolution
+
+**89 page references** found in extracted content; **89 resolved** (100%). 37 point at a different book.
+
+| Citing book | References |
+|---|---|
+| player-s-guide | 37 |
+| core | 26 |
+| blood-sigils | 15 |
+| cults-of-the-blood-gods | 11 |
+
+## Sample of resolved links
+
+| From | Ref | Target |
+|---|---|---|
+| Blood Sorcerer Tattooist | `(p. 66` | Instant Vampires (prose, p.66) |
+| Blood Sorcerer Tattooist | `Players Guide, p. 99` | Level 1 Rituals (prose, p.99) |
+| Cop | `(p. 371` | Police Detective (prose, p.371) |
+| Embarrassed Client | `(p. 46` | Value and Currency (prose, p.46) |
+| Mystic | `(p. 46` | Value and Currency (prose, p.46) |
+| Mystic | `(p. 71` | Land’s Sustenance (prose, p.71) |
+| Specialist | `(p. 78` | Troll the Pious (prose, p.78) |
+| Tout | `(p. 46` | Value and Currency (prose, p.46) |
+| Vitae-Dealing Hunter | `The Masquerade, p. 372` | Inquisitor Investigator (prose, p.372) |
+| Worse Than Cops | `The Masquerade, p. 372` | Inquisitor Investigator (prose, p.372) |
+| Worse Than Cops | `The Masquerade, p. 372` | Inquisitor Investigator (prose, p.372) |
+| Elemental Shelter | `The Masquerade, p. 219` | Disciplines (prose, p.219) |
+| Riding the Earth’s Veins | `(p. 64` | Silentia Mortis (prose, p.64) |
+| Silentia Mortis | `(p. 139` | Hand of Glory (power, p.139) |
+| Tiamat Glistens | `see Furcus , p. 35` | Furcus (prose, p.35) |
+| Subsume the Spirit | `(p. 219` | Disciplines (prose, p.219) |
+| Drawing out the Beast | `see p. 220` | Sample Hunger Frenzy Triggers (table, p.220) |
+| Possession | `(p. 219` | Disciplines (prose, p.219) |
+| Possession | `(See Dominate, p. 254` | Dominate (prose, p.254) |
+| Baal’s Caress | `(p. 273` | Extinguish Vitae (power, p.273) |
+
+## Indexed coverage
+
+Resolution is bounded by how much of each book has been extracted. A reference to a page outside the indexed range cannot resolve, and is reported as unresolved rather than snapped to the nearest record.
+
+| Book | Indexed entries | Printed pages covered |
+|---|---|---|
+| blood-sigils | 771 | 1–184 (161 pages) |
+| core | 1083 | 33–425 (292 pages) |
+| cults-of-the-blood-gods | 815 | 1–276 (227 pages) |
+| player-s-guide | 755 | 2–246 (211 pages) |
+| vtm-companion | 157 | 2–65 (54 pages) |
+
+## Unresolved (0)
+
+- none

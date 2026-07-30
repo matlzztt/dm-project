@@ -1,0 +1,408 @@
+# Phase 1 — Extraction pipeline
+
+Prototype implementation of the design in
+[`docs/phase-1-pdf-structure-analysis.md`](../docs/phase-1-pdf-structure-analysis.md).
+Scope: the CORE rulebook's Disciplines chapter, end to end, with the official
+errata applied as a patch layer.
+
+## Status
+
+**CORE Disciplines (verified, complete).** 121 stat records, 11 Disciplines,
+29 prose chunks, **0 warnings**, ~2 s. All 4 in-scope errata entries resolved.
+
+**Generic multi-book extraction (working, verified).** 345 stat blocks across 4
+mechanics books, **345 clean, 0 flagged**. Independently verified: **345/345
+names trace to the printed book**, and **99.2% of field content is traceable
+word-for-word** to the page it came from (7 fragments of 879 differ, all
+residual hyphenation). Nothing questionable is shipped silently — see
+[Quality gating](#quality-gating).
+
+**Whole-book prose chunking (complete, verified).** 3,250 retrieval chunks,
+3.2M characters, across all 5 mechanics books, with breadcrumbs, page spans and
+prose/flavour/sidebar tagging. 99.89% of sampled words trace to their chunk's
+own page span.
+
+**CORE tables (complete, human-verified).** 28 detected regions resolved into
+**24 tables (180 rows)** and 4 false positives. All 24 checked against the
+printed book. 371 of 372 text fragments trace to the source text; the single
+deviation is the intentional errata fix on p241.
+
+## Install
+
+```bash
+pip install pymupdf wordfreq
+```
+
+## Run
+
+```bash
+python3 parse_disciplines.py   # -> out/powers.json, disciplines.json, prose_chunks.jsonl, report.md
+python3 apply_errata.py        # -> out/powers.errata.json, errata_report.md, errata_log.json
+python3 extract_statblocks.py  # -> out/<book>.statblocks.json, statblocks_report.md
+python3 queue_tables.py "CORE - Vampire The Masquerade 5th Edition.pdf" 1 430
+                               # -> out/tables_review.md, tables_manifest.json, table_crops/
+```
+
+Scripts expect the PDFs at `../pdfs/V5E - All Official Assets/`.
+Override with `V5_PDF_DIR=/some/path`. Full pipeline runs in ~40 s.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `v5extract.py` | Reusable core: style profiling, reading order, normalisation |
+| `parse_disciplines.py` | Disciplines chapter -> typed records + prose chunks |
+| `apply_errata.py` | Parses the 1-page errata and patches records |
+| `extract_statblocks.py` | Book-agnostic stat block extraction by label clustering |
+| `queue_tables.py` | Table candidates -> crops + drafts for human review |
+| `build_tables.py` | Verified table markdown -> JSON + self-contained review HTML |
+| `chunk_book.py` | Whole-book prose -> heading-bounded retrieval chunks |
+| `resolve_xrefs.py` | `(see p. N)` references -> links between records |
+| `out/report.md` | Per-run statistics, field coverage, heading reconciliation |
+| `out/errata_report.md` | Per-entry errata outcome |
+| `out/statblocks_report.md` | Per-book yield, clean vs flagged, field frequencies |
+| `out/tables_review.md` | The review queue: image, draft grid, raw text per table |
+
+## Output shape
+
+`powers.json` — one record per power, ritual or alchemical formula:
+
+```json
+{
+  "id": "core.potence.power.2.prowess",
+  "book": "Vampire: The Masquerade 5th Edition (Core)",
+  "chapter": "Disciplines",
+  "discipline": "Potence",
+  "kind": "power",
+  "level": 2,
+  "name": "Prowess",
+  "amalgam": null,
+  "dice_pools": null,
+  "cost": "One Rouse Check",
+  "system": "When activated, add the Potence rating of the user to their unarmed damage value as well as to feats of Strength, and add half their Potence rating (round up) to their Melee damage.",
+  "duration": "One scene",
+  "ingredients": null,
+  "process": null,
+  "extra": {},
+  "description": "...",
+  "printed_page": 264,
+  "pdf_page": 266,
+  "errata": [{ "field": "system", "was": "...", "now": "...", "source": "V5 Rules Errata 1.0" }]
+}
+```
+
+`kind` is `power`, `ritual` (Blood Sorcery) or `formula` (Thin-Blood Alchemy).
+`extra` holds any label the book used that isn't in the known schema, so
+nothing is discarded silently. `errata` is present only on patched records and
+records the prior value.
+
+## How it works
+
+1. **`profile_book`** derives a style profile instead of hardcoding fonts,
+   because font names differ per book (CORE is Cormorant-Light 10pt; the
+   Player's Guide is EBGaramond-Regular 11pt). It finds the body style as the
+   dominant one, the crimson accent family, the page-edge chrome to discard,
+   and the printed-page offset.
+2. **`column_sorted_blocks`** clusters block left edges to recover the 2- and
+   3-column grid explicitly rather than trusting a generic sort.
+3. **`page_items`** flattens each page into role-tagged items
+   (`h_chapter`, `h_section`, `h_runin`, `label`, `body`, `italic`).
+4. **`parse_disciplines`** runs a state machine over that stream: chapter
+   titles set the Discipline, `Level N` sections set the level, run-in
+   headings open a power, and `Label:` lines fill typed fields.
+5. **`apply_errata`** parses the errata page into instructions and applies
+   them, distinguishing *applied* from *already-fixed*.
+
+## Generic extraction across books
+
+`extract_statblocks.py` finds stat blocks in any V5 book without per-book code,
+by looking for *clusters of known field labels* and classifying each cluster by
+which vocabulary it uses:
+
+| Kind | Signature fields |
+|---|---|
+| `power` | Cost, System, Duration, Dice Pools, Amalgam, Ingredients, Process |
+| `npc` | Clan, Sire, Embraced, Ambition, Convictions, Attributes, Skills, Disciplines |
+| `outcome_table` | Possible Rewards, Possible Consequences, Additional Rolls |
+
+Requiring **two or more** labels from a known vocabulary is what makes this
+safe. V5 books are full of colon-led lines that are not fields — dialogue
+(`Zhang:`, `Subject 23:`), running heads, TOC entries — and none of those
+cluster with real field names.
+
+Current yield:
+
+| Book | Blocks | Clean | Flagged |
+|---|---|---|---|
+| Player's Guide | 138 | 138 | 0 |
+| Cults of the Blood Gods | 108 | 108 | 0 |
+| Blood Sigils | 97 | 97 | 0 |
+| Companion | 2 | 2 | 0 |
+| **Total** | **345** | **345** | **0** |
+
+**The Companion result is correct, not a failure.** It is a prose sourcebook:
+its clan write-ups use headings (`Who Are the Salubri?`, `Bane`, `Disciplines`)
+rather than labelled fields, and its Discipline notes are prose
+(`ANIMALISM: The Ravnos maintain...`). Books like this should be chunked as
+prose; record extraction has nothing to find. Yield is a property of the book.
+
+### Quality gating
+
+Every record carries `needs_review` and `review_reasons`, so questionable
+output is quarantined rather than shipped as fact. A record is flagged when:
+
+- no name was found, or the name is over 60 characters, ends like a sentence,
+  starts with a digit, or looks like stat data (`Health 5, Willpower 5`)
+- more than 40% of its fields are empty
+- any field value is cut off mid-word at a column break
+
+- the same name is used by more than two blocks in the book
+
+That last check is the one that earns its keep. A wrong name is usually
+*plausible in isolation* — `Vampire: The Masquerade` looks like a title, and
+every other gate passed it while it was silently naming 14 Blood Sigils blocks.
+Uniqueness catches what plausibility cannot: a real name identifies one thing.
+
+### How NPC naming was fixed
+
+Names were the weak point (69 flagged). Six separate causes, each a different
+V5 typesetting habit:
+
+| Cause | Fix |
+|---|---|
+| Cults prints every NPC name **twice at identical coordinates** — black under white, faking a knockout — so the text layer reads `FRANKLIN BRYANT FRANKLIN BRYANT` | drop spans repeating identical text at identical coordinates |
+| Names are bold at 1.4× body: too small for a chapter title, too large for a field label, so they fell through to body text | bold and >1.3× body ⇒ block heading |
+| Cults sets stat *values* in accent crimson at body size, so wrapped value lines read as headings | a heading opens a paragraph; only its own wrap may continue it |
+| The Player's Guide sets epigraphs in accent italic at body size | a run-in heading is never italic |
+| Long character write-ups put `MORTAL DAYS:` / `KINDRED NIGHTS:` between the name and the stat block | step back past all-caps `SECTION:` markers when naming |
+| Blood Sigils' running head `Vampire: The Masquerade` was never recognised as chrome | see the sampling bug below |
+
+**Page furniture is not only at the top and bottom.** Blood Sigils prints a
+decorative chapter banner (`THE SCENE`, `THE SECRETS`) at 44pt plus a matching
+tab at 11pt in the *outer margin*, on every page of the chapter. Both were read
+as headings, cutting stat blocks in half and then naming the remainder. Two
+additions handle it: the edge test now covers left and right margins as well as
+top and bottom, and a style is treated as furniture when it carries only a
+handful of distinct strings across many pages — a heading appears once or
+twice in a book, never on a quarter of its pages.
+
+**The sampling bug is the one worth remembering.** `profile_book` sampled every
+6th page starting from an even one. Blood Sigils prints its running head only on
+odd pages, so the sampler never once saw it — and a style it never sees cannot
+be classified as chrome. Any fixed stride can alias with recto/verso
+alternation, which is a near-universal property of printed books. The profiler
+now samples *consecutive pairs* of pages so both parities are always covered.
+
+Names now resolve to things like `AMBER FREEMAN (THRIVEHIVE)`,
+`DR. JAMES “MORTIUS” HOWITT` and `“PORCELAIN” PATRICIA MONTGOMERY`.
+
+## Whole-book prose chunking
+
+`chunk_book.py` walks an entire book and emits heading-bounded retrieval chunks:
+**3,250 chunks, 3.2M characters, across 5 books**, each carrying a breadcrumb
+(chapter / section / subsection), a printed page *span* and a content kind.
+
+| Book | Chunks | Printed pages covered |
+|---|---|---|
+| CORE rulebook | 996 | 291 |
+| Cults of the Blood Gods | 787 | 230 |
+| Blood Sigils | 675 | 160 |
+| Player's Guide | 631 | 209 |
+| Companion | 161 | 54 |
+
+Three kinds, so retrieval can weight them:
+
+- `prose` — body text, the default
+- `flavour` — in-fiction italic passages: useful for tone, noise for rules
+  lookups. ~6% of the corpus, and excluded from cross-reference targets, since
+  V5 never cites a page for its fiction.
+- `sidebar` — boxed asides, detected by font-family continuity
+
+Chunks record `printed_page_end` as well as `printed_page`. A heading-bounded
+chunk often runs across pages — 30% span two or more — and retrieval needs the
+span, not just where it began. That also matters for verification: checking a
+chunk against its start page alone reported 0.64% of words as untraceable;
+checking against its true span cut that to **0.11%** (107 words of 95,322
+sampled), which is residual hyphenation rather than error.
+
+## Cross-references
+
+`resolve_xrefs.py` turns V5's constant `(see p. N)` pointers into links between
+records, using the per-book printed-page offset. **89 references found, 89
+resolved, 37 of them pointing at a different book** — the sourcebooks cite the
+core rulebook constantly (`Vampire: The Masquerade, p. 298`).
+
+Resolution went 66% → 100% purely because whole-book chunking gave the
+references something to point at; the resolver itself is unchanged. Verified:
+all 89 targets contain the cited content, and **88 of 89 land on the exact
+cited page** (the last uses the two-page span tolerance).
+
+Resolution prefers a named topic over a bare page: `(See Dominate, p. 254)`
+resolves to the Dominate Discipline rather than to whatever else sits on p.254.
+
+An earlier version of the resolver also reported 100%, but falsely: its
+fallback returned the nearest preceding record no matter how distant, so
+`p. 219` "resolved" to a table on p.216 and `p. 373` to one on p.324. **A
+resolver that cannot fail is not resolving anything.** Bounding the fallback to
+two pages — roughly how far a record can still be running — dropped it to a
+real 66%, and only then did extending coverage raise it honestly to 100%.
+
+`xrefs_report.md` lists the indexed page span per book, so any future
+unresolved reference can be read as a coverage gap rather than a parse failure.
+
+## Details worth knowing
+
+**Power names carry no capitalisation.** V5 sets them in a small-caps face
+applied to lowercase text, so the text layer yields `bond famulus`. Names are
+title-cased on output. Casing of small words follows a stop-word list, so
+verify any name you intend to display verbatim.
+
+**De-hyphenation uses a mid-line compound test.** CORE's narrow 3-column
+measure produces ~2,800 line-break hyphens, but real compounds
+(`blood-hungry`) also break at line ends. A justification hyphen can only
+appear at a line end, so `collect_real_compounds` harvests every hyphenated
+pair that appears *mid-line* anywhere in the book; those are protected, and
+word-frequency data decides the rest. `Animal-ism` rejoins; `self-control`
+does not.
+
+**Field labels are matched by text as well as by font.** V5's typesetting is
+not perfectly consistent — one `Duration:` in Potence is set in the body font
+rather than bold, and Blood Sigils sets `General Difficulty:` in two different
+fonts. Font detection alone drops those.
+
+**Fields wrap across columns and pages.** After a power's first field label,
+subsequent body text is treated as a continuation of that field rather than as
+description, because V5 always lays out description first, then fields.
+`Amalgam:` is excluded from this rule since it prints *above* the description.
+
+**A heading occupies the start of its line.** That is what makes a run-in
+heading "run-in". Cults of the Blood Gods sets stat *values* in accent crimson
+at body size (`Attributes: Strength 3, Dexterity 4...`), so without this rule
+the value reads as a heading and cuts the stat block in half.
+
+**Sidebars are detected by font family continuity.** V5 sets sidebars entirely
+in a secondary family — CORE's are GillSans against a Cormorant body. But the
+Player's Guide *names powers* in GillSans too, so the heading's own family
+proves nothing. The test is whether the text that *follows* stays in that same
+non-body family. Without it, CORE's `HOW FAST IS FAST?` sidebar in the middle
+of Celerity reads as a power and steals the Cost and System belonging to Blink.
+
+**Soft hyphens rejoin with no space.** U+00AD *is* a discretionary line break,
+so its halves fuse directly. Stripping it before joining is what produced
+`Dexter ity` and `Cha risma` in Cults.
+
+**Display type is not always a heading.** Cults sets flavour prose in
+Cornet-Regular at 1.8× body size. Since real titles are rare, a genuine title
+style accounts for a sliver of a book's characters (0.6–1.1%) while a display
+face used for prose does not (6.7%). Headings are also capped at 90 characters.
+
+## Table review queue
+
+`queue_tables.py` produces 28 candidates for the CORE rulebook. Each entry has:
+
+1. a **cropped PNG** of the region, so the true layout is visible at a glance
+2. a **draft markdown grid** — explicitly untrusted
+3. the **complete raw region text**
+
+Point 3 matters. On the success-threshold table (printed p.119) the draft grid
+loses the right-hand column on alternating rows *and* drops the header row
+entirely, while the raw text retains everything including
+`difficulty of action / difficulty number`. So the reviewer is retyping a
+layout, never hunting for missing values.
+
+### Transcription result
+
+All 28 have now been transcribed by hand into `out/tables_verified.md`, which is
+the editable source of truth. `build_tables.py` regenerates
+`out/tables_verified.json` and `out/tables_review.html` from it.
+
+| | Count |
+|---|---|
+| Real tables | 24 (180 rows) |
+| False positives | 4 |
+| Human-verified against the book | 24 (all) |
+| Open items | 0 |
+
+The 4 false positives are three blank character-sheet regions (p426 ×2, p427)
+and a two-column prose layout on p372 that merely looked aligned.
+
+**Verification.** 372 text fragments cross-checked against the source text; 371
+matched exactly. The single deviation is `Humanity 5` on p241 — the errata
+correction, since the printed table lists `Humanity 7` twice. That the
+extraction reproduced the exact defect the errata names, and that the fix is the
+only string in 180 rows not traceable to the PDF, is good evidence the
+transcription is faithful rather than reconstructed from memory of the rules.
+
+### What the human review caught — and the rule it produced
+
+Four corrections came out of the review, and **every one was a row- or
+cell-grouping error**, never a wrong string:
+
+| Table | Error |
+|---|---|
+| p216 Blood Potency | Feeding penalties for BP 6/7 and 8/9 are shared cells that overflow, not per-row values |
+| p212 Feeding | "Maximum non-harmful drink" shares "Includes licking wound closed" with "Sip from human"; it was left empty |
+| p228 Random Temperament/Resonance | One table with two *paired* columns, wrongly split into two independent roll tables |
+| p324 Chasse | The 5-dot row is one row with two lines in its cell, read as two rows |
+
+**The resulting rule: `medium` confidence — raw text with no crop — is only
+valid for simple two-column label→value tables.** Grouping is precisely the
+information the text layer does not carry: it cannot say whether a value spans
+three rows, whether two columns are paired or independent, or whether vertical
+space is leading or a row break. Anything beyond a flat label→value list must be
+crop-verified or rated `low`.
+
+The p228 miss is the instructive one. I rated it `medium` and did not flag it,
+because the raw text listed both columns as consecutive runs and reading them as
+two separate tables was self-consistent. Text-only was never safe there, and the
+confidence rating — not the transcription — was the actual failure.
+
+Note that `find_tables()` supplied all 28 candidates; the geometric detector
+contributed none, because V5 splits a table's columns across *separate* text
+blocks, which defeats block-scoped detection. Worth revisiting with
+`pymupdf_layout` before investing more in custom geometry.
+
+## Verification
+
+Three independent checks, all in the generated reports:
+
+1. **Heading reconciliation** — 130 run-in headings in the chapter =
+   121 stat records + 9 prose sub-headings. Nothing is dropped silently; the
+   9 non-powers are listed by name and page in `out/report.md`.
+2. **Errata cross-check** — the errata independently names powers, printed
+   pages and Discipline levels. All 4 Chapter 8 entries resolved: 1 applied,
+   3 already-fixed. Two of those are *structural* (`Add "Level 3" header prior
+   to Scry the Soul`), and both confirmed the parsed level, which validates the
+   level grouping against an outside source.
+3. **Field-integrity scans** — no stray `System:`/`Duration:` labels left
+   inside descriptions, no unterminated field values, no residual
+   `word- word` hyphen artefacts.
+
+## Known source-level quirks (not bugs)
+
+- **Thin-Blood Alchemy has no `Type:` or `Masquerade threat:` line** in the
+  book. Verified against printed p.282; whitelisted in the parser.
+- **`Fortify the Inner Facade`** — the PDF's own text layer for that heading
+  reads `facade` without the cedilla, though body text elsewhere uses
+  `façade`. The extraction is faithful to the source. Worth adding an accented
+  alias at indexing time so both spellings retrieve.
+- **`Dexterity- or Athletics-based`** (Cat's Grace) is a suspended hyphen in
+  the original, correctly preserved.
+- **The errata is partly pre-applied** in this PDF printing — 3 of 4 Chapter 8
+  entries were already fixed. Do not assume a given PDF matches first
+  printing; always run the errata layer and read its report.
+
+## Next
+
+- **Embed and index the chunks.** Extraction is now broad enough to be worth
+  retrieving over: 3,250 chunks with breadcrumbs, page spans and kinds, plus
+  466 typed records and 24 verified tables. That is Phase 2.
+- **Fill the page gaps.** CORE covers 291 of 393 numbered pages; the ~100
+  missing are full-page art, chapter dividers and tables. Worth confirming none
+  is a chapter the chunker skipped for the wrong reason.
+- **Resolve `(see p. N)` cross-references** into chunk links using the per-book
+  page offset (already detected, currently unused).
+- **Chunk the prose-shaped books** (Companion, and the faction and city books)
+  rather than trying to extract records from them.
+- **Extend the errata layer** to the remaining 11 out-of-scope entries once
+  their chapters are extracted.

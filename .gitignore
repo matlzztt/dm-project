@@ -1,0 +1,34 @@
+# ---------------------------------------------------------------- source books
+# The V5 PDFs are copyrighted and large (1.5 GB together). They are inputs, not
+# project files. Every script takes V5_PDF_DIR if you keep them elsewhere.
+*.7z
+pdfs/
+
+# ------------------------------------------------------------- derived corpus
+# Regenerable from the PDFs by running the pipeline (~60s). Excluded to keep
+# the repo diffable: 3.2M characters of extracted text would swamp every diff.
+phase-1-extraction/out/*.json
+phase-1-extraction/out/*.jsonl
+phase-1-extraction/out/crops/
+phase-1-extraction/out/table_crops/
+phase-1-extraction/out/tables_review.html
+phase-2-queries/index.pkl
+
+# --- but keep the hand-verified table data: this is SOURCE, not output. ---
+# It was transcribed by hand and checked against the printed book; nothing
+# regenerates it. build_tables.py turns it into the JSON and the review page.
+!phase-1-extraction/out/tables_verified.md
+
+# --- and keep the reports: they are the regression signal. ---
+# Counts and coverage live here, so a diff on these files is how you see that
+# a change to extraction moved something.
+!phase-1-extraction/out/*report*.md
+!phase-1-extraction/out/report.md
+
+# ----------------------------------------------------------------- housekeeping
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,278 @@
+"""
+Phase 2 - retrieval index over the Phase 1 corpus.
+
+Builds one searchable index from every extraction output: Discipline records,
+stat blocks, verified tables and prose chunks. Scoring is BM25 over the text
+with a separate, boosted pass over each document's name and breadcrumb, because
+a rules lookup is usually a lookup *by name* ('Blood Potency', 'Dread Gaze')
+and a plain body-text match buries those under passing mentions.
+
+Lexical, not semantic, and deliberately so for now:
+  * it runs with no model download and no network, which matters for a tool
+    used at the table;
+  * V5 questions are full of exact terms -- 'Rouse Check', 'Blood Potency',
+    clan and Discipline names -- that lexical search handles well; and
+  * it leaves a clean seam: add an embedding score later and combine, rather
+    than rebuild.
+
+Its weakness is the mirror image: paraphrase without shared vocabulary
+('how do I calm someone down' vs 'Quell the Beast') will miss. `evaluate.py`
+measures exactly that rather than assuming.
+
+Build:  python3 v5index.py
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+import pickle
+import re
+from collections import Counter, defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CORPUS = os.path.join(os.path.dirname(HERE), "phase-1-extraction", "out")
+INDEX_PATH = os.path.join(HERE, "index.pkl")
+
+K1 = 1.5
+B = 0.75
+NAME_BOOST = 3.0      # a hit in the name/breadcrumb counts this much more
+FIELD_BOOST = 1.6     # ...and in a stat block's own fields
+PHRASE_BOOST = 3.5    # ...and an adjacent word pair, which is usually the term
+PREFIX_BOOST = 2.0    # ...and a stem-level match against a heading
+PREFIX_LEN = 4        # 'rouse' and 'rousing' share 'rous'
+
+def bigrams(tokens: list[str]) -> list[str]:
+    """Adjacent token pairs.
+
+    V5's vocabulary is largely two-word terms -- Rouse Check, Blood Potency,
+    Blood Bond, Predator Type -- whose individual words are common across the
+    whole corpus and so carry almost no IDF. 'What does a Rouse Check do'
+    returned an unrelated sidebar called 'The OK Check In' until pairs were
+    indexed: 'rouse' alone appears in nearly every Discipline power, but
+    'rouse check' as a pair is precise.
+    """
+    return [f"{a}_{b}" for a, b in zip(tokens, tokens[1:])]
+
+# Words that carry no discriminating power in a corpus that is entirely about
+# vampires. 'blood' is deliberately *not* here: it is load-bearing in V5.
+STOP = {
+    "the", "a", "an", "of", "and", "or", "to", "in", "on", "at", "for", "with",
+    "is", "are", "be", "as", "by", "it", "its", "this", "that", "from", "can",
+    "do", "does", "how", "what", "when", "which", "who", "you", "your", "i",
+    "if", "not", "but", "they", "their", "them", "there", "then", "than",
+}
+
+
+def tokenize(text: str) -> list[str]:
+    words = re.findall(r"[a-z0-9']+", (text or "").lower())
+    out = []
+    for w in words:
+        if w in STOP or len(w) < 2:
+            continue
+        # Light stemming, plurals only. An earlier version also stripped a
+        # trailing 'es', which mangled 'rouse' -> 'rou' while 'rouses' became
+        # 'rouse' -- so the single most common mechanic in V5, the Rouse Check,
+        # could not be found by name. Stripping only a final 's' keeps
+        # 'ritual/rituals' and 'attack/attacks' joined without inventing stems.
+        if len(w) > 4 and w.endswith("ies"):
+            w = w[:-3] + "y"
+        elif len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")):
+            w = w[:-1]
+        out.append(w)
+    return out
+
+
+# ------------------------------------------------------------------ loading
+
+def load_docs(corpus: str) -> list[dict]:
+    docs: list[dict] = []
+
+    def add(**kw):
+        kw.setdefault("fields", {})
+        docs.append(kw)
+
+    powers = os.path.join(corpus, "powers.json")
+    if os.path.exists(powers):
+        for r in json.load(open(powers, encoding="utf-8")):
+            body = " ".join(str(r.get(f) or "") for f in
+                            ("description", "system", "cost", "duration", "dice_pools",
+                             "amalgam", "ingredients", "process"))
+            add(id=r["id"], book=r["book"], kind=r["kind"], name=r["name"],
+                breadcrumb=f"{r['chapter']} > {r['discipline']} > Level {r['level']}",
+                page=r["printed_page"], text=body,
+                fields={k: r[k] for k in ("discipline", "level", "cost", "system",
+                                          "duration", "dice_pools", "amalgam")
+                        if r.get(k)})
+
+    disc = os.path.join(corpus, "disciplines.json")
+    if os.path.exists(disc):
+        for r in json.load(open(disc, encoding="utf-8")):
+            add(id=f"discipline.{r['name'].lower()}", book=r["book"], kind="discipline",
+                name=r["name"], breadcrumb=r["chapter"], page=r["printed_page"],
+                text=" ".join(str(r.get(k) or "") for k in
+                              ("characteristics", "lore", "nicknames", "type",
+                               "masquerade_threat", "blood_resonance")),
+                fields={k: r[k] for k in ("type", "blood_resonance", "nicknames")
+                        if r.get(k)})
+
+    for f in sorted(_glob(corpus, ".statblocks.json")):
+        for r in json.load(open(f, encoding="utf-8")):
+            add(id=r["id"], book=r["book"], kind=r["kind"], name=r["name"],
+                breadcrumb=" > ".join(x for x in (r.get("chapter"), r.get("section")) if x),
+                page=r["printed_page"],
+                text=" ".join(f"{k} {v}" for k, v in r["fields"].items()),
+                fields=r["fields"])
+
+    tables = os.path.join(corpus, "tables_verified.json")
+    if os.path.exists(tables):
+        for t in json.load(open(tables, encoding="utf-8")):
+            if t["status"] != "table":
+                continue
+            add(id=f"table.{t['id']}", book=t["book"], kind="table", name=t["title"],
+                breadcrumb="Tables", page=t["printed_page"],
+                text=" ".join(" ".join(row) for row in t["rows"]),
+                fields={"markdown": t["markdown"], "confidence": t["confidence"]})
+
+    for f in sorted(_glob(corpus, ".chunks.jsonl")):
+        for line in open(f, encoding="utf-8"):
+            c = json.loads(line)
+            add(id=c["id"], book=c["book"], kind=c["kind"],
+                name=c.get("subsection") or c.get("section") or c.get("chapter") or "",
+                breadcrumb=" > ".join(x for x in (c.get("chapter"), c.get("section"),
+                                                  c.get("subsection")) if x),
+                page=c["printed_page"], page_end=c.get("printed_page_end"),
+                text=c["text"])
+    return docs
+
+
+def _glob(d: str, suffix: str) -> list[str]:
+    return [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith(suffix)]
+
+
+# ------------------------------------------------------------------ indexing
+
+class Index:
+    def __init__(self, docs: list[dict]):
+        self.docs = docs
+        self.text_post: dict[str, list[tuple[int, int]]] = defaultdict(list)
+        self.name_post: dict[str, list[tuple[int, int]]] = defaultdict(list)
+        self.field_post: dict[str, list[tuple[int, int]]] = defaultdict(list)
+        self.phrase_post: dict[str, list[tuple[int, int]]] = defaultdict(list)
+        # Heading tokens truncated to a common stem. A definition lives under a
+        # heading ('Rousing the Blood') whose wording rarely matches how the
+        # question is phrased ('Rouse Check'), and term frequency cannot tell a
+        # definition from its three hundred usages.
+        self.prefix_post: dict[str, list[tuple[int, int]]] = defaultdict(list)
+        self.dl: list[int] = []
+        self.nl: list[int] = []
+
+        for i, d in enumerate(docs):
+            toks = tokenize(d["text"])
+            name_toks = tokenize(f"{d['name']} {d.get('breadcrumb','')}")
+            for w, c in Counter(bigrams(toks) + bigrams(name_toks)).items():
+                self.phrase_post[w].append((i, c))
+            for w, c in Counter(x[:PREFIX_LEN] for x in name_toks
+                                if len(x) >= PREFIX_LEN).items():
+                self.prefix_post[w].append((i, c))
+            t = Counter(toks)
+            n = Counter(name_toks)
+            fl = Counter(tokenize(" ".join(str(v) for v in (d.get("fields") or {}).values())))
+            for w, c in t.items():
+                self.text_post[w].append((i, c))
+            for w, c in n.items():
+                self.name_post[w].append((i, c))
+            for w, c in fl.items():
+                self.field_post[w].append((i, c))
+            self.dl.append(sum(t.values()))
+            self.nl.append(sum(n.values()))
+
+        self.N = len(docs)
+        self.avgdl = (sum(self.dl) / self.N) if self.N else 1
+        self.avgnl = (sum(self.nl) / self.N) if self.N else 1
+
+    def _bm25(self, post, w, lengths, avg, scores, weight):
+        pl = post.get(w)
+        if not pl:
+            return
+        idf = math.log(1 + (self.N - len(pl) + 0.5) / (len(pl) + 0.5))
+        for i, tf in pl:
+            denom = tf + K1 * (1 - B + B * (lengths[i] / (avg or 1)))
+            scores[i] += weight * idf * (tf * (K1 + 1)) / (denom or 1)
+
+    def search(self, query: str, k: int = 8, kind: str | None = None,
+               book: str | None = None, exclude_flavour: bool = True) -> list[dict]:
+        qs = tokenize(query)
+        if not qs:
+            return []
+        scores: dict[int, float] = defaultdict(float)
+        for w in qs:
+            self._bm25(self.text_post, w, self.dl, self.avgdl, scores, 1.0)
+            self._bm25(self.name_post, w, self.nl, self.avgnl, scores, NAME_BOOST)
+            self._bm25(self.field_post, w, self.dl, self.avgdl, scores, FIELD_BOOST)
+        for w in {x[:PREFIX_LEN] for x in qs if len(x) >= PREFIX_LEN}:
+            self._bm25(self.prefix_post, w, self.nl, self.avgnl, scores, PREFIX_BOOST)
+        for w in bigrams(qs):
+            self._bm25(self.phrase_post, w, self.dl, self.avgdl, scores, PHRASE_BOOST)
+
+        out = []
+        for i, s in scores.items():
+            d = self.docs[i]
+            if kind and d["kind"] != kind:
+                continue
+            if book and book.lower() not in d["book"].lower():
+                continue
+            if exclude_flavour and d["kind"] == "flavour":
+                continue
+            out.append((s, d))
+        out.sort(key=lambda x: (-x[0], x[1]["id"]))
+        return [{"score": round(s, 3), **d} for s, d in out[:k]]
+
+
+    # Persisted as plain data rather than a pickled instance: a pickled class
+    # is bound to the module it was defined in, so an index built by running
+    # this file as a script cannot be loaded by another script importing it.
+    def to_dict(self) -> dict:
+        return {"docs": self.docs, "text_post": dict(self.text_post),
+                "name_post": dict(self.name_post), "field_post": dict(self.field_post),
+                "phrase_post": dict(self.phrase_post),
+                "prefix_post": dict(self.prefix_post), "dl": self.dl, "nl": self.nl}
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "Index":
+        self = cls.__new__(cls)
+        self.docs = d["docs"]
+        self.text_post = defaultdict(list, d["text_post"])
+        self.name_post = defaultdict(list, d["name_post"])
+        self.field_post = defaultdict(list, d["field_post"])
+        self.phrase_post = defaultdict(list, d.get("phrase_post", {}))
+        self.prefix_post = defaultdict(list, d.get("prefix_post", {}))
+        self.dl, self.nl = d["dl"], d["nl"]
+        self.N = len(self.docs)
+        self.avgdl = (sum(self.dl) / self.N) if self.N else 1
+        self.avgnl = (sum(self.nl) / self.N) if self.N else 1
+        return self
+
+
+def build(corpus: str = CORPUS, path: str = INDEX_PATH) -> Index:
+    docs = load_docs(corpus)
+    idx = Index(docs)
+    with open(path, "wb") as fh:
+        pickle.dump(idx.to_dict(), fh, protocol=4)
+    return idx
+
+
+def load(path: str = INDEX_PATH) -> Index:
+    with open(path, "rb") as fh:
+        return Index.from_dict(pickle.load(fh))
+
+
+if __name__ == "__main__":
+    ix = build()
+    kinds = Counter(d["kind"] for d in ix.docs)
+    books = Counter(d["book"] for d in ix.docs)
+    print(f"indexed {ix.N} documents, {len(ix.text_post)} terms -> {INDEX_PATH}")
+    print("  kinds:", dict(kinds))
+    for b, n in books.most_common():
+        print(f"  {b[:44]:46} {n}")
