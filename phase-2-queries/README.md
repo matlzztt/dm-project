@@ -135,19 +135,28 @@ table.
 |---|---|
 | prose | 7,912 |
 | flavour (fiction) | 456 |
-| npc | 390 |
-| power / ritual / formula | 349 |
+| npc | 434 |
+| power / ritual / formula | 356 |
 | sidebar | 224 |
 | table | 24 |
 | discipline | 11 |
 | outcome_table | 10 |
 | clan | 9 |
 
-Stat blocks Phase 1 flagged for review are **excluded** — 51 of 679. Quarantined
-means not shipped as fact, and serving them would produce exactly the
-plausible-but-wrong answers the gate exists to catch. That filter was missing
-until the setting books were added, and the omission was invisible while the
-flagged count was zero.
+Stat blocks Phase 1 flagged for review are **excluded** — 12 of 691.
+Quarantined means not shipped as fact, and serving them would produce exactly
+the plausible-but-wrong answers the gate exists to catch. That filter was
+missing until the setting books were added, and the omission was invisible
+while the flagged count was zero.
+
+It was 51 of 679 until the gate itself was audited. 17 of those 51 were false
+positives from a check that tested V5's proper nouns against English word
+frequency, and the rest were naming failures that could be repaired rather
+than quarantined — so this filter had been removing 51 good records from
+search on the strength of a check that was wrong more often than right. The
+audit also found the reverse problem: 86 blocks whose last field had absorbed
+the prose after the block, almost all of them unflagged and indexed. See the
+Phase 1 README.
 
 Fiction is indexed but excluded from results by default: useful for tone, noise
 for a rules lookup.

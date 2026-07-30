@@ -10,12 +10,20 @@ errata applied as a patch layer.
 **CORE Disciplines (verified, complete).** 121 stat records, 11 Disciplines,
 29 prose chunks, **0 warnings**, ~2 s. All 4 in-scope errata entries resolved.
 
-**Generic multi-book extraction (working, verified).** 345 stat blocks across 4
-mechanics books, **345 clean, 0 flagged**. Independently verified: **345/345
-names trace to the printed book**, and **99.2% of field content is traceable
-word-for-word** to the page it came from (7 fragments of 879 differ, all
-residual hyphenation). Nothing questionable is shipped silently — see
-[Quality gating](#quality-gating).
+**Generic multi-book extraction (working, verified).** 691 stat blocks across
+11 books, **679 clean, 12 flagged**. Independently verified: **684 of 685 names
+are found in the text layer of the pages they could have come from** (the one
+miss is a harness artifact — a heading printed on three lines *and* doubled for
+the knockout effect), and on the original four books **99.2% of field content
+is traceable word-for-word** to the page it came from (7 fragments of 879
+differ, all residual hyphenation). Nothing questionable is shipped silently —
+see [Quality gating](#quality-gating).
+
+The quality gate itself was audited in July 2026 and was wrong in both
+directions: it quarantined 17 good records on a check that had never once been
+right, while 86 blocks with a field full of foreign prose passed it. Both are
+written up under [Stat blocks from the new books](#stat-blocks-from-the-new-books),
+because the reasoning is more reusable than the fix.
 
 **Whole-book prose chunking (complete, verified).** **8,592 retrieval chunks
 across 19 books** — the 5 mechanics books plus the setting, city and cult
@@ -146,7 +154,10 @@ Current yield:
 | Cults of the Blood Gods | 108 | 108 | 0 |
 | Blood Sigils | 97 | 97 | 0 |
 | Companion | 2 | 2 | 0 |
-| **Total** | **345** | **345** | **0** |
+| **Subtotal** | **345** | **345** | **0** |
+
+These four were the original scope; the setting books add 346 more (below), for
+**691 blocks, 679 clean**.
 
 **The Companion result is correct, not a failure.** It is a prose sourcebook:
 its clan write-ups use headings (`Who Are the Salubri?`, `Bane`, `Disciplines`)
@@ -162,9 +173,9 @@ output is quarantined rather than shipped as fact. A record is flagged when:
 - no name was found, or the name is over 60 characters, ends like a sentence,
   starts with a digit, or looks like stat data (`Health 5, Willpower 5`)
 - more than 40% of its fields are empty
-- any field value is cut off mid-word at a column break
-
-- the same name is used by more than two blocks in the book
+- its `Attributes:` line does not name all nine Attributes
+- the same name is used by more than two blocks in the book, and no other
+  naming candidate is left to fall back to
 
 That last check is the one that earns its keep. A wrong name is usually
 *plausible in isolation* — `Vampire: The Masquerade` looks like a title, and
@@ -331,34 +342,152 @@ genuinely almost no prose to chunk. Yield is a property of the book.
 
 ### Stat blocks from the new books
 
-334 further blocks, 285 of them NPCs — the city books are where the named
+346 further blocks, 292 of them NPCs — the city books are where the named
 characters live.
 
 | Book | Blocks | Clean | Flagged |
 |---|---|---|---|
-| Chicago by Night | 102 | 84 | 18 |
-| Let the Streets Run Red | 105 | 91 | 14 |
-| The Chicago Folios | 71 | 62 | 9 |
-| Gehenna War | 40 | 33 | 7 |
-| Blood-Stained Love | 14 | 11 | 3 |
+| Chicago by Night | 106 | 105 | 1 |
+| Let the Streets Run Red | 105 | 105 | 0 |
+| The Chicago Folios | 71 | 70 | 1 |
+| Gehenna War | 48 | 38 | 10 |
+| Blood-Stained Love | 14 | 14 | 0 |
 | Camarilla | 2 | 2 | 0 |
 | Anarch | 0 | 0 | 0 |
 
+Gehenna War's ten are honest failures rather than recovered ones: its Blood
+Sorcery rituals and Thin-Blood Alchemy formulae print the power name inside
+the body paragraph (`Level 1 FLUENT STRENGTH The vampire is able to…`), so
+there is no separate item to read it from and no candidate to fall through
+to. Six are unnamed and four share their Discipline's name.
+
 **This is the first time the quality gate has fired** — the original four books
-flagged nothing at all. 51 of 679 blocks are now quarantined, and the reasons
-are the failure modes the gate was built for:
+flagged nothing at all. 51 of 679 blocks were quarantined, in three groups:
 
-| Reason | n |
+| Reason | n | What it turned out to be |
+|---|---|---|
+| a field cut off mid-word at a column break | 17 | all false; see below |
+| a name shared by 3–8 blocks | 24 | a running head, or a name the parser could not see |
+| a name too long to be a heading | 10 | a pull-quote attribution used as a name |
+
+All three were worked through; 691 blocks now extract with 12 flagged. What
+each cost is below, because the two surprises are more useful than the fix.
+
+### The quarantine list was measuring the wrong things
+
+**Every one of the 17 mid-word flags was wrong.** The check tested a value's
+last word against *English* word frequency, and V5's vocabulary is proper
+nouns that English does not contain. `Sire: Lodin`, `Clan: Banu Haqim`,
+`Sire: Adahy`, `Convictions: Always turn the other cheek` — all checked
+against the printed page, all complete. Rebuilding the test on the book's own
+vocabulary did not save it: it then flagged 19, still with no true positive,
+because `Duration: N/A` and `Sire: Jezebel Locke` are indistinguishable from a
+word-stump by any property of the string.
+
+The check is gone. The repo's rule is that a metric which cannot fail is not
+measuring; the mirror of it is that a check which has never once been right is
+not a gate — and here it was worse than nothing, because a flagged record is
+excluded from the Phase 2 index. It was removing 17 good records from search.
+
+**Meanwhile a real failure was passing.** Replacing it with a check that has a
+fixed expectation to fail against — an `Attributes:` line names all nine
+Attributes or it is not one — immediately found `LIANNE MILLER` (Chicago
+Folios p.103), whose Mental Attributes were dropped outright because the line
+carrying them was set in a style that read as a heading. That block was clean
+by every other measure.
+
+### The bigger bug was not in the quarantine list at all
+
+Looking for the cut fields turned up something the gate was not watching:
+**86 of 679 blocks had a field that had swallowed the prose after the block**,
+and only 11 of them were flagged for anything. A stat block's last field —
+usually `Disciplines:` — was absorbing up to three following paragraphs of
+clan lore. `SYLVIA ROANHORSE`'s Disciplines ran to 1,697 characters; the
+median is 39.
+
+The cause was an unconditional append. A field value can wrap across a column
+break, so any body text following a label was joined onto it. But the prose
+that follows a *block* looks identical to a wrapped value, and nothing
+separated them. This is the `parse_clans` Bane bug exactly — a runaway field
+still *begins* perfectly, so only its length gives it away — in a parser that
+never got the length check.
+
+`continues()` now requires positive evidence: the value must not already end
+in sentence punctuation, the item must be a line remainder rather than a
+paragraph, and it must not open a sentence of its own. Prose fields
+(`System:`, `Process:`) are exempt, because they legitimately run to several
+sentences; applying the strict rule to them cut 19 genuine continuations in
+the Player's Guide, which is what made the distinction necessary. **53,565
+characters of foreign prose came out of 97 field values.**
+
+### Names: uniqueness is the repair, not just the alarm
+
+The shared-name check already knew `LET THE STREETS RUN RED` was not a name.
+It said so at the end, as grounds for quarantine. But the real heading was
+still on the stack, one place further down — the running head was simply
+nearer. Blocks whose name is shared by more than two now fall through to
+their next candidate and the count is taken again, which recovers them
+instead of discarding them. Anything with no candidate left is still reported
+unnamed, and Gehenna War still has six of those.
+
+Three further naming fixes came out of the same pass:
+
+| Cause | Fix |
 |---|---|
-| a field cut off mid-word at a column break | 17 |
-| a name shared by 3–8 blocks | 24 |
-| a name too long to be a heading | 10 |
+| Pull-quote attributions are display type, so they arrive in a heading role and named 10 blocks (`— Honor Mercer, bemoaning her fate as a childe of Mark Decker`) | a candidate beginning with a dash is a speaker, not a heading |
+| Some books set block names in a secondary family with no bold and no accent, so `role()` calls them body text — Chicago by Night's Oblivion powers, Gehenna War's rituals | a short capitalised line in a non-body family, immediately before the block, is its name |
+| With no heading in between, the *nearest* heading at any distance won: all ten of Chicago by Night's Oblivion powers were named `WAUNEKA`, after a loresheet six pages earlier | bound the reach to 4 pages |
 
-The shared-name cases are the running head being read as a name — `LET THE
-STREETS RUN RED` names 7 blocks — which is exactly the Blood Sigils bug
-described above, recurring in books whose chrome the profiler has not learned.
-Worth fixing to recover ~24 blocks; until then they are quarantined rather than
-shipped.
+The bound is measured, not chosen. Chicago prints the name, then a multi-page
+write-up, then the rest of the sheet, so a real name is often pages away: 78%
+of blocks are named from their own page, 97.5% within two, and the furthest
+genuine case is Kevin Jackson at four. Setting it to one — the intuitive
+value — cost 87 correctly-named blocks and was caught only because the flag
+count tripled.
+
+Names recovered include `RONALD BOG`, `MISS JANICE`, `EMERSON DAY`,
+`ALPHONSE GABRIEL CAPONE`, `TENEBROUS AVATAR` and `STYGIAN SHROUD`.
+
+### The breadcrumb had the same bug, and it was being served
+
+Fixing the names exposed it: `TENEBROUS AVATAR` came back from the query
+interface labelled section `WAUNEKA`. The Chicago books set NPC names as
+`h_section`, so the section trail latches onto a character and then labels
+everything after it — `FELICIA PAGE` was given as the section of 16 later
+blocks, one of them 27 pages away, and `JANE Q. PUBLIC` of 21. Unlike the
+names, this was never flagged and never quarantined; it went straight into
+every result the tool returned.
+
+Distance is the wrong test here, because a real section legitimately spans a
+dozen pages (`Ready-Made Characters` covers p.238–250). What separates them is
+what the string *is*: **if some block in the book is called that, it is a name,
+not a section.** That cleared 251 breadcrumbs and changed none to something
+else; the 34 that survive are all genuine (`Murder Mystery > The Parkie Mob`,
+`Werewolf Hunting > Blue's Advice`). Blocks that lost one now show their
+chapter alone, which was the useful half anyway (`Oblivion Ceremonies`,
+`Blood Sorcery Rituals`).
+
+**The `chapter` half of the trail is not fixed, and the same trick will not
+fix it.** Chicago by Night's ten Oblivion powers still report chapter
+`WAUNEKA`, because the appendix has no chapter heading the profiler can see
+and the last one it saw was a loresheet named after that character. Identity
+cannot be the test here: `Obfuscate` is both a chapter and a block name, and
+clearing on that basis would strip the chapter from every Obfuscate power.
+Distance cannot either — genuine chapters run to 115 pages, and this one is
+six. The measurement is worth recording for whoever tries: where a chapter
+heading is *also* a block name, every genuine case is within 8 pages, so the
+two populations do not separate. Fixing it means detecting the appendix's own
+heading, not tuning a threshold on the trail.
+
+**Verified against the source, not against the parser.** All 685 names were
+searched for in the text layer of the pages they could have come from; one
+was not found, and that one is a harness artifact — `BREE “AUGUST” BARNES,
+SOLDIER OF THE ANARCH MOVEMENT` is printed on three lines *and* doubled for
+the knockout effect, so the concatenation breaks. Seven renamed blocks were
+then read on the page in full, including two where the correct answer was not
+the obvious one: the sheet on p.205 of Let the Streets Run Red sits *above*
+the `ELETRIA` heading and belongs to Allicia, so the attribution the parser
+used to trust was naming the wrong character.
 
 **Anarch yielding zero is correct**, for the same reason the Companion does: it
 is a prose sourcebook whose characters are described in paragraphs rather than
@@ -367,9 +496,11 @@ labelled fields. Its 331 chunks are where its content is.
 ## Cross-references
 
 `resolve_xrefs.py` turns V5's constant `(see p. N)` pointers into links between
-records, using the per-book printed-page offset. **89 references found, 89
-resolved, 37 of them pointing at a different book** — the sourcebooks cite the
-core rulebook constantly (`Vampire: The Masquerade, p. 298`).
+records, using the per-book printed-page offset. **92 references found, 92
+resolved, 40 of them pointing at a different book** — the sourcebooks cite the
+core rulebook constantly (`Vampire: The Masquerade, p. 298`). It was 89/89/37
+before the stat block naming fixes; the three extra references come from
+blocks that are now split and named rather than merged into a neighbour.
 
 Resolution went 66% → 100% purely because whole-book chunking gave the
 references something to point at; the resolver itself is unchanged. Verified:

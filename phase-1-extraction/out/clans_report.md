@@ -16,7 +16,7 @@
 
 ## Cross-checks
 
-- 25 published NPCs name both a clan and Disciplines; 49/74 of their Discipline mentions are in-clan (66%)
+- 104 published NPCs name both a clan and Disciplines; 204/298 of their Discipline mentions are in-clan (68%)
 - 87/87 extracted fragments trace to the pages they are attributed to (100%)
 
 ## Warnings (0)

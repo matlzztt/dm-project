@@ -100,20 +100,167 @@ MAX_GAP = 3
 
 LEVEL_RE = re.compile(r"^Level\s+([1-5])\b", re.I)
 
+# Longest body item that can plausibly be the tail of a wrapped field value.
+# A value continued across a column break is the remainder of one line; the
+# prose that follows a stat block is a whole paragraph.
+MAX_CONTINUATION_CHARS = 60
+
+_TERMINAL = ('.', '!', '?', '"', '”', '’', "'")
+_CONNECTIVE = (',', ';', ':', '-', '–', '—', '/')
+# Words that cannot end a field value. 'Disciplines: ... Dominate or' and
+# 'Equipment: ... copied fragments of' are mid-phrase by construction, so the
+# next item continues them however long it is -- the length test below would
+# otherwise drop a wrapped Skills or Disciplines list, which is exactly what
+# it did to Blood Sigils p.122 and the Chicago Folios p.143.
+_DANGLING = {"or", "and", "of", "to", "the", "a", "an", "in", "with", "plus",
+             "per", "for", "from", "by", "on", "at"}
+
+# Fields whose value is a paragraph of rules text rather than a list of terms.
+# The distinction decides how a value may continue: `Clan: Brujah` is a closed
+# token list and anything after it belongs to something else, while `System:`
+# runs to several sentences and continues across a column break as a matter of
+# course. Applying the strict rule to both cut 19 genuine System/Dice Pools
+# continuations in the Player's Guide, which is what made the split necessary.
+PROSE_FIELDS = {
+    "system", "process", "special", "amalgam", "difficulty", "extras",
+    "rewards", "consequences", "additional_rolls", "masquerade_threat",
+    "quote", "notable_traits", "advantages", "flaws", "merits", "ingredients",
+}
+
+
+def continues(field: str, value: str, text: str) -> bool:
+    """True if a body item is the tail of `value` rather than the next paragraph.
+
+    The append used to be unconditional, on the theory that a field value can
+    wrap across a column break. It can -- but so does the write-up that follows
+    the block, and nothing distinguished the two. The last field of an NPC sheet
+    was therefore absorbing up to MAX_GAP paragraphs of clan lore: 86 of 679
+    blocks carried foreign prose in a field, and only 11 of them were flagged,
+    because a runaway field still *begins* perfectly.
+
+    Note that the common case -- a value wrapping onto the next line of the same
+    text block -- never reaches here; `v5extract.page_items` folds those into
+    the label. What arrives here comes from a *different* block, which is
+    already weak evidence of continuation. So require positive signs of one:
+
+      * the value does not already end in sentence punctuation, and
+      * the item is a line remainder rather than a paragraph, and
+      * it does not open a sentence of its own -- either it starts lowercase,
+        or the value breaks off on a connective that demands more.
+
+    Prose fields are exempt: see PROSE_FIELDS.
+    """
+    v = value.rstrip()
+    t = text.strip()
+    if not t:
+        return False
+    if field in PROSE_FIELDS:
+        return True
+    if not v:
+        return True   # 'Touchstones:' with the value starting on the next line
+    if v.endswith(_TERMINAL):
+        return False
+    if v.endswith(_CONNECTIVE) or v.split()[-1].lower() in _DANGLING:
+        return True
+    return len(t) <= MAX_CONTINUATION_CHARS and t[:1].islower()
+
 # V5's long character write-ups are divided by all-caps section markers --
 # 'MORTAL DAYS: SELFIES AND BRUNCH', 'KINDRED NIGHTS: ...', 'PLOTS AND
 # SCHEMES:', 'DOMAIN AND HAVEN:'. The stat block sits at the end of the
 # write-up, so the *nearest* heading is one of these markers rather than the
 # character. Naming has to step back past them to reach the actual name.
-SECTION_MARKER_RE = re.compile(r"^[A-Z][A-Z0-9 '’&/-]{2,}:")
+# Not case-sensitive on the marker itself: the Chicago Folios set the same
+# dividers in title case ('Mortal Days: The Hand of the Lord'), and an
+# all-caps-only pattern let those through to name a stat block.
+SECTION_MARKER_RE = re.compile(r"^[A-Za-z][\w '’&/-]{2,}:")
+
+# A pull-quote attribution, set as display type and therefore arriving in a
+# heading role: '— Honor Mercer, bemoaning her fate as a childe of Mark
+# Decker'. It names the speaker but is not the heading of anything, and it was
+# naming 10 stat blocks in the Chicago books.
+ATTRIBUTION_RE = re.compile(r"^\s*[—–-]\s*\w")
+
+# How far back a heading may reach to name a block. Without a bound the nearest
+# heading at *any* distance wins. Chicago by Night's Oblivion appendix sets its
+# power names in a style that reads as body text, so no heading intervenes at
+# all, and all ten powers took the name of the last thing that was one: the
+# loresheet titled 'WAUNEKA' on p.287, six pages earlier. This is the same
+# failure the cross-reference resolver had -- an unbounded fallback reports a
+# match for everything and therefore measures nothing.
+#
+# Four is measured, not chosen. Chicago's NPC entries print the name, then a
+# multi-page write-up, then the rest of the sheet, so a real name is often
+# pages away: 78% of blocks are named from their own page, 97.5% within two
+# pages, and the furthest genuine case is Kevin Jackson at four (Chicago by
+# Night p.209-213). Setting it to one cost 87 correctly-named blocks.
+NAME_PAGE_REACH = 4
+
+# How many fallbacks to remember, for the shared-name demotion below.
+MAX_NAME_CANDIDATES = 4
+
+# Pages a name-shaped line may appear on before it is furniture rather than a
+# name. Three, to match the profiler's own repeat test; a stat block name is
+# printed once, and the two-page allowance covers a heading that straddles a
+# spread.
+NAME_REPEAT_LIMIT = 3
 
 
-def pick_name(stack: list[tuple[str, str, int]]) -> tuple[str, str, int] | None:
-    """Nearest preceding heading that names something, not a write-up divider."""
-    for h in reversed(stack):
-        if not SECTION_MARKER_RE.match(h[0].strip()):
-            return h
-    return stack[-1] if stack else None
+def name_candidates(stack: list[tuple[str, str, int]], page: int) -> list[str]:
+    """Names a block might take, nearest first, within reach of `page`."""
+    out: list[str] = []
+    for text, _role, pg in reversed(stack):
+        if page - pg > NAME_PAGE_REACH:
+            break
+        t = text.strip()
+        if SECTION_MARKER_RE.match(t) or ATTRIBUTION_RE.match(t):
+            continue
+        if t and t not in out:
+            out.append(t)
+            if len(out) >= MAX_NAME_CANDIDATES:
+                break
+    return out
+
+
+_NAME_SMALL = {"of", "the", "and", "a", "an", "in", "to", "for", "with", "or"}
+
+
+def namelike(it: V.Item, body_family: str) -> bool:
+    """True for a block name that arrived as body text rather than a heading.
+
+    Some books set stat block names in a secondary family with no bold and no
+    accent colour -- Chicago by Night's Oblivion powers, Gehenna War's rituals
+    -- and style alone cannot tell that from prose, so `role()` calls it body.
+    Position and family together can: it is a short, capitalised line in a
+    family the body text does not use, sitting immediately before the block.
+
+    The family test is what keeps running heads out, since those are set in the
+    same secondary families. 'ready made characters' and 'chapter five
+    Coteries' are lowercase, and a name is not.
+    """
+    if it.role not in ("body", "italic") or not it.family or it.family == body_family:
+        return False
+    t = it.text.strip()
+    if not (3 <= len(t) <= 60) or LEVEL_RE.match(t):
+        return False
+    if t.endswith((".", "!", "?", ",", ";")):
+        return False
+    # A colon anywhere makes it a divider or a field label, not a name: the
+    # Chicago books head each part of a write-up with 'Mortal Days: The Hand
+    # of the Lord', which is mixed case and so slips past SECTION_MARKER_RE.
+    if ":" in t:
+        return False
+    words = t.split()
+    letters = [c for c in t if c.isalpha()]
+    if len(letters) < 3 or len(words) > 6:
+        return False
+    # A name does not end on a preposition. Blood Sigils' glossary produced
+    # 'Short for', which passed every other test here.
+    if words[-1].lower() in _DANGLING:
+        return False
+    caps = sum(1 for c in letters if c.isupper())
+    if caps / len(letters) >= 0.6:
+        return True
+    return all(w[:1].isupper() or w.lower() in _NAME_SMALL for w in words)
 
 
 _ALL_LABEL_RE = re.compile(
@@ -138,7 +285,8 @@ def statblocks(doc: fitz.Document, prof: V.BookProfile, book_title: str) -> tupl
     items = V.merge_headings(list(V.iter_items(doc, prof, 1, len(doc) + 1)), prof.real_compounds)
     # Sidebar titles name their sidebar's stat block, so they count as headings
     # here; what matters is that they no longer split main-flow blocks.
-    items = V.mark_asides(items, V.font_family(prof.body[0]))
+    body_family = V.font_family(prof.body[0])
+    items = V.mark_asides(items, body_family)
 
     chapter = None
     section = None
@@ -154,6 +302,18 @@ def statblocks(doc: fitz.Document, prof: V.BookProfile, book_title: str) -> tupl
         if cur and len(cur["fields"]) >= MIN_FIELDS:
             clusters.append(cur)
         cur, gap = None, 0
+
+    # Running heads are set in the same secondary families as these names, so
+    # `namelike` alone let 'CHICAGO BY NIGHT' name three Oblivion powers. What
+    # separates them is what separates any furniture from any heading: a name
+    # appears once, a running head appears on page after page. This is the
+    # profiler's own chrome test, applied to the one style class it cannot see
+    # -- text that the profiler classified as body.
+    seen_on: dict[str, set[int]] = {}
+    for it in items:
+        if namelike(it, body_family):
+            seen_on.setdefault(it.text.strip(), set()).add(it.printed_page)
+    chrome = {t for t, pages in seen_on.items() if len(pages) >= NAME_REPEAT_LIMIT}
 
     for it in items:
         role, text = it.role, it.text
@@ -187,10 +347,10 @@ def statblocks(doc: fitz.Document, prof: V.BookProfile, book_title: str) -> tupl
                         close()
                 continue
             if cur is None:
-                named = pick_name(headings)
+                cands = name_candidates(headings, it.printed_page)
                 cur = {
-                    "name": named[0] if named else None,
-                    "name_role": named[1] if named else None,
+                    "name": cands[0] if cands else None,
+                    "candidates": cands,
                     "chapter": chapter,
                     "section": section,
                     "level": level,
@@ -209,12 +369,25 @@ def statblocks(doc: fitz.Document, prof: V.BookProfile, book_title: str) -> tupl
             continue
 
         # body / italic
+        if namelike(it, body_family) and text.strip() not in chrome:
+            # A name in body clothing: it neither continues the open block's
+            # last field nor belongs to it, so close and record it as the next
+            # block's candidate.
+            close()
+            headings.append((text, "namelike", it.printed_page))
+            del headings[:-8]
+            continue
+
         if cur is not None:
             # Continuation of the previous field, which may have wrapped across
             # a column break. Test for the key's presence, not truthiness: a
             # label whose value starts on the next line arrives as an empty
             # string, and `if value` would drop the continuation entirely.
-            if cur["last"] is not None and cur["last"] in cur["fields"]:
+            if (
+                cur["last"] is not None
+                and cur["last"] in cur["fields"]
+                and continues(cur["last"], cur["fields"][cur["last"]], text)
+            ):
                 cur["fields"][cur["last"]] = V.join_lines(
                     [cur["fields"][cur["last"]], text], prof.real_compounds
                 ).strip()
@@ -225,6 +398,8 @@ def statblocks(doc: fitz.Document, prof: V.BookProfile, book_title: str) -> tupl
 
     close()
     clusters = _merge_split_sheets(clusters, prof)
+    _settle_names(clusters)
+    _drop_name_sections(clusters)
 
     # ---------------- classify, score and shape ----------------
     records: list[dict] = []
@@ -245,9 +420,9 @@ def statblocks(doc: fitz.Document, prof: V.BookProfile, book_title: str) -> tupl
         empty = sum(1 for v in c["fields"].values() if not str(v).strip())
         if c["fields"] and empty / len(c["fields"]) > 0.4:
             problems.append(f"{empty}/{len(c['fields'])} fields empty")
-        cut = [k for k, v in c["fields"].items() if truncated(str(v))]
-        if cut:
-            problems.append("field(s) cut mid-word: " + ", ".join(sorted(cut)))
+        gone = missing_attributes(str(c["fields"].get("attributes", "")))
+        if gone:
+            problems.append("attributes line incomplete, missing " + ", ".join(gone))
 
         rec = {
             "id": f"{slug(book_title)}.{kind}.{slug(name) or 'unnamed'}.p{c['printed_page']}",
@@ -266,13 +441,10 @@ def statblocks(doc: fitz.Document, prof: V.BookProfile, book_title: str) -> tupl
         }
         records.append(rec)
 
-    # A real name identifies one thing. When several blocks in a book share a
-    # name, the parser has fallen back on something generic -- a chapter title
-    # or a running head -- rather than finding each block's own heading. This
-    # is the check that catches names which look plausible in isolation: 14
-    # Blood Sigils blocks were once all called 'Vampire: The Masquerade'.
     name_counts = Counter(r["name"] for r in records if r["name"])
     for r in records:
+        if not r["name"]:
+            continue
         n = name_counts.get(r["name"], 0)
         if n > 2:
             r["review_reasons"].append(f"name shared by {n} blocks; likely not its own")
@@ -287,6 +459,55 @@ def statblocks(doc: fitz.Document, prof: V.BookProfile, book_title: str) -> tupl
         "clean": sum(1 for r in records if not r["needs_review"]),
     }
     return records, stats
+
+
+def _settle_names(clusters: list[dict]) -> None:
+    """Give up a name that several blocks share in favour of the next candidate.
+
+    A real name identifies one thing, so a name held by more than two blocks is
+    known to be the wrong one -- a running head, a chapter title, a section
+    divider. The existing check already said so; it just said it at the end,
+    as a reason for quarantine. But the right name is usually still on the
+    stack, one place further down, because the generic heading was simply
+    nearer. Demoting and recounting recovers those blocks instead of discarding
+    them, and anything with no candidate left is still reported unnamed.
+
+    Recount after each pass: demotions can themselves collide, and a name that
+    was unique only because two blocks were mislabelled must be re-judged.
+    """
+    for _ in range(MAX_NAME_CANDIDATES):
+        counts = Counter(c["name"] for c in clusters if c["name"])
+        moved = False
+        for c in clusters:
+            if not c["name"] or counts.get(c["name"], 0) <= 2:
+                continue
+            rest = [x for x in c["candidates"] if x != c["name"]]
+            c["name"] = rest[0] if rest else None
+            c["candidates"] = rest
+            moved = True
+        if not moved:
+            return
+
+
+def _drop_name_sections(clusters: list[dict]) -> None:
+    """Clear a `section` breadcrumb that is really another block's name.
+
+    The Chicago books set NPC names as h_section, so the section trail latches
+    onto a character and then labels everything after it: 'FELICIA PAGE' was
+    given as the section of 14 later blocks, one of them 27 pages away, and
+    'WAUNEKA' as the section of the Oblivion powers. A breadcrumb that
+    confidently names the wrong character is the plausible-but-wrong answer
+    this project exists to avoid, and it is served on every result.
+
+    Unlike naming, distance is the wrong test here -- a real section legitimately
+    spans a dozen pages ('Ready-Made Characters' covers p.238-250). What
+    separates them is what the string *is*: if some block in the book is called
+    that, it is a name, not a section.
+    """
+    names = {c["name"] for c in clusters if c["name"]}
+    for c in clusters:
+        if c["section"] and c["section"] in names:
+            c["section"] = None
 
 
 def _merge_split_sheets(clusters: list[dict], prof: V.BookProfile) -> list[dict]:
@@ -323,23 +544,44 @@ _SENTENCE_END = re.compile(r"[.!?]\s*$")
 _LOOKS_LIKE_DATA = re.compile(r"\b\d+\s*,|\b(Health|Willpower)\s+\d", re.I)
 
 
-def truncated(value: str) -> bool:
-    """True if a field value looks cut off mid-word at a column break.
+# There was a `truncated()` check here that flagged a field value whose last
+# word looked like a stump left at a column break. It is gone, and the reason
+# is worth keeping: across 679 blocks it fired 17 times and was wrong 17 times.
+# It tested the tail against *English* word frequency, and V5's vocabulary is
+# proper nouns that English does not contain -- `Sire: Lodin`, `Clan: Banu
+# Haqim`, `Sire: Adahy`, `Convictions: Always turn the other cheek`. All were
+# checked against the printed page and all were complete. Rebuilding the test
+# on the book's own vocabulary instead did not save it: it then flagged 19,
+# still with no true positive, because `Duration: N/A` and `Sire: Jezebel
+# Locke` are indistinguishable from a stump by any property of the string.
+#
+# A check that has never once been right is not a quality gate -- it is a
+# filter removing good records from the index, which is what quarantine means
+# here. Genuine cuts are handled where they occur rather than guessed at
+# afterwards: `continues()` above keeps a wrapped value attached, and
+# `missing_attributes()` below tests a field against what it must contain.
 
-    'Strength 3, Dexterity 3, Stamina 4; Cha' -- the trailing fragment is not a
-    word, so the rest of the value is sitting in the next column and was never
-    picked up.
+
+# The nine V5 Attributes, in printed order. An `Attributes:` line names all of
+# them or it is not an attribute line.
+ATTRIBUTES = ("strength", "dexterity", "stamina", "charisma", "manipulation",
+              "composure", "intelligence", "wits", "resolve")
+
+
+def missing_attributes(value: str) -> list[str]:
+    """Which of the nine Attributes an attribute line fails to name.
+
+    Unlike the mid-word test this check has a fixed expectation to fail against,
+    which is why it earns its place: it found LIANNE MILLER (Chicago Folios
+    p.103), whose Mental Attributes were dropped outright because the line they
+    sat on was read as a heading. That block was passing every other check.
+
+    Values that name only two or three Attributes are not sheets at all -- they
+    are advice ('Charisma and Manipulation' for an archetype), so the check
+    only applies once a value looks like a real spread.
     """
-    v = value.rstrip().rstrip(",;:")
-    if not v or v.endswith((".", "!", "?", ")", '"', "”")):
-        return False
-    last = re.sub(r"[^\w']", "", v.split()[-1]) if v.split() else ""
-    if not last or last.isdigit() or len(last) > 5:
-        return False
-    if last.lower() in ("a", "i", "an", "the", "of", "or", "and", "to", "in", "st", "nd", "rd", "th"):
-        return False
-    from wordfreq import zipf_frequency
-    return zipf_frequency(last.lower(), "en") < 1.5
+    named = [a for a in ATTRIBUTES if re.search(a, value, re.I)]
+    return [] if len(named) < 5 else [a for a in ATTRIBUTES if a not in named]
 
 
 def name_problems(name: str) -> list[str]:
@@ -402,11 +644,24 @@ def run(pdf_dir: str, books: list[str], out_dir: str) -> int:
     return 0
 
 
+# Every book that has ever yielded a stat block, plus the two that correctly
+# yield none. The default was the original four mechanics books, which meant
+# the documented `python3 extract_statblocks.py` silently rebuilt a third of
+# the records and left the other seven books' files stale -- and the report it
+# wrote covered whichever set was passed last. A default that does not
+# reproduce the committed numbers is a trap.
 DEFAULT_BOOKS = [
     "SOURCE - Player's Guide - V5E.pdf",
     "SOURCE - Blood Sigils - V5E.pdf",
     "SOURCE - Cults of the Blood Gods - V5E.pdf",
     "SOURCE - VtM Companion - V5E.pdf",
+    "SOURCE - Chicago by Night - V5E.pdf",
+    "SOURCE - Camarilla - V5E.pdf",
+    "SOURCE - Anarch - V5E.pdf",
+    "SOURCE - Chicago Supplement - Let the Streets Run Red - V5E.pdf",
+    "SOURCE - Chicago Supplement - The Chicago Folios - V5E.pdf",
+    "SOURCE - Gehenna War, the - V5E.pdf",
+    "SOURCE - Blood-Stained Love - V5E.pdf",
 ]
 
 

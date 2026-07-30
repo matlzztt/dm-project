@@ -153,15 +153,16 @@ def load_docs(corpus: str) -> list[dict]:
                 fields={"disciplines": disc, "bane": r.get("bane") or ""})
 
     # Quarantined blocks are excluded. Phase 1 flags a block when its name or
-    # fields look wrong -- a name shared by several blocks (a running head read
-    # as a name), a value cut off mid-word at a column break -- and the whole
-    # point of that gate is that the result is not trustworthy enough to state
-    # as fact. Indexing them anyway would serve exactly the plausible-but-wrong
-    # answers the gate exists to catch.
+    # fields look wrong -- no name found, a name shared by several blocks, an
+    # Attributes line missing Attributes -- and the whole point of that gate is
+    # that the result is not trustworthy enough to state as fact. Indexing them
+    # anyway would serve exactly the plausible-but-wrong answers the gate
+    # exists to catch.
     #
     # This had no effect until the setting books were added: the first four
     # books flagged nothing, so the omission was invisible. It is live now, at
-    # 51 blocks of 679.
+    # 12 blocks of 691 -- down from 51 of 679, because the gate turned out to
+    # be dropping good records. See the Phase 1 README.
     for f in sorted(_glob(corpus, ".statblocks.json")):
         for r in json.load(open(f, encoding="utf-8")):
             if r.get("needs_review"):

@@ -8,12 +8,20 @@ standing guide and is current; **read it first**. This file covers only what is
 
 ## 1. Nothing is running. One experiment is parked, unstarted.
 
-**State is clean.** No background job, no half-written files. `vectors.npz` is
-the live bge-small set and the system works exactly as measured. Confirm with:
+**State is clean.** No background job, no half-written files. The live
+bge-small set is `vectors.baai-bge-small-en-v1-5.npz`, rebuilt 2026-07-30 for
+the corrected corpus. Confirm with:
 
 ```bash
-ls phase-2-queries/vectors*.npz        # expect only vectors.npz
+ls phase-2-queries/vectors*.npz
 ```
+
+`vectors.npz` sits next to it and is **dead** — it predates the
+model-name-in-filename change and was built from the old corpus, so it would
+fail the fingerprint check if anything loaded it. `semantic.py` tries the
+model-named file first and only falls back to the legacy name, so nothing
+does. Safe to delete; kept only because deleting someone's 17 MB build is
+their call.
 
 An embedding-model upgrade (bge-small → **bge-base**) was attempted twice and
 produced **no result**. It reached 16% and was killed. Nothing was learned; no
@@ -83,8 +91,8 @@ Phases 1 and 2 are built and measured. Phase 3 has not started.
 
 | | |
 |---|---|
-| Corpus | 19 books, 9,385 indexed documents, 8,592 prose chunks |
-| Typed records | 121 Discipline powers, 9 clans, 679 stat blocks (628 clean), 24 verified tables |
+| Corpus | 19 books, 9,436 indexed documents, 8,592 prose chunks |
+| Typed records | 121 Discipline powers, 9 clans, 691 stat blocks (679 clean), 24 verified tables |
 | Retrieval | BM25 (5 weighted passes) + embeddings + definitions pass, fused on rank |
 | Interface | CLI (`ask.py`) and an MCP endpoint (`mcp_server.py`, wired by `.mcp.json`) |
 
@@ -160,19 +168,27 @@ trusting what it does not do.
 bugs in the check — most recently a verifier comparing de-hyphenated extraction
 against a raw text layer still holding `Bane Se-\nverity`.
 
+**A quality gate is code, and nothing was checking it.** The stat block
+quarantine list was audited on 2026-07-30 and was wrong in both directions at
+once: it flagged 17 records on a check that had never once been right (V5
+proper nouns tested against *English* word frequency), while 86 blocks whose
+last field had swallowed the following prose sailed through and were indexed.
+A flag removes a record from search, so a check that fires wrongly is not
+"conservative" — it is deleting good answers. When you inherit a gate, read
+its firings one by one against the source before trusting its count.
+
 ---
 
 ## 4. Next steps, in the order they were judged worth doing
 
-1. **Recover the 51 quarantined stat blocks.** Now first: it is certain work,
-   and nothing is holding the machine. 51 of 679 blocks are flagged and
-   therefore excluded from the index; ~24 are the running head read as a name
-   (`LET THE STREETS RUN RED` names 7 blocks), which is the documented Blood
-   Sigils bug recurring in books whose chrome the profiler has not learned. The
-   rest are fields cut mid-word at a column break, and names too long to be
-   headings. Fix is in `v5extract.py`'s furniture detection. It **changes the
-   corpus**, so re-run `v5index.py` and `semantic.py` afterwards, and do not
-   start it while a vector build is running.
+1. ~~Recover the 51 quarantined stat blocks.~~ **Done, 2026-07-30.** 691
+   blocks, 12 flagged, and the index gained 51 documents. Two things came out
+   of it that were not on anyone's list, both written up in the Phase 1
+   README: the mid-word-cut check was wrong all 17 times it fired and has been
+   removed, and 86 blocks had a field that had swallowed the prose after the
+   block — 53,565 characters of it — almost all unflagged and therefore
+   already being served. The corpus changed, so `v5index.py` and `semantic.py`
+   were re-run.
 2. **The parked embedding upgrade** (§1) — optional, ~2h15m, unproven.
 3. **Three source PDFs are damaged.** Boston by Night, The Fall of London and
    In Memoriam open to zero pages (`is_repaired=True`, no page tree) despite

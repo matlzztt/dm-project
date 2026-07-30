@@ -45,7 +45,7 @@ cd phase-1-extraction
 python3 parse_disciplines.py    # CORE Disciplines -> typed records   (~2s)
 python3 parse_clans.py          # CORE Clans -> typed records         (~8s)
 python3 apply_errata.py         # patch records with official errata
-python3 extract_statblocks.py   # stat blocks, any book               (~25s)
+python3 extract_statblocks.py   # stat blocks, all 11 books           (~90s)
 python3 chunk_book.py           # whole-book prose chunks             (~12s)
 python3 build_tables.py         # verified tables -> JSON + review HTML
 python3 resolve_xrefs.py        # '(see p. N)' -> links between records
@@ -72,19 +72,27 @@ speaks to it.
 | `parse_disciplines.py` | `powers=121 disciplines=11 chunks=29 warnings=0` |
 | `parse_clans.py` | `clans=9 traced=87/87 warnings=0` |
 | `apply_errata.py` | `in_scope=4 -> {'already-fixed': 3, 'applied': 1}` |
-| `extract_statblocks.py` | 679 blocks total, 628 clean, **51 flagged** |
+| `extract_statblocks.py` | 691 blocks total, 679 clean, **12 flagged** |
 | `chunk_book.py` | 8,592 chunks across 19 books |
-| `resolve_xrefs.py` | `references=89 resolved=89` |
+| `resolve_xrefs.py` | `references=92 resolved=92 cross_book=40` |
 | `evaluate.py --ablate` | tuning: keyword 87% hit@1 / 100% hit@3, paraphrase 20% / 40% |
 | `evaluate.py --ablate` | held out: keyword 100% / 100%, paraphrase 0% / 11%, definition 67% / 100% |
 | `evaluate.py --ablate` | held out 2: definition 70% / 100% |
 | `evaluate.py --ablate` | held out 3 (supplement answers): 100% / 100% |
 
-The 51 flagged blocks are **excluded from the Phase 2 index** — quarantined
-means not shipped as fact. That filter was missing until the setting books were
-added, and the omission was invisible because the first four books flagged
-nothing. Any check whose input has only ever taken one value has not been
-tested.
+Flagged blocks are **excluded from the Phase 2 index** — quarantined means not
+shipped as fact. That filter was missing until the setting books were added,
+and the omission was invisible because the first four books flagged nothing.
+Any check whose input has only ever taken one value has not been tested.
+
+Because a flag removes a record from search, **a check that fires wrongly costs
+real coverage.** The mid-word-cut check fired 17 times across 679 blocks and
+was wrong all 17 times — it tested V5's proper nouns (`Lodin`, `Banu Haqim`,
+`Adahy`) against English word frequency. It was removed rather than tuned: a
+check that has never once been right is not a gate. Its replacement,
+`missing_attributes()`, tests an `Attributes:` line against the nine
+Attributes it must name, which is an expectation it can fail against — and it
+found a real defect on its first run.
 
 `v5extract.py` is shared by everything. A change to `role()` or the profiler
 will move all six extraction numbers. If any of them shifts, find out why before
@@ -178,6 +186,15 @@ start of a value cannot see it. `parse_clans.verify` samples head, middle and
 tail, and a length column in the report makes a runaway obvious at a glance
 (Brujah 231 chars against Tremere's 5,371 was the tell).
 
+**The same bug was still live in a different parser, for a year, unflagged.**
+`extract_statblocks` appended any body text following a label onto that
+label's value, on the theory that values wrap across column breaks. They do —
+but so does the write-up after the block, and nothing separated the two. 86 of
+679 blocks carried foreign prose in a field and only 11 were flagged for
+anything; `SYLVIA ROANHORSE`'s Disciplines ran to 1,697 characters against a
+median of 39. When you fix a failure mode, grep for the shape of it elsewhere:
+the fix here was the length check the clan parser already had.
+
 **The errata is a free correctness test.** `apply_errata.py` reports
 `applied` vs `already-fixed`. It independently names powers, pages and
 Discipline levels; if extraction drifts, entries stop matching. Note that this
@@ -205,7 +222,26 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
   never seen at all. Sample consecutive *pairs*.
 - **Uniqueness beats plausibility.** `Vampire: The Masquerade` passed every
   heuristic gate while silently naming 14 stat blocks. Flagging any name shared
-  by more than two blocks caught it at once.
+  by more than two blocks caught it at once — and the same signal *repairs*
+  them: a name known to be wrong is dropped for the next candidate on the
+  stack, which is usually the real heading the running head had outranked.
+- **An unbounded fallback is not a fallback, it is a guess.** Naming took the
+  nearest preceding heading at any distance, so all ten Oblivion powers in
+  Chicago by Night were named `WAUNEKA` after a loresheet six pages earlier.
+  Bound it — but measure the bound. 78% of blocks are named from their own page
+  and the furthest genuine case is four pages back; the intuitive bound of one
+  page cost 87 correctly-named blocks.
+- **A stale trail is worse than a missing one when it is displayed.** The
+  `section` breadcrumb had the same staleness and none of the scrutiny,
+  because nothing flags it: the Chicago books set NPC names as `h_section`, so
+  `FELICIA PAGE` was reported as the section of 16 unrelated blocks and shipped
+  on every search result. Distance was the wrong fix (a real section spans a
+  dozen pages); identity was the right one — **if some block in the book is
+  named that, it is a name, not a section.** Look at the fields nothing checks;
+  they are where the wrong answers accumulate. The `chapter` half is still
+  wrong in one place (Chicago by Night's Oblivion powers report chapter
+  `WAUNEKA`) and neither test can fix it — see the Phase 1 README for why, and
+  do not reach for a threshold.
 - **Tables: the risk is structure, not characters.** All four errors found by
   human review were row/cell *grouping* — a note shared across rows, a paired
   two-column table read as two separate ones. The text layer cannot express
@@ -237,9 +273,9 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
    confidence, though Chicago by Night names Prince Jackson. More books make
    near misses closer, so the confidence signal got less useful as coverage
    grew.
-4. **Recover the 51 quarantined stat blocks.** Most are the running head read
-   as a name (`LET THE STREETS RUN RED` names 7 blocks) — the documented Blood
-   Sigils bug recurring in books whose chrome the profiler has not learned.
+4. ~~Recover the 51 quarantined stat blocks.~~ **Done** — 691 blocks, 12
+   flagged. The remaining 10 in Gehenna War are honest: its rituals print the
+   power name inside the body paragraph, so there is nothing to read it from.
 5. **Harder held-out keyword questions.** The nine in `evaluate.py` are
    near-exact heading matches, so they score 100% and cannot fail.
 6. **Use the resolved cross-references at query time** — records carry `xrefs`.
@@ -266,12 +302,15 @@ rough order of how much they block generation:
 3. **Predator types** (printed p.175) — they set feeding, and adjust
    Disciplines and Backgrounds.
 
-The 143 extracted NPC stat blocks are the natural test set: a validator that
+The 434 extracted NPC stat blocks are the natural test set: a validator that
 flags published NPCs as illegal is wrong about the rules, which makes it a
-check that can fail rather than a rubber stamp. Note that 25 of them name both
-a clan and Disciplines, and only 66% of those Discipline mentions are in-clan —
+check that can fail rather than a rubber stamp. Note that 104 of them name both
+a clan and Disciplines, and only 68% of those Discipline mentions are in-clan —
 out-of-clan Disciplines are legal and common, so a validator must report rather
-than enforce.
+than enforce. (Cleaning the runaway `disciplines` field barely moved this:
+69% → 70% by an independent count. The lore the field was absorbing turns out
+rarely to name Disciplines outright, which is worth knowing before treating
+the rate as a data-quality signal.)
 
 ## Style
 
