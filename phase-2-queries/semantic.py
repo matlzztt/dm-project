@@ -14,8 +14,8 @@ identity is its name; its body text is mechanics prose that reads much like
 every other power's. 'Quell the Beast' is the part of that record a paraphrase
 about calming a vampire can actually reach.
 
-**Window rather than truncate.** bge-small takes 512 tokens, roughly 2,000
-characters, and 485 of the 3,751 documents are longer than that -- prose chunks
+**Window rather than truncate.** bge takes 512 tokens, roughly 2,000
+characters, and a sixth of the corpus is longer than that -- prose chunks
 are heading-bounded, so a chunk runs as long as its section does. Silently
 truncating would drop the tail of exactly the long rules sections most worth
 retrieving. Each document is split into overlapping windows, every window is
@@ -27,7 +27,8 @@ the same `load_docs` output, and a stale vector file would silently score the
 wrong documents -- the ids would still resolve, so nothing would look broken.
 The fingerprint makes that failure loud instead.
 
-Build:  python3 semantic.py           (~2 min on CPU, cached afterwards)
+Build:  python3 semantic.py           (~16 min on CPU, cached afterwards)
+        V5_EMBED_MODEL=... python3 semantic.py   to build an alternate encoder
 """
 
 from __future__ import annotations

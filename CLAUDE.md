@@ -2,6 +2,11 @@
 
 Working notes for Claude on this repo. Read this before changing extraction code.
 
+> **If you are picking this up fresh, read [`HANDOFF.md`](HANDOFF.md) too.** It
+> covers work that was in flight — an embedding-model A/B that may not have
+> finished — and the constraint that a running vector build forbids corpus
+> changes.
+
 ## What this is
 
 A knowledge system over the *Vampire: The Masquerade* 5th Edition rulebooks, so
@@ -10,7 +15,7 @@ Matheus runs the games; he knows the lore deeply and the mechanics less so, whic
 is what the tool is for.
 
 - **Phase 1 — extraction** (`phase-1-extraction/`): built and verified.
-- **Phase 2 — query interface** (`phase-2-queries/`): working lexical baseline.
+- **Phase 2 — query interface** (`phase-2-queries/`): hybrid retrieval + MCP endpoint.
 - **Phase 3 — generators**, **Phase 4 — dashboard**: not started.
 
 Design rationale and the full structural analysis of the PDFs live in
