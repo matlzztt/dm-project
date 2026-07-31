@@ -1,137 +1,91 @@
-# VTM V5 DM Toolkit
+# V5 Toolkit
 
-## Mission
+A knowledge system over the *Vampire: The Masquerade* 5th Edition rulebooks, so
+a Storyteller can look rules up mid-session and generate mechanically-valid
+content. Matheus runs the games; he knows the lore deeply and the mechanics
+less so, which is what the tool is for.
 
-Build a VTM V5 knowledge system that enables rapid, mechanically-sound content generation for session prep and play—NPCs, encounters, lore, relationships, maps—all grounded in the books and queryable in natural language.
-
-## Problem Statement
-
-Running Vampire: The Masquerade V5 sessions requires juggling interconnected mechanics (Disciplines, Hunger, skills, social challenges, etc.) while maintaining lore consistency and generating thematic content. As a DM with deep lore knowledge but limited mechanical familiarity and limited time to digest all digital books, the cognitive load during prep and at the table is high.
-
-This toolkit solves for:
-- **Session prep bottleneck:** Rapid, informed content generation (NPCs, encounters, plots)
-- **Mechanical consistency:** Generated content respects V5 rules and balance
-- **Lore grounding:** Generated content feels authentic to the setting
-- **Real-time lookup:** Quick access to rules/mechanics during play
-
-## Architecture
-
-### Phase 1: Knowledge Extraction & Indexing (Current)
-Extract VTM V5 PDF books into queryable semantic chunks.
-
-**Input:** VTM V5 digital books (PDFs)  
-**Output:** Indexed, embeddable mechanics + lore database  
-**Approach:**
-1. Semi-automated PDF → markdown extraction (algorithms + manual curation)
-2. Topic-based chunking (Disciplines, skills, clans, mechanics, lore)
-3. Semantic embedding and indexing
-4. Query validation and error-checking
-
-**Note:** PDFs have modern, complex layouts. Manual curation validates extraction accuracy and ensures chunks are semantically coherent.
-
-### Phase 2: Query Interface
-Natural language retrieval + generator hooks.
-
-**Input:** User questions ("What are Tremere clan mechanics?" / "How does blood sorcery work?")  
-**Output:** Relevant mechanics + lore snippets, formatted for downstream use  
-**Enables:** Generators to ask structured questions and receive grounded answers
-
-### Phase 3: Content Generators
-Leverage Phase 2 to generate valid content.
-
-Examples:
-- **NPC Generator:** Create stat'd-out NPCs with discipline costs, clan weaknesses, etc.
-- **Encounter Builder:** Generate mechanically coherent scenes
-- **Lore/Relationship Generator:** Generate factions, relationships, plot hooks
-- **Map/Location Generator:** Generate setting-appropriate locations with lore ties
-
-### Phase 4: Real-Time Dashboard
-Session play support.
-
-- Stat tracking (player characters, key NPCs)
-- Critical info dashboard (clans, mechanics reference, active plots)
-- Player front-end (real-time sync of relevant info)
-
-## Phasing & Priorities
-
-**Phase 1 is the critical path.** Phases 2–4 depend on high-quality extraction and indexing. Validate Phase 1 thoroughly before moving forward.
-
-| Phase | Goal | Effort | Blocking Factor |
-|-------|------|--------|-----------------|
-| 1 | Indexable, queryable knowledge base | High | PDF extraction quality, chunking strategy |
-| 2 | Natural language query interface | Medium | Phase 1 completion |
-| 3 | Content generators | High | Phase 2 validation, generator logic design |
-| 4 | Real-time dashboard | Medium | Phase 3 tools ready |
-
-## Technical Considerations
-
-- **Token efficiency:** Goal is minimal tokens per query; selective extraction (mechanics > narrative lore) reduces overhead
-- **Hallucination mitigation:** Constrain generators to use retrieved mechanics; validate generated content against rules
-- **Manual curation:** PDFs are complex; expect 20-30% of extraction to require human validation/reformatting
-- **Chunking strategy:** TBD based on PDF structure analysis; likely mix of topic-based and rule-based splits
-
-## Next Steps
-
-1. Analyze VTM V5 PDF structure (formatting, sections, complexity)
-2. Design extraction pipeline (what to automate, what to curate)
-3. Prototype Phase 1 with a single book section (validate approach)
-4. Build full extraction for all books
-5. Test query interface and retrieval quality
-6. Plan Phase 2 implementation
-
-## Files & Organization
-
-```
-DMProject/
-├── README.md                 (this file)
-├── phase-1-extraction/       (PDF processing, markdown output, chunking)
-├── phase-2-queries/          (retrieval interface, embedding models)
-├── phase-3-generators/       (NPC, encounter, lore generators)
-├── phase-4-dashboard/        (real-time UI, player frontend)
-└── docs/                      (architecture notes, decisions, learnings)
-```
+**Status (2026-07-31):** Phases 1 and 2 built and measured. Phase 3 started —
+the data it was blocked on is now in.
 
 ---
 
-## Current state (2026-07-30)
+## Where to look
 
-**Phase 1 — extraction: built and verified.** See
-[`phase-1-extraction/README.md`](phase-1-extraction/README.md).
+| If you want | Read |
+|---|---|
+| To work on this repo | [`CLAUDE.md`](CLAUDE.md) — the standing guide. Start here. |
+| To understand how it works | [`docs/architecture.md`](docs/architecture.md) |
+| What is next, and who does it | [`docs/roadmap.md`](docs/roadmap.md) |
+| How we divide the work, and past mistakes | [`docs/working-together.md`](docs/working-together.md) |
+| Why the extraction is shaped as it is | [`phase-1-extraction/README.md`](phase-1-extraction/README.md) |
+| Why retrieval is shaped as it is | [`phase-2-queries/README.md`](phase-2-queries/README.md) |
+| The PDF forensics behind Phase 1 | [`docs/phase-1-pdf-structure-analysis.md`](docs/phase-1-pdf-structure-analysis.md) |
 
-| Asset | Count | Verification |
+The phase READMEs are written as *reasoning*, not changelog. They keep the
+failed approaches because those are the load-bearing part.
+
+---
+
+## What is in the corpus
+
+| Asset | Count | How it is verified |
 |---|---|---|
-| CORE Discipline records | 121 | 0 warnings; every heading reconciled |
-| CORE clan records | 9 | 87/87 fragments trace to their page |
-| Stat blocks (4 books) | 345 | all names traceable to the printed page |
-| Verified tables | 24 (180 rows) | checked against the book by hand |
-| Prose chunks (5 books) | 3,250 (3.2M chars) | 99.89% of words trace to their page span |
-| Cross-reference links | 89/89 resolved | 88 land on the exact cited page |
+| Books extracted | 19 | 3 more have damaged PDFs and open to zero pages |
+| Prose chunks | 8,592 | words traced to their chunk's own page span |
+| Stat blocks | 691 (679 clean, 12 quarantined) | 685/685 names found in the text layer of their pages |
+| Discipline powers | 121 | 0 warnings; every heading reconciled |
+| Clans | 16 | 171/171 fragments trace to their page; names agree with each book's TOC |
+| Predator types | 16 | Discipline pairs agree with an independent printing |
+| Verified tables | 24 | hand-transcribed and checked against the printed book |
+| Cross-references | 92/92 resolved | bounded fallback, so a miss is reported as a miss |
+| **Indexed documents** | **9,460** | — |
+| Embedding vectors | 12,031 | fingerprinted against the corpus they were built from |
 
-No OCR was needed anywhere — every V5 PDF has a real text layer. The official
-errata is applied as a patch layer, so the knowledge base is correct by
-construction rather than shipping known-wrong rules.
+No OCR anywhere — every V5 PDF has a real text layer. The official errata is
+applied as a patch layer, so the base is correct by construction rather than
+shipping known-wrong rules.
 
-**Phase 2 — query interface: hybrid retrieval.** See
-[`phase-2-queries/README.md`](phase-2-queries/README.md). 3,751 documents
-indexed and searched by three passes fused on rank: BM25 over five weighted
-fields, an embedding pass (`bge-small-en-v1.5`), and a definitions pass that
-scores whether a section *defines* a term or merely uses it.
+## What it can and cannot do
 
-Quality is reported against three question sets, ordered by how much each has
-been spent — parameters were fitted on the first, the definitions pass was
-developed against the second, and the third was written afterwards and never
-tuned against. Judged on that last set, the definitions pass moves definition
-hit@1 from 60% to 80%. On the second, embeddings moved paraphrase hit@3 from 11%
-to 33%. The passes are close to independent and neither costs the other
-anything.
+Measured on held-out questions, so these are not the flattering numbers:
 
-Paraphrase hit@1 remains 0%: the tool is much better at surfacing the right rule
-in the top three for a question phrased in a player's words, and no better at
-putting it first. That is the next target.
+| | hit@1 | hit@3 |
+|---|---|---|
+| Look up a V5 term by name | 100% | 100% |
+| Define a term only a supplement covers | 100% | 100% |
+| Define a core-rulebook term | 70% | 100% |
+| **A question in your own words** | **0%** | **11%** |
 
-**Phase 3 — generators** and **Phase 4 — dashboard** not started.
+Paraphrase is the one real weakness and it is severe. Ask with V5 nouns
+(`predator type`, `Blood Potency`, `Rouse Check`), not in your own phrasing.
+Every result carries its book and printed page — check them.
 
----
+Three books are not covered: Boston by Night, The Fall of London, In Memoriam.
 
-**Status:** Phase 1 complete, Phase 2 hybrid retrieval  
-**Last updated:** 2026-07-30
+## Phases
+
+1. **Extraction** (`phase-1-extraction/`) — PDFs to typed records and prose
+   chunks. Built and verified.
+2. **Query interface** (`phase-2-queries/`) — hybrid retrieval plus an MCP
+   endpoint. Built and measured.
+3. **Generators** (`phase-3-generators/`) — the point of the project. Started;
+   see the roadmap.
+4. **Dashboard** (`phase-4-dashboard/`) — not started.
+
+## Quick start
+
+The V5 PDFs are **not** in the repo (copyrighted, 1.5 GB). Extract
+`V5E - All Official Assets.7z` to `pdfs/V5E - All Official Assets/`, or point
+`V5_PDF_DIR` at them.
+
+```bash
+pip install pymupdf wordfreq
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install sentence-transformers
+
+cd phase-2-queries
+python3 ask.py "how does hunger frenzy work"
+```
+
+Full pipeline and regression baselines are in [`CLAUDE.md`](CLAUDE.md).

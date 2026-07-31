@@ -1,9 +1,18 @@
 # Phase 1 — Extraction pipeline
 
-Prototype implementation of the design in
+Implementation of the design in
 [`docs/phase-1-pdf-structure-analysis.md`](../docs/phase-1-pdf-structure-analysis.md).
-Scope: the CORE rulebook's Disciplines chapter, end to end, with the official
-errata applied as a patch layer.
+
+Scope has grown well past the original prototype. It began as the CORE
+rulebook's Disciplines chapter end to end, with the official errata applied as a
+patch layer; it now covers **19 books** — typed records for Disciplines, clans,
+stat blocks, tables and predator types, plus whole-book prose chunking and
+resolved cross-references.
+
+This file is written as *reasoning*, not changelog. It keeps the approaches that
+failed, because those are the load-bearing part: nearly every rule here exists
+because a plausible-looking alternative was tried and produced confidently wrong
+data.
 
 ## Status
 
@@ -32,10 +41,21 @@ supplements — with breadcrumbs, page spans and prose/flavour/sidebar tagging.
 five; the 14 added books sampled at **100%** (0 untraceable words of 17,812 on
 Anarch and Camarilla). See [Coverage](#coverage).
 
-**CORE clans (complete, verified).** 9 clan records — 7 clans plus Caitiff and
-the Thin-Blooded — with in-clan Disciplines, the clan's note on each, and the
-Bane. **87/87 extracted fragments trace to the page they are attributed to.**
-See [Clans](#clans).
+**Clans (complete, verified).** **All 16 playable clans** — CORE's seven plus
+Caitiff and the Thin-Blooded, and the seven the Player's Guide adds — with
+in-clan Disciplines, the clan's note on each, and the Bane. **171/171 extracted
+fragments trace to the page they are attributed to** (CORE 87, Player's Guide
+84), and **16/16 names agree with each book's own table of contents**. See
+[Clans](#clans).
+
+**Predator types and character creation (complete, hand-transcribed).** All 16
+predator types and the character-creation limits, as typed records. These pages
+are **prose, not tables** — a paragraph and a bullet list per type — so they
+were transcribed from the printed books by hand rather than extracted;
+`out/predator_types.md` and `out/character_creation.md` are source, and
+`parse_chargen.py` derives the JSON. Every one of the 16 Discipline pairs
+agrees with the Player's Guide summary sheet at p.62, an independent printing,
+and that check was shown to fire on four deliberate mutations.
 
 **CORE tables (complete, human-verified).** 28 detected regions resolved into
 **24 tables (180 rows)** and 4 false positives. All 24 checked against the
@@ -52,14 +72,22 @@ pip install pymupdf wordfreq
 
 ```bash
 python3 parse_disciplines.py   # -> out/powers.json, disciplines.json, prose_chunks.jsonl, report.md
+python3 parse_clans.py         # -> out/clans.json, clans_report.md
 python3 apply_errata.py        # -> out/powers.errata.json, errata_report.md, errata_log.json
 python3 extract_statblocks.py  # -> out/<book>.statblocks.json, statblocks_report.md
-python3 queue_tables.py "CORE - Vampire The Masquerade 5th Edition.pdf" 1 430
-                               # -> out/tables_review.md, tables_manifest.json, table_crops/
+python3 chunk_book.py          # -> out/<book>.chunks.jsonl, chunks_report.md
+python3 build_tables.py        # -> out/tables_verified.json, tables_review.html
+python3 parse_chargen.py       # -> out/predator_types.json, character_creation.json
+python3 resolve_xrefs.py       # -> out/xrefs.json, <book>.linked.json, xrefs_report.md
 ```
 
+`queue_tables.py` is not part of the routine run — it regenerates the human
+review queue that produced `tables_verified.md`, and that work is done.
+
 Scripts expect the PDFs at `../pdfs/V5E - All Official Assets/`.
-Override with `V5_PDF_DIR=/some/path`. Full pipeline runs in ~40 s.
+Override with `V5_PDF_DIR=/some/path`. The full pipeline runs in about
+2½ minutes, dominated by `extract_statblocks.py` (~90 s) and `chunk_book.py`
+(~27 s).
 
 ## Files
 
@@ -73,11 +101,14 @@ Override with `V5_PDF_DIR=/some/path`. Full pipeline runs in ~40 s.
 | `queue_tables.py` | Table candidates -> crops + drafts for human review |
 | `build_tables.py` | Verified table markdown -> JSON + self-contained review HTML |
 | `chunk_book.py` | Whole-book prose -> heading-bounded retrieval chunks |
+| `parse_chargen.py` | Hand-transcribed predator types + creation limits -> JSON |
 | `resolve_xrefs.py` | `(see p. N)` references -> links between records |
 | `out/report.md` | Per-run statistics, field coverage, heading reconciliation |
 | `out/errata_report.md` | Per-entry errata outcome |
 | `out/statblocks_report.md` | Per-book yield, clean vs flagged, field frequencies |
-| `out/tables_review.md` | The review queue: image, draft grid, raw text per table |
+| `out/predator_types.md` | **Source.** Hand-transcribed predator types |
+| `out/character_creation.md` | **Source.** Hand-transcribed creation limits |
+| `out/chargen_report.md` | Predator types parsed, and the checks that ran |
 
 ## Output shape
 

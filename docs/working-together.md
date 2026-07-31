@@ -1,9 +1,16 @@
 # Learned mistakes, and who should do what
 
-A retrospective on the 2026-07-30 session, written to be useful rather than
+**Last updated 2026-07-31.** A retrospective, written to be useful rather than
 diplomatic. Part 1 is what I got wrong and what it cost. Part 2 is what you
 could have done that would have been trivial for you and expensive for me.
-Part 3 is the concrete split for the work ahead.
+Part 3 is prompts that would have caught specific failures. Part 4 is the split
+for the work ahead.
+
+The pattern running through all of it is one thing: **I assert where I should
+look.** The xref count, the question count, the page distance, the claim that
+those pages were tables — in every case the evidence was already in front of me
+and I wrote a plausible sentence instead of checking. When you catch me doing
+that, say so; it has been right every time.
 
 ---
 
@@ -84,6 +91,19 @@ Twice, in one session:
 
 The repo already says *suspect the harness before the data*. I re-learned it
 twice anyway. The tell in both cases was a suspiciously clean number.
+
+### 1.55 I sent you looking for tables that do not exist
+
+The roadmap asked you to transcribe "two tables" and told you the risk would be
+*grouping*, because that is true of tables. Those pages are prose.
+
+What makes this the same failure as the rest: the query I ran to produce those
+page numbers returned `Predator Types … prose`. The `kind` field is the field
+that says what a passage is. I read it, printed it, and then wrote the opposite.
+
+Cost: an evening of yours spent on a task described wrongly. It came out well
+only because you transcribed the content rather than trying to force it into
+the shape I asked for.
 
 ### 1.6 I read the file I was editing and not the files that read it
 
@@ -257,23 +277,29 @@ faster than I can.
 ### Yours — source data, hand-verified
 
 This is the highest-confidence material in the project precisely because a human
-checked it against the printed page. `tables_verified.md` already works this
-way: you transcribe, `build_tables.py` derives everything downstream, and
-nothing regenerates your file.
+checked it against the printed page. You transcribe; a parser derives everything
+downstream; nothing regenerates your file. Three files work this way now:
+`tables_verified.md`, `predator_types.md` and `character_creation.md`.
 
-1. **Character-creation limits** (Characters chapter, printed p.135+). Attribute
-   and skill dot spreads, starting Discipline dots. A generator cannot produce a
-   legal character without these, and they are a table you can transcribe in an
-   evening.
-2. **Predator types** (printed p.175). They set feeding and adjust Disciplines
-   and Backgrounds. Same shape.
-3. **More verified tables** — anything you consult mid-session and would rather
-   trust than search.
+**Done (2026-07-31):** predator types and character-creation limits. Both are
+typed records and both unblocked Phase 3.
 
-Format: same as `tables_verified.md`. If a table's structure is at all unusual
-(a note shared across rows, paired two-column layouts), flag it — all four
-errors human review found in the existing tables were *grouping* errors, which
-the text layer physically cannot express.
+That task was also specified wrongly, and the correction is the useful part. It
+asked for a *table* transcription "because the risk is grouping, not
+characters." There are no tables on those pages — each predator type is a
+paragraph and a bullet list. The evidence was already in hand: the retrieval
+result that produced the page numbers came back with `kind = prose`, and it was
+read past. **Ask me which kind a passage is before you go looking for a table.**
+
+Still open, and worth doing when you want to:
+
+- **More verified tables** — anything you consult mid-session and would rather
+  trust than search. Format as in `tables_verified.md`. If a table's structure
+  is unusual (a note shared across rows, paired two-column layouts), flag it —
+  all four errors human review found were *grouping* errors, which the text
+  layer physically cannot express.
+- **Thin-blood merits and flaws** (core pp.182–184, Player's Guide p.134). The
+  chronicle needs these and they are the same shape as the predator types.
 
 ### Yours — the map
 

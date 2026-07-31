@@ -1,14 +1,77 @@
-# Roadmap
+# Roadmap and current state
 
-Written 2026-07-30, the night before Session 0. Three parts: what the tool can
-and cannot do today, what to do at the table tomorrow, and the sequenced plan
-after that with the work split between us.
+**Last updated 2026-07-31.** This is the "where are we and what is next"
+document. `CLAUDE.md` is the standing guide to working on the repo; this file
+is the part that changes. A fresh instance should read `CLAUDE.md` first, then
+this.
 
-The chronicle brief this is aimed at: street level, industrial projects,
-characters who are confused and possibly unsired, thin-bloods and neonates with
-no known connection to Camarilla or Anarchs — ideally not knowing either
-exists. *The Wire*: the system is an impersonal meat-grinder, everyone is
-replaceable, every piece is connected, and you are the pawn.
+Four parts: the state right now, what the tool can and cannot do, the setting
+dossier for the chronicle being run, and the sequenced plan with the work split
+between us.
+
+---
+
+## 0. State right now
+
+**Nothing is running and nothing is half-written.** Corpus, index and vectors
+are consistent — the fingerprint stored in the vector file matches the one the
+index computes, which is the check that catches a stale build.
+
+| | |
+|---|---|
+| Indexed documents | 9,460 |
+| Vectors | 12,031 (`vectors.baai-bge-small-en-v1-5.npz`) |
+| Fingerprint | `259d879707ce4063`, matching |
+| Working tree | clean |
+
+`vectors.npz` sits beside the live file and is **dead** — it predates the
+model-name-in-filename change and was built from an old corpus. `semantic.py`
+tries the model-named file first and only falls back to the legacy name, so
+nothing loads it. Safe to delete; kept because deleting someone's 17 MB build
+is their call.
+
+### The parked experiment
+
+An embedding upgrade (bge-small → **bge-base**) was attempted twice and produced
+**no result** — it reached 16% and was killed. Nothing was learned, and no
+conclusion about bge-base should be drawn from that attempt.
+
+The bet: paraphrase is the one real weakness, and a larger encoder is the
+standard fix. It is unproven and may buy nothing. The cost is ~2h15m of wall
+clock — roughly 9× bge-small, more than the 3× parameter ratio suggests, and
+that is genuine CPU cost rather than contention.
+
+```bash
+cd phase-2-queries
+V5_EMBED_MODEL=BAAI/bge-base-en-v1.5 PYTHONUNBUFFERED=1 python3 semantic.py > embed_base.log 2>&1
+python3 compare_models.py     # once vectors.baai-bge-base-en-v1-5.npz exists
+```
+
+**Judge it on `recall@20`, not `hit@3`.** The reason a bigger encoder was chosen
+over a cross-encoder rerank is a specific measurement: held-out paraphrase
+recall is 56% at *both* @20 and @50. Four of nine answers are never retrieved at
+all, though all four are in the corpus, so reranking the top 20 cannot reach
+them. **A model that lifts hit@3 while leaving recall@20 at 56% has reordered
+rather than retrieved.** Say that plainly rather than quoting the flattering
+number.
+
+Keep it only if recall@20 improves. If it does, set `MODEL_NAME` in
+`semantic.py`, re-run `evaluate.py --ablate`, confirm nothing regressed. If it
+does not, delete the vector file and record the negative in
+`phase-2-queries/README.md`. This repo keeps measured negatives.
+
+**It is also blocked on step 3 below**, because there is no untainted question
+set left to judge it against.
+
+---
+
+## 0.1 The chronicle this is aimed at
+
+Street level, industrial projects, characters who are confused and possibly
+unsired, thin-bloods and neonates with no known connection to Camarilla or
+Anarchs — ideally not knowing either exists. *The Wire*: the system is an
+impersonal meat-grinder, everyone is replaceable, every piece is connected, and
+you are the pawn.
 
 That brief is genuinely useful for planning, because it says what we **don't**
 need. No elders, no sect politics, no high-Blood-Potency antagonists, no
@@ -27,6 +90,7 @@ Discipline levels above 3. It moves the whole Phase 3 priority order.
 | Define a core-rulebook term | 70% hit@1, 100% hit@3 |
 | Give an exact citation — book and printed page | verified against the pages |
 | `get_clan` for all 16 clans — in-clan Disciplines and Bane | exact lookup, no ranking |
+| Look up any of the 16 predator types | typed records, `kind="predator_type"` |
 | Filter by content kind (`npc`, `power`, `table`, `prose`, `sidebar`) or book | — |
 | State what it does **not** cover | `coverage()` |
 

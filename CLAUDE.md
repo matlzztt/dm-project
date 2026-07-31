@@ -2,10 +2,11 @@
 
 Working notes for Claude on this repo. Read this before changing extraction code.
 
-> **If you are picking this up fresh, read [`HANDOFF.md`](HANDOFF.md) too.** It
-> covers work that was in flight — an embedding-model A/B that may not have
-> finished — and the constraint that a running vector build forbids corpus
-> changes.
+> **Picking this up fresh?** This file is the standing guide — how to run the
+> pipeline, what the numbers should be, and what has already gone wrong. For
+> *where the project is right now* and what to do next, read
+> [`docs/roadmap.md`](docs/roadmap.md). Those two cover it; there is no
+> separate handoff file, deliberately.
 
 ## What this is
 
@@ -242,6 +243,29 @@ the fix here was the length check the clan parser already had.
 Discipline levels; if extraction drifts, entries stop matching. Note that this
 PDF printing already incorporates most of the errata — do not assume otherwise.
 
+## Running long jobs on this machine
+
+**7.8 GB of RAM, and `torch` needs about a gigabyte of commit just to load its
+DLLs.** With a game running, free commit dropped to 536 MB and both
+`semantic.py` and `ask.py` died before doing any work — `WinError 1455` and an
+OpenBLAS allocation failure respectively. Neither is a code fault. Check free
+memory before starting a build, and treat the bge-base experiment as needing
+the machine to itself.
+
+**Never pipe a long background job through `tail`.** It buffers until the
+process exits, so a *failed* build and a *running* build look identical — both
+produce an empty file. That one unreadable signal caused two wrong conclusions
+in a row, and then a duplicate build. Redirect to a log file instead.
+
+**Verify a background job by its process, not its output.** A Python process
+running a transformer holds hundreds of MB and burns CPU continuously. A build
+that looked alive had 0.3 CPU-minutes and 1 MB — it had failed almost
+immediately. `Get-Process python | Select Id,CPU,WorkingSet64`.
+
+**Batch corpus changes.** Every Phase 1 change invalidates the vectors and costs
+a ~15 minute re-encode during which the tool does not work. Three separate
+changes cost three rebuilds when one would have done.
+
 ## Gotchas discovered the hard way
 
 These are V5 typesetting habits that broke naive extraction. All are handled in
@@ -391,7 +415,52 @@ verification gap. (Cleaning the runaway `disciplines` field barely moved this:
 rarely to name Disciplines outright, which is worth knowing before treating
 the rate as a data-quality signal.)
 
+## Keeping the documentation true — do this every time
+
+**Documentation goes stale silently, and a stale number is believed.** This has
+cost real time repeatedly: a committed `xrefs_report.md` still described a
+five-book corpus and sent a whole investigation down the wrong path; `CLAUDE.md`
+and `HANDOFF.md` disagreed about the NPC count (434 vs 143) and nothing noticed;
+the root `README.md` claimed 345 stat blocks and 3,751 documents long after they
+were 691 and 9,460.
+
+So treat the docs as part of the change, not as a follow-up:
+
+1. **If a number moved, find every file that states it.**
+   `grep -rn "<old number>" --include=*.md .` before you commit. Numbers live in
+   `README.md`, `CLAUDE.md`, `docs/`, and both phase READMEs.
+2. **Re-read the claim you are about to leave in place.** If it says "verified",
+   ask what check produced that and whether it still runs.
+3. **Delete rather than annotate.** A file that needs a "this section is out of
+   date" note should have been edited. `HANDOFF.md` was deleted for this reason
+   — it duplicated `CLAUDE.md`, went stale by design, and two files both saying
+   "read me first" is worse than one.
+4. **State the date on anything that describes a moment** rather than a
+   durable fact, and put durable facts here instead.
+
+Where things belong, so a fresh instance is not hunting:
+
+| File | Owns |
+|---|---|
+| `README.md` | the front door: what this is, current counts, where to look |
+| `CLAUDE.md` | how to work here: pipeline, baselines, verification norms, gotchas |
+| `docs/roadmap.md` | current state, what is next, who does it |
+| `docs/architecture.md` | how the machinery works, and the schemas |
+| `docs/working-together.md` | division of labour, and mistakes worth not repeating |
+| phase READMEs | why each phase is shaped as it is, including failed approaches |
+
 ## Style
 
 Matheus prefers concise, direct answers with minimal preamble. Report what
 changed and what it cost; skip the recap.
+
+**Open by saying where the project actually is** — a one-or-two line orientation
+showing you have checked the current state rather than assumed it, before doing
+anything. **Close by saying what he should do next**, separating what he does
+himself from what he should hand back, and be specific about which. He is a
+capable technical generalist, not a specialist: explain the reasoning, not just
+the conclusion, and do not assume familiarity with retrieval or PDF internals.
+
+He engages with the reasoning and pushes back on numbers that look off, which
+has repeatedly led somewhere useful. When he questions a metric, take it
+seriously and check — he has been right more than once.
