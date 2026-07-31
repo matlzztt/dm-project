@@ -24,6 +24,10 @@ Design rationale and the full structural analysis of the PDFs live in
 the pieces are, the record schemas, and how BM25, embeddings and rank fusion
 actually work. [`docs/working-together.md`](docs/working-together.md) records
 which work is Matheus's and which is mine, and why.
+[`docs/roadmap.md`](docs/roadmap.md) is the current plan, written against the
+chronicle he is actually running — street level, unsired thin-bloods and
+neonates, no sect contact. That brief re-orders Phase 3: feeding mortals and
+legal low-power characters first, elders and sect politics never.
 Each phase README explains *why* the code is shaped as it is; they are written as
 reasoning, not changelog, and are worth reading before editing.
 
