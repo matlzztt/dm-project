@@ -20,6 +20,10 @@ is what the tool is for.
 
 Design rationale and the full structural analysis of the PDFs live in
 [`docs/phase-1-pdf-structure-analysis.md`](docs/phase-1-pdf-structure-analysis.md).
+[`docs/architecture.md`](docs/architecture.md) is the structural tour — what
+the pieces are, the record schemas, and how BM25, embeddings and rank fusion
+actually work. [`docs/working-together.md`](docs/working-together.md) records
+which work is Matheus's and which is mine, and why.
 Each phase README explains *why* the code is shaped as it is; they are written as
 reasoning, not changelog, and are worth reading before editing.
 
@@ -46,7 +50,7 @@ python3 parse_disciplines.py    # CORE Disciplines -> typed records   (~2s)
 python3 parse_clans.py          # CORE Clans -> typed records         (~8s)
 python3 apply_errata.py         # patch records with official errata
 python3 extract_statblocks.py   # stat blocks, all 11 books           (~90s)
-python3 chunk_book.py           # whole-book prose chunks             (~12s)
+python3 chunk_book.py           # whole-book prose chunks, 19 books   (~27s)
 python3 build_tables.py         # verified tables -> JSON + review HTML
 python3 resolve_xrefs.py        # '(see p. N)' -> links between records
 

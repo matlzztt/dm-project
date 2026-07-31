@@ -217,9 +217,9 @@ its firings one by one against the source before trusting its count.
 4. **Phase 3 (generators)** is the project's actual goal and is blocked on
    data, not code — see the "Phase 3 — what it is blocked on" section of
    `CLAUDE.md`. The 7 non-core clans, character-creation dot limits and
-   predator types are the missing pieces. The 143 extracted NPC stat blocks are
+   predator types are the missing pieces. The 434 extracted NPC stat blocks are
    the natural test set for a validator, because one that flags published NPCs
-   is wrong about the rules. Note that only 66% of published NPCs' Discipline
+   is wrong about the rules. Note that only 68% of published NPCs' Discipline
    mentions are in-clan: out-of-clan Disciplines are legal, so a validator must
    **report, not enforce**.
 
