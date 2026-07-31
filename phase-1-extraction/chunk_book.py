@@ -172,7 +172,16 @@ def run(pdf_dir: str, books: list[str], out_dir: str) -> int:
         prof = V.profile_book(doc)
         cs = chunk(doc, prof, title)
 
-        name = slug(title)[:40]
+        # No length cap. `slug(title)[:40]` truncated exactly one book --
+        # 'chicago-supplement-let-the-streets-run-red' is 42 characters and
+        # landed on disk as '...run-r.chunks.jsonl'. `extract_statblocks.py`
+        # does not truncate, so that book's chunks and its stat blocks had
+        # different slugs, and `resolve_xrefs.build_index` derives the book
+        # from the filename: it saw two books and could never resolve a
+        # reference inside Let the Streets Run Red against its own 689 prose
+        # chunks. The ids inside the file were always the full slug, so
+        # nothing but the filename was ever wrong -- which is why it survived.
+        name = slug(title)
         with open(os.path.join(out_dir, f"{name}.chunks.jsonl"), "w", encoding="utf-8") as fh:
             for c in cs:
                 fh.write(json.dumps(c, ensure_ascii=False) + "\n")
@@ -199,12 +208,35 @@ def run(pdf_dir: str, books: list[str], out_dir: str) -> int:
     return 0
 
 
+# Every book the corpus covers. This was the original five for a long time
+# after the corpus grew to nineteen, so the documented `python3 chunk_book.py`
+# rebuilt a quarter of the chunks and silently left the rest at whatever the
+# last explicit run produced. A default that does not reproduce the committed
+# numbers is a trap, and the identical one had already been fixed in
+# `extract_statblocks.py`.
+#
+# Boston by Night, The Fall of London and In Memoriam are absent because their
+# source PDFs are damaged and open to zero pages.
 DEFAULT_BOOKS = [
     "CORE - Vampire The Masquerade 5th Edition.pdf",
+    "CORE - Storyteller's Toolkit - V5E.pdf",
     "SOURCE - Player's Guide - V5E.pdf",
     "SOURCE - VtM Companion - V5E.pdf",
+    "SOURCE - Anarch - V5E.pdf",
+    "SOURCE - Camarilla - V5E.pdf",
     "SOURCE - Blood Sigils - V5E.pdf",
+    "SOURCE - Blood-Stained Love - V5E.pdf",
+    "SOURCE - Gehenna War, the - V5E.pdf",
+    "SOURCE - Book of Nod, the - V5E.pdf",
+    "SOURCE - Book of Nod Apocrypha- the - V5E.pdf",
+    "SOURCE - Chicago by Night - V5E.pdf",
+    "SOURCE - Chicago Supplement - Let the Streets Run Red - V5E.pdf",
+    "SOURCE - Chicago Supplement - The Chicago Folios - V5E.pdf",
+    "SOURCE - Chicago Supplement - The Folios Follow-up - V5E.pdf",
     "SOURCE - Cults of the Blood Gods - V5E.pdf",
+    "SOURCE - Cults Supplement - Children of the Blood - V5E.pdf",
+    "SOURCE - Cults Supplement - Forbidden Religions - V5E.pdf",
+    "SOURCE - Cults Supplement - Trails of Ash and Bone - V5E.pdf",
 ]
 
 

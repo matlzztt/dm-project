@@ -49,8 +49,7 @@ Resolution is bounded by how much of each book has been extracted. A reference t
 | book-of-nod-the | 60 | 6–126 (24 pages) |
 | camarilla | 308 | 1–200 (128 pages) |
 | chicago-by-night | 951 | 1–355 (264 pages) |
-| chicago-supplement-let-the-streets-run-r | 689 | 1–249 (185 pages) |
-| chicago-supplement-let-the-streets-run-red | 105 | 30–250 (79 pages) |
+| chicago-supplement-let-the-streets-run-red | 794 | 1–250 (199 pages) |
 | chicago-supplement-the-chicago-folios | 437 | 1–174 (131 pages) |
 | chicago-supplement-the-folios-follow-up | 403 | 1–217 (133 pages) |
 | core | 1083 | 33–425 (292 pages) |

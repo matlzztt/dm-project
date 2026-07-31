@@ -87,7 +87,7 @@ speaks to it.
 | `parse_clans.py` | `clans=9 traced=87/87 warnings=0` |
 | `apply_errata.py` | `in_scope=4 -> {'already-fixed': 3, 'applied': 1}` |
 | `extract_statblocks.py` | 691 blocks total, 679 clean, **12 flagged** |
-| `chunk_book.py` | 8,592 chunks across 19 books |
+| `chunk_book.py` | 8,592 chunks across 19 books (all 19 are the default) |
 | `resolve_xrefs.py` | `references=92 resolved=92 cross_book=40` |
 | `evaluate.py --ablate` | tuning: keyword 87% hit@1 / 100% hit@3, paraphrase 20% / 40% |
 | `evaluate.py --ablate` | held out: keyword 100% / 100%, paraphrase 0% / 11%, definition 67% / 100% |
@@ -266,6 +266,15 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
   wrong in one place (Chicago by Night's Oblivion powers report chapter
   `WAUNEKA`) and neither test can fix it — see the Phase 1 README for why, and
   do not reach for a threshold.
+- **A filename is an identity, and truncating one forks it.** `chunk_book.py`
+  capped its output name at `slug(title)[:40]` while `extract_statblocks.py`
+  did not cap at all. Exactly one title is long enough to notice —
+  `chicago-supplement-let-the-streets-run-red` is 42 — and it landed on disk
+  as `...run-r.chunks.jsonl`. `resolve_xrefs.build_index` derives the book from
+  the *filename*, so that book existed there as two, and a reference inside it
+  could never resolve against its own 689 prose chunks. The ids inside the file
+  were always the full slug, which is exactly why nothing caught it. Fixed;
+  the two coverage rows are now one book of 794 entries.
 - **Tables: the risk is structure, not characters.** All four errors found by
   human review were row/cell *grouping* — a note shared across rows, a paired
   two-column table read as two separate ones. The text layer cannot express
@@ -303,19 +312,7 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
 5. **Harder held-out keyword questions.** The nine in `evaluate.py` are
    near-exact heading matches, so they score 100% and cannot fail.
 6. **Use the resolved cross-references at query time** — records carry `xrefs`.
-7. **`chunk_book.py` truncates its output filename to 40 characters**
-   (`slug(title)[:40]`) while `extract_statblocks.py` does not truncate at all.
-   Only one title is long enough to hit it, and it is
-   `chicago-supplement-let-the-streets-run-red` (42), which lands on disk as
-   `...run-r.chunks.jsonl`. `resolve_xrefs.build_index` derives the book slug
-   from the filename, so that book exists there as *two* books and a reference
-   inside it can never resolve against its own 689 prose chunks. `v5index` is
-   unaffected — it reads the book name from inside the file.
-8. **`chunk_book.py`'s `DEFAULT_BOOKS` is still the original five.** The
-   documented `python3 chunk_book.py` therefore rebuilds a quarter of the
-   corpus and leaves the other fourteen books' chunk files untouched. The same
-   trap was fixed in `extract_statblocks.py`; this one is still open.
-9. **Three source PDFs are damaged** — Boston by Night, The Fall of London and
+7. **Three source PDFs are damaged** — Boston by Night, The Fall of London and
    In Memoriam open to zero pages (`is_repaired=True`, no page tree) despite
    valid headers and 148 MB / 82 MB sizes. Try re-extracting from the `.7z`.
 
