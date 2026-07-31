@@ -1,5 +1,6 @@
 """
-Phase 1: extract the CORE Clans chapter into typed records.
+Phase 1: extract the Clans chapters of CORE and the Player's Guide into typed
+records -- all 16 playable clans.
 
 Clan mechanics are the most-consulted thing at a V5 table after the Disciplines
 themselves -- which three Disciplines a clan has, and what its Bane does -- and
@@ -25,33 +26,87 @@ role -- the same lesson `parse_disciplines` learned about `Duration:`.
 **Colons do not mean fields.** The Gangrel Bane contains `Gangrel:` and
 `animal features:` mid-sentence, both of which the layout promotes to `label`.
 The fix is a closed vocabulary: a Disciplines entry counts only if the word
-before the colon is one of the eleven Discipline names the corpus already
-knows. That is what makes this extraction exact rather than merely plausible.
+before the colon is a Discipline name the corpus already knows. That is what
+makes this extraction exact rather than merely plausible. The set has to grow
+with the corpus, though -- see `harvest_disciplines`.
 
 **The clan's name is not printed next to its mechanics.** It is on the display
-spread pages before, in art type. Rather than hardcode a list of clans -- which
-would silently produce nothing if a book named them differently -- the name is
-derived from the `<Clan> Archetypes` heading that precedes every clan's
-mechanics, and the parser fails loudly if a mechanics block has no name.
+spread, in art type. Rather than hardcode a list of clans -- which would
+silently produce nothing if a book named them differently -- the name is
+derived from the `<Clan> Archetypes` heading beside each clan's mechanics, and
+the parser fails loudly if a mechanics block has no name.
+
+A second book then made all three of those book-specific, which is why `Source`
+exists. The Player's Guide disagrees with CORE on every one: `Clans` is a level
+1 TOC entry rather than level 2, its clans need a Discipline (Oblivion) that
+CORE never prints, and it sets `<Clan> Archetypes` *after* the mechanics rather
+than before. Only the first of those fails loudly. The second produces clans
+with two Disciplines, which the 'expected 3' check catches. The third produces
+seven perfectly-formed records naming the wrong clans, which nothing caught
+until `name_check` was written -- read its docstring before trusting any count
+in this file.
 """
 
 from __future__ import annotations
 
+import bisect
+import difflib
 import json
 import os
 import re
 import sys
+from typing import NamedTuple
 
 import fitz
 
 import v5extract as V
 
-BOOK = "CORE - Vampire The Masquerade 5th Edition.pdf"
-BOOK_TITLE = "Vampire: The Masquerade 5th Edition (Core)"
-CHAPTER = "Clans"
-
 PDF_DIR = os.environ.get("V5_PDF_DIR", os.path.join("..", "pdfs", "V5E - All Official Assets"))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+
+
+class Source(NamedTuple):
+    """One book's Clans chapter, and the three things that differ between books.
+
+    Every field here is something that was *checked* against the PDF rather than
+    assumed, because the two books disagree on all three and each disagreement
+    breaks the parser in a way that still produces plausible output.
+    """
+    pdf: str
+    title: str
+    chapter: str
+    id_prefix: str
+    level: int = 2          # TOC depth of the chapter entry
+    archetypes: str = "before"   # where '<Clan> Archetypes' sits w.r.t. the mechanics
+    discipline_chapter: str | None = None  # chapter whose headings name Disciplines
+
+
+SOURCES = [
+    Source(pdf="CORE - Vampire The Masquerade 5th Edition.pdf",
+           title="Vampire: The Masquerade 5th Edition (Core)",
+           chapter="Clans", id_prefix="core"),
+    # The Player's Guide holds the seven clans CORE omits. CLAUDE.md expected
+    # them to be split across the Player's Guide and the Companion; they are all
+    # in the Player's Guide, and the Companion reprints three of them, which
+    # `companion_cross_check` uses as an independent witness rather than a
+    # second source of record.
+    #
+    # 'Clans' is a level *1* TOC entry here and level 2 in CORE, so the default
+    # `chapter_range` lookup raises rather than misfiring -- the one failure mode
+    # in this list that is loud.
+    Source(pdf="SOURCE - Player's Guide - V5E.pdf",
+           title="Player's Guide",
+           chapter="Clans", id_prefix="pgu", level=1,
+           # The clan's name follows its mechanics here and precedes them in
+           # CORE. Reusing CORE's rule would have named every record with the
+           # *previous* clan -- seven wrong records, all well-formed, none
+           # flagged by any count in the regression table. This is the reason
+           # the position is configuration and not an assumption.
+           archetypes="after",
+           # Hecata and Lasombra have Oblivion, which the CORE Disciplines
+           # chapter never names. See `known_disciplines`.
+           discipline_chapter="Discipline Powers"),
+]
 
 # Markers that open a field within a clan's mechanics block. Matched against the
 # start of an item's text, because their styling is inconsistent (see docstring).
@@ -83,13 +138,48 @@ NO_BANE = {"thin-blood", "thin-blooded"}
 ENTRY_RE = re.compile(r"^\s*([A-Za-z][A-Za-z' -]{2,28}?)\s*:\s*(.*)$", re.S)
 
 
-def known_disciplines() -> set[str]:
-    """The eleven Discipline names, from the already-verified extraction.
+# A Discipline chapter also titles its sub-practices as chapters ('Blood Sorcery
+# Rituals', 'Oblivion Ceremonies'). Those are lists of rituals, not Disciplines,
+# and no clan names one.
+PRACTICE_RE = re.compile(r"\b(rituals|ceremonies|formulae)\s*$", re.I)
+
+
+def harvest_disciplines(doc: fitz.Document, chapter: str) -> set[str]:
+    """Discipline names as a book's own Discipline chapter titles them.
+
+    CORE names eleven Disciplines and the Player's Guide clans need twelve:
+    Hecata and Lasombra both have Oblivion, which CORE never prints because
+    Oblivion arrived with the supplements. Hardcoding `{"oblivion"}` would have
+    worked today and gone stale at the next book, so the name is read from the
+    chapter that defines its powers -- the same argument that keeps the clan
+    names out of this file.
+
+    This is not a free pass for the closed vocabulary. The chapter that defines
+    Discipline powers is structurally independent of the chapter that lists a
+    clan's Disciplines, so the two agreeing is still evidence.
+    """
+    start, end = V.chapter_range(doc, chapter, level=2)
+    prof = V.profile_book(doc)
+    names = set()
+    for it in V.iter_items(doc, prof, start, end):
+        if it.role != "h_chapter":
+            continue
+        t = (it.text or "").strip()
+        if t and t.lower() != chapter.lower() and not PRACTICE_RE.search(t):
+            names.add(t.lower())
+    return names
+
+
+def known_disciplines(extra: set[str]) -> set[str]:
+    """The Discipline names, from the already-verified extraction.
 
     Read from disciplines.json rather than listed here, so that the vocabulary
     cannot drift away from what the Disciplines chapter actually yielded. If
     that file is missing the run stops: guessing the vocabulary is exactly the
     failure mode this closed set exists to prevent.
+
+    `extra` carries the names harvested from the supplements by
+    `harvest_disciplines`, so the vocabulary grows with the corpus.
     """
     path = os.path.join(OUT, "disciplines.json")
     if not os.path.exists(path):
@@ -98,13 +188,13 @@ def known_disciplines() -> set[str]:
     # Thin-Blood Alchemy is a Discipline for clan purposes but is titled as a
     # chapter section rather than a Discipline in the source.
     names.add("thin-blood alchemy")
-    return names
+    return names | extra
 
 
-def clan_records(doc: fitz.Document) -> tuple[list[dict], list[str]]:
+def clan_records(doc: fitz.Document, src: Source,
+                 vocab: set[str]) -> tuple[list[dict], list[str]]:
     prof = V.profile_book(doc)
-    start, end = V.chapter_range(doc, CHAPTER)
-    vocab = known_disciplines()
+    start, end = V.chapter_range(doc, src.chapter, level=src.level)
     warnings: list[str] = []
 
     records: list[dict] = []
@@ -127,7 +217,22 @@ def clan_records(doc: fitz.Document) -> tuple[list[dict], list[str]]:
 
         m = ARCHETYPE_RE.match(text)
         if m and len(text) < 40:
-            clan = V.title_case(m.group(1).strip())
+            name = V.title_case(m.group(1).strip())
+            if src.archetypes == "after":
+                # The Player's Guide prints '<Clan> Archetypes' *after* the
+                # mechanics it belongs to, so the heading names the block that
+                # is currently open and ends it. It is also the only thing that
+                # ends it: the Compulsion heading before it is a plain
+                # `h_chapter`, and the Archetypes prose that follows would
+                # otherwise be absorbed by whatever field was still collecting.
+                if cur is None:
+                    warnings.append(f"'{name} Archetypes' on printed p."
+                                    f"{it.printed_page} closes no mechanics block")
+                else:
+                    cur["clan"] = name
+                    flush()
+            else:
+                clan = name
             continue
 
         mk = MARKER_RE.match(text)
@@ -137,10 +242,11 @@ def clan_records(doc: fitz.Document) -> tuple[list[dict], list[str]]:
             if key == "disciplines":
                 # A new Disciplines marker opens a new clan block.
                 flush()
-                if not clan:
+                if src.archetypes == "before" and not clan:
                     warnings.append(f"Disciplines block on printed p.{it.printed_page} "
                                     f"with no preceding '<Clan> Archetypes' heading")
-                cur = {"clan": clan, "disciplines": [], "bane": "",
+                cur = {"clan": clan if src.archetypes == "before" else None,
+                       "disciplines": [], "bane": "",
                        "bane_severity": "", "variant_bane": "",
                        "printed_page": it.printed_page, "pdf_page": it.pdf_page}
                 field, field_page, field_family = "disciplines", it.printed_page, ""
@@ -225,6 +331,16 @@ def clan_records(doc: fitz.Document) -> tuple[list[dict], list[str]]:
             cur[field] = V.clean((cur[field] + " " + text)).strip()
 
     flush()
+
+    # A mechanics block that never met its naming heading. In 'after' mode this
+    # is what a wrong `archetypes` position looks like from the inside -- the
+    # last clan's block stays open to the end of the chapter and flushes
+    # nameless -- so the check is what stops that misconfiguration from
+    # shipping seven well-formed records attributed to the wrong clans.
+    for r in records:
+        if not r["clan"]:
+            warnings.append(f"mechanics block on printed p.{r['printed_page']} "
+                            f"has no clan name")
     return records, warnings
 
 
@@ -280,6 +396,60 @@ def verify(doc: fitz.Document, records: list[dict]) -> tuple[int, int, list[str]
     return checked, len(failures), failures
 
 
+# Below this, two names are different clans rather than two spellings of one.
+# The gap is not close: a one-clan shift scores 0.27 ('banuhaqim' vs 'hecata')
+# while the worst genuine pair in either book scores 0.82 ('caitiff' vs 'the
+# caitiff').
+NAME_MATCH = 0.6
+
+
+def name_check(doc: fitz.Document, src: Source,
+               records: list[dict]) -> tuple[list[str], list[str]]:
+    """Check each record's clan name against the book's own table of contents.
+
+    `verify` traces Disciplines and Bane text to the pages it came from, and is
+    structurally blind to the one field this parser derives rather than reads:
+    the clan's *name*. Running the Player's Guide with CORE's archetypes
+    position proved the gap is real -- every record shifted one clan, so Hecata's
+    Auspex/Fortitude/Oblivion was labelled 'Banu Haqim', and `traced` still
+    reported 171/171 with the 'expected 3' check satisfied. Nothing in the
+    regression table could have seen it.
+
+    The TOC is an independent typesetting of the same names, one level below the
+    chapter entry in both books. It is *not* clean -- CORE's TOC misspells
+    Ventrue as 'Venture', and writes 'The Caitiff' and 'The Thin-Blooded' for
+    what the chapter headings call 'Caitiff' and 'Thin-Blood' -- so this
+    compares similarity rather than equality, and returns the near-misses as
+    notes so a real drift cannot hide inside the tolerance.
+    """
+    start, end = V.chapter_range(doc, src.chapter, level=src.level)
+    toc = sorted((pg, t.strip()) for lvl, t, pg in doc.get_toc()
+                 if lvl == src.level + 1 and start <= pg < end)
+    if not toc:
+        return ([f"{src.title}: no level-{src.level + 1} TOC entries, "
+                 f"clan names are unchecked"], [])
+
+    pages = [pg for pg, _ in toc]
+    warnings, notes = [], []
+    for r in records:
+        i = bisect.bisect_right(pages, r["pdf_page"]) - 1
+        expected = toc[i][1] if i >= 0 else ""
+        got = r["clan"] or ""
+        ratio = difflib.SequenceMatcher(
+            None, _key(expected), _key(got)).ratio() if expected else 0.0
+        if ratio < NAME_MATCH:
+            warnings.append(f"{src.title}: block on pdf p.{r['pdf_page']} extracted "
+                            f"as {got!r} but the TOC names {expected!r}")
+        elif ratio < 1.0:
+            notes.append(f"{src.title}: {got!r} vs TOC {expected!r} "
+                         f"(similarity {ratio:.2f})")
+    return warnings, notes
+
+
+def _key(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+
+
 def cross_check(records: list[dict]) -> list[str]:
     """Check clan Disciplines against the NPCs printed in other books.
 
@@ -320,17 +490,40 @@ def cross_check(records: list[dict]) -> list[str]:
 
 
 def main() -> int:
-    path = os.path.join(PDF_DIR, BOOK)
-    if not os.path.exists(path):
-        sys.exit(f"not found: {path}  (set V5_PDF_DIR)")
-    doc = fitz.open(path)
-    records, warnings = clan_records(doc)
+    docs: dict[str, fitz.Document] = {}
+    for src in SOURCES:
+        path = os.path.join(PDF_DIR, src.pdf)
+        if not os.path.exists(path):
+            sys.exit(f"not found: {path}  (set V5_PDF_DIR)")
+        docs[src.pdf] = fitz.open(path)
 
-    for r in records:
-        r["book"] = BOOK_TITLE
-        r["chapter"] = CHAPTER
-        r["id"] = "core.clan." + re.sub(r"[^a-z0-9]+", "-",
-                                        (r["clan"] or "unknown").lower()).strip("-")
+    # Build the vocabulary from every source before parsing any of them, so a
+    # Discipline that only the supplements name is still known while the CORE
+    # chapter is read. The union is deliberate: it can only add matches, and the
+    # 'expected 3' check below is what would catch it adding a wrong one.
+    extra: set[str] = set()
+    for src in SOURCES:
+        if src.discipline_chapter:
+            extra |= harvest_disciplines(docs[src.pdf], src.discipline_chapter)
+    vocab = known_disciplines(extra)
+
+    records: list[dict] = []
+    warnings: list[str] = []
+    per_book: list[tuple[Source, list[dict]]] = []
+    for src in SOURCES:
+        got, warn = clan_records(docs[src.pdf], src, vocab)
+        for r in got:
+            r["book"] = src.title
+            r["chapter"] = src.chapter
+            r["id"] = f"{src.id_prefix}.clan." + re.sub(
+                r"[^a-z0-9]+", "-", (r["clan"] or "unknown").lower()).strip("-")
+        records += got
+        warnings += warn
+        per_book.append((src, got))
+
+    dupes = {r["id"] for r in records}
+    if len(dupes) != len(records):
+        warnings.append(f"{len(records) - len(dupes)} duplicate record ids")
 
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "clans.json"), "w", encoding="utf-8") as fh:
@@ -350,20 +543,34 @@ def main() -> int:
         if not r["bane"] and clan_key not in NO_BANE:
             warnings.append(f"{r['clan']}: no Bane text")
 
-    checked, failed, failures = verify(doc, records)
-    warnings += failures
+    checked = failed = 0
+    name_notes: list[str] = []
+    for src, got in per_book:
+        c, f, failures = verify(docs[src.pdf], got)
+        checked, failed = checked + c, failed + f
+        warnings += failures
+        nw, nn = name_check(docs[src.pdf], src, got)
+        warnings += nw
+        name_notes += nn
     notes = cross_check(records)
+    notes.append(f"{len(records)} clan names agree with their book's table of "
+                 f"contents ({len(name_notes)} differ in spelling only)")
+    notes += name_notes
     notes.append(f"{checked - failed}/{checked} extracted fragments trace to the "
                  f"pages they are attributed to ({(checked - failed) / checked:.0%})"
                  if checked else "no fragments to verify")
 
-    lines = [f"# Clans extraction\n", f"{len(records)} clan records from {BOOK_TITLE}.\n",
-             "| Clan | Disciplines | Bane | p. |", "|---|---|---|---|"]
-    for r in records:
-        lines.append("| %s | %s | %s | %s |" % (
-            r["clan"], ", ".join(d["name"] for d in r["disciplines"]) or "--",
-            (r["bane"][:70] + "...") if len(r["bane"]) > 70 else (r["bane"] or "--"),
-            r["printed_page"]))
+    lines = [f"# Clans extraction\n",
+             f"{len(records)} clan records from {len(SOURCES)} books.\n"]
+    for src, got in per_book:
+        lines += [f"## {src.title} ({len(got)})\n",
+                  "| Clan | Disciplines | Bane | p. |", "|---|---|---|---|"]
+        for r in got:
+            lines.append("| %s | %s | %s | %s |" % (
+                r["clan"], ", ".join(d["name"] for d in r["disciplines"]) or "--",
+                (r["bane"][:70] + "...") if len(r["bane"]) > 70 else (r["bane"] or "--"),
+                r["printed_page"]))
+        lines.append("")
     lines.append("\n## Cross-checks\n")
     for n in notes:
         lines.append(f"- {n}")

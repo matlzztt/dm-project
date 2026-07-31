@@ -48,10 +48,10 @@ stale file on disk is a real failure mode (which is exactly what bit us today).
 | Prose chunks | 8,592 |
 | Stat blocks | 691 (679 clean, 12 quarantined) |
 | Discipline powers | 121 typed records |
-| Clans | 9 typed records |
+| Clans | 16 typed records |
 | Verified tables | 24 |
-| Documents in the search index | 9,436 |
-| Embedding vectors | 12,003 |
+| Documents in the search index | 9,443 |
+| Embedding vectors | 12,014 |
 
 ---
 
@@ -175,7 +175,7 @@ State machines over one known chapter of the core rulebook. They produce *typed*
 records: a Discipline power with a cost, a system, a duration; a clan with its
 three in-clan Disciplines and its Bane. These are the highest-confidence data in
 the project because their structure is known in advance and verified
-exhaustively (87/87 clan fragments traced to their printed page).
+exhaustively (171/171 clan fragments traced to their printed page).
 
 #### `extract_statblocks.py` — generic, book-agnostic
 
@@ -404,7 +404,7 @@ Since the vectors here are pre-normalised to length 1, the cosine is just the
 dot product, which is why scoring the whole corpus is one matrix multiply:
 
 ```python
-sims = self.vectors @ q          # 12,003 × 384  ·  384  →  12,003 scores
+sims = self.vectors @ q          # 12,014 × 384  ·  384  →  12,014 scores
 ```
 
 That runs in milliseconds. The slow part is encoding, which happens once.
@@ -434,7 +434,7 @@ document scores as its **best** window:
 np.maximum.at(out, self.owner, sims)   # owner maps window → document
 ```
 
-Hence 12,003 vectors for 9,436 documents.
+Hence 12,014 vectors for 9,443 documents.
 
 #### The fingerprint
 

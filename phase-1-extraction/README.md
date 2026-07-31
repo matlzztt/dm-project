@@ -217,34 +217,84 @@ Names now resolve to things like `AMBER FREEMAN (THRIVEHIVE)`,
 
 ## Clans
 
-`parse_clans.py` extracts the CORE Clans chapter: in-clan Disciplines, the
-clan's own note on each, and the Bane. This was the one gap that blocked
-anything downstream from generating a legal vampire, since "in-clan Discipline"
-is the constraint that makes a stat block valid.
+`parse_clans.py` extracts the Clans chapters of **two** books: in-clan
+Disciplines, the clan's own note on each, and the Bane. This was the one gap
+that blocked anything downstream from generating a legal vampire, since
+"in-clan Discipline" is the constraint that makes a stat block valid.
 
-| Clan | Disciplines |
-|---|---|
-| Brujah | Celerity, Potence, Presence |
-| Gangrel | Animalism, Fortitude, Protean |
-| Malkavian | Auspex, Dominate, Obfuscate |
-| Nosferatu | Animalism, Obfuscate, Potence |
-| Toreador | Auspex, Celerity, Presence |
-| Tremere | Auspex, Blood Sorcery, Dominate |
-| Ventrue | Dominate, Fortitude, Presence |
-| Caitiff | *(none — by rule)* |
-| Thin-Blood | *(none — by rule)* |
+All **16** playable clans are now covered — CORE's nine, and the seven the
+Player's Guide adds.
+
+| Clan | Disciplines | Book |
+|---|---|---|
+| Brujah | Celerity, Potence, Presence | CORE |
+| Gangrel | Animalism, Fortitude, Protean | CORE |
+| Malkavian | Auspex, Dominate, Obfuscate | CORE |
+| Nosferatu | Animalism, Obfuscate, Potence | CORE |
+| Toreador | Auspex, Celerity, Presence | CORE |
+| Tremere | Auspex, Blood Sorcery, Dominate | CORE |
+| Ventrue | Dominate, Fortitude, Presence | CORE |
+| Caitiff | *(none — by rule)* | CORE |
+| Thin-Blood | *(none — by rule)* | CORE |
+| Banu Haqim | Blood Sorcery, Celerity, Obfuscate | Player's Guide |
+| Hecata | Auspex, Fortitude, Oblivion | Player's Guide |
+| Lasombra | Dominate, Oblivion, Potence | Player's Guide |
+| Ministry | Obfuscate, Presence, Protean | Player's Guide |
+| Ravnos | Animalism, Obfuscate, Presence | Player's Guide |
+| Salubri | Auspex, Dominate, Fortitude | Player's Guide |
+| Tzimisce | Animalism, Dominate, Protean | Player's Guide |
+
+CLAUDE.md expected these seven to be split across the Player's Guide and the
+Companion. They are all in the Player's Guide; the Companion *reprints* three
+of them, which is used below as an independent witness rather than as a second
+source of record. Indexing both would have put two records under one clan name.
 
 **The Disciplines are exact because the vocabulary is closed.** An entry counts
-only when the word before the colon is one of the eleven Discipline names
-`disciplines.json` already contains. That matters because the chapter is full
-of colon-led text that is not a field — the Gangrel Bane alone contributes
-`Gangrel:` and `animal features:`, both promoted to `label` by the layout.
-Reading the vocabulary from the previous stage's output rather than listing it
-here also means it cannot drift away from what was actually extracted.
+only when the word before the colon is a known Discipline name. That matters
+because the chapter is full of colon-led text that is not a field — the Gangrel
+Bane alone contributes `Gangrel:` and `animal features:`, both promoted to
+`label` by the layout. Reading the vocabulary from the previous stage's output
+rather than listing it here also means it cannot drift away from what was
+actually extracted.
 
-The clan name is **derived, not hardcoded**: it comes from the `<Clan>
-Archetypes` heading that precedes every clan's mechanics. A hardcoded list
-would silently yield nothing against a book that names its clans differently.
+**The vocabulary had to grow, and it grew by derivation.** Hecata and Lasombra
+both have Oblivion, which CORE never prints — it arrived with the supplements —
+so the closed set of eleven would have silently dropped one Discipline from each
+and left them with two. Hardcoding `{"oblivion"}` would work today and go stale
+at the next book, so `harvest_disciplines()` reads the names from the chapter
+that *defines* the powers (the Player's Guide's `Discipline Powers`), which
+yields exactly CORE's eleven plus Oblivion. That chapter is structurally
+independent of the one listing a clan's Disciplines, so the two agreeing is
+still evidence.
+
+### The clan's name is the field nothing was checking
+
+The name is **derived, not hardcoded** — from the `<Clan> Archetypes` heading
+beside each clan's mechanics. But *which side* it sits on differs by book:
+CORE prints it before the mechanics, the Player's Guide after.
+
+Reusing CORE's rule on the Player's Guide is the interesting failure, because
+of how quiet it is. Every record shifts by one: Hecata's Auspex/Fortitude/
+Oblivion gets labelled `Banu Haqim`, Tzimisce is dropped entirely, and the
+first block is left nameless. Seven well-formed, entirely wrong records — and
+**`traced` still reports 84/84 with every "exactly 3 Disciplines" check
+satisfied**, because the traceability check verifies that Discipline and Bane
+*text* came from the pages claimed and is structurally blind to the name.
+
+So the position is configuration (`Source.archetypes`), not an assumption, and
+`name_check()` now tests the name against the book's own table of contents —
+the one independent typesetting of those names. On the broken configuration it
+fires on all seven. This is the `section` breadcrumb lesson again: look at the
+fields nothing checks, because that is where wrong answers accumulate.
+
+The TOC is an imperfect witness and the check is built for that. CORE's own
+contents page misspells Ventrue as **`Venture`**, and writes `The Caitiff` and
+`The Thin-Blooded` where the chapter headings say `Caitiff` and `Thin-Blood`.
+Exact matching would have produced three false failures — and a check that
+fires wrongly costs real coverage. It compares similarity instead, which
+separates cleanly: the worst genuine pair scores 0.82, while a one-clan shift
+scores 0.27. Near-misses are reported as notes so a real drift cannot hide
+inside the tolerance.
 
 ### Every bug here was a field that would not stop
 
@@ -266,21 +316,35 @@ obviously wrong, while both read perfectly if you only look at their first line.
 
 ### Verification
 
-Two independent checks, both in `clans_report.md`:
+Three independent checks, all in `clans_report.md`:
 
 1. **Traceability** — head, middle and tail of every Bane and Discipline note
-   checked against the pages the record claims. **87/87 trace.** Treat that
-   number as earned rather than assumed only because the same check returned
-   13, then 8, then 1 failures as the bugs above were fixed; it has repeatedly
-   demonstrated it can fail. Note that it compares *de-hyphenated* text —
-   without that it reported 13 fragments missing that were all in the book,
-   because the raw text layer still had `Bane Se-\nverity` split across lines.
-2. **Cross-check against published NPCs** — 25 extracted stat blocks name both
-   a clan and Disciplines; **66% of their Discipline mentions are in-clan.**
+   checked against the pages the record claims. **171/171 trace** (87 CORE, 84
+   Player's Guide). Treat that number as earned rather than assumed only
+   because the same check returned 13, then 8, then 1 failures as the bugs
+   above were fixed; it has repeatedly demonstrated it can fail. Note that it
+   compares *de-hyphenated* text — without that it reported 13 fragments
+   missing that were all in the book, because the raw text layer still had
+   `Bane Se-\nverity` split across lines.
+2. **Names against the table of contents** — all 16 agree, 3 differing in
+   spelling only (see above). This check exists because check 1 cannot see a
+   wrong name, and it fires 7/7 on a deliberately broken configuration.
+3. **Cross-check against published NPCs** — 125 extracted stat blocks name both
+   a clan and Disciplines; **69% of their Discipline mentions are in-clan.**
    This is reported, never enforced: out-of-clan Disciplines are legal and
    common in V5, so a low number is only meaningful in bulk. It is the same
    trick the errata layer plays — an independent part of the corpus naming the
-   same facts.
+   same facts. Adding the seven clans is what moved the checkable population
+   from 104 blocks to 125: an NPC whose clan was unknown could not be checked
+   at all, so the coverage gap was also a *verification* gap.
+
+A fourth check was run once and is worth recording rather than automating. The
+Companion independently prints Ravnos, Salubri and Tzimisce, so their mechanics
+exist in two separately typeset books. **All 9 Discipline mentions agree.** That
+is corroboration from a genuinely independent source; it is not in the script
+because the Companion has no table of contents at all, so locating its chapters
+would need hardcoded page ranges — exactly the brittleness the rest of this
+pipeline avoids.
 
 ## Whole-book prose chunking
 

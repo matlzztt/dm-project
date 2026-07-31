@@ -245,10 +245,15 @@ def get_clan(name: str) -> dict:
     records extracted from the Clans chapter, so there is no ranking involved
     and no chance of returning a passage that merely mentions the clan.
 
-    Covers the 7 core-rulebook clans plus Caitiff and the Thin-Blooded. The
-    clans introduced in later books (Banu Haqim, Ministry, Hecata, Lasombra,
-    Ravnos, Salubri, Tzimisce) are NOT yet extracted and return an explicit
-    miss with the list of what is available.
+    Covers all 16 playable clans: the 7 core-rulebook clans plus Caitiff and
+    the Thin-Blooded, and the 7 the Player's Guide adds (Banu Haqim, Hecata,
+    Lasombra, Ministry, Ravnos, Salubri, Tzimisce). Anything else returns an
+    explicit miss with the list of what is available.
+
+    This is worth preferring even now that search covers the same ground:
+    'what disciplines do the hecata have' still ranks a Cults supplement
+    passage about Hecata characters above the clan's own Disciplines section,
+    because more books make near misses closer.
     """
     import json
     path = os.path.join(os.path.dirname(HERE), "phase-1-extraction", "out", "clans.json")
@@ -268,8 +273,9 @@ def get_clan(name: str) -> dict:
     return {
         "error": f"no extracted clan record for {name!r}",
         "available": [r["clan"] for r in records],
-        "note": ("Clans from books after the core rulebook are not yet "
-                 "extracted. Do not substitute a different clan's mechanics."),
+        "note": ("All 16 playable clans are extracted, so this is a name that "
+                 "is not one of them -- a bloodline, or a misspelling. Do not "
+                 "substitute a different clan's mechanics."),
     }
 
 

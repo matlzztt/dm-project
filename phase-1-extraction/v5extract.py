@@ -675,9 +675,23 @@ def mark_asides(items: list[Item], body_family: str) -> list[Item]:
 # --------------------------------------------------------------------------
 
 def chapter_range(doc: fitz.Document, name: str, level: int = 2) -> tuple[int, int]:
-    """1-based [start, end) PDF page range of a top-level TOC entry."""
+    """1-based [start, end) PDF page range of a top-level TOC entry.
+
+    The `level` default is CORE's, and books disagree: the Player's Guide files
+    'Clans' at level 1 where CORE has it at level 2. A miss therefore reports
+    which level *does* carry the name, because the bare StopIteration this used
+    to raise carried no message at all and read as a missing chapter rather
+    than a wrong depth.
+    """
     toc = [t for t in doc.get_toc() if t[0] == level]
-    idx = next(k for k, t in enumerate(toc) if t[1].strip().lower() == name.lower())
+    idx = next((k for k, t in enumerate(toc) if t[1].strip().lower() == name.lower()), None)
+    if idx is None:
+        elsewhere = sorted({t[0] for t in doc.get_toc()
+                            if t[1].strip().lower() == name.lower()})
+        hint = (f"; it is at level {elsewhere[0]}" if len(elsewhere) == 1
+                else f"; it is at levels {elsewhere}" if elsewhere
+                else " and no other level has it either")
+        raise LookupError(f"no level-{level} TOC entry named {name!r}{hint}")
     start = toc[idx][2]
     end = toc[idx + 1][2] if idx + 1 < len(toc) else len(doc) + 1
     return start, end

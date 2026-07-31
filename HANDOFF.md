@@ -91,8 +91,8 @@ Phases 1 and 2 are built and measured. Phase 3 has not started.
 
 | | |
 |---|---|
-| Corpus | 19 books, 9,436 indexed documents, 8,592 prose chunks |
-| Typed records | 121 Discipline powers, 9 clans, 691 stat blocks (679 clean), 24 verified tables |
+| Corpus | 19 books, 9,443 indexed documents, 8,592 prose chunks |
+| Typed records | 121 Discipline powers, 16 clans, 691 stat blocks (679 clean), 24 verified tables |
 | Retrieval | BM25 (5 weighted passes) + embeddings + definitions pass, fused on rank |
 | Interface | CLI (`ask.py`) and an MCP endpoint (`mcp_server.py`, wired by `.mcp.json`) |
 
@@ -216,12 +216,15 @@ its firings one by one against the source before trusting its count.
    `V5E - All Official Assets.7z`. This is the only remaining coverage gap.
 4. **Phase 3 (generators)** is the project's actual goal and is blocked on
    data, not code — see the "Phase 3 — what it is blocked on" section of
-   `CLAUDE.md`. The 7 non-core clans, character-creation dot limits and
-   predator types are the missing pieces. The 434 extracted NPC stat blocks are
+   `CLAUDE.md`. The 7 non-core clans are **done** (all 16 are extracted and
+   verified, from CORE and the Player's Guide); character-creation dot limits
+   and predator types are what remain. The 434 extracted NPC stat blocks are
    the natural test set for a validator, because one that flags published NPCs
-   is wrong about the rules. Note that only 68% of published NPCs' Discipline
+   is wrong about the rules. Note that only 69% of published NPCs' Discipline
    mentions are in-clan: out-of-clan Disciplines are legal, so a validator must
-   **report, not enforce**.
+   **report, not enforce**. That figure is now measured over 125 NPCs rather
+   than 104 — an NPC whose clan was unknown could not be checked at all, so
+   closing the coverage gap also closed a verification gap.
 
 ---
 

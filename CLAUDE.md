@@ -47,7 +47,7 @@ The V5 PDFs are **not** in the repo (copyrighted, 1.5 GB). Extract
 ```bash
 cd phase-1-extraction
 python3 parse_disciplines.py    # CORE Disciplines -> typed records   (~2s)
-python3 parse_clans.py          # CORE Clans -> typed records         (~8s)
+python3 parse_clans.py          # Clans, CORE + Player's Guide        (~8s)
 python3 apply_errata.py         # patch records with official errata
 python3 extract_statblocks.py   # stat blocks, all 11 books           (~90s)
 python3 chunk_book.py           # whole-book prose chunks, 19 books   (~27s)
@@ -88,7 +88,7 @@ speaks to it.
 | Command | Expected |
 |---|---|
 | `parse_disciplines.py` | `powers=121 disciplines=11 chunks=29 warnings=0` |
-| `parse_clans.py` | `clans=9 traced=87/87 warnings=0` |
+| `parse_clans.py` | `clans=16 traced=171/171 warnings=0` (CORE 9/87, Player's Guide 7/84) |
 | `apply_errata.py` | `in_scope=4 -> {'already-fixed': 3, 'applied': 1}` |
 | `extract_statblocks.py` | 691 blocks total, 679 clean, **12 flagged** |
 | `chunk_book.py` | 8,592 chunks across 19 books (all 19 are the default) |
@@ -270,6 +270,17 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
   wrong in one place (Chicago by Night's Oblivion powers report chapter
   `WAUNEKA`) and neither test can fix it — see the Phase 1 README for why, and
   do not reach for a threshold.
+- **A derived field needs a check aimed at the derivation, not at the record.**
+  A clan's name is not printed with its mechanics; it comes from the adjacent
+  `<Clan> Archetypes` heading — which CORE prints *before* the mechanics and
+  the Player's Guide *after*. Reusing CORE's rule shifts every Player's Guide
+  record by one clan: Hecata's Disciplines labelled `Banu Haqim`, Tzimisce
+  dropped, the first block nameless. Nothing in the regression table moves —
+  traceability still reads 84/84 and every "exactly 3 Disciplines" check still
+  passes — because those check the *text*, which genuinely does come from the
+  page claimed. Only comparing the name against the book's table of contents
+  catches it. When a field is inferred rather than read, ask what would still
+  be true if the inference were wrong.
 - **A filename is an identity, and truncating one forks it.** `chunk_book.py`
   capped its output name at `slug(title)[:40]` while `extract_statblocks.py`
   did not cap at all. Exactly one title is long enough to notice —
@@ -330,21 +341,31 @@ data it can be *checked* against rather than prose it can imitate.
 single constraint that makes a vampire stat block legal. Still missing, in
 rough order of how much they block generation:
 
-1. **The other clans.** CORE holds 7 plus Caitiff and the Thin-Blooded; Banu
-   Haqim, Ministry, Hecata, Lasombra, Ravnos, Salubri and Tzimisce are in the
-   Player's Guide and Companion, both already extracted as prose. Same parser
-   shape, different chapter — check the marker vocabulary before assuming.
+1. ~~**The other clans.**~~ **Done** — all 16 playable clans, 171/171 traced.
+   The seven are *all* in the Player's Guide, not split with the Companion as
+   this file previously said; the Companion reprints three of them and is used
+   as an independent witness (9/9 Discipline mentions agree) rather than as a
+   second source of record. "Same parser shape, different chapter" held, but
+   every one of the three differences bit: `Clans` is a level *1* TOC entry
+   there and level 2 in CORE, the closed Discipline vocabulary was missing
+   Oblivion, and `<Clan> Archetypes` follows the mechanics instead of preceding
+   them. Only the first fails loudly — see the Phase 1 README.
 2. **Character-creation limits** — attribute and skill dot spreads, starting
-   Discipline dots. Mostly in the Characters chapter (printed p.135+).
+   Discipline dots. Mostly in the Characters chapter (printed p.135+). The
+   Player's Guide reprints these as a "Vampire Traits and Types Summary Sheet"
+   (printed p.64), which is a table-shaped layout and therefore the risk is
+   *grouping*, not characters — check it against the rendered image.
 3. **Predator types** (printed p.175) — they set feeding, and adjust
-   Disciplines and Backgrounds.
+   Disciplines and Backgrounds. The Player's Guide adds more (printed p.108).
 
 The 434 extracted NPC stat blocks are the natural test set: a validator that
 flags published NPCs as illegal is wrong about the rules, which makes it a
-check that can fail rather than a rubber stamp. Note that 104 of them name both
-a clan and Disciplines, and only 68% of those Discipline mentions are in-clan —
+check that can fail rather than a rubber stamp. Note that 125 of them name both
+a clan and Disciplines, and only 69% of those Discipline mentions are in-clan —
 out-of-clan Disciplines are legal and common, so a validator must report rather
-than enforce. (Cleaning the runaway `disciplines` field barely moved this:
+than enforce. That population was 104 before the seven clans were added: an NPC
+whose clan is unknown cannot be checked at all, so a coverage gap is also a
+verification gap. (Cleaning the runaway `disciplines` field barely moved this:
 69% → 70% by an independent count. The lore the field was absorbing turns out
 rarely to name Disciplines outright, which is worth knowing before treating
 the rate as a data-quality signal.)

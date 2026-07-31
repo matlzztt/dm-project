@@ -1,6 +1,6 @@
 # Phase 2 — Query interface
 
-Retrieval over the Phase 1 corpus. **9,436 documents across 19 books** in one index: Discipline
+Retrieval over the Phase 1 corpus. **9,443 documents across 19 books** in one index: Discipline
 records, stat blocks, verified tables and prose chunks from all five mechanics
 books, plus typed clan records. Hybrid: BM25 over five weighted passes, fused
 with an embedding pass and a definitions pass by reciprocal rank.
@@ -13,7 +13,7 @@ pip install sentence-transformers
 ```
 
 The CPU index matters: the default PyPI `torch` bundles CUDA and pulls ~2.5 GB
-for no benefit here, since 12,003 vectors encode once and only the query is
+for no benefit here, since 12,014 vectors encode once and only the query is
 embedded at query time.
 
 The encode needs roughly a gigabyte of commit to load `torch` at all. On a
@@ -146,7 +146,7 @@ table.
 | table | 24 |
 | discipline | 11 |
 | outcome_table | 10 |
-| clan | 9 |
+| clan | 16 |
 
 Stat blocks Phase 1 flagged for review are **excluded** — 12 of 691.
 Quarantined means not shipped as fact, and serving them would produce exactly
@@ -194,7 +194,7 @@ the Blood*. Matching the first four characters of heading tokens bridges
 
 ## The semantic pass
 
-`bge-small-en-v1.5` (384 dims, 12,003 vectors, 17.1 MB) over the same 9,436
+`bge-small-en-v1.5` (384 dims, 12,014 vectors, 17.2 MB) over the same 9,443
 documents. Three decisions were not obvious:
 
 **Embed the name and breadcrumb with the body.** A power's identity is its
@@ -206,7 +206,7 @@ actually reach.
 limit — prose chunks are heading-bounded, so a chunk runs as long as its
 section. Truncating would silently drop the tail of exactly the long rules
 sections most worth retrieving. Documents are split into overlapping windows
-and score as their best window: 12,003 vectors for 9,436 documents.
+and score as their best window: 12,014 vectors for 9,443 documents.
 
 **Fuse by rank, not by score.** This is the part that took two attempts, and
 the failed one is more instructive. BM25 is unbounded; bge cosines sit in
