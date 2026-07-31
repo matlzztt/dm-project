@@ -187,24 +187,27 @@ by Resonance if you want a specific Discipline bonus.
 This is the cheapest genuinely useful thing left, it needs no new source data,
 and it serves your setting directly. **I would do this first.**
 
-### Step 2 — yours: transcribe two tables
+### Step 2 — DONE (2026-07-31)
 
-These block every character-creation tool, and they are table-shaped, which
-means the risk is *grouping*, not characters — the text layer cannot express a
-note shared across rows, so these must be checked against the rendered page.
-All four errors human review found in the existing tables were grouping errors.
+**Both are in.** All 16 predator types and the full character-creation limits
+are typed records, indexed and searchable.
 
-1. **Predator types** — core p.175, Player's Guide pp.106–107, Cults p.150.
-   They set feeding and adjust Disciplines and Backgrounds, so for a chronicle
-   whose core loop is *how do you eat*, this is the highest-value table in the
-   game.
-2. **Character-creation limits** — core p.135+, and the Player's Guide's
-   "Vampire Traits and Types Summary Sheet" at p.64. Attribute and skill dot
-   spreads, starting Discipline dots.
+This step was specified wrongly and is worth correcting in place. It asked for
+a *table* transcription, on the reasoning that "the risk is grouping, not
+characters." There are no tables on those pages — every predator type is a
+paragraph followed by a bullet list, and the summary sheet is dense prose. The
+evidence was already in hand: the retrieval result for `predator type` came
+back with `kind = prose`, and that was read past.
 
-Use the `tables_verified.md` workflow you already have: transcribe, then
-`build_tables.py` derives the JSON and the review page. Nothing regenerates
-your file, which is exactly why it is the most trustworthy data in the project.
+Matheus transcribed the pages instead, which turned out to be better than what
+was asked for. The result lives in `out/predator_types.md` and
+`out/character_creation.md` as **source** — nothing regenerates them —
+with `parse_chargen.py` deriving the JSON.
+
+Verification: all 16 names cross-check against the extracted text layer of the
+same pages, and every one of the 16 Discipline pairs agrees with the Player's
+Guide summary sheet (p.62), which is an independent printing. That agreement is
+enforced by the parser and was shown to fire on four deliberate mutations.
 
 ### Step 3 — yours: ten paraphrase questions
 
@@ -270,18 +273,17 @@ report is what produced `CORE_BOOK_BONUS` and the multi-word heading guard.
 ## 4. Sequencing at a glance
 
 ```
-tonight     me   nothing — corpus and vectors are consistent, tool is usable
-Session 0   you  use it as a citation index; ask with V5 nouns
+done        you  step 2, predator types + creation limits  <- 2026-07-31
 next        me   step 1, feeding-scene generator (no dependencies)
-            you  step 2, predator types + creation limits (two evenings)
+            me   step 4, validator (unblocked by step 2)
+            me   step 5, street coterie generator (unblocked by step 2)
             you  step 3, ten paraphrase questions (one evening)
-then        me   step 4, validator (needs step 2)
-            me   step 5, street coterie generator (needs step 2)
 later       me   step 6, embedding upgrade (needs step 3 to be judgeable)
 ```
 
-Steps 2 and 3 are the only things on the critical path that I cannot do faster
-than you. Everything else is mine.
+Step 3 is now the **only** thing left on the critical path that I cannot do
+faster than you. Everything else is mine, and steps 4 and 5 — the validator and
+the street coterie generator — are unblocked as of today.
 
 ## 5. Operational reminders
 

@@ -56,6 +56,7 @@ python3 apply_errata.py         # patch records with official errata
 python3 extract_statblocks.py   # stat blocks, all 11 books           (~90s)
 python3 chunk_book.py           # whole-book prose chunks, 19 books   (~27s)
 python3 build_tables.py         # verified tables -> JSON + review HTML
+python3 parse_chargen.py        # predator types + creation limits -> JSON
 python3 resolve_xrefs.py        # '(see p. N)' -> links between records
 
 cd ../phase-2-queries
@@ -101,6 +102,15 @@ speaks to it.
 | `evaluate.py --ablate` | held out: keyword 100% / 100%, paraphrase 0% / 11%, definition 67% / 100% |
 | `evaluate.py --ablate` | held out 2: definition 70% / 100% |
 | `evaluate.py --ablate` | held out 3 (supplement answers): 100% / 100% |
+| `parse_chargen.py` | `predator_types=16 summary_rows=16 problems=0` |
+
+`parse_chargen.py`'s zero is only meaningful because the checks were shown to
+fire: mutating the source four ways — a Discipline swapped, a Discipline
+invented, an entry deleted, a summary row deleted — is caught every time. The
+load-bearing check is that the Player's Guide prints each predator type's
+Discipline pair **twice**, in the detailed entry and in the summary sheet at
+p.62, and those are separate typesettings. Requiring them to agree catches a
+transcription slip in either.
 
 Flagged blocks are **excluded from the Phase 2 index** — quarantined means not
 shipped as fact. That filter was missing until the setting books were added,
@@ -307,6 +317,13 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
 - **`tables_verified.md`** — hand-transcribed, checked against the printed book
   by Matheus. Nothing regenerates this. `build_tables.py` derives the JSON and
   the review HTML from it. Edit the markdown, then re-run.
+- **`predator_types.md`**, **`character_creation.md`** — likewise hand-verified
+  source. `parse_chargen.py` derives the JSON. **These pages are prose, not
+  tables**, which is why they are transcribed rather than extracted: a
+  paragraph and a bullet list per predator type gives a style-driven extractor
+  nothing to key on. The roadmap asked for a table transcription and there was
+  no table to transcribe — the `kind` field on the retrieval result said
+  `prose` and was read past.
 - **`*report*.md`** — committed deliberately, so a diff shows when a code change
   moved the counts.
 

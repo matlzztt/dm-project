@@ -173,6 +173,36 @@ def load_docs(corpus: str) -> list[dict]:
                 text=" ".join(f"{k} {v}" for k, v in r["fields"].items()),
                 fields=r["fields"])
 
+    # Predator types. Hand-transcribed rather than extracted, because those
+    # pages are prose: a paragraph and a bullet list per type, with nothing for
+    # a style-driven extractor to key on. They are indexed as their own kind
+    # because 'how does this character feed' is a question with a closed set of
+    # answers, and a ranked prose passage is the wrong shape for it.
+    preds = os.path.join(corpus, "predator_types.json")
+    if os.path.exists(preds):
+        for r in json.load(open(preds, encoding="utf-8")):
+            body = " ".join(str(r.get(k) or "") for k in
+                            ("advantages", "flaws", "restrictions", "pool", "note"))
+            src = r.get("source") or ""
+            book = src.split(",")[0].strip() or "Player's Guide"
+            page = int(re.search(r"p\.(\d+)", src).group(1)) if "p." in src else 0
+            add(id=f"predator.{slugify(r['name'])}", book=book, kind="predator_type",
+                name=r["name"], breadcrumb="Predator Types", page=page,
+                text=" ".join([" or ".join(r.get("specialty", [])),
+                               " or ".join(r.get("discipline", [])), body]),
+                fields={k: v for k, v in r.items() if k not in ("name", "kind")})
+
+    chargen = os.path.join(corpus, "character_creation.json")
+    if os.path.exists(chargen):
+        c = json.load(open(chargen, encoding="utf-8"))
+        add(id="reference.character-creation", book="Player's Guide",
+            kind="reference", name="Character Creation Limits",
+            breadcrumb="Vampire Traits and Types Summary Sheet", page=62,
+            text=("attribute spread skill distribution discipline dots "
+                  "advantage flaw points humanity generation blood potency "
+                  "childer neonate ancilla thin-blood " + json.dumps(c)),
+            fields=c)
+
     tables = os.path.join(corpus, "tables_verified.json")
     if os.path.exists(tables):
         for t in json.load(open(tables, encoding="utf-8")):
@@ -193,6 +223,10 @@ def load_docs(corpus: str) -> list[dict]:
                 page=c["printed_page"], page_end=c.get("printed_page_end"),
                 text=c["text"])
     return docs
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")
 
 
 def _glob(d: str, suffix: str) -> list[str]:

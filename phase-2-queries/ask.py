@@ -23,7 +23,8 @@ KIND_LABEL = {
     "power": "Discipline power", "ritual": "Ritual", "formula": "Alchemy formula",
     "discipline": "Discipline", "clan": "Clan", "npc": "NPC / character", "table": "Table",
     "outcome_table": "Outcome table", "prose": "Rules text", "sidebar": "Sidebar",
-    "flavour": "Fiction",
+    "flavour": "Fiction", "predator_type": "Predator type",
+    "reference": "Reference",
 }
 
 
