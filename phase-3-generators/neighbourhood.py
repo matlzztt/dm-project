@@ -151,7 +151,12 @@ CHAIN = [
 ]
 
 LATERAL = [
-    "{a} and {b} both want {a_want} and there is only room for one.",
+    # Not "both want X": that asserts something about {b} which is usually
+    # false -- it produced 'Bastiano Ybarra and Jie Lin both want to close
+    # this case', where Jie Lin is a valet with no case. An invented tie may
+    # invent the *obligation*; it may not invent a drawn character's motive,
+    # because that motive is printed and citable and now contradicted.
+    "{a} wants {a_want}, and {b} is in the way of it.",
     "{a} covers for {b} at {b_site}, and has started keeping count.",
     "{b} knew {a} before, and has not mentioned it to anyone at {a_site}.",
     "{a} is the reason {b} can still work {b_site}.",

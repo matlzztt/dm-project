@@ -19,9 +19,10 @@ index computes, which is the check that catches a stale build.
 
 **Phase 3 exists.** The feeding-scene generator, the legality validator, the
 street coterie generator and the district generator are built, and the
-Toolkit's 200 victims and sites are typed records. None of it changed the corpus: `load_docs` still returns 9,460
-documents, checked rather than assumed, so the vectors did not need rebuilding
-and the MCP server does not need restarting.
+Toolkit's 200 victims and sites are typed records. None of it changed the
+corpus: `load_docs` still returns 9,460 documents, checked rather than assumed,
+so the vectors did not need rebuilding and the MCP server does not need
+restarting.
 
 | | |
 |---|---|
@@ -422,6 +423,12 @@ done       you  predator types + creation limits          <- 2026-07-31
 
 ready      me   parse the two new transcriptions -> the full character
                 sheet, and thin-blood Merits/Flaws on generated Duskborn
+           me   place a Kindred by predator type, not only Resonance: a
+                Grim Reaper seeks hospices and shelters (PG p.107) and the
+                generator sent two to a tattoo parlour
+           me   place mortals by a site's printed supporting cast, not only
+                Resonance -- it reads 16/16 grounded and still put 11 of 16
+                in the one site carrying Choleric
            me   coterie types; xrefs at query time
            you  more verified tables
            me   the chunker's Stadium defect (batch it)
