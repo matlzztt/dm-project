@@ -343,21 +343,33 @@ Still open, and worth doing when you want to:
   is unusual (a note shared across rows, paired two-column layouts), flag it —
   all four errors human review found were *grouping* errors, which the text
   layer physically cannot express.
-- **Thin-blood merits and flaws** (core pp.182–184, Player's Guide p.134). The
-  chronicle needs these and they are the same shape as the predator types.
-- **The 27 Skills** (core p.159 onward). This is the one that blocks something
-  concrete: `coterie.py` generates Attributes, Disciplines, a predator type, a
-  Touchstone, an Ambition and a Conviction, and then stops, because
-  `character_creation.md` records the three dot *distributions* but not the
-  Skills they spread over. I will not invent the list — a character sheet with
-  a plausible wrong Skill on it is exactly the failure this project is built
-  against. Ten minutes of transcription turns the coterie generator into a
-  full sheet generator.
+- **Ten paraphrase questions**, phrased the way a player at your table would.
+  This is now the only thing on the critical path I cannot do faster than you:
+  all four evaluation sets have been spent tuning something, so no retrieval
+  change can currently be judged honestly. Find the passage in the book and
+  read it — do not source the answer from what the tool returns, or the set
+  agrees with the tool by construction.
+- **Whether districts should cap occupancy.** Placing mortals by a site's
+  printed supporting cast did not fix the clumping (4.90 → 4.87). Capping would,
+  by trading a printed link for an arbitrary one. That is a judgement about
+  what the generator should value, so it is yours.
+
+**Delivered 2026-08-01, and both landed exactly as this section hoped:**
+thin-blood Merits and Flaws (core pp.182–184, Player's Guide p.134) and the 27
+Skills (core p.159 onward). The Skills were the one blocking something
+concrete — `coterie.py` generated Attributes, Disciplines, a predator type, a
+Touchstone, an Ambition and a Conviction and then stopped, because
+`character_creation.md` recorded the three dot *distributions* but not the
+Skills they spread over. I would not invent the list; a character sheet with a
+plausible wrong Skill on it is exactly the failure this project is built
+against. Your transcription turned the coterie generator into a full sheet
+generator, and the parser cross-checks both against the Player's Guide p.62
+summary sheet.
 
 ### Yours — the map
 
-**Done (2026-07-31):** the seven non-core clans. All 16 are extracted, 171/171
-fragments traced. Worth keeping for the shape of the answer: they were *all* in
+**Done (2026-07-30, `29e376e`):** the seven non-core clans. All 16 are
+extracted, 171/171 fragments traced. Worth keeping for the shape of the answer: they were *all* in
 the Player's Guide, the Companion is an independent witness rather than a second
 source, and every one of the three structural differences from the core book
 bit.

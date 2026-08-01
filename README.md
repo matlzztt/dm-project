@@ -77,8 +77,9 @@ Three books are not covered: Boston by Night, The Fall of London, In Memoriam.
    endpoint. Built and measured.
 3. **Generators** (`phase-3-generators/`) — the point of the project. Feeding
    scenes from the Storyteller's Toolkit, a character-legality validator that
-   reports rather than enforces, and a street coterie generator that validates
-   every character it builds. Characters now come with full Skill spreads.
+   reports rather than enforces, a street coterie generator that validates
+   every character it builds, and a district generator: places, a mostly-mortal
+   cast, and the web between them. Characters come with full Skill spreads.
 4. **Dashboard** (`phase-4-dashboard/`) — not started.
 
 ## Quick start

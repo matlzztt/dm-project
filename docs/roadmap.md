@@ -1,7 +1,8 @@
 # Roadmap and current state
 
 **Last updated 2026-08-01** (the batched chunker work: index pages, the inline-
-italic split, and cast-based mortal placement — one re-encode for all three).
+italic split, and cast-based mortal placement — one re-encode for all three;
+then §3 and §4 reconciled against `git log`, which is where the drift showed).
 This is the "where are we and what is next" document. `CLAUDE.md` is
 the standing guide to working on the repo; this file is the part that changes.
 A fresh instance should read `CLAUDE.md` first, then this.
@@ -348,21 +349,50 @@ What follows is ordered by *dependency*, not by appeal: what can be built now,
 the one thing everything else waits on, what waits on it, the blockers that are
 independent of that, and what those in turn hold up.
 
-### Delivered — 2026-07-31
+### Delivered, in order
+
+The project is three days old. Reconstructed from `git log`, because the
+sequencing below kept drifting from what was actually committed.
+
+**2026-07-30 — Phases 1 and 2, from nothing to a working search tool.**
+Extraction baseline and the query layer on top of it, then everything that
+made the answers trustworthy: rank-fused hybrid retrieval, the definitions
+pass, the MCP endpoint with declared coverage and graded confidence, and the
+corpus growing **5 books → 19**. Then a run of corrections that matter more
+than the features — the stat block quality gate audited from 51 flagged down
+to 12 over 691 blocks, a re-audit that caught three regressions the first fix
+introduced, the truncated chunk filename that had split one book into two, and
+`HELD OUT 3`'s expectations corrected from a bogus 25% to a real 100%.
+
+**2026-07-31 — the plan, and Phase 3.**
 
 | | |
 |---|---|
-| **Predator types + creation limits** (was step 2) | yours; 16 types, 16/16 Discipline pairs agreeing with an independent printing |
+| **The chronicle brief** | `d9987cf`; re-ordered everything below around a street-level game |
+| **Predator types + creation limits** | yours; 16 types, 16/16 Discipline pairs agreeing with an independent printing |
 | **Toolkit victims and sites** | 100 + 100 typed records, 733 fragments checked against the raw text layer, 0 problems |
-| **Feeding-scene generator** (was step 1) | `phase-3-generators/feeding_scene.py` |
-| **Legality validator** (was step 4) | `validate_character.py`; 0 errors over 338 checkable published NPCs, on 11 error checks each shown to fire |
-| **Street coterie generator** (was step 5) | `coterie.py`; 500 generated characters validated, 0 errors |
+| **Feeding-scene generator** | `feeding_scene.py` |
+| **Legality validator** | `validate_character.py`; 0 errors over 338 checkable published NPCs, on 11 error checks each shown to fire |
+| **Street coterie generator** | `coterie.py`; 500 generated characters validated, 0 errors |
 
-Step 2's specification was wrong and the correction is worth keeping: it asked
-for a *table* transcription, on the reasoning that "the risk is grouping, not
-characters." There are no tables on those pages — every predator type is a
-paragraph and a bullet list. The evidence was in hand: the retrieval result for
-`predator type` came back with `kind = prose`, and that was read past.
+The predator-type specification was wrong and the correction is worth keeping:
+it asked for a *table* transcription, on the reasoning that "the risk is
+grouping, not characters." There are no tables on those pages — every predator
+type is a paragraph and a bullet list. The evidence was in hand: the retrieval
+result for `predator type` came back with `kind = prose`, and that was read
+past.
+
+**2026-08-01 — transcriptions, a district, and the chunker.**
+
+| | |
+|---|---|
+| **27 Skills, transcribed** | yours, `56b4c7a` |
+| **16 thin-blood Merits and Flaws, transcribed** | yours, `3dba109` |
+| **Both parsed** | `ce628c0`; cross-checked against the Player's Guide p.62 summary sheet, so characters now get full sheets |
+| **District generator** | `897d634`; places, a mostly-mortal cast, and the web between them |
+| **Session 0: The Kettle** | `de15cc1`, rewritten in `3fb2125` |
+| **UTF-8 from the CLI tools** | `e48d943`; and the diagnosis that separated it from real corruption |
+| **The batched chunker work** | `712460f`; three fixes, one re-encode — see §0 |
 
 ---
 
@@ -370,22 +400,30 @@ paragraph and a bullet list. The evidence was in hand: the retrieval result for
 
 Roughly in order of value.
 
-1. **Thin-blood merits and flaws** *(yours, one evening)* — core pp.182–184,
-   Player's Guide p.134. Same shape as the predator types you already did, and
-   the chronicle is full of thin-bloods. Transcribe; a parser derives the JSON.
-2. **Coterie types** *(mine)* — core p.197, Chicago by Night p.259, Blood
+1. **Coterie types** *(mine)* — core p.197, Chicago by Night p.259, Blood
    Sigils p.160. A printed set with mechanics, and the natural next thing for
    `coterie.py` to attach to a crew. Needs one decision from you: which types
    make sense for a crew with no sect contact.
+2. **Place a Kindred by predator type** *(mine)* — a Grim Reaper seeks hospices
+   and shelters (Player's Guide p.107), and the generator sent two to a tattoo
+   parlour. This is the second of the two hand-overrides made when building The
+   Kettle; the first (mortals by supporting cast) landed 2026-08-01.
 3. **Cross-references at query time** *(mine)* — the records already carry
    `xrefs`, 92/92 resolved, and nothing consumes them yet. A result that
    carries "see also" links is strictly better than one that does not.
 4. **More verified tables** *(yours, whenever)* — anything you consult
    mid-session and would rather trust than search. Flag unusual structure; all
    four errors human review has ever found were *grouping* errors.
-5. ~~The chunker's one known defect.~~ **Done 2026-08-01** — and it was not one
-   field. The same inline-italic split was discarding text 1,756 times across
-   19 books; see §0.
+5. **Decide whether districts should cap occupancy** *(yours — a judgement, not
+   a bug)*. Placing mortals by printed supporting cast did **not** fix the
+   clumping (4.90 → 4.87 mean occupancy of the fullest site). Capping would fix
+   it by trading a printed link for an arbitrary one, which is a call about
+   what the generator should value. See §2.
+
+Delivered out of this list on 2026-08-01: ~~thin-blood merits and flaws~~
+(transcribed and parsed) and ~~the chunker's one known defect~~ — which was
+not one field, but the same inline-italic split discarding text 1,756 times
+across 19 books.
 
 ---
 
@@ -438,9 +476,6 @@ measures nothing.
 
 These block things of their own, and none of them wait on the questions.
 
-- **No hand-verified list of V5's 27 Skills.** `character_creation.md` has the
-  three dot distributions but not the Skills they spread over. *Yours to
-  unblock, and it is a short transcription.*
 - **Three source PDFs are damaged.** Boston by Night, The Fall of London and In
   Memoriam open to zero pages (`is_repaired=True`, no page tree) despite valid
   headers and 148 MB / 82 MB sizes. Next thing to try: re-extract them from the
@@ -456,10 +491,9 @@ These block things of their own, and none of them wait on the questions.
 
 ### Other blocks from other blocks
 
-- **A full character sheet** waits on the Skill list. `coterie.py` produces
-  everything else a sheet needs — Attributes, Disciplines, predator type,
-  Touchstone, Ambition, Conviction — and stops there rather than inventing the
-  Skills.
+- ~~A full character sheet waits on the Skill list.~~ **Unblocked 2026-08-01**
+  — you transcribed the 27 Skills, `parse_chargen.py` derives them, and
+  `coterie.py` and `neighbourhood.py` now print complete sheets.
 - **Coverage of the three missing books** waits on the damaged PDFs. Every
   "what does Boston by Night say" question currently returns the nearest thing
   in the other nineteen, which is exactly the failure mode `coverage()` exists
@@ -492,45 +526,56 @@ report is what produced `CORE_BOOK_BONUS` and the multi-word heading guard.
 ## 4. Sequencing at a glance
 
 ```
-done       you  predator types + creation limits          <- 2026-07-31
-           me   Toolkit victims/sites, feeding scenes,
-                validator, coterie generator              <- 2026-07-31
-           you  thin-blood merits and flaws, and the Skills
-                text, both transcribed                    <- 2026-08-01
-           me   both parsed: 27 Skills and 16 thin-blood traits,
-                so characters now have full sheets        <- 2026-08-01
-           me   neighbourhood generator: places, a mostly-
-                mortal cast, and the web between them     <- 2026-08-01
-           me   the batched chunker work, one re-encode:  <- 2026-08-01
-                  - Player's Guide index dropped; corpus U+FFFD now 0,
-                    and the core rulebook had the same defect
-                  - the Stadium split, which was 1,756 splits across
-                    19 books discarding text, not one field
-                  - mortals placed by printed supporting cast
-                8,592 -> 8,052 chunks; 44,423 chars recovered
+done  07-30  me   Phase 1 extraction + Phase 2 retrieval, 5 books -> 19;
+                  hybrid rank fusion, definitions pass, MCP endpoint
+             me   the corrections that made it trustworthy: stat block
+                  gate 51 flagged -> 12 over 691, three regressions the
+                  first fix introduced, the forked chunk filename,
+                  HELD OUT 3's expectations (a fake 25% -> a real 100%)
+      07-31  --   the chronicle brief; everything below re-ordered
+             you  predator types + creation limits
+             me   Toolkit victims/sites, feeding scenes,
+                  validator, coterie generator
+      08-01  you  the 27 Skills and the 16 thin-blood traits, transcribed
+             me   both parsed -> characters now have full sheets
+             me   neighbourhood generator: places, a mostly-
+                  mortal cast, and the web between them
+             me   Session 0: The Kettle, then rewritten
+             me   UTF-8 from the CLI tools
+             me   the batched chunker work, one re-encode:
+                    - Player's Guide index dropped; corpus U+FFFD now 0,
+                      and the core rulebook had the same defect
+                    - the Stadium split, which was 1,756 splits across
+                      19 books discarding text, not one field
+                    - mortals placed by printed supporting cast
+                  8,592 -> 8,052 chunks; 44,423 chars recovered
 
-           me   place a Kindred by predator type, not only Resonance: a
-                Grim Reaper seeks hospices and shelters (PG p.107) and the
-                generator sent two to a tattoo parlour -- still open, and
-                the one of the two hand-overrides in The Kettle that is
-                not yet in the generator
-           you  decide whether districts should cap occupancy: placing by
-                printed cast did NOT fix the clumping (4.90 -> 4.87), and
-                capping trades a printed link for an arbitrary one
-           me   coterie types; xrefs at query time
-           you  more verified tables
+next         me   place a Kindred by predator type: a Grim Reaper seeks
+                  hospices and shelters (PG p.107) and the generator sent
+                  two to a tattoo parlour. The second of the two Kettle
+                  hand-overrides; the first landed 08-01
+             you  decide whether districts should cap occupancy: placing by
+                  printed cast did NOT fix the clumping (4.90 -> 4.87), and
+                  capping trades a printed link for an arbitrary one
+             me   coterie types; xrefs at query time
+             you  more verified tables
 
-BLOCKING   you  ten paraphrase questions  (one evening)
-  \_ blocked    me   bge-base encode, and every other retrieval change
+BLOCKING     you  ten paraphrase questions  (one evening)
+  \_ blocked      me   bge-base encode, and every other retrieval change
 
-separately you  the 27 Skills  -> a full character sheet
-           me   re-extract the three damaged PDFs -> three more books
-           me   rewrite the keyword set so it can fail
+separately   me   re-extract the three damaged PDFs -> three more books
+             me   rewrite the keyword set so it can fail
 ```
 
-Step 3 remains the **only** thing on the critical path that I cannot do faster
-than you, and it is now the only thing standing between the project and its
-last measurable improvement. Everything in "ready" is genuinely ready today.
+The paraphrase questions remain the **only** thing on the critical path that I
+cannot do faster than you, and the only thing standing between the project and
+its last measurable improvement. Everything under "next" is genuinely ready
+today.
+
+Two entries left this block on 2026-08-01 and are noted because their absence
+is otherwise confusing: *the 27 Skills → a full character sheet* was listed
+under "separately" long after it had been delivered, contradicting the line
+four rows above it, and *the chunker's Stadium defect* appeared twice.
 
 ## 5. Operational reminders
 

@@ -486,20 +486,27 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
    confidence, though Chicago by Night names Prince Jackson. More books make
    near misses closer, so the confidence signal got less useful as coverage
    grew.
-4. ~~Recover the 51 quarantined stat blocks.~~ **Done** — 691 blocks, 12
-   flagged. The remaining 10 in Gehenna War are honest: its rituals print the
-   power name inside the body paragraph, so there is nothing to read it from.
-5. **Harder held-out keyword questions.** The nine in `evaluate.py` are
+3. **Harder held-out keyword questions.** The nine in `evaluate.py` are
    near-exact heading matches, so they score 100% and cannot fail.
-6. **Use the resolved cross-references at query time** — records carry `xrefs`.
-7. **Three source PDFs are damaged** — Boston by Night, The Fall of London and
+4. **Use the resolved cross-references at query time** — records carry `xrefs`.
+5. **Three source PDFs are damaged** — Boston by Night, The Fall of London and
    In Memoriam open to zero pages (`is_repaired=True`, no page tree) despite
    valid headers and 148 MB / 82 MB sizes. Try re-extracting from the `.7z`.
-8. **No hand-verified list of V5's 27 Skills**, which is what stops Phase 3
-   producing a full character sheet. `character_creation.md` has the three dot
-   distributions but not the Skills they spread over, and inventing the list is
-   exactly the kind of plausible-looking output this project avoids. A short
-   transcription unblocks it.
+6. **Place a Kindred by predator type**, not by Resonance alone — a Grim Reaper
+   seeks hospices and shelters (Player's Guide p.107). The second of the two
+   overrides made by hand when building The Kettle.
+
+Done, kept because the reasoning is reusable:
+
+- ~~Recover the 51 quarantined stat blocks.~~ 691 blocks, 12 flagged. The
+  remaining 10 in Gehenna War are honest: its rituals print the power name
+  inside the body paragraph, so there is nothing to read it from.
+- ~~No hand-verified list of V5's 27 Skills.~~ Transcribed and parsed
+  2026-08-01; `coterie.py` and `neighbourhood.py` print full sheets. Inventing
+  the list would have been exactly the plausible-looking output this project
+  avoids, which is why it waited for a transcription rather than a heuristic.
+- ~~The chunker's italic flush.~~ Fixed 2026-08-01, and it was 1,756 splits
+  across 19 books rather than the one field the cross-check could see.
 
 `docs/roadmap.md` orders all of these by dependency and says who does which.
 
