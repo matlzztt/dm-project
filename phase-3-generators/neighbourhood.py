@@ -49,6 +49,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import sys
 from collections import Counter
 
@@ -79,36 +80,108 @@ def places(rng: random.Random, n: int) -> list[dict]:
     return rng.sample(pool, n)
 
 
+# Words that describe no particular job. 'Sanitation Worker' and 'Sex Worker'
+# are different people; 'worker' alone would put either in any site whose cast
+# mentions workers at all.
+GENERIC_ROLE_WORDS = {"worker", "person", "people", "type", "staff"}
+
+
+def _variants(word: str) -> set[str]:
+    """A word and its plural, both directions. Sites print 'pickpockets'."""
+    w = word.lower()
+    out = {w, w + "s", w + "es"}
+    if w.endswith("ies"):
+        out.add(w[:-3] + "y")
+    if w.endswith("es"):
+        out.add(w[:-2])
+    if w.endswith("s"):
+        out.add(w[:-1])
+    return out
+
+
+def cast_term(victim: dict, site: dict) -> str | None:
+    """The word by which a site's printed cast names this victim's trade.
+
+    A victim's `name` is an occupation ('Bartender', 'Car Thief') and a site's
+    `supporting_cast` is printed prose about who is standing there ('a lurking
+    mugger', 'flight attendants power-napping'). When one names the other, the
+    two printed facts describe the same person and the placement is read rather
+    than invented.
+
+    Match on the head noun, not on every word. 'Car Thief' against Gas Station
+    hit on *car*, which says nothing about who is there; the head noun is the
+    trade and the modifier only qualifies it. Head-noun matching drops 27 of
+    180 pairs and every one it drops was of that kind.
+    """
+    cast = (site.get("supporting_cast") or "").lower()
+    if not cast:
+        return None
+    words = [w for w in re.findall(r"[a-z']+", victim["name"].lower()) if len(w) > 2]
+    if not words:
+        return None
+    if victim["name"].lower() in cast:
+        return victim["name"].lower()
+    head = words[-1]
+    if head in GENERIC_ROLE_WORDS and len(words) > 1:
+        head = words[-2]
+    tokens = set(re.findall(r"[a-z']+", cast))
+    return head if _variants(head) & tokens else None
+
+
 def place_mortals(rng: random.Random, mortals: list[dict],
                   sites: list[dict]) -> list[dict]:
-    """Put each mortal somewhere, preferring a Resonance both of them print.
+    """Put each mortal somewhere, preferring links both records print.
 
     This is the one link that would otherwise be pure invention, and it does
-    not have to be: a Choleric victim standing in a Choleric site is two
-    printed facts agreeing. Where nothing matches, the mortal is placed anyway
-    and the record says the match failed, because silently pretending a
-    grounded link exists is worse than an honest arbitrary one.
+    not have to be. Two printed signals are available, and they are not equally
+    good:
 
-    Matching alone is not enough, and the first run showed why: Railway Station
-    prints four Resonances and Diner prints one, so the station matched almost
-    every mortal and took five of twelve while two sites stood empty. A site
-    with a broad Resonance became a magnet purely by being broad. So among the
-    sites that match, the least crowded wins -- a district is people spread
+      * the site's **supporting cast** names the victim's trade -- a bartender
+        placed in a bar whose printed cast says 'bartender'; and
+      * the site's **Resonance** matches the victim's.
+
+    Resonance alone was the original rule and it reported itself a success: a
+    16-mortal district came out 16/16 'grounded'. It was not. There are four
+    humours and a hundred victims, so a match means almost nothing, and eleven
+    of those sixteen went to the single site carrying Choleric. The supporting
+    cast is the sharper signal because it names an occupation rather than a
+    temperament, so it is tried first and Resonance is the fallback.
+
+    Even so, matching alone is not enough, for the reason the first run showed:
+    Railway Station prints four Resonances and Diner prints one, so the station
+    matched almost every mortal and took five of twelve while two sites stood
+    empty. A site became a magnet purely by being broad. So within whichever
+    tier applies, the least crowded site wins -- a district is people spread
     across places, not a queue at the widest one.
+
+    Where nothing matches, the mortal is placed anyway and the record says on
+    what basis, because silently pretending a grounded link exists is worse
+    than an honest arbitrary one.
     """
     out: list[dict] = []
     load: Counter = Counter()
     for m in mortals:
         want = set(m["resonance"])
-        matches = [s for s in sites if want & set(s["resonance"])]
-        pool = matches or sites
+        terms = {s["name"]: cast_term(m, s) for s in sites}
+        by_cast = [s for s in sites if terms[s["name"]]]
+        by_res = [s for s in sites if want & set(s["resonance"])]
+        both = [s for s in by_cast if want & set(s["resonance"])]
+
+        for pool, basis in ((both, "cast+resonance"), (by_cast, "cast"),
+                            (by_res, "resonance"), (sites, "arbitrary")):
+            if pool:
+                break
         fewest = min(load[s["name"]] for s in pool)
         site = rng.choice([s for s in pool if load[s["name"]] == fewest])
         load[site["name"]] += 1
         out.append({
             "person": m,
             "site": site,
-            "resonance_matched": bool(matches),
+            "placed_by": basis,
+            "cast_term": terms[site["name"]],
+            # kept because it is a different claim from `placed_by`: a mortal
+            # placed on the cast link may match the Resonance too.
+            "resonance_matched": bool(want & set(site["resonance"])),
             "shared": sorted(want & set(site["resonance"])),
         })
     return out
@@ -232,7 +305,6 @@ def street_level_npcs() -> list[dict]:
     less, or 12th generation and higher -- which is 99 of the 434, and a pool
     whose ambitions are about surviving a city rather than running one.
     """
-    import re
     out = []
     for n in D.npcs():
         f = n.get("fields") or {}
@@ -297,7 +369,12 @@ def render(d: dict) -> str:
     out.append("PEOPLE  (mortal — these are the cast, not the scenery)")
     for p in d["mortals"]:
         m, s = p["person"], p["site"]
-        tag = "" if p["resonance_matched"] else "   [placed arbitrarily]"
+        tag = {
+            "cast+resonance": f"   [its printed cast names a {p['cast_term']}; Resonance agrees]",
+            "cast": f"   [its printed cast names a {p['cast_term']}]",
+            "resonance": "   [Resonance match only]",
+            "arbitrary": "   [placed arbitrarily]",
+        }[p["placed_by"]]
         out.append(f"  {m['names'][0]} — {m['name'].lower()}, at {s['name']}{tag}")
         out.append(f"      {m['who']}")
         out.append(f"      wants: {m['wants']}")
@@ -337,10 +414,21 @@ def render(d: dict) -> str:
         for line in d["web"]["predation"]:
             out.append(f"    - {line}")
     out.append("")
-    matched = sum(1 for p in d["mortals"] if p["resonance_matched"])
+    # Report the bases separately. A single 'grounded' count read 16/16 on a
+    # district where eleven of the sixteen were in one room: with four humours
+    # and a hundred victims, a Resonance match is nearly free, and lumping it
+    # in with the cast link made the weaker signal borrow the stronger one's
+    # credit.
+    by = Counter(p["placed_by"] for p in d["mortals"])
     fed = sum(1 for k in d["kindred"] if k["hunting"]["resonance_feeds_discipline"])
-    out.append(f"Grounded links: {matched}/{n_m} mortals placed by matching printed "
-               f"Resonance; {fed}/{n_k} Kindred hunting a Resonance they can use.")
+    out.append(
+        f"Mortals placed: {by['cast+resonance']} by printed supporting cast with "
+        f"Resonance agreeing, {by['cast']} by supporting cast alone, "
+        f"{by['resonance']} by Resonance alone, {by['arbitrary']} arbitrarily "
+        f"(of {n_m}). {fed}/{n_k} Kindred hunting a Resonance they can use.")
+    spread = Counter(p["site"]["name"] for p in d["mortals"])
+    out.append(f"Spread across {len(spread)}/{len(d['places'])} places; "
+               f"fullest holds {max(spread.values())}.")
     return "\n".join(out)
 
 
@@ -352,6 +440,8 @@ def check(rng: random.Random, n: int) -> int:
     """
     total = errors = 0
     unmatched = Counter()
+    basis = Counter()
+    fullest = Counter()
     for _ in range(n):
         d = district(rng)
         for k in d["kindred"]:
@@ -362,9 +452,18 @@ def check(rng: random.Random, n: int) -> int:
             for e in errs:
                 unmatched[e["message"][:70]] += 1
         for p in d["mortals"]:
-            if not p["resonance_matched"]:
-                unmatched["mortal placed with no Resonance match"] += 1
+            basis[p["placed_by"]] += 1
+        spread = Counter(p["site"]["name"] for p in d["mortals"])
+        fullest[max(spread.values())] += 1
     print(f"districts={n} kindred={total} with_errors={errors}")
+    placed = sum(basis.values())
+    for b in ("cast+resonance", "cast", "resonance", "arbitrary"):
+        print(f"  placed by {b:16} {basis[b]:6}  ({basis[b] / placed:5.1%})")
+    # How badly the district clumps: the size of its busiest site. Resonance
+    # alone routinely put most of a district in one room, so this is the number
+    # the change was made to move.
+    worst = sum(k * v for k, v in fullest.items()) / max(1, sum(fullest.values()))
+    print(f"  mean occupancy of the fullest site: {worst:.2f}")
     for msg, c in unmatched.most_common(8):
         print(f"  {c:5}  {msg}")
     return 1 if errors else 0

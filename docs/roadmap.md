@@ -1,7 +1,8 @@
 # Roadmap and current state
 
-**Last updated 2026-08-01** (district generator; two transcriptions awaiting
-parsing). This is the "where are we and what is next" document. `CLAUDE.md` is
+**Last updated 2026-08-01** (the batched chunker work: index pages, the inline-
+italic split, and cast-based mortal placement — one re-encode for all three).
+This is the "where are we and what is next" document. `CLAUDE.md` is
 the standing guide to working on the repo; this file is the part that changes.
 A fresh instance should read `CLAUDE.md` first, then this.
 
@@ -23,19 +24,56 @@ them and none of them writes to the corpus.
 
 | | |
 |---|---|
-| Indexed documents | 9,460 |
-| Vectors | 12,032 (`vectors.baai-bge-small-en-v1-5.npz`) |
+| Indexed documents | 8,920 |
+| Vectors | 11,654 (`vectors.baai-bge-small-en-v1-5.npz`) |
+| Prose chunks | 8,052, containing zero unmappable characters |
 | Toolkit victims / sites | 100 / 100 typed records, 0 problems |
 | Skills / thin-blood traits | 27 / 16, cross-checked against p.62 |
 | Generated characters validated | 1,200 across three kinds, 0 errors, on 11 error checks shown to fire |
 
-**The last corpus change was 2026-08-01 and it was not obvious.** Adding the 27
-Skill names to `character_creation.json` grew the one `reference` document
-`v5index` builds from it, so the fingerprint stopped matching and the vectors
-had to be rebuilt. Nothing about that was visible in the document *count*, which
-stayed at 9,460 — the fingerprint hashes each document's id and text length,
-and that is the only reason it was caught. **Check the fingerprint, not the
-count, after touching anything Phase 1 writes.**
+**The last corpus change was 2026-08-01: the batched chunker work.** Three
+things landed together, because each one alone would have cost a ~16-minute
+re-encode:
+
+- **The Player's Guide index is gone**, and with it the corpus's last 10,714
+  U+FFFD. The rule is per page — a page more than 20% unmappable carries no
+  readable text — not per chunk, because the index starts mid-page and a
+  chunk-level rule would have deleted a Homuncular Servant stat block along
+  with it. The **core rulebook had the same defect**, never noticed because its
+  dot leaders map cleanly.
+- **The `85 Stadium` chunk defect is fixed, and it was never one entry.** Inline
+  italic emphasis was being read as block flavour, splitting the buffer and
+  dropping whatever fell under 120 characters — **1,756 times across 19 books**.
+  `parse_toolkit`'s `chunk_disagreements` went 1 → 0, which is an independent
+  code path confirming it.
+- **Mortals are placed by a site's printed supporting cast**, falling back to
+  Resonance. See §2 for the honest result: better links, *not* less clumping.
+
+The ledger — 8,592 → 8,052 chunks, and three separately measured quantities
+rather than one net figure:
+
+| | |
+|---|---|
+| Text the old chunker never emitted, now recovered | **44,423 chars** in 1,292 paragraphs |
+| Index furniture removed (intended) | 23,455 chars in 118 paragraphs |
+| Prose lost as short tails under `MIN_CHUNK_CHARS` | 2,183 chars in 17 paragraphs |
+
+The last row is the cost, and it is 0.02% of the corpus: merging shifts where
+`split_paragraphs` divides, so an occasional tail now falls under 120
+characters and is dropped. That is pre-existing behaviour the merge exposed
+rather than introduced, and it was judged worth 44,423 characters of recovery.
+
+One near-miss is worth carrying forward. Letting buffers run longer made them
+open earlier, and a chunk takes its chapter from its *first* item — so four
+pages of Chicago Folios fiction inherited `Table of Contents` and were silently
+discarded by `SKIP_CHAPTERS`. **The counts could not see it**: a merge is
+supposed to reduce the chunk count. Only diffing the text found it. Chunks now
+flush at an outline chapter boundary.
+
+**Check the fingerprint, not the count, after touching anything Phase 1
+writes.** The precedent: adding the 27 Skill names to `character_creation.json`
+changed one document's text while leaving the count identical, and the
+fingerprint was the only thing that noticed.
 
 **Both transcriptions are parsed** (2026-08-01): 27 Skills and 16 thin-blood
 Merits and Flaws, cross-checked against the Player's Guide p.62 summary sheet
@@ -168,6 +206,34 @@ supporting cast* rather than by Resonance (Resonance alone put eleven of
 sixteen in one room), and both Kindred were moved off the tattoo parlour
 because Grim Reapers seek hospices and shelters (PG p.107), which the generator
 cannot see.
+
+**The first of those is now in the generator, and it did less than hoped**
+(2026-08-01). `place_mortals` prefers a site whose printed supporting cast names
+the victim's trade — a bartender in a bar whose cast says `bartender` — and
+falls back to Resonance. The link is genuinely better where it fires, but it
+fires for only ~9% of placements, because a district draws six sites from a
+hundred and most pairs do not name each other. Over 400 districts at the
+Kettle's size, mean occupancy of the fullest site moved 4.90 → 4.87. On the
+Kettle's own seed it went from eleven of sixteen in one room to ten, using five
+of six places instead of four.
+
+So **the clumping is not fixed**, and its cause is elsewhere: when only one
+drawn site carries a given Resonance, every mortal with that Resonance must go
+there and the least-crowded tiebreak has nothing to choose between. What did
+change is the reporting. The old line read `16/16 grounded`, which was true
+per-item and worthless in aggregate — four humours over a hundred victims makes
+a match nearly free. The output now separates the four bases and prints how
+full the busiest place is:
+
+```
+Mortals placed: 1 by printed supporting cast with Resonance agreeing,
+1 by supporting cast alone, 14 by Resonance alone, 0 arbitrarily (of 16).
+Spread across 5/6 places; fullest holds 10.
+```
+
+Capping occupancy would fix the clumping by trading a printed link for an
+arbitrary one. That is a judgement about what the generator should value, so it
+is **yours to make** rather than something to slip in.
 
 ### What is already in the corpus for this setting
 
@@ -317,11 +383,9 @@ Roughly in order of value.
 4. **More verified tables** *(yours, whenever)* — anything you consult
    mid-session and would rather trust than search. Flag unusual structure; all
    four errors human review has ever found were *grouping* errors.
-5. **The chunker's one known defect** *(mine, but batch it)* — `85 Stadium`'s
-   supporting cast is lost from its prose chunk because an italicised
-   cross-reference splits the chunker's buffer. One field, and fixing it
-   invalidates the vectors, so it waits for the next batch of Phase 1 changes
-   rather than costing a 16-minute re-encode on its own.
+5. ~~The chunker's one known defect.~~ **Done 2026-08-01** — and it was not one
+   field. The same inline-italic split was discarding text 1,756 times across
+   19 books; see §0.
 
 ---
 
@@ -437,25 +501,24 @@ done       you  predator types + creation limits          <- 2026-07-31
                 so characters now have full sheets        <- 2026-08-01
            me   neighbourhood generator: places, a mostly-
                 mortal cast, and the web between them     <- 2026-08-01
+           me   the batched chunker work, one re-encode:  <- 2026-08-01
+                  - Player's Guide index dropped; corpus U+FFFD now 0,
+                    and the core rulebook had the same defect
+                  - the Stadium split, which was 1,756 splits across
+                    19 books discarding text, not one field
+                  - mortals placed by printed supporting cast
+                8,592 -> 8,052 chunks; 44,423 chars recovered
 
            me   place a Kindred by predator type, not only Resonance: a
                 Grim Reaper seeks hospices and shelters (PG p.107) and the
-                generator sent two to a tattoo parlour
-           me   place mortals by a site's printed supporting cast, not only
-                Resonance -- it reads 16/16 grounded and still put 11 of 16
-                in the one site carrying Choleric
+                generator sent two to a tattoo parlour -- still open, and
+                the one of the two hand-overrides in The Kettle that is
+                not yet in the generator
+           you  decide whether districts should cap occupancy: placing by
+                printed cast did NOT fix the clumping (4.90 -> 4.87), and
+                capping trades a printed link for an arbitrary one
            me   coterie types; xrefs at query time
            you  more verified tables
-           me   the chunker's Stadium defect (batch it)
-           me   place a mortal by a site's printed supporting cast, and a
-                Kindred by predator type, not by Resonance alone -- both were
-                overridden by hand when building The Kettle
-           me   drop the Player's Guide index pages (pp.243-248): 9 chunks of
-                alphabetical index whose dot leaders come out as 10,714 U+FFFD.
-                chunk_book skips chapters named 'index' but the stale heading
-                trail labels these 'Consolidated Antagonists'. Measured: they
-                never surface in the top 5 for seven representative queries, so
-                this is tidiness, not a retrieval fix -- batch it
 
 BLOCKING   you  ten paraphrase questions  (one evening)
   \_ blocked    me   bge-base encode, and every other retrieval change

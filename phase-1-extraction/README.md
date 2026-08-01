@@ -34,7 +34,7 @@ right, while 86 blocks with a field full of foreign prose passed it. Both are
 written up under [Stat blocks from the new books](#stat-blocks-from-the-new-books),
 because the reasoning is more reusable than the fix.
 
-**Whole-book prose chunking (complete, verified).** **8,592 retrieval chunks
+**Whole-book prose chunking (complete, verified).** **8,052 retrieval chunks
 across 19 books** — the 5 mechanics books plus the setting, city and cult
 supplements — with breadcrumbs, page spans and prose/flavour/sidebar tagging.
 99.89% of sampled words trace to their chunk's own page span on the original
@@ -382,16 +382,23 @@ pipeline avoids.
 ## Whole-book prose chunking
 
 `chunk_book.py` walks an entire book and emits heading-bounded retrieval chunks:
-**3,250 chunks, 3.2M characters, across 5 books**, each carrying a breadcrumb
+**8,052 chunks, 9.9M characters, across 19 books**, each carrying a breadcrumb
 (chapter / section / subsection), a printed page *span* and a content kind.
+`out/chunks_report.md` has the per-book table; the largest five:
 
 | Book | Chunks | Printed pages covered |
 |---|---|---|
-| CORE rulebook | 996 | 291 |
-| Cults of the Blood Gods | 787 | 230 |
-| Blood Sigils | 675 | 160 |
-| Player's Guide | 631 | 209 |
-| Companion | 161 | 54 |
+| CORE rulebook | 945 | 373 |
+| Chicago by Night | 802 | 344 |
+| Cults of the Blood Gods | 757 | 257 |
+| Let the Streets Run Red | 683 | 236 |
+| Cults Supplement - Trails of Ash and Bone | 625 | 188 |
+
+"Printed pages covered" is the union of chunk page *spans*, not the count of
+pages a chunk begins on. That distinction used to be invisible and stopped
+being so when chunks got longer: by the old measure Chicago by Night appeared
+to fall from 246 pages to 211 while its character count went *up*. A metric
+that moves when nothing is lost will eventually be read as a loss.
 
 Three kinds, so retrieval can weight them:
 
@@ -400,6 +407,38 @@ Three kinds, so retrieval can weight them:
   lookups. ~6% of the corpus, and excluded from cross-reference targets, since
   V5 never cites a page for its fiction.
 - `sidebar` — boxed asides, detected by font-family continuity
+
+### What the chunker refuses to emit
+
+Two rules drop material, and both were written against a measurement rather
+than a page range.
+
+**A page whose text layer is mostly unmappable is not text.** The Player's
+Guide index (printed pp.244–246) came out as 10,714 U+FFFD, because PyMuPDF
+cannot map its dot-leader glyphs, and `SKIP_CHAPTERS` never saw it: the PDF
+outline stops at *Consolidated Antagonists* and the index inherited that name.
+The obvious rule — drop chunks by U+FFFD density — would have destroyed a real
+record, because the index begins *mid-page* and the first affected chunk was
+two-thirds Homuncular Servant stat block. So the rule is per **page**: more
+than 20% unmappable and the page is furniture. Across all 19 books exactly
+three pages exceed zero, all three are that index, at 0.734–0.746, and every
+other page in the corpus sits at 0.000 — the threshold has an empty interval to
+itself rather than a fitted boundary.
+
+**A buffer may not span an outline chapter.** A chunk takes its chapter and
+printed page from its *first* item, and the outline chapter can change at a
+page boundary with no heading item to flush on. Nothing forced a flush there,
+and the consequence was invisible until inline emphasis stopped flushing and
+buffers began running further: four pages of Chicago Folios fiction opened on
+printed p.3, inherited `Table of Contents`, and were discarded wholesale by
+`SKIP_CHAPTERS`. `add()` now flushes on a chapter change.
+
+That fix also exposed a defect nothing had ever flagged — **the core rulebook's
+index was in the corpus too**. Its dot leaders map cleanly to digits, so no
+U+FFFD ever appeared and the density rule could not see it; only correct
+chapter attribution let `SKIP_CHAPTERS` recognise the pages as `Index`. A
+defect that produces *valid-looking* output is invisible to every check aimed
+at invalid output.
 
 Chunks record `printed_page_end` as well as `printed_page`. A heading-bounded
 chunk often runs across pages — 30% span two or more — and retrieval needs the
@@ -415,11 +454,11 @@ unusable or not a book.
 
 | Group | Books | Chunks |
 |---|---|---|
-| Core mechanics | core rulebook, Player's Guide, Companion | 1,788 |
-| Cults | Cults of the Blood Gods + 3 supplements | 1,983 |
-| Chicago | Chicago by Night, Let the Streets Run Red, The Chicago Folios, The Folios Follow-up | 2,373 |
-| Sects | Anarch, Camarilla | 695 |
-| Other | Blood Sigils, Gehenna War, Blood-Stained Love, Book of Nod (+Apocrypha), Storyteller's Toolkit | 1,753 |
+| Core mechanics | core rulebook, Player's Guide, Companion | 1,670 |
+| Cults | Cults of the Blood Gods + 3 supplements | 1,950 |
+| Chicago | Chicago by Night, Let the Streets Run Red, The Chicago Folios, The Folios Follow-up | 2,240 |
+| Sects | Anarch, Camarilla | 704 |
+| Other | Blood Sigils, Gehenna War, Blood-Stained Love, Book of Nod (+Apocrypha), Storyteller's Toolkit | 1,488 |
 
 **Three books cannot be extracted: the PDFs are damaged.** Boston by Night,
 The Fall of London and In Memoriam all open to *zero pages* — PyMuPDF reports
@@ -635,14 +674,25 @@ column break is contiguous in one and split in the other. The check now verifies
 each *fragment* (733 of them) and states plainly that it cannot witness the
 join. That is the harness being wrong about the data, again.
 
-**The prose chunker is the witness for the join, and it lost.** `chunk_book.py`
-reads the same item stream with a different state machine, so a disagreement
-localises a bug in one of the two. There is exactly one: `85 Stadium`'s
-supporting cast contains an italicised cross-reference (*Night Game*, Core
-p.326), an italic item is `flavour` rather than prose, and it flushes the
-chunker's buffer — so that chunk begins mid-sentence with its field label gone.
-The typed record has the full text. The fix belongs in the next batch of Phase 1
-changes, because it invalidates the vectors for one field.
+**The prose chunker is the witness for the join, and it lost — then it was
+fixed, and the count is how we know.** `chunk_book.py` reads the same item
+stream with a different state machine, so a disagreement localises a bug in one
+of the two. There was exactly one: `85 Stadium`'s supporting cast contains an
+italicised cross-reference (*Night Game*, Core p.326); an italic item was
+`flavour` rather than prose, so it flushed the chunker's buffer and the
+fragments either side fell under `MIN_CHUNK_CHARS` and were dropped outright.
+That chunk shipped beginning `Core p. 326)` with its field label gone.
+
+**One visible disagreement, 1,756 actual occurrences.** Inline italic emphasis
+— a book title, a cross-reference, a stressed word — is italic in every book,
+and each instance was splitting a sentence and discarding whatever landed under
+120 characters. Only this one entry had a second parser watching it, which is
+the whole argument for keeping a redundant witness: the defect was corpus-wide
+and the cross-check saw one instance of it.
+
+`chunk_disagreements` moved 1 → 0 on 2026-08-01. Because `parse_toolkit` reads
+the PDF itself rather than the chunks, that zero is independent confirmation
+rather than the chunker agreeing with itself.
 
 **The book's own introduction is a free correctness test.** p.8 promises 'an
 even breakdown of the four Resonance types' across the hundred victims, so
@@ -842,15 +892,17 @@ Three independent checks, all in the generated reports:
 
 Three items on this list were "embed and index the chunks", "resolve the
 `(see p. N)` cross-references" and "chunk the prose-shaped books". All three
-are done — Phase 2 indexes 9,460 documents, 92/92 references resolve, and 19
+are done — Phase 2 indexes 8,920 documents, 92/92 references resolve, and 19
 books are chunked. What is actually left:
 
-- **Fix the chunker's italic flush**, which loses `85 Stadium`'s supporting
-  cast. Batch it with any other Phase 1 change: on its own it costs a
-  ~16-minute vector re-encode for one field.
-- **Fill the page gaps.** CORE covers 291 of 393 numbered pages; the ~100
-  missing are full-page art, chapter dividers and tables. Worth confirming none
-  is a chapter the chunker skipped for the wrong reason.
+- ~~Fix the chunker's italic flush.~~ **Done 2026-08-01**, and it was 1,756
+  splits across 19 books rather than the one field the cross-check could see.
+- **Fill the page gaps.** CORE covers 373 of 393 numbered pages once coverage is
+  measured as the union of page spans rather than as chunk start pages; the ~20
+  missing are full-page art and chapter dividers. The old figure was 291 of 393
+  and the "~100 missing" it implied was mostly a measurement artefact, not a
+  gap. Still worth confirming none of the remainder is a chapter the chunker
+  skipped for the wrong reason.
 - **Extend the errata layer** to the remaining 11 out-of-scope entries once
   their chapters are extracted.
 - **The three damaged PDFs** — Boston by Night, The Fall of London, In

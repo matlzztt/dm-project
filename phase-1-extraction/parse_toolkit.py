@@ -487,15 +487,19 @@ def main() -> int:
               "machine. A disagreement localises a bug in one of the two; it does "
               "not by itself say which.", ""]
     lines += [f"- {p}" for p in chunk_problems] or ["- none"]
-    lines += ["", "The one disagreement is a defect in the *chunker*, and it is "
-              "left in place deliberately. `85 Stadium`'s supporting cast "
-              "contains an italicised cross-reference (*Night Game*, Core "
-              "p.326); an italic item is `flavour` rather than prose, so it "
-              "flushes the chunker's buffer and the chunk begins mid-sentence "
-              "with its field label gone. Fixing it would change the corpus and "
-              "cost a ~16-minute re-encode of the vectors for one lost field, so "
-              "it waits for the next batch. The typed record here has the full "
-              "text; the prose chunk does not."]
+    lines += ["", "This sat at one disagreement for months — `85 Stadium`, whose "
+              "supporting cast contains an italicised cross-reference "
+              "(*Night Game*, Core p.326). An italic item was `flavour` rather "
+              "than prose, so it flushed the chunker's buffer, and the fragments "
+              "either side fell under `MIN_CHUNK_CHARS` and were dropped: the "
+              "chunk shipped beginning `Core p. 326)` with its field label gone. "
+              "Fixed 2026-08-01, and the one visible case turned out to be one of "
+              "**1,756** across 19 books — inline emphasis is italic in every "
+              "book. Only this entry had a second parser watching it, which is "
+              "the argument for keeping a redundant witness at all. Because this "
+              "check reads the PDF rather than the chunks, the zero is "
+              "independent confirmation rather than the chunker agreeing with "
+              "itself."]
     with open(os.path.join(OUT, "toolkit_report.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 

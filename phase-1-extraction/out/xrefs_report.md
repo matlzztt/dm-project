@@ -20,7 +20,7 @@
 | Cop | `(p. 371` | Police Detective (prose, p.371) |
 | Embarrassed Client | `(p. 46` | Value and Currency (prose, p.46) |
 | Mystic | `(p. 46` | Value and Currency (prose, p.46) |
-| Mystic | `(p. 71` | Land’s Sustenance (prose, p.71) |
+| Mystic | `(p. 71` | Riding the Earth’s Veins (prose, p.71) |
 | Specialist | `(p. 78` | Troll the Pious (prose, p.78) |
 | Tout | `(p. 46` | Value and Currency (prose, p.46) |
 | Vitae-Dealing Hunter | `The Masquerade, p. 372` | Inquisitor Investigator (prose, p.372) |
@@ -42,25 +42,25 @@ Resolution is bounded by how much of each book has been extracted. A reference t
 
 | Book | Indexed entries | Printed pages covered |
 |---|---|---|
-| anarch | 329 | 1–198 (132 pages) |
-| blood-sigils | 771 | 1–184 (161 pages) |
-| blood-stained-love | 340 | 1–154 (124 pages) |
-| book-of-nod-apocrypha-the | 61 | 4–40 (30 pages) |
-| book-of-nod-the | 60 | 6–126 (24 pages) |
-| camarilla | 308 | 1–200 (128 pages) |
-| chicago-by-night | 951 | 1–355 (264 pages) |
-| chicago-supplement-let-the-streets-run-red | 794 | 1–250 (199 pages) |
-| chicago-supplement-the-chicago-folios | 437 | 1–174 (131 pages) |
-| chicago-supplement-the-folios-follow-up | 403 | 1–217 (133 pages) |
-| core | 1083 | 33–425 (292 pages) |
-| cults-of-the-blood-gods | 815 | 1–276 (227 pages) |
-| cults-supplement-children-of-the-blood | 291 | 1–108 (75 pages) |
-| cults-supplement-forbidden-religions | 257 | 1–94 (80 pages) |
-| cults-supplement-trails-of-ash-and-bone | 567 | 2–195 (164 pages) |
-| gehenna-war-the | 407 | 1–160 (132 pages) |
-| player-s-guide | 755 | 2–246 (211 pages) |
-| storyteller-s-toolkit | 226 | 3–40 (37 pages) |
-| vtm-companion | 157 | 2–65 (54 pages) |
+| anarch | 335 | 1–198 (134 pages) |
+| blood-sigils | 545 | 1–184 (153 pages) |
+| blood-stained-love | 346 | 1–154 (126 pages) |
+| book-of-nod-apocrypha-the | 57 | 5–40 (29 pages) |
+| book-of-nod-the | 63 | 4–134 (27 pages) |
+| camarilla | 310 | 1–200 (130 pages) |
+| chicago-by-night | 889 | 1–355 (238 pages) |
+| chicago-supplement-let-the-streets-run-red | 777 | 1–250 (195 pages) |
+| chicago-supplement-the-chicago-folios | 438 | 1–174 (136 pages) |
+| chicago-supplement-the-folios-follow-up | 348 | 1–217 (104 pages) |
+| core | 1032 | 33–426 (293 pages) |
+| cults-of-the-blood-gods | 785 | 1–276 (230 pages) |
+| cults-supplement-children-of-the-blood | 278 | 1–108 (65 pages) |
+| cults-supplement-forbidden-religions | 232 | 1–94 (74 pages) |
+| cults-supplement-trails-of-ash-and-bone | 562 | 2–195 (163 pages) |
+| gehenna-war-the | 404 | 1–160 (132 pages) |
+| player-s-guide | 708 | 2–243 (208 pages) |
+| storyteller-s-toolkit | 225 | 3–40 (35 pages) |
+| vtm-companion | 137 | 2–65 (54 pages) |
 
 ## Unresolved (0)
 

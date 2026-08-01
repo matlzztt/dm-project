@@ -46,8 +46,9 @@ Adding that one line found both immediately. A parser that only reports what it
 
 And the same day, the corpus fingerprint caught a change that was invisible in
 every count: adding the Skill names to `character_creation.json` grew one
-indexed document while `load_docs` still returned 9,460. The count said nothing
-had changed. The hash said otherwise, and the hash was right.
+indexed document while `load_docs` still returned 9,460, its value that day.
+The count said nothing had changed. The hash said otherwise, and the hash was
+right.
 
 ### 1.2 I asserted a cause instead of measuring one
 

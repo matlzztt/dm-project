@@ -193,17 +193,47 @@ minority who need them.
 
 **Resonance turned out to make three of the links readable rather than
 invented.** Every Toolkit victim prints one and so does every Toolkit site, and
-the Resonance-to-Discipline map is a verified table. So a mortal is placed at a
-site whose Resonance matches theirs, a Kindred hunts where the Resonance feeds a
-Discipline they actually have, and the output counts how many links came out
-grounded (typically 12/12 mortals and 2 of 3 Kindred). Where no match exists the
-record says so rather than pretending — a thin-blood with only Thin-Blood
-Alchemy has no Resonance it can use, and the render prints that.
+the Resonance-to-Discipline map is a verified table. So a Kindred hunts where
+the Resonance feeds a Discipline they actually have, what the blood is worth is
+the printed feeding rule, and where no match exists the record says so rather
+than pretending — a thin-blood with only Thin-Blood Alchemy has no Resonance it
+can use, and the render prints that.
 
 **Matching alone clustered everyone in one place.** Railway Station prints four
 Resonances and Diner prints one, so the station matched almost every mortal and
 took five of twelve while two sites stood empty — a magnet created purely by
 breadth. Among matching sites the least crowded now wins.
+
+**And a Resonance match was too cheap to mean anything.** The mortal placement
+reported `16/16 grounded` on a district with eleven of its sixteen people in
+one tattoo parlour. Every individual claim was true; the aggregate was
+worthless. There are four humours and a hundred victims, so a match is nearly
+free — and that district drew exactly one site carrying Choleric, which every
+Choleric mortal therefore had to enter.
+
+Placement now prefers a stronger printed link: the site's **supporting cast**
+naming the victim's trade. `85 Bar, Dive` prints `bartender` among who is
+standing there, and victim 12 *is* a bartender, so putting them together is
+reading two records rather than inventing a third. Match on the **head noun** —
+`Car Thief` against Gas Station hit on *car*, which says nothing about who is
+there; the modifier qualifies the trade and only the head noun is it.
+
+**It did not fix the clustering, and saying so is the point.** Mean occupancy of
+the fullest site went 4.90 → 4.87 across 400 districts, because a district
+draws six sites from a hundred and only ~9% of placements find a cast match at
+all. What changed is that the generator stopped overstating: it now reports the
+four bases separately and prints how full the busiest place is, so the weak
+signal cannot borrow the strong one's credit.
+
+```
+Mortals placed: 1 by printed supporting cast with Resonance agreeing,
+1 by supporting cast alone, 14 by Resonance alone, 0 arbitrarily (of 16).
+Spread across 5/6 places; fullest holds 10.
+```
+
+Capping occupancy would fix the clustering by trading a printed link for an
+arbitrary one, which is a judgement about what the generator should value
+rather than a bug to quietly patch.
 
 **The borrowed Ambitions needed a second filter, and writing it found a hole in
 the first.** `SECT_WORDS` catches a sect by name; it did not catch scale, so a

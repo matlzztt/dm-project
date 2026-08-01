@@ -55,7 +55,7 @@ stale file on disk is a real failure mode (which is exactly what bit us today).
 | | |
 |---|---|
 | Books extracted | 19 (3 more have damaged PDFs) |
-| Prose chunks | 8,592 |
+| Prose chunks | 8,052 |
 | Stat blocks | 691 (679 clean, 12 quarantined) |
 | Discipline powers | 121 typed records |
 | Clans | 16 typed records |
@@ -64,8 +64,8 @@ stale file on disk is a real failure mode (which is exactly what bit us today).
 | Thin-blood Merits / Flaws | 16 typed records |
 | Verified tables | 24 |
 | Toolkit victims / sites | 100 / 100 typed records |
-| Documents in the search index | 9,460 |
-| Embedding vectors | 12,032 |
+| Documents in the search index | 8,920 |
+| Embedding vectors | 11,654 |
 
 Not everything here comes from a PDF. Predator types and the
 character-creation limits were **transcribed by hand**, because those pages are
@@ -280,7 +280,7 @@ right is not a gate — it is a filter deleting good records.
 
 Walks an entire book and emits heading-bounded chunks of at most 2,400
 characters, tagged `prose`, `flavour` (in-fiction italic) or `sidebar`. This is
-what covers the ~95% of each book that isn't a stat block. 8,592 chunks.
+what covers the ~95% of each book that isn't a stat block. 8,052 chunks.
 
 ### 2.4 The record schemas
 
@@ -427,7 +427,7 @@ Since the vectors here are pre-normalised to length 1, the cosine is just the
 dot product, which is why scoring the whole corpus is one matrix multiply:
 
 ```python
-sims = self.vectors @ q          # 12,032 × 384  ·  384  →  12,032 scores
+sims = self.vectors @ q          # 11,654 × 384  ·  384  →  11,654 scores
 ```
 
 That runs in milliseconds. The slow part is encoding, which happens once.
@@ -457,7 +457,7 @@ document scores as its **best** window:
 np.maximum.at(out, self.owner, sims)   # owner maps window → document
 ```
 
-Hence 12,032 vectors for 9,460 documents.
+Hence 11,654 vectors for 8,920 documents.
 
 #### The fingerprint
 

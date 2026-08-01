@@ -82,7 +82,7 @@ python3 neighbourhood.py              # a district: places, mortals, and the web
 **Phase 3 reads Phase 1's outputs and adds nothing to the index.** The Toolkit
 victims and sites are already searchable as prose chunks, so indexing typed
 duplicates would change the corpus and cost a re-encode to duplicate what
-retrieval already returns. `load_docs` still returns 9,460 — check it rather
+retrieval already returns. `load_docs` returns 8,920 — check it rather
 than assume it after any Phase 1 change.
 
 **The MCP server caches the index at startup and never reloads it.** Rebuilding
@@ -114,28 +114,41 @@ speaks to it.
 | `parse_clans.py` | `clans=16 traced=171/171 warnings=0` (CORE 9/87, Player's Guide 7/84) |
 | `apply_errata.py` | `in_scope=4 -> {'already-fixed': 3, 'applied': 1}` |
 | `extract_statblocks.py` | 691 blocks total, 679 clean, **12 flagged** |
-| `chunk_book.py` | 8,592 chunks across 19 books (all 19 are the default) |
+| `chunk_book.py` | 8,052 chunks across 19 books (all 19 are the default) |
 | `resolve_xrefs.py` | `references=92 resolved=92 cross_book=40` |
-| `evaluate.py --ablate` | tuning: keyword 87% hit@1 / 100% hit@3, paraphrase 20% / 40% |
+| `evaluate.py --ablate` | tuning: keyword 100% hit@1 / 100% hit@3, paraphrase 40% / 60% |
 | `evaluate.py --ablate` | held out: keyword 100% / 100%, paraphrase 0% / 11%, definition 67% / 100% |
 | `evaluate.py --ablate` | held out 2: definition 70% / 100% |
 | `evaluate.py --ablate` | held out 3 (supplement answers): 100% / 100% |
+
+The 2026-08-01 chunker work moved the tuning row (keyword 87→100% hit@1,
+paraphrase 20→40% / 40→60%) and left **all three held-out sets bit-identical**.
+Read that the way this file insists on elsewhere: the tuning set is fitted, so
+its improvement is not evidence, and the honest summary is that recovering
+44,423 characters of dropped text changed retrieval quality *not at all* where
+it could be measured. It was a correctness fix, not a retrieval fix, and the
+held-out sets are what say so.
 | `parse_chargen.py` | `predator_types=16 summary_rows=16 skills=27 thin_blood_traits=16 problems=0` |
-| `parse_toolkit.py` | `victims=100 sites=100 problems=0 chunk_disagreements=1` |
+| `parse_toolkit.py` | `victims=100 sites=100 problems=0 chunk_disagreements=0` |
 | `v5data.py` | `clans=16 predator_types=16 victims=100 sites=100 npc_stat_blocks=434 verified_tables=24 problems=0` |
 | `validate_character.py --npcs` | `checked=338 with_errors=0 notes=246` |
 | `validate_character.py --self-test` | `error checks exercised=11 not_firing=0` |
 | `coterie.py --check 500 --seed 1` | `generated=500 with_errors=0 notes=384` |
-| `neighbourhood.py --check 100 --seed 1` | `districts=100 kindred=300 with_errors=0` |
+| `neighbourhood.py --check 100 --seed 1` | `districts=100 kindred=300 with_errors=0`; placement 4.8% cast+resonance / 4.6% cast / 82.6% resonance / 8.0% arbitrary |
 
-`parse_toolkit.py`'s `chunk_disagreements=1` is **expected and is not a
-regression**. It is `85 Stadium`, whose supporting cast contains an italicised
-cross-reference; an italic item is `flavour` rather than prose, so it flushes
-`chunk_book.py`'s buffer and that chunk begins mid-sentence with its label
-gone. The typed record has the full text, the prose chunk does not, and fixing
-the chunker invalidates the vectors — so it waits for the next batch. If that
-number moves to 0, the chunker was fixed; if it moves above 1, something else
-broke.
+`parse_toolkit.py`'s `chunk_disagreements` reached 0 on 2026-08-01, and how it
+got there is the point. It sat at 1 for months: `85 Stadium`, whose supporting
+cast contains an italicised cross-reference. An italic item was `flavour`
+rather than prose, so it flushed `chunk_book.py`'s buffer, and the fragments
+either side fell under `MIN_CHUNK_CHARS` and were dropped — the chunk shipped
+starting `Core p. 326)` with its label gone. **That one visible case was one of
+1,756.** Inline emphasis is italic in every book, and every instance was
+splitting a sentence and discarding whatever landed under 120 characters.
+
+The number is a cross-parser check: `parse_toolkit` reads the PDF itself and
+compares against what `chunk_book` produced, so it witnesses the chunker from
+outside. It is the reason the fix could be confirmed rather than asserted. If
+it moves above 0, something in the chunker broke.
 
 Phase 3's zeros are only worth reading because the error paths are exercised on
 every run. `validate_character.py --self-test` puts eleven characters that are
@@ -200,8 +213,9 @@ pass was worthless on unseen questions while leaving that pass switched on in
 both columns.
 
 **A corpus change is not always visible in the document count.** Adding the 27
-Skill names to `character_creation.json` left `load_docs` returning 9,460 — the
-same number as before — while changing the text of the one `reference` document
+Skill names to `character_creation.json` left `load_docs` returning 9,460 — its
+value at the time, and the same number as before the change — while altering
+the text of the one `reference` document
 built from that file. The fingerprint caught it and nothing else would have.
 After touching anything Phase 1 writes, compare
 `semantic.fingerprint(v5index.load_docs(...))` against the value stored in the
@@ -309,10 +323,24 @@ now calls `sys.stdout.reconfigure(encoding="utf-8")`. `mcp_server.py` is
 deliberately **not** patched: its stdout is a protocol channel and the MCP
 library owns the encoding there.
 
-Do not confuse that with real corruption. `player-s-guide.chunks.jsonl` holds
-10,714 genuine U+FFFD on disk -- the book's alphabetical index at pp.243-248,
-whose dot leaders PyMuPDF cannot map. Nine chunks, and they never reach a
-result; see the roadmap.
+Do not confuse that with real corruption. `player-s-guide.chunks.jsonl` used to
+hold 10,714 genuine U+FFFD on disk -- the book's alphabetical index at printed
+pp.244-246, whose dot leaders PyMuPDF cannot map. **Fixed 2026-08-01, and the
+corpus now contains zero U+FFFD**, so any that reappear are new.
+
+The fix is worth knowing because the obvious one was wrong. Dropping chunks by
+their U+FFFD density would have deleted a real record: the index begins
+mid-page, so the first affected chunk was 65% Homuncular Servant stat block and
+35% dot leaders. The rule is per *page* instead — a page whose text layer is
+more than 20% unmappable carries no readable text. Across all 19 books exactly
+three pages exceed zero and all three are that index, at 0.734-0.746; every
+other page is at 0.000, so the threshold is set in an empty interval rather
+than fitted to anything.
+
+The core rulebook turned out to have the same defect, and nothing had ever
+flagged it because *its* dot leaders map cleanly to digits. It surfaced only
+when chunks stopped spanning outline chapters (below), which finally let
+`SKIP_CHAPTERS` see that those pages were the Index.
 
 ## Running long jobs on this machine
 
@@ -413,6 +441,18 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
   two-column table read as two separate ones. The text layer cannot express
   grouping, so anything beyond a flat label→value table must be checked against
   the rendered image.
+- **A chunk inherits its chapter and page from its *first* item, so anything
+  that makes buffers run longer changes what they are labelled.** Letting
+  inline emphasis stop flushing was a pure recovery of dropped text, and it
+  deleted four pages of Chicago Folios fiction: the merged buffer now opened on
+  printed p.3, whose outline chapter is `Table of Contents`, and `SKIP_CHAPTERS`
+  discarded the lot. The outline chapter can change at a page boundary with no
+  heading item to flush on, and nothing had ever forced a flush there — the
+  italic flush had been hiding it by accident. `add()` now flushes when the
+  chapter of the incoming item differs from the chapter the buffer opened in.
+  **The counts could not see this**: chunks went *down*, which a merge is
+  supposed to do. Only diffing the actual text found it, which is why "check
+  what the change removed" is a standing rule and not advice.
 
 ## Files that are source, not output
 
@@ -488,6 +528,34 @@ authoritative as one printed in *Chicago by Night*. So:
 - The coterie's connection web is invented, and the output says so on the line
   above it.
 
+### A grounded link is only as good as the thing it is grounded in
+
+`neighbourhood.py` used to place mortals by matching Resonance and report the
+result as `16/16 grounded`. Both halves were true and the conclusion was
+false. There are four humours and a hundred victims, so a Resonance match is
+nearly free — and that district had eleven of its sixteen people standing in
+one tattoo parlour, because it was the only site drawn that carried Choleric.
+A metric can be honest per-item and still add up to a claim nobody should
+believe.
+
+Placement now prefers the site whose **printed supporting cast names the
+victim's trade** — a bartender in a bar whose cast says `bartender` — and falls
+back to Resonance. That link is printed on both sides too, but it names an
+occupation rather than a temperament, so it means something. Match on the head
+noun: `Car Thief` against Gas Station hit on *car*, which says nothing about
+who is standing there.
+
+**It did not fix the clumping, and the report says so rather than burying it.**
+Mean occupancy of the fullest site went 4.90 → 4.87 over 400 districts, because
+only ~9% of placements find a cast match among the six sites a district draws.
+The clumping has a different cause — when one drawn site carries a Resonance,
+every mortal with it must go there and the least-crowded tiebreak has nothing
+to choose between. What did change is that the output now separates the four
+bases and prints how full the busiest place is, so the weak signal no longer
+borrows the strong one's credit. Whether to cap occupancy is a judgement about
+what the generator should value, and trading a printed link for an arbitrary
+one is not a call to make silently.
+
 ### The validator reports; it never enforces
 
 Out-of-clan Disciplines are legal and common, so "not in-clan" can only ever be
@@ -530,7 +598,8 @@ cost real time repeatedly: a committed `xrefs_report.md` still described a
 five-book corpus and sent a whole investigation down the wrong path; `CLAUDE.md`
 and `HANDOFF.md` disagreed about the NPC count (434 vs 143) and nothing noticed;
 the root `README.md` claimed 345 stat blocks and 3,751 documents long after they
-were 691 and 9,460.
+were 691 and 9,460 (as of 2026-08-01 the document count is 8,920 — that pair of
+numbers has now moved twice, which is the point).
 
 So treat the docs as part of the change, not as a follow-up:
 

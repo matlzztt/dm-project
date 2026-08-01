@@ -37,6 +37,39 @@ MIN_CHUNK_CHARS = 120
 SKIP_CHAPTERS = {"index", "table of contents", "credits", "back cover",
                  "mature content warning", "kickstarter backers"}
 
+# An alphabetical index is dropped by SKIP_CHAPTERS only when the PDF outline
+# names it. The Player's Guide's outline stops at 'Consolidated Antagonists',
+# so its index at printed pp.244-246 inherited that chapter and shipped as nine
+# chunks -- 10,714 U+FFFD, because PyMuPDF cannot map the dot leaders' glyphs.
+#
+# Detect it by what it is rather than by where it is: a page whose text layer
+# is mostly unmappable characters carries no retrievable text, whatever the
+# breadcrumb claims. Measured over all 19 books, exactly three pages exceed
+# zero and all three are that index, at density 0.734-0.746; every other page
+# in the corpus is at 0.000. The threshold has the whole interval to itself,
+# so it is set well clear of both ends rather than fitted to either.
+UNMAPPABLE = "�"
+UNMAPPABLE_PAGE_DENSITY = 0.20
+
+# An italic run is 'flavour' -- an in-fiction passage -- only when it is a
+# block. Mid-sentence emphasis is italic too: a book title, a cross-reference,
+# a stressed word. Treating those as flavour flushes the buffer twice, and any
+# resulting fragment under MIN_CHUNK_CHARS is then dropped outright, so the
+# text is not merely split but lost. That is the '85 Stadium' defect -- its
+# supporting cast reads 'On game night: 80,000 of them (see' / *Night Game,* /
+# 'Core p. 326)...', and the chunk shipped starting at 'Core p. 326)' with its
+# label gone -- and it was never confined to that entry: the rule below fires
+# 1,756 times across all 19 books.
+#
+# Style alone cannot tell the two apart; style plus position can. Emphasis is
+# short, sits between body text on the same page, and continues a sentence the
+# preceding item left open. The last clause is what protects the genuine
+# blocks: an italicised EXAMPLE, a ritual's liturgy and an epigraph are all
+# introduced by a colon or a heading, so they close the preceding item and stay
+# flavour.
+INLINE_ITALIC_MAX_CHARS = 80
+SENTENCE_CLOSERS = (".", "!", "?", "”", '"', "’", ":", ";", "—", "-")
+
 
 def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")
@@ -79,10 +112,43 @@ def split_paragraphs(paras: list[str], limit: int) -> list[str]:
     return out
 
 
+def unmappable_pages(items: list[V.Item]) -> set[int]:
+    """pdf pages whose text layer is mostly characters PyMuPDF could not map."""
+    tally: dict[int, list[int]] = {}
+    for it in items:
+        row = tally.setdefault(it.pdf_page, [0, 0])
+        row[0] += it.text.count(UNMAPPABLE)
+        row[1] += len(it.text)
+    return {p for p, (bad, total) in tally.items()
+            if total and bad / total > UNMAPPABLE_PAGE_DENSITY}
+
+
+def inline_italics(items: list[V.Item]) -> set[int]:
+    """Indices of italic items that are mid-sentence emphasis, not flavour."""
+    out: set[int] = set()
+    for i, it in enumerate(items):
+        if it.role != "italic" or len(it.text) > INLINE_ITALIC_MAX_CHARS:
+            continue
+        if not (0 < i < len(items) - 1):
+            continue
+        prev, nxt = items[i - 1], items[i + 1]
+        if prev.role not in ("body", "label") or nxt.role not in ("body", "label"):
+            continue
+        if prev.pdf_page != it.pdf_page or nxt.pdf_page != it.pdf_page:
+            continue
+        if prev.text.rstrip().endswith(SENTENCE_CLOSERS):
+            continue
+        out.add(i)
+    return out
+
+
 def chunk(doc: fitz.Document, prof: V.BookProfile, book: str) -> list[dict]:
     items = V.merge_headings(list(V.iter_items(doc, prof, 1, len(doc) + 1)),
                              prof.real_compounds)
     items = V.mark_asides(items, V.font_family(prof.body[0]))
+    skip_pages = unmappable_pages(items)
+    items = [it for it in items if it.pdf_page not in skip_pages]
+    emphasis = inline_italics(items)
     chapters = toc_chapter_map(doc)
 
     chunks: list[dict] = []
@@ -119,6 +185,16 @@ def chunk(doc: fitz.Document, prof: V.BookProfile, book: str) -> list[dict]:
 
     def add(text: str, kind: str, it: V.Item):
         nonlocal buf, start, buf_kind, end
+        # The outline chapter can change at a page boundary with no heading
+        # item to flush on, and a chunk takes its chapter and printed page from
+        # its *first* item. A buffer spanning that boundary therefore mislabels
+        # everything after it -- and when the chapter it opened in is one of
+        # SKIP_CHAPTERS, the filter at the end discards the lot. Four pages of
+        # Chicago Folios fiction inherited 'Table of Contents' from the page
+        # the buffer happened to open on and vanished exactly that way, once
+        # inline emphasis stopped flushing and let buffers run further.
+        if start is not None and chapters.get(it.pdf_page, "") != chapters.get(start[1], ""):
+            flush()
         if kind != buf_kind:
             flush()
             buf_kind = kind
@@ -127,9 +203,12 @@ def chunk(doc: fitz.Document, prof: V.BookProfile, book: str) -> list[dict]:
         end = (it.printed_page, it.pdf_page)
         buf.append(text)
 
-    for it in items:
+    for i, it in enumerate(items):
         role, text = it.role, it.text
-        if role == "h_chapter":
+        if role == "italic" and i in emphasis:
+            # keep it in the sentence it belongs to, at the buffer's own kind
+            add(text, buf_kind, it)
+        elif role == "h_chapter":
             flush()
             section, subsection = text, None
         elif role == "h_section":
@@ -187,7 +266,15 @@ def run(pdf_dir: str, books: list[str], out_dir: str) -> int:
                 fh.write(json.dumps(c, ensure_ascii=False) + "\n")
 
         kinds = Counter(c["kind"] for c in cs)
-        pages = {c["printed_page"] for c in cs}
+        # Pages a chunk *covers*, not pages a chunk *begins on*. Counting starts
+        # answers a different question and gets less accurate the longer chunks
+        # get: when inline emphasis stopped splitting buffers, Chicago by Night
+        # fell from 246 to 211 by that measure while its character count went
+        # up. The span union is what 'printed pages covered' claims to mean --
+        # 344 for that book, against 357 PDF pages.
+        pages = set()
+        for c in cs:
+            pages |= set(range(c["printed_page"], c["printed_page_end"] + 1))
         chapters = len({c["chapter"] for c in cs if c["chapter"]})
         summary.append({"book": title, "pdf_pages": len(doc), "chunks": len(cs),
                         "pages": len(pages), "chapters": chapters, "kinds": dict(kinds),

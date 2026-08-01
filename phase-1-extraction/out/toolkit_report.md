@@ -16,7 +16,7 @@ The victims' 25/25/25/25 is checked, not observed: p.8 promises 'an even breakdo
 
 Two sites have no Resonance at all — the Coal Tunnels and the Crematorium print `resonance(s): None`, having no living supporting cast. That is a value, not a miss.
 
-## Checks (0 problems, 1 chunk disagreements)
+## Checks (0 problems, 0 chunk disagreements)
 
 `733` text fragments were checked against `page.get_text()` for the pages they claim — a code path that shares no profiling, role classification or column sorting with the parse. `31` of the 700 values were assembled from more than one fragment, and for those the raw layer can witness the pieces but not the join; the prose-chunk cross-check below is the witness for that.
 
@@ -28,6 +28,6 @@ A zero here is only worth reading because the checks were shown to fire. Six mut
 
 `chunk_book.py` reads the same item stream with a different state machine. A disagreement localises a bug in one of the two; it does not by itself say which.
 
-- toolkit.site.085-stadium: 'supporting cast' disagrees with the prose chunk
+- none
 
-The one disagreement is a defect in the *chunker*, and it is left in place deliberately. `85 Stadium`'s supporting cast contains an italicised cross-reference (*Night Game*, Core p.326); an italic item is `flavour` rather than prose, so it flushes the chunker's buffer and the chunk begins mid-sentence with its field label gone. Fixing it would change the corpus and cost a ~16-minute re-encode of the vectors for one lost field, so it waits for the next batch. The typed record here has the full text; the prose chunk does not.
+This sat at one disagreement for months — `85 Stadium`, whose supporting cast contains an italicised cross-reference (*Night Game*, Core p.326). An italic item was `flavour` rather than prose, so it flushed the chunker's buffer, and the fragments either side fell under `MIN_CHUNK_CHARS` and were dropped: the chunk shipped beginning `Core p. 326)` with its field label gone. Fixed 2026-08-01, and the one visible case turned out to be one of **1,756** across 19 books — inline emphasis is italic in every book. Only this entry had a second parser watching it, which is the argument for keeping a redundant witness at all. Because this check reads the PDF rather than the chunks, the zero is independent confirmation rather than the chunker agreeing with itself.

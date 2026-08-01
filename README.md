@@ -35,7 +35,7 @@ failed approaches because those are the load-bearing part.
 | Asset | Count | How it is verified |
 |---|---|---|
 | Books extracted | 19 | 3 more have damaged PDFs and open to zero pages |
-| Prose chunks | 8,592 | words traced to their chunk's own page span |
+| Prose chunks | 8,052 | words traced to their chunk's own page span; 0 unmappable characters corpus-wide |
 | Stat blocks | 691 (679 clean, 12 quarantined) | 685/685 names found in the text layer of their pages |
 | Discipline powers | 121 | 0 warnings; every heading reconciled |
 | Clans | 16 | 171/171 fragments trace to their page; names agree with each book's TOC |
@@ -45,8 +45,8 @@ failed approaches because those are the load-bearing part.
 | Toolkit victims / sites | 100 / 100 | 733 fragments checked against the raw text layer |
 | Verified tables | 24 | hand-transcribed and checked against the printed book |
 | Cross-references | 92/92 resolved | bounded fallback, so a miss is reported as a miss |
-| **Indexed documents** | **9,460** | — |
-| Embedding vectors | 12,032 | fingerprinted against the corpus they were built from |
+| **Indexed documents** | **8,920** | — |
+| Embedding vectors | 11,654 | fingerprinted against the corpus they were built from |
 
 No OCR anywhere — every V5 PDF has a real text layer. The official errata is
 applied as a patch layer, so the base is correct by construction rather than
