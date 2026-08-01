@@ -5,8 +5,9 @@ a Storyteller can look rules up mid-session and generate mechanically-valid
 content. Matheus runs the games; he knows the lore deeply and the mechanics
 less so, which is what the tool is for.
 
-**Status (2026-07-31):** Phases 1 and 2 built and measured. Phase 3 started —
-the data it was blocked on is now in.
+**Status (2026-07-31):** Phases 1 and 2 built and measured. Phase 3 delivered
+its first three generators — feeding scenes, a legality validator and a street
+coterie builder — and none of them changed the corpus.
 
 ---
 
@@ -19,6 +20,7 @@ the data it was blocked on is now in.
 | What is next, and who does it | [`docs/roadmap.md`](docs/roadmap.md) |
 | How we divide the work, and past mistakes | [`docs/working-together.md`](docs/working-together.md) |
 | Why the extraction is shaped as it is | [`phase-1-extraction/README.md`](phase-1-extraction/README.md) |
+| How the generators are kept honest | [`phase-3-generators/README.md`](phase-3-generators/README.md) |
 | Why retrieval is shaped as it is | [`phase-2-queries/README.md`](phase-2-queries/README.md) |
 | The PDF forensics behind Phase 1 | [`docs/phase-1-pdf-structure-analysis.md`](docs/phase-1-pdf-structure-analysis.md) |
 
@@ -37,6 +39,7 @@ failed approaches because those are the load-bearing part.
 | Discipline powers | 121 | 0 warnings; every heading reconciled |
 | Clans | 16 | 171/171 fragments trace to their page; names agree with each book's TOC |
 | Predator types | 16 | Discipline pairs agree with an independent printing |
+| Toolkit victims / sites | 100 / 100 | 733 fragments checked against the raw text layer |
 | Verified tables | 24 | hand-transcribed and checked against the printed book |
 | Cross-references | 92/92 resolved | bounded fallback, so a miss is reported as a miss |
 | **Indexed documents** | **9,460** | — |
@@ -69,8 +72,10 @@ Three books are not covered: Boston by Night, The Fall of London, In Memoriam.
    chunks. Built and verified.
 2. **Query interface** (`phase-2-queries/`) — hybrid retrieval plus an MCP
    endpoint. Built and measured.
-3. **Generators** (`phase-3-generators/`) — the point of the project. Started;
-   see the roadmap.
+3. **Generators** (`phase-3-generators/`) — the point of the project. Feeding
+   scenes from the Storyteller's Toolkit, a character-legality validator that
+   reports rather than enforces, and a street coterie generator that validates
+   every character it builds. Skills are deliberately absent; see the roadmap.
 4. **Dashboard** (`phase-4-dashboard/`) — not started.
 
 ## Quick start
@@ -86,6 +91,10 @@ pip install sentence-transformers
 
 cd phase-2-queries
 python3 ask.py "how does hunger frenzy work"
+
+cd ../phase-3-generators
+python3 feeding_scene.py
+python3 coterie.py
 ```
 
 Full pipeline and regression baselines are in [`CLAUDE.md`](CLAUDE.md).

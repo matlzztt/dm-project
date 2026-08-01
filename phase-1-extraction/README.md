@@ -102,6 +102,7 @@ Override with `V5_PDF_DIR=/some/path`. The full pipeline runs in about
 | `build_tables.py` | Verified table markdown -> JSON + self-contained review HTML |
 | `chunk_book.py` | Whole-book prose -> heading-bounded retrieval chunks |
 | `parse_chargen.py` | Hand-transcribed predator types + creation limits -> JSON |
+| `parse_toolkit.py` | Storyteller's Toolkit victims + sites -> typed records |
 | `resolve_xrefs.py` | `(see p. N)` references -> links between records |
 | `out/report.md` | Per-run statistics, field coverage, heading reconciliation |
 | `out/errata_report.md` | Per-entry errata outcome |
@@ -109,6 +110,7 @@ Override with `V5_PDF_DIR=/some/path`. The full pipeline runs in about
 | `out/predator_types.md` | **Source.** Hand-transcribed predator types |
 | `out/character_creation.md` | **Source.** Hand-transcribed creation limits |
 | `out/chargen_report.md` | Predator types parsed, and the checks that ran |
+| `out/toolkit_report.md` | Victims and sites parsed, and what each check witnessed |
 
 ## Output shape
 
@@ -613,6 +615,50 @@ used to trust was naming the wrong character.
 is a prose sourcebook whose characters are described in paragraphs rather than
 labelled fields. Its 331 chunks are where its content is.
 
+## Storyteller's Toolkit — victims and sites
+
+`parse_toolkit.py` turns the Toolkit's two random-generator chapters into 100
+victim and 100 site records. It is the only parser here whose output nothing in
+Phase 2 consumes: the same pages are already prose chunks, and the records exist
+because a generator needs a *field* ('this victim's Resonance is Choleric'), not
+a passage that ranked highly.
+
+Three things about it are worth reusing.
+
+**The raw text layer is a genuinely independent witness — for what it can
+witness.** Every parsed value is compared, punctuation and spacing removed,
+against `page.get_text()` for the pages it claims: no profiling, no roles, no
+column sorting, so it shares no machinery with the parse it checks. On the first
+run it reported 16 values missing, all of which are printed exactly as parsed —
+because **reading order is not raw page order**, and a value that wraps across a
+column break is contiguous in one and split in the other. The check now verifies
+each *fragment* (733 of them) and states plainly that it cannot witness the
+join. That is the harness being wrong about the data, again.
+
+**The prose chunker is the witness for the join, and it lost.** `chunk_book.py`
+reads the same item stream with a different state machine, so a disagreement
+localises a bug in one of the two. There is exactly one: `85 Stadium`'s
+supporting cast contains an italicised cross-reference (*Night Game*, Core
+p.326), an italic item is `flavour` rather than prose, and it flushes the
+chunker's buffer — so that chunk begins mid-sentence with its field label gone.
+The typed record has the full text. The fix belongs in the next batch of Phase 1
+changes, because it invalidates the vectors for one field.
+
+**The book's own introduction is a free correctness test.** p.8 promises 'an
+even breakdown of the four Resonance types' across the hundred victims, so
+25/25/25/25 is a claim the book makes about its own table and the parse can fail
+it. It catches a lost entry and a Resonance read off the neighbouring line —
+neither of which moves the entry count. The sites are uneven by design
+(Phlegmatic 43, Animal Blood 4) and are deliberately not checked this way.
+
+Two entries needed the state machine loosened, and both are instructive.
+`47 Hospital` prints its Resonance as a roll, each outcome on its own colon-led
+line ('1-6: Melancholy,'), and treating any unrecognised label as the end of the
+entry cost it its `other systems` field entirely. But the *hundredth* site is
+followed by a page of omens, every one of which is also a colon-led line. The
+rule that separates them is completeness: an unrecognised label ends the entry
+only once every field of that chapter has been filled.
+
 ## Cross-references
 
 `resolve_xrefs.py` turns V5's constant `(see p. N)` pointers into links between
@@ -794,15 +840,22 @@ Three independent checks, all in the generated reports:
 
 ## Next
 
-- **Embed and index the chunks.** Extraction is now broad enough to be worth
-  retrieving over: 3,250 chunks with breadcrumbs, page spans and kinds, plus
-  466 typed records and 24 verified tables. That is Phase 2.
+Three items on this list were "embed and index the chunks", "resolve the
+`(see p. N)` cross-references" and "chunk the prose-shaped books". All three
+are done — Phase 2 indexes 9,460 documents, 92/92 references resolve, and 19
+books are chunked. What is actually left:
+
+- **Fix the chunker's italic flush**, which loses `85 Stadium`'s supporting
+  cast. Batch it with any other Phase 1 change: on its own it costs a
+  ~16-minute vector re-encode for one field.
 - **Fill the page gaps.** CORE covers 291 of 393 numbered pages; the ~100
   missing are full-page art, chapter dividers and tables. Worth confirming none
   is a chapter the chunker skipped for the wrong reason.
-- **Resolve `(see p. N)` cross-references** into chunk links using the per-book
-  page offset (already detected, currently unused).
-- **Chunk the prose-shaped books** (Companion, and the faction and city books)
-  rather than trying to extract records from them.
 - **Extend the errata layer** to the remaining 11 out-of-scope entries once
   their chapters are extracted.
+- **The three damaged PDFs** — Boston by Night, The Fall of London, In
+  Memoriam — open to zero pages. Try re-extracting them from the `.7z`.
+- **Chicago by Night's Oblivion powers still report `chapter: WAUNEKA`.**
+  Neither the distance bound nor the identity test can fix it; see
+  [Details worth knowing](#details-worth-knowing), and do not reach for a
+  threshold.

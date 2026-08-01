@@ -1,0 +1,416 @@
+"""
+A street coterie: thin-bloods, Caitiff and neonates, with a web between them.
+
+Roadmap step 5, written against the chronicle actually being run — street
+level, unsired or barely sired, no sect contact, nobody important. So this
+generates nothing above Blood Potency 1 and no Discipline above two dots, which
+is not a restriction it has to impose: those *are* the creation limits, and a
+character built to them is exactly what the brief asks for.
+
+Three things it does that a name-and-clan roller does not:
+
+**It obeys the printed limits and then checks itself.** Attributes come out of
+the verified spread, Disciplines are two in-clan dots plus one, the predator
+type's Discipline dot is free and may be out of clan. Every character is then
+run through `validate_character.validate(..., at_creation=True)` and any
+finding is printed with the character. A generator that grades its own homework
+is worth having only if the marker was written to fail it.
+
+**It draws from the books rather than from me.** Touchstones are Toolkit
+victims; feeding grounds are Toolkit sites with their printed modifiers;
+Ambitions and Convictions are lifted from published NPC stat blocks, with the
+page they came from. Where something is invented it is the *relationships*, and
+those are labelled as prompts rather than dressed up as rules.
+
+**It connects them.** The brief is *The Wire*: every piece connected, everyone
+replaceable. Each member owes, watches or feeds off another, so the crew is a
+graph rather than four sheets in a stack.
+
+What it does not do: skills. There is no hand-verified list of V5's Skills in
+the corpus — `character_creation.md` records the three distributions but not
+the 27 Skills they distribute over — and inventing the list to fill in a
+character sheet is exactly the kind of plausible-looking wrong output this
+project exists to avoid. The predator type's Skill specialties are printed
+instead, which is what the books actually specify.
+
+Run:
+    python3 coterie.py                       # four of them
+    python3 coterie.py --size 3 --seed 12
+    python3 coterie.py --thin-bloods 2       # how many are Duskborn
+    python3 coterie.py --check 200           # generate 200 and validate every one
+    python3 coterie.py --json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import re
+import sys
+
+import v5data as D
+import validate_character as VC
+
+# The three shapes of character this chronicle uses, drawn from the age
+# categories in `character_creation.json` rather than chosen here. Anything
+# older is deliberately absent: an ancilla has Blood Potency 2 and 35 points of
+# experience, and the brief has no elders in it.
+KINDS = ("thin-blood", "caitiff", "neonate")
+
+
+def age_category(kind: str) -> str:
+    return "childer (thin-blood)" if kind == "thin-blood" else "neonate"
+
+
+def predator_allowed(pt: dict, clan: str, blood_potency: int) -> tuple[bool, str]:
+    """Read the printed restriction, and refuse what it cannot read.
+
+    `restrictions` is a sentence, not a field ('Ventrue may not pick this
+    Predator type; cannot be picked at Blood Potency 3 or higher'). Two
+    patterns cover both restrictions currently in the data. Anything else is
+    treated as a reason to skip the type and is reported, rather than assumed
+    harmless -- a restriction this cannot parse is one it would otherwise
+    silently break.
+    """
+    text = (pt.get("restrictions") or "").strip()
+    if not text:
+        return True, ""
+    for clause in re.split(r"[;.]", text):
+        clause = clause.strip()
+        if not clause:
+            continue
+        m = re.match(r"^([A-Z][A-Za-z' -]+?) may not pick", clause)
+        if m:
+            if m.group(1).lower() == clan.lower():
+                return False, f"{clan} may not pick {pt['name']}"
+            continue
+        m = re.match(r"^cannot be picked at Blood Potency (\d+) or higher", clause)
+        if m:
+            if blood_potency >= int(m.group(1)):
+                return False, f"Blood Potency {blood_potency} is too high for {pt['name']}"
+            continue
+        return False, f"unparsed restriction on {pt['name']}: {clause!r}"
+    return True, ""
+
+
+def pick_predator(rng: random.Random, clan: str, blood_potency: int,
+                  kind: str) -> tuple[dict, list[str]]:
+    notes: list[str] = []
+    pool = []
+    for pt in D.predator_types():
+        ok, why = predator_allowed(pt, clan, blood_potency)
+        if not ok:
+            if why.startswith("unparsed"):
+                notes.append(why)
+            continue
+        # Blood Leech's printed advantage is 'Blood Potency +1', and a
+        # thin-blood sits at 0 by definition. Rather than generate the
+        # contradiction and let the validator catch it, it is excluded here
+        # with the reason stated -- the validator is the check, not the design.
+        if kind == "thin-blood" and "Blood Potency" in (pt.get("advantages") or ""):
+            continue
+        pool.append(pt)
+    return rng.choice(pool), notes
+
+
+def discipline_options(pt: dict, clan: str) -> list[str]:
+    """The predator type's Discipline dot, minus options this clan cannot take."""
+    out = []
+    for option in pt.get("discipline", []):
+        m = re.match(r"^(.*?)\s*\((.*?)\s+only\)$", option)
+        if m:
+            if m.group(2).lower() != clan.lower():
+                continue
+            out.append(m.group(1).strip())
+        else:
+            out.append(option.strip())
+    return out
+
+
+def attributes(rng: random.Random) -> dict[str, int]:
+    limits = D.creation_limits()
+    names = [n for group in limits["attributes"].values() for n in group]
+    dots = [int(v) for v, count in limits["attribute_spread"].items()
+            for _ in range(count)]
+    rng.shuffle(names)
+    return dict(zip(names, dots))
+
+
+# The chronicle's characters are unsired or barely sired and ideally do not
+# know the sects exist, so a borrowed Ambition like 'Launch a devastating
+# attack that humiliates the Camarilla' is off-brief however well-cited it is.
+# Filtering is on by default and `--allow-sect` turns it off; the filter is a
+# word list rather than a judgement, so it is easy to see what it drops.
+SECT_WORDS = re.compile(
+    r"\b(camarilla|anarch|sabbat|prince|primogen|sheriff|baron|justicar|"
+    r"archon|elder|methuselah|antediluvian|inner circle|court)\b", re.I)
+
+
+def borrow(rng: random.Random, field: str, pool: list[dict],
+           sect_free: bool = True) -> tuple[str, str]:
+    """A published NPC's Ambition or Conviction, with the page it is printed on.
+
+    Better than anything this file could write, and checkable: it is V5's own
+    voice, and the citation says whose.
+    """
+    # 'None' is a value some stat blocks print for Convictions, and it makes a
+    # useless character sheet line. Anything under four words is either that or
+    # a fragment the extractor cut, so it is skipped rather than shown.
+    candidates = [r for r in pool if len((r["fields"].get(field) or "").split()) >= 4]
+    if sect_free:
+        candidates = [r for r in candidates if not SECT_WORDS.search(r["fields"][field])]
+    r = rng.choice(candidates)
+    value = " ".join(r["fields"][field].split())
+    return value.rstrip("."), f"after {r['name'].title()}, {r['book']}, p.{r['printed_page']}"
+
+
+def character(rng: random.Random, kind: str, npc_pool: list[dict],
+              sect_free: bool = True) -> dict:
+    limits = D.creation_limits()
+    age = limits["age_categories"][age_category(kind)]
+    clans = D.clan_disciplines()
+
+    if kind == "thin-blood":
+        clan = "Thin-blood"
+    elif kind == "caitiff":
+        clan = "Caitiff"
+    else:
+        clan = rng.choice([c for c in clans if c not in ("Caitiff", "Thin-blood")])
+
+    generation = rng.choice(age["generation"])
+    blood_potency = age["blood_potency"]
+
+    # Starting Disciplines: two dots in one, one in another. Caitiff choose
+    # from everything, which is the whole of their clan entry; thin-bloods have
+    # none, and take Thin-Blood Alchemy only with the Merit.
+    starting: dict[str, int] = {}
+    if kind == "caitiff":
+        options = sorted({d for ds in clans.values() for d in ds
+                          if d != "Thin-Blood Alchemy"})
+    else:
+        options = list(clans.get(clan, []))
+    alchemist = False
+    if kind == "thin-blood":
+        alchemist = rng.random() < 0.5
+        if alchemist:
+            starting["Thin-Blood Alchemy"] = 1
+    elif len(options) >= 2:
+        two, one = rng.sample(options, 2)
+        starting = {two: 2, one: 1}
+
+    pt, notes = pick_predator(rng, clan, blood_potency, kind)
+    granted = discipline_options(pt, clan)
+    disciplines = dict(starting)
+    predator_dot = ""
+    if kind == "thin-blood":
+        # A thin-blood takes a predator type -- how they feed is the whole
+        # point of one -- but not its Discipline dot: thin-bloods have no
+        # Disciplines beyond Thin-Blood Alchemy. Granting it produced legal
+        # -looking characters with Auspex 1, which the validator called out.
+        granted = []
+    if granted:
+        predator_dot = rng.choice(granted)
+        disciplines[predator_dot] = disciplines.get(predator_dot, 0) + 1
+
+    victim = rng.choice(D.victims())
+    site = rng.choice([s for s in D.sites() if s["resonance"]])
+    ambition, ambition_src = borrow(rng, "ambition", npc_pool, sect_free)
+    conviction, conviction_src = borrow(rng, "convictions", npc_pool, sect_free)
+
+    char = {
+        "street_name": victim_name(rng),
+        "kind": kind,
+        "clan": clan,
+        "generation": generation,
+        "blood_potency": blood_potency,
+        "humanity": limits["humanity_base"] + (pt.get("humanity") or 0),
+        "attributes": attributes(rng),
+        "starting_disciplines": starting,
+        "disciplines": disciplines,
+        "predator_type": pt["name"],
+        "predator_discipline": predator_dot,
+        "predator_specialty": rng.choice(pt.get("specialty", [""])),
+        "predator_advantages": pt.get("advantages", ""),
+        "predator_source": pt.get("source", ""),
+        "thin_blood_alchemist": alchemist,
+        "touchstone": victim,
+        "feeding_ground": site,
+        "ambition": ambition,
+        "ambition_source": ambition_src,
+        "conviction": conviction,
+        "conviction_source": conviction_src,
+        "notes": notes,
+    }
+    char["findings"] = VC.validate(_for_validation(char), at_creation=True)
+    return char
+
+
+def _for_validation(char: dict) -> dict:
+    """The character in the shape the validator checks.
+
+    `starting_disciplines` is passed separately because the creation limits
+    apply to the three dots the player buys, not to the free dot the predator
+    type grants -- and that free dot is routinely out of clan (an Alleycat
+    Nosferatu takes Celerity or Potence, neither of them Nosferatu). Handing
+    the validator the total would make it call every second legal character
+    illegal.
+    """
+    out = dict(char)
+    out["disciplines"] = {k: (v, v) for k, v in char["disciplines"].items()}
+    out["starting_disciplines"] = {k: (v, v) for k, v in char["starting_disciplines"].items()}
+    for k in ("generation", "blood_potency", "humanity"):
+        out[k] = (char[k], char[k])
+    return out
+
+
+# Street names, assembled from the Toolkit's own victim names so the crew reads
+# like the city it is drawn from rather than like a fantasy name generator.
+def victim_name(rng: random.Random) -> str:
+    a, b = rng.sample(D.victims(), 2)
+    first = rng.choice(a["names"]).split()[0]
+    last = rng.choice(b["names"]).split()[-1]
+    return f"{first} {last}"
+
+
+# The connections. These are prompts, not mechanics: every one of them consumes
+# real drawn data (a Touchstone's name, a site, a predator type) but the
+# obligation itself is invented, and the render says so.
+TIES = [
+    "{a} owes {b} for the night the {a_pred} went wrong at {a_site}.",
+    "{b} hunts {a}'s feeding ground, {a_site}, when the herd there is thin.",
+    "{a}'s Touchstone, {a_touch}, works where {b} feeds — {b_site}.",
+    "{b} knows what {a} did to {a_touch}, and has not said so.",
+    "{a} fences through {b}, who has never explained where the money goes.",
+    "{b} sired nobody, but {a} believes otherwise and is waiting to be told.",
+    "{a} and {b} both feed on the same kind of prey; there is not enough of it.",
+]
+
+
+def tie(rng: random.Random, a: dict, b: dict) -> str:
+    return rng.choice(TIES).format(
+        a=a["street_name"], b=b["street_name"],
+        a_pred=a["predator_type"].lower(),
+        a_site=a["feeding_ground"]["name"], b_site=b["feeding_ground"]["name"],
+        a_touch=a["touchstone"]["names"][0])
+
+
+def coterie(rng: random.Random, size: int = 4, thin_bloods: int | None = None,
+            sect_free: bool = True) -> dict:
+    npc_pool = D.npcs()
+    if thin_bloods is None:
+        # Street level: mostly Duskborn and Caitiff, because that is who has
+        # nobody. Not a rule, a default, and `--thin-bloods` overrides it.
+        kinds = [rng.choices(KINDS, weights=(4, 3, 3))[0] for _ in range(size)]
+    else:
+        thin_bloods = max(0, min(size, thin_bloods))
+        kinds = ["thin-blood"] * thin_bloods
+        kinds += [rng.choice(("caitiff", "neonate")) for _ in range(size - thin_bloods)]
+        rng.shuffle(kinds)
+
+    members = [character(rng, k, npc_pool, sect_free) for k in kinds]
+    ties = []
+    for i, a in enumerate(members):
+        b = members[(i + 1) % len(members)]
+        if a is not b:
+            ties.append(tie(rng, a, b))
+    return {"members": members, "ties": ties}
+
+
+def render(c: dict) -> str:
+    out: list[str] = []
+    for m in c["members"]:
+        label = m["clan"] if m["kind"] in ("caitiff", "thin-blood") \
+            else f"{m['clan']} {m['kind']}"
+        out.append(f"{m['street_name'].upper()}  —  {label}")
+        out.append(f"  Generation {m['generation']}, Blood Potency "
+                   f"{m['blood_potency']}, Humanity {m['humanity']}")
+        attrs = m["attributes"]
+        out.append("  " + ", ".join(f"{k} {v}" for k, v in
+                                    sorted(attrs.items(), key=lambda kv: -kv[1])))
+        if m["disciplines"]:
+            parts = []
+            for name, dots in sorted(m["disciplines"].items()):
+                base = m["starting_disciplines"].get(name)
+                if name == m["predator_discipline"]:
+                    # Say where the dots came from. A starting character at
+                    # three dots looks like a mistake until you can see that
+                    # two were bought and one was the predator type's.
+                    tag = f" ({base} + 1 predator)" if base else " (predator)"
+                else:
+                    tag = ""
+                parts.append(f"{name} {dots}{tag}")
+            out.append("  Disciplines: " + ", ".join(parts))
+        elif m["kind"] == "thin-blood":
+            out.append("  Disciplines: none — no Thin-Blood Alchemist Merit")
+        out.append(f"  Predator type: {m['predator_type']} — "
+                   f"{m['predator_specialty']}"
+                   + (f"; {m['predator_advantages']}" if m["predator_advantages"] else "")
+                   + f"  [{m['predator_source']}]")
+        out.append(f"  Ambition: {m['ambition']}  [{m['ambition_source']}]")
+        out.append(f"  Conviction: {m['conviction']}  [{m['conviction_source']}]")
+        t = m["touchstone"]
+        out.append(f"  Touchstone: {t['names'][0]}, {t['name'].lower()} — "
+                   f"{t['who'][:90]}  [{t['book']}, p.{t['printed_page']}]")
+        s = m["feeding_ground"]
+        out.append(f"  Feeds at: {s['name']} ({'/'.join(s['resonance'])}) — "
+                   f"{s['other_systems'][:140]}  [{s['book']}, p.{s['printed_page']}]")
+        for f in m["findings"]:
+            out.append(f"  {f['severity'].upper()}: {f['message']}")
+        for n in m["notes"]:
+            out.append(f"  NOTE: {n}")
+        out.append("")
+
+    out.append("The web  (invented — these are prompts, not rules)")
+    for t in c["ties"]:
+        out.append(f"  - {t}")
+    return "\n".join(out)
+
+
+def check(rng: random.Random, n: int) -> int:
+    """Generate n characters and validate every one. A check that can fail."""
+    npc_pool = D.npcs()
+    errors: list[str] = []
+    notes: list[str] = []
+    for i in range(n):
+        m = character(rng, KINDS[i % len(KINDS)], npc_pool)
+        for f in m["findings"]:
+            (errors if f["severity"] == VC.ERROR else notes).append(
+                f"{m['clan']} {m['kind']} / {m['predator_type']}: {f['message']}")
+        notes += [f"{m['predator_type']}: {x}" for x in m["notes"]]
+    print(f"generated={n} with_errors={len(errors)} notes={len(notes)}")
+    for e in sorted(set(errors))[:20]:
+        print(f"  ! {e}")
+    for x in sorted(set(notes))[:10]:
+        print(f"  ~ {x}")
+    return 1 if errors else 0
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
+    ap.add_argument("--size", type=int, default=4)
+    ap.add_argument("--seed", type=int)
+    ap.add_argument("--thin-bloods", type=int,
+                    help="how many of the crew are thin-bloods")
+    ap.add_argument("--check", type=int, metavar="N",
+                    help="generate N characters and validate each")
+    ap.add_argument("--allow-sect", action="store_true",
+                    help="allow borrowed Ambitions that name sects, princes "
+                         "or elders; off by default for this chronicle")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args(argv)
+
+    rng = random.Random(args.seed)
+    if args.check:
+        return check(rng, args.check)
+
+    c = coterie(rng, max(1, args.size), args.thin_bloods, not args.allow_sect)
+    if args.json:
+        print(json.dumps(c, indent=2, ensure_ascii=False))
+        return 0
+    print(render(c))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

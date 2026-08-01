@@ -129,6 +129,26 @@ could not get the ~1 GB of commit it needs to load.
 
 **~30 minutes of avoidable machine time, plus the polling around it.**
 
+### 1.8 I wrote the harness wrong, in the way this file already warns about
+
+The Toolkit parser checks every extracted value against the raw PDF text layer,
+which is a genuinely independent code path — no profiling, no roles, no column
+sorting. On its first run it reported 16 values "not found in the text layer",
+every one of which is printed exactly as parsed.
+
+The cause is written down in `CLAUDE.md`, under *Suspect the harness before the
+data*: **reading order is not raw page order.** A value that wraps across a
+column break is contiguous in reading order and split in raw order, so the
+joined string cannot appear in `get_text()` however the comparison is
+normalised. The check now verifies each
+*fragment* separately and says out loud what it therefore cannot verify — the
+join — and names the check that can.
+
+That section already lists three instances of the same mistake and the clan
+verifier makes four; this is the next one. The tell was the same as always: the
+failures were too coherent. Sixteen values, all of them long, all of them from
+entries that visibly wrap.
+
 ---
 
 ## Part 2 — what you could do that is cheap for you and expensive for me
@@ -270,9 +290,10 @@ least six times now, and three of them were mine, today.
 
 ## Part 4 — the split for the road ahead
 
-Phase 3 (the generators) is the actual point of the project, and it is blocked
-on **data, not code**. That's convenient, because data is the half you can do
-faster than I can.
+Phase 3 (the generators) is the actual point of the project, and it *was*
+blocked on **data, not code**. Your transcriptions unblocked it, and the first
+three generators are in. The pattern held: data is the half you can do faster
+than I can, and it is still where the remaining blockage is.
 
 ### Yours — source data, hand-verified
 
@@ -300,21 +321,27 @@ Still open, and worth doing when you want to:
   layer physically cannot express.
 - **Thin-blood merits and flaws** (core pp.182–184, Player's Guide p.134). The
   chronicle needs these and they are the same shape as the predator types.
+- **The 27 Skills** (core p.159 onward). This is the one that blocks something
+  concrete: `coterie.py` generates Attributes, Disciplines, a predator type, a
+  Touchstone, an Ambition and a Conviction, and then stops, because
+  `character_creation.md` records the three dot *distributions* but not the
+  Skills they spread over. I will not invent the list — a character sheet with
+  a plausible wrong Skill on it is exactly the failure this project is built
+  against. Ten minutes of transcription turns the coterie generator into a
+  full sheet generator.
 
 ### Yours — the map
 
-For the seven non-core clans (Banu Haqim, Ministry, Hecata, Lasombra, Ravnos,
-Salubri, Tzimisce), I need to write a parser like `parse_clans.py` against a
-different chapter in a different book. What costs me a lot of searching and
-costs you a glance:
+**Done (2026-07-31):** the seven non-core clans. All 16 are extracted, 171/171
+fragments traced. Worth keeping for the shape of the answer: they were *all* in
+the Player's Guide, the Companion is an independent witness rather than a second
+source, and every one of the three structural differences from the core book
+bit.
 
-- which book and which chapter each clan is written up in;
-- whether the section structure matches the core book's (`<Clan> Archetypes`,
-  the Bane, the three in-clan Disciplines) or uses different marker wording;
-- the printed page each clan's write-up starts on.
-
-The repo's own note warns: *same parser shape, different chapter — check the
-marker vocabulary before assuming.* You can check that in five minutes.
+The general form of this request stands: when I need to write a parser against
+a chapter I have not read, what costs me a lot of searching costs you a glance —
+which book, which chapter, whether the marker wording matches, and the printed
+page it starts on.
 
 ### Yours — judgement
 
@@ -331,13 +358,36 @@ marker vocabulary before assuming.* You can check that in five minutes.
 - The measurement discipline: keeping tuning and held-out sets apart, and
   reporting the number that can fail rather than the flattering one.
 
-### A note on the validator
+### A note on the validator, now that it exists
 
-The 434 extracted NPC stat blocks are the natural test set for a
-character-legality validator, because **one that flags published NPCs as illegal
-is wrong about the rules** — a check that can fail rather than a rubber stamp.
+The 434 extracted NPC stat blocks were the natural test set, because **one that
+flags published NPCs as illegal is wrong about the rules** — a check that can
+fail rather than a rubber stamp. It now reports 0 errors over the 338 records
+that carry anything checkable, and that number is only worth reading because
+eleven deliberately illegal characters are run through the same code on every
+report and each one is caught.
 
-One thing to know before you see its output: only about 68% of published NPCs'
-Discipline mentions are in-clan. Out-of-clan Disciplines are legal and common,
-so the validator must **report, not enforce**. If it ever tells you a published
-Chicago by Night character is illegal, the validator is wrong, not the book.
+Being a real test set, it disagreed with me twice, and both times it was right:
+
+- 'A thin-blood cannot have Blood Potency 1' was an error until three published
+  characters turned out to print exactly that. Verified against the text layer
+  of their own pages, so it is what the books say. Demoted to a note.
+- The 2+1 starting-Discipline rule does not apply to thin-bloods at all. That
+  surfaced as 61 errors in a 300-character generation run, and both the
+  validator and the generator were wrong.
+
+Two numbers you will see: **76%** of published Discipline mentions are in-clan
+among vampires who have clan Disciplines, and **70%** if you also count Caitiff
+and thin-bloods — who have none, so calling theirs 'out of clan' is a category
+error. The 69% this project has quoted since the clan work is the second one.
+Either way, out-of-clan Disciplines are legal and common, so the validator
+**reports, never enforces**.
+
+### Yours — judgement, and this is the one I actually need
+
+Now that characters come out the other end: **do they read like V5 characters at
+your table?** I can tell you a generated Nosferatu's Disciplines are legal. I
+cannot tell you whether the crew feels like the projects, whether the borrowed
+Ambitions land, or whether the connection web is the kind of trouble you want.
+Run `coterie.py` a few times and tell me what is wrong with what comes out —
+that is worth more than any measurement I can take of it.

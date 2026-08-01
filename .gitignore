@@ -28,11 +28,15 @@ phase-2-queries/vectors*.npz
 # regenerates it. build_tables.py turns it into the JSON and the review page.
 !phase-1-extraction/out/tables_verified.md
 
+# Phase 3 writes its report here; the JSON alongside it is derived.
+phase-3-generators/out/*.json
+
 # --- and keep the reports: they are the regression signal. ---
 # Counts and coverage live here, so a diff on these files is how you see that
 # a change to extraction moved something.
 !phase-1-extraction/out/*report*.md
 !phase-1-extraction/out/report.md
+!phase-3-generators/out/*report*.md
 
 # ----------------------------------------------------------------- housekeeping
 __pycache__/

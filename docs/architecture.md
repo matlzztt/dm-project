@@ -22,10 +22,20 @@ of the seams between them.
    11 PDFs                  Phase 1                  Phase 2
   (1.5 GB, no               extraction               retrieval
    structure)     ──────>   out/*.json      ──────>  index.pkl      ──────> you
-                            out/*.jsonl              vectors.npz
-                            typed records            searchable
-                            + prose chunks           documents
+                            out/*.jsonl      │       vectors.npz
+                            typed records    │       searchable
+                            + prose chunks   │       documents
+                                             │
+                                             │       Phase 3
+                                             └────>  generation     ──────> you
+                                                     feeding scenes
+                                                     validator
+                                                     coteries
 ```
+
+Phase 3 reads Phase 1's records directly rather than going through retrieval,
+and that is the point: a generator needs a *field* ('this victim's Resonance is
+Choleric'), not a passage that ranked highly. It adds nothing to the index.
 
 **Phase 1 turns typography into structure.** A PDF has no idea what a heading
 is. It knows that a glyph in `FuturaPT-Bold` at 14pt sits at coordinates
@@ -51,6 +61,7 @@ stale file on disk is a real failure mode (which is exactly what bit us today).
 | Clans | 16 typed records |
 | Predator types | 16 typed records |
 | Verified tables | 24 |
+| Toolkit victims / sites | 100 / 100 typed records |
 | Documents in the search index | 9,460 |
 | Embedding vectors | 12,031 |
 
@@ -577,6 +588,44 @@ absolute paths. It now has the entry.
 
 ---
 
+## 4.5 Phase 3 — generating things
+
+Four files, and one design constraint that explains all of them.
+
+**Retrieval can be wrong and you find out in five seconds** — the citation is
+right there, you open the book, the miss is obvious. **Generation is wrong
+silently.** A stat block this repo prints carries no page number by nature, and
+it looks exactly as authoritative as one printed in *Chicago by Night*. So the
+rule is: anything mechanical is traceable to a printed rule, and anything
+invented is visibly invented.
+
+`v5data.py` is the seam that enforces it. Every mechanic is *read* — the
+Resonance-to-Discipline map and the random temperament table from
+`tables_verified.json`, the clan Disciplines, predator types, creation limits,
+victims and sites from the Phase 1 record files. It raises `MissingData` rather
+than defaulting, because a generator running on half the clans still produces
+confident-looking characters.
+
+Rules that are prose have no table to read, so they are stated in a sentence
+*with the phrase they paraphrase*, and `check_sources()` fails if that phrase
+is no longer on the page cited. That converts a hardcoded rule from an
+assertion into a check.
+
+| File | What it does |
+|---|---|
+| `feeding_scene.py` | draws a Toolkit victim and site, rolls temperament on a printed table and says which one, prices the drink |
+| `validate_character.py` | legality as `error` (a printed rule contradicted) or `note` (legal, worth knowing); 434 published NPCs are the test set |
+| `coterie.py` | a street crew built to the creation limits, each member validated as it is built |
+
+The interesting property is that the validator and the generator check each
+other. `coterie.py --check 500` generates five hundred characters and validates
+every one; its first run reported 61 errors, which were two real bugs — one in
+each file. And `validate_character.py --self-test` runs eleven characters that
+are each illegal in exactly one way, so a zero-error report means the error
+paths are live rather than merely quiet.
+
+---
+
 ## 5. Measurement
 
 `evaluate.py` holds **68 questions in four sets**, and the separation is the
@@ -634,6 +683,8 @@ python3 apply_errata.py
 python3 extract_statblocks.py     # ~90s, all 11 books
 python3 chunk_book.py             # ~27s, all 19 books
 python3 build_tables.py
+python3 parse_chargen.py          # predator types + creation limits
+python3 parse_toolkit.py          # ~8s, Toolkit victims and sites
 python3 resolve_xrefs.py
 
 cd ../phase-2-queries

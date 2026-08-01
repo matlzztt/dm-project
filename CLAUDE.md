@@ -17,7 +17,9 @@ is what the tool is for.
 
 - **Phase 1 — extraction** (`phase-1-extraction/`): built and verified.
 - **Phase 2 — query interface** (`phase-2-queries/`): hybrid retrieval + MCP endpoint.
-- **Phase 3 — generators**, **Phase 4 — dashboard**: not started.
+- **Phase 3 — generators** (`phase-3-generators/`): feeding scenes, a legality
+  validator and a street coterie generator. Built and self-checking.
+- **Phase 4 — dashboard**: not started.
 
 Design rationale and the full structural analysis of the PDFs live in
 [`docs/phase-1-pdf-structure-analysis.md`](docs/phase-1-pdf-structure-analysis.md).
@@ -58,6 +60,7 @@ python3 extract_statblocks.py   # stat blocks, all 11 books           (~90s)
 python3 chunk_book.py           # whole-book prose chunks, 19 books   (~27s)
 python3 build_tables.py         # verified tables -> JSON + review HTML
 python3 parse_chargen.py        # predator types + creation limits -> JSON
+python3 parse_toolkit.py        # Toolkit victims + sites -> typed records  (~8s)
 python3 resolve_xrefs.py        # '(see p. N)' -> links between records
 
 cd ../phase-2-queries
@@ -66,7 +69,19 @@ python3 semantic.py             # embed the corpus, once              (~16 min)
 python3 ask.py "how does hunger frenzy work"
 python3 evaluate.py --ablate    # measured retrieval quality, one pass at a time
 python3 mcp_server.py           # MCP endpoint (wired up by ../.mcp.json)
+
+cd ../phase-3-generators
+python3 v5data.py                     # load the records, check them against the corpus
+python3 feeding_scene.py              # a victim, a site, and what the blood is worth
+python3 validate_character.py --npcs  # legality over the published NPCs -> report
+python3 coterie.py                    # a street crew, validated as it is built
 ```
+
+**Phase 3 reads Phase 1's outputs and adds nothing to the index.** The Toolkit
+victims and sites are already searchable as prose chunks, so indexing typed
+duplicates would change the corpus and cost a re-encode to duplicate what
+retrieval already returns. `load_docs` still returns 9,460 — check it rather
+than assume it after any Phase 1 change.
 
 **The MCP server caches the index at startup and never reloads it.** Rebuilding
 the corpus does not reach a running server: it will keep answering from the
@@ -104,6 +119,29 @@ speaks to it.
 | `evaluate.py --ablate` | held out 2: definition 70% / 100% |
 | `evaluate.py --ablate` | held out 3 (supplement answers): 100% / 100% |
 | `parse_chargen.py` | `predator_types=16 summary_rows=16 problems=0` |
+| `parse_toolkit.py` | `victims=100 sites=100 problems=0 chunk_disagreements=1` |
+| `v5data.py` | `clans=16 predator_types=16 victims=100 sites=100 npc_stat_blocks=434 verified_tables=24 problems=0` |
+| `validate_character.py --npcs` | `checked=338 with_errors=0 notes=246` |
+| `validate_character.py --self-test` | `error checks exercised=11 not_firing=0` |
+| `coterie.py --check 500 --seed 1` | `generated=500 with_errors=0 notes=373` |
+
+`parse_toolkit.py`'s `chunk_disagreements=1` is **expected and is not a
+regression**. It is `85 Stadium`, whose supporting cast contains an italicised
+cross-reference; an italic item is `flavour` rather than prose, so it flushes
+`chunk_book.py`'s buffer and that chunk begins mid-sentence with its label
+gone. The typed record has the full text, the prose chunk does not, and fixing
+the chunker invalidates the vectors — so it waits for the next batch. If that
+number moves to 0, the chunker was fixed; if it moves above 1, something else
+broke.
+
+Phase 3's zeros are only worth reading because the error paths are exercised on
+every run. `validate_character.py --self-test` puts eleven characters that are
+each illegal in exactly one way through the same code, and the report prints
+how many checks failed to fire. `coterie.py --check` validates every character
+it generates: it reported **61 errors** on its first run, which turned out to be
+two real bugs — the validator applying the 2+1 Discipline rule to thin-bloods,
+whom the summary sheet exempts, and the generator handing thin-bloods a predator
+type's free Discipline dot, which they cannot have at all.
 
 `parse_chargen.py`'s zero is only meaningful because the checks were shown to
 fire: mutating the source four ways — a Discipline swapped, a Discipline
@@ -211,6 +249,15 @@ missing hand-verified input. Fix the harness, then re-measure. The clan
 verifier repeated the lesson exactly: it reported 13 untraceable fragments that
 were all in the book, because it compared de-hyphenated extraction output
 against a raw text layer that still had `Bane Se-\nverity` broken across lines.
+
+The Toolkit parser repeated it a fourth time, in a check written *because* the
+raw text layer is a genuinely independent code path: it reported 16 values
+missing that are printed exactly as parsed. A value wrapping across a column
+break is contiguous in reading order and split in raw order, so the joined
+string cannot appear in `get_text()` however it is normalised. Verify the
+*fragments* against the raw layer and the *join* against a second state machine
+— and say which check witnesses which, because "verified against the PDF" would
+otherwise imply both.
 
 **Check the tail, not just the head.** The clan Banes' failure mode was never a
 wrong string — it was a field that did not stop, absorbing the next clan's
@@ -328,6 +375,15 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
   could never resolve against its own 689 prose chunks. The ids inside the file
   were always the full slug, which is exactly why nothing caught it. Fixed;
   the two coverage rows are now one book of 794 entries.
+- **A list ends where the fields run out, not where the labels stop.** The
+  Toolkit prints a hundred sites as `label: value` lines, so "an unrecognised
+  label ends this entry" looks like the obvious rule — and it silently cost
+  `47 Hospital` its `other systems` field, because that entry prints its
+  Resonance as a roll and each outcome is its own colon-led line (`1-6:
+  Melancholy,`). But the *hundredth* site is followed by a page of omens, every
+  one of which is also a colon-led line. What separates them is completeness:
+  an unrecognised label ends the entry only once every field of that chapter
+  has been filled.
 - **Tables: the risk is structure, not characters.** All four errors found by
   human review were row/cell *grouping* — a note shared across rows, a paired
   two-column table read as two separate ones. The text layer cannot express
@@ -349,7 +405,7 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
   no table to transcribe — the `kind` field on the retrieval result said
   `prose` and was read past.
 - **`*report*.md`** — committed deliberately, so a diff shows when a code change
-  moved the counts.
+  moved the counts. `phase-3-generators/out/` works the same way.
 
 ## Next steps
 
@@ -375,45 +431,73 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
 7. **Three source PDFs are damaged** — Boston by Night, The Fall of London and
    In Memoriam open to zero pages (`is_repaired=True`, no page tree) despite
    valid headers and 148 MB / 82 MB sizes. Try re-extracting from the `.7z`.
+8. **No hand-verified list of V5's 27 Skills**, which is what stops Phase 3
+   producing a full character sheet. `character_creation.md` has the three dot
+   distributions but not the Skills they spread over, and inventing the list is
+   exactly the kind of plausible-looking output this project avoids. A short
+   transcription unblocks it.
 
-## Phase 3 — what it is blocked on
+`docs/roadmap.md` orders all of these by dependency and says who does which.
 
-The generators are the point of the project, and an NPC generator is the
-obvious first one. It needs mechanically-valid output, which means it needs
-data it can be *checked* against rather than prose it can imitate.
+## Phase 3 — how the generators are kept honest
 
-`parse_clans.py` supplied the first missing piece: in-clan Disciplines are the
-single constraint that makes a vampire stat block legal. Still missing, in
-rough order of how much they block generation:
+The generators are the point of the project, and they were blocked on **data,
+not code**: mechanically-valid output needs something to be *checked* against
+rather than prose to imitate. All three pieces are now in — clan Disciplines
+(`parse_clans.py`), predator types and creation limits (`parse_chargen.py`),
+and the Toolkit's victims and sites (`parse_toolkit.py`).
 
-1. ~~**The other clans.**~~ **Done** — all 16 playable clans, 171/171 traced.
-   The seven are *all* in the Player's Guide, not split with the Companion as
-   this file previously said; the Companion reprints three of them and is used
-   as an independent witness (9/9 Discipline mentions agree) rather than as a
-   second source of record. "Same parser shape, different chapter" held, but
-   every one of the three differences bit: `Clans` is a level *1* TOC entry
-   there and level 2 in CORE, the closed Discipline vocabulary was missing
-   Oblivion, and `<Clan> Archetypes` follows the mechanics instead of preceding
-   them. Only the first fails loudly — see the Phase 1 README.
-2. **Character-creation limits** — attribute and skill dot spreads, starting
-   Discipline dots. Mostly in the Characters chapter (printed p.135+). The
-   Player's Guide reprints these as a "Vampire Traits and Types Summary Sheet"
-   (printed p.64), which is a table-shaped layout and therefore the risk is
-   *grouping*, not characters — check it against the rendered image.
-3. **Predator types** (printed p.175) — they set feeding, and adjust
-   Disciplines and Backgrounds. The Player's Guide adds more (printed p.108).
+**The standing rule is that anything mechanical must be traceable to a printed
+rule, and anything invented must be visibly invented.** Generated output has no
+citation by nature: a stat block this repo prints looks exactly as
+authoritative as one printed in *Chicago by Night*. So:
 
-The 434 extracted NPC stat blocks are the natural test set: a validator that
-flags published NPCs as illegal is wrong about the rules, which makes it a
-check that can fail rather than a rubber stamp. Note that 125 of them name both
-a clan and Disciplines, and only 69% of those Discipline mentions are in-clan —
-out-of-clan Disciplines are legal and common, so a validator must report rather
-than enforce. That population was 104 before the seven clans were added: an NPC
-whose clan is unknown cannot be checked at all, so a coverage gap is also a
-verification gap. (Cleaning the runaway `disciplines` field barely moved this:
-69% → 70% by an independent count. The lore the field was absorbing turns out
-rarely to name Disciplines outright, which is worth knowing before treating
-the rate as a data-quality signal.)
+- `v5data.py` is the only door to the data, and it **raises rather than
+  defaults**. A generator quietly running on half the clans still produces
+  confident-looking characters.
+- Mechanics are read from `tables_verified.json` and the record files, never
+  written into the generator. The Resonance-to-Discipline map, the temperament
+  roll, the feeding table and the creation spread are all lookups.
+- A rule that is *prose* and has no table carries the phrase it paraphrases,
+  and `v5data.check_sources()` fails if that phrase leaves the page it cites. A
+  hardcoded rule with a citation beside it is still an assertion.
+- The coterie's connection web is invented, and the output says so on the line
+  above it.
+
+### The validator reports; it never enforces
+
+Out-of-clan Disciplines are legal and common, so "not in-clan" can only ever be
+a note. An `error` claims a printed rule is contradicted — and an error against
+a published character means **the validator is wrong until shown otherwise.**
+That is what makes the 434 extracted NPCs a test set rather than a rubber
+stamp, and it has already bitten twice:
+
+- A thin-blood at Blood Potency 1 looked like a contradiction of core p.215.
+  Three published characters print it — ELENA MATHERS (Chicago by Night p.306),
+  MAGGIE RICHARDS (Let the Streets Run Red p.245), MARLENE DRAKE (Cults p.266),
+  all three verified against the text layer of their own pages. Demoted to a
+  note.
+- The 2+1 starting-Discipline rule does not apply to thin-bloods, whom the
+  summary sheet exempts. `coterie.py --check 300` reported 61 errors and both
+  the validator *and* the generator were wrong.
+
+**130 NPCs name both a clan and Disciplines** — not 125, which was this file's
+figure until `parse_ratings` was found splitting `Celerity 2 (Cat's Grace,
+Fleetness), Presence 1 (Awe)` on the commas inside the parentheses and losing
+17 records' Disciplines entirely. The disagreement with this file was the only
+signal; every one of those records still looked fine.
+
+**And the 69% is two different numbers.** Counting a Caitiff's Disciplines as
+"out of clan" is a category error rather than a statistic: a Caitiff has no
+clan Disciplines to be out of. Excluding Caitiff and thin-bloods, **76%** of
+published Discipline mentions are in-clan; including them, 70%. Both are in
+`phase-3-generators/out/validation_report.md`, because the difference between
+them is the interesting part. Either way a validator must report rather than
+enforce.
+
+An NPC whose clan is unknown cannot be checked at all, so a coverage gap is
+also a verification gap — the checkable population was 104 before the seven
+missing clans were extracted.
 
 ## Keeping the documentation true — do this every time
 

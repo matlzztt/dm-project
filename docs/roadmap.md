@@ -1,9 +1,9 @@
 # Roadmap and current state
 
-**Last updated 2026-07-31.** This is the "where are we and what is next"
-document. `CLAUDE.md` is the standing guide to working on the repo; this file
-is the part that changes. A fresh instance should read `CLAUDE.md` first, then
-this.
+**Last updated 2026-07-31 (Phase 3 generators delivered).** This is the "where
+are we and what is next" document. `CLAUDE.md` is the standing guide to working
+on the repo; this file is the part that changes. A fresh instance should read
+`CLAUDE.md` first, then this.
 
 Four parts: the state right now, what the tool can and cannot do, the setting
 dossier for the chronicle being run, and the sequenced plan with the work split
@@ -17,12 +17,19 @@ between us.
 are consistent — the fingerprint stored in the vector file matches the one the
 index computes, which is the check that catches a stale build.
 
+**Phase 3 exists.** The feeding-scene generator, the legality validator and the
+street coterie generator are built, and the Toolkit's 200 victims and sites are
+typed records. None of it changed the corpus: `load_docs` still returns 9,460
+documents, checked rather than assumed, so the vectors did not need rebuilding
+and the MCP server does not need restarting.
+
 | | |
 |---|---|
-| Indexed documents | 9,460 |
+| Indexed documents | 9,460 (unchanged by Phase 3) |
 | Vectors | 12,031 (`vectors.baai-bge-small-en-v1-5.npz`) |
 | Fingerprint | `259d879707ce4063`, matching |
-| Working tree | clean |
+| Toolkit victims / sites | 100 / 100 typed records, 0 problems |
+| Generated characters validated | 500, 0 errors, on 11 error checks shown to fire |
 
 `vectors.npz` sits beside the live file and is **dead** — it predates the
 model-name-in-filename change and was built from an old corpus. `semantic.py`
@@ -60,8 +67,8 @@ Keep it only if recall@20 improves. If it does, set `MODEL_NAME` in
 does not, delete the vector file and record the negative in
 `phase-2-queries/README.md`. This repo keeps measured negatives.
 
-**It is also blocked on step 3 below**, because there is no untainted question
-set left to judge it against.
+**It is also blocked on the paraphrase questions** (§3, "the main blockage"),
+because there is no untainted question set left to judge it against.
 
 ---
 
@@ -108,8 +115,11 @@ specific — held-out paraphrase *recall* is 56% at both @20 and @50, so four of
 nine answers are never retrieved at all, and no amount of reordering reaches
 them.
 
-**Generate anything.** Phase 3 has not started. No NPC generator, no validator,
-no coterie builder.
+**Generate a full character sheet.** Phase 3 generates feeding scenes, coteries
+and legality reports, but not Skills — there is no hand-verified list of V5's
+27 Skills in the corpus, only the three dot distributions, and inventing the
+list to fill a sheet is the kind of plausible-looking output this project
+avoids.
 
 **Cover three books.** Boston by Night, The Fall of London and In Memoriam have
 damaged source PDFs that open to zero pages.
@@ -160,7 +170,12 @@ carries locations — `35 Drug Lab` (p.27), `46 Homeless Shelter` (p.28),
 `33 Escort` (p.13), `69 Sanitation Worker` (pp.17–18), `22 Construction Worker`
 (p.11). For a chronicle about who you eat and where, this is the spine.
 
-Query it with `search_rules(..., book="Toolkit")`.
+Query it with `search_rules(..., book="Toolkit")` — or, better, draw from it:
+`parse_toolkit.py` now turns those pages into **100 victim and 100 site typed
+records**, and `phase-3-generators/feeding_scene.py` deals one of each with the
+Resonance, the temperament roll, the Disciplines that blood empowers and what a
+drink slakes. The remaining 26 indexed entries are the chapter introductions and
+the omens table at pp.38–39.
 
 ### A street crew, already statted
 
@@ -241,43 +256,60 @@ target; it is now the wrong one. What this chronicle needs, in order, is
 **a web of connections between small people**. Elders and sect politics can wait
 indefinitely.
 
-### Step 1 — mine, and it needs nothing from you
+What follows is ordered by *dependency*, not by appeal: what can be built now,
+the one thing everything else waits on, what waits on it, the blockers that are
+independent of that, and what those in turn hold up.
 
-**A feeding-scene generator over the Storyteller's Toolkit.** The data is
-already extracted: 226 entries with names, description, motive and Resonance. A
-small parser turns those into typed records and a generator draws one, filtered
-by Resonance if you want a specific Discipline bonus.
+### Delivered — 2026-07-31
 
-This is the cheapest genuinely useful thing left, it needs no new source data,
-and it serves your setting directly. **I would do this first.**
+| | |
+|---|---|
+| **Predator types + creation limits** (was step 2) | yours; 16 types, 16/16 Discipline pairs agreeing with an independent printing |
+| **Toolkit victims and sites** | 100 + 100 typed records, 733 fragments checked against the raw text layer, 0 problems |
+| **Feeding-scene generator** (was step 1) | `phase-3-generators/feeding_scene.py` |
+| **Legality validator** (was step 4) | `validate_character.py`; 0 errors over 338 checkable published NPCs, on 11 error checks each shown to fire |
+| **Street coterie generator** (was step 5) | `coterie.py`; 500 generated characters validated, 0 errors |
 
-### Step 2 — DONE (2026-07-31)
-
-**Both are in.** All 16 predator types and the full character-creation limits
-are typed records, indexed and searchable.
-
-This step was specified wrongly and is worth correcting in place. It asked for
-a *table* transcription, on the reasoning that "the risk is grouping, not
+Step 2's specification was wrong and the correction is worth keeping: it asked
+for a *table* transcription, on the reasoning that "the risk is grouping, not
 characters." There are no tables on those pages — every predator type is a
-paragraph followed by a bullet list, and the summary sheet is dense prose. The
-evidence was already in hand: the retrieval result for `predator type` came
-back with `kind = prose`, and that was read past.
+paragraph and a bullet list. The evidence was in hand: the retrieval result for
+`predator type` came back with `kind = prose`, and that was read past.
 
-Matheus transcribed the pages instead, which turned out to be better than what
-was asked for. The result lives in `out/predator_types.md` and
-`out/character_creation.md` as **source** — nothing regenerates them —
-with `parse_chargen.py` deriving the JSON.
+---
 
-Verification: all 16 names cross-check against the extracted text layer of the
-same pages, and every one of the 16 Discipline pairs agrees with the Player's
-Guide summary sheet (p.62), which is an independent printing. That agreement is
-enforced by the parser and was shown to fire on four deliberate mutations.
+### Ready to be delivered — nothing blocks these
 
-### Step 3 — yours: ten paraphrase questions
+Roughly in order of value.
 
-Still the blocker for measuring any retrieval improvement. All four evaluation
-sets have now been used to tune something, so the next experiment — the larger
-embedding model, ~2 hours of compute — is currently **unfalsifiable**.
+1. **Thin-blood merits and flaws** *(yours, one evening)* — core pp.182–184,
+   Player's Guide p.134. Same shape as the predator types you already did, and
+   the chronicle is full of thin-bloods. Transcribe; a parser derives the JSON.
+2. **Coterie types** *(mine)* — core p.197, Chicago by Night p.259, Blood
+   Sigils p.160. A printed set with mechanics, and the natural next thing for
+   `coterie.py` to attach to a crew. Needs one decision from you: which types
+   make sense for a crew with no sect contact.
+3. **Cross-references at query time** *(mine)* — the records already carry
+   `xrefs`, 92/92 resolved, and nothing consumes them yet. A result that
+   carries "see also" links is strictly better than one that does not.
+4. **More verified tables** *(yours, whenever)* — anything you consult
+   mid-session and would rather trust than search. Flag unusual structure; all
+   four errors human review has ever found were *grouping* errors.
+5. **The chunker's one known defect** *(mine, but batch it)* — `85 Stadium`'s
+   supporting cast is lost from its prose chunk because an italicised
+   cross-reference splits the chunker's buffer. One field, and fixing it
+   invalidates the vectors, so it waits for the next batch of Phase 1 changes
+   rather than costing a 16-minute re-encode on its own.
+
+---
+
+### The main blockage — yours: ten paraphrase questions
+
+**This is the only thing on the critical path I cannot do faster than you.**
+
+All four evaluation sets have now been used to tune something, so the project
+has no clean measuring instrument left. Until there is one, no retrieval change
+can be honestly judged.
 
 Format, one per question:
 
@@ -291,33 +323,70 @@ why        : p.223 defines torpor duration by Humanity; p.241 has the table
 ```
 
 Phrase them the way a player at your table would — no V5 jargon. That is the
-measured weak spot and the only place a real improvement is still available.
+measured weak spot (0% hit@1, 11% hit@3) and the only place a real improvement
+is still available.
 
 **Do not source the answer from what the tool returns.** Find the passage in the
 book and read it. Otherwise the test agrees with the tool by construction and
 measures nothing.
 
-### Step 4 — mine: the legality validator
+---
 
-Once step 2 lands, a validator over the 434 extracted NPC records. It **reports,
-never enforces**: only ~69% of published NPCs' Discipline mentions are in-clan,
-because out-of-clan Disciplines are legal and common. A validator that flags a
-published Chicago by Night character as illegal is wrong about the rules, which
-is what makes those 434 records a test that can fail rather than a rubber stamp.
+### Blocked by the main blockage
 
-### Step 5 — mine: the street coterie generator
+- **Paraphrase retrieval: the larger embedding model** *(mine)*. Recall is the
+  constraint, not ranking — held-out paraphrase recall is 56% at both @20 and
+  @50, so four of nine answers are never retrieved at all and no rerank can
+  reach them. `bge-base` is ~2h15m of encode, it is unproven, and it may buy
+  nothing. Judge it on `recall@20`, not `hit@3`: **a model that lifts hit@3
+  while leaving recall@20 at 56% has reordered rather than retrieved.**
+- **The parked bge-base attempt** — tried twice, killed at 16%, *no result*.
+  Nothing was learned and no conclusion about bge-base follows from it. See §0.1
+  for the exact command.
+- **Any other retrieval tuning at all.** Weights, fusion constants, the
+  definitions pass — all of it is currently unfalsifiable for the same reason.
 
-Draws a crew of thin-bloods, Caitiff and low-generation neonates with legal
-Disciplines, a predator type each, and — the part that serves the brief — a
-**connection web**: who owes whom, who feeds where, whose Touchstone is whose
-mark. The 434 NPC records already carry Touchstones, Ambitions and Convictions,
-which are relationship hooks in a usable shape.
+---
 
-### Step 6 — mine, blocked on step 3: paraphrase retrieval
+### Other blocks — independent of the questions
 
-Recall is the constraint, not ranking. The measured plan is a larger embedding
-model (`bge-base`), ~2h15m of encode. It is unproven and may buy nothing — and
-without step 3 there is no honest way to tell.
+These block things of their own, and none of them wait on the questions.
+
+- **No hand-verified list of V5's 27 Skills.** `character_creation.md` has the
+  three dot distributions but not the Skills they spread over. *Yours to
+  unblock, and it is a short transcription.*
+- **Three source PDFs are damaged.** Boston by Night, The Fall of London and In
+  Memoriam open to zero pages (`is_repaired=True`, no page tree) despite valid
+  headers and 148 MB / 82 MB sizes. Next thing to try: re-extract them from the
+  `.7z`.
+- **Ranking across 19 books has near misses.** 'Who is the prince of chicago'
+  returns Milwaukee's prince from Let the Streets Run Red at *high* confidence,
+  though Chicago by Night names Prince Jackson. More books make near misses
+  closer, so the confidence signal got less useful as coverage grew.
+- **The held-out keyword questions cannot fail.** All nine are near-exact
+  heading matches, so they score 100% by construction and measure nothing.
+
+---
+
+### Other blocks from other blocks
+
+- **A full character sheet** waits on the Skill list. `coterie.py` produces
+  everything else a sheet needs — Attributes, Disciplines, predator type,
+  Touchstone, Ambition, Conviction — and stops there rather than inventing the
+  Skills.
+- **Coverage of the three missing books** waits on the damaged PDFs. Every
+  "what does Boston by Night say" question currently returns the nearest thing
+  in the other nineteen, which is exactly the failure mode `coverage()` exists
+  to declare.
+- **A useful confidence signal** waits on the ranking problem above. The bands
+  overlap measurably — absent questions reached 0.704, answerable ones dropped
+  to 0.620 — so it separates clearly-missing from clearly-present and is close
+  to useless in between.
+- **Judging whether harder keyword questions changed anything** waits on both
+  the keyword set being rewritten *and* the paraphrase questions, since a set
+  spent on tuning is a set spent.
+
+---
 
 ### Ongoing — yours: capture failures
 
@@ -337,17 +406,26 @@ report is what produced `CORE_BOOK_BONUS` and the multi-word heading guard.
 ## 4. Sequencing at a glance
 
 ```
-done        you  step 2, predator types + creation limits  <- 2026-07-31
-next        me   step 1, feeding-scene generator (no dependencies)
-            me   step 4, validator (unblocked by step 2)
-            me   step 5, street coterie generator (unblocked by step 2)
-            you  step 3, ten paraphrase questions (one evening)
-later       me   step 6, embedding upgrade (needs step 3 to be judgeable)
+done       you  predator types + creation limits          <- 2026-07-31
+           me   Toolkit victims/sites, feeding scenes,
+                validator, coterie generator              <- 2026-07-31
+
+ready      you  thin-blood merits and flaws  (one evening, unblocks the sheet)
+           me   coterie types; xrefs at query time
+           you  more verified tables
+           me   the chunker's Stadium defect (batch it)
+
+BLOCKING   you  ten paraphrase questions  (one evening)
+  \_ blocked    me   bge-base encode, and every other retrieval change
+
+separately you  the 27 Skills  -> a full character sheet
+           me   re-extract the three damaged PDFs -> three more books
+           me   rewrite the keyword set so it can fail
 ```
 
-Step 3 is now the **only** thing left on the critical path that I cannot do
-faster than you. Everything else is mine, and steps 4 and 5 — the validator and
-the street coterie generator — are unblocked as of today.
+Step 3 remains the **only** thing on the critical path that I cannot do faster
+than you, and it is now the only thing standing between the project and its
+last measurable improvement. Everything in "ready" is genuinely ready today.
 
 ## 5. Operational reminders
 
