@@ -490,6 +490,15 @@ def cross_check(records: list[dict]) -> list[str]:
 
 
 def main() -> int:
+    # Windows defaults this process's stdout to the ANSI code page, so an em
+    # dash goes out as cp1252 0x97 and any UTF-8 consumer -- terminal, pipe,
+    # editor -- renders it as a replacement character. The text here is full of
+    # em dashes, bullets and curly quotes because the books are, so say UTF-8
+    # explicitly rather than letting the locale decide.
+    for _s in (sys.stdout, sys.stderr):
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8")
+
     docs: dict[str, fitz.Document] = {}
     for src in SOURCES:
         path = os.path.join(PDF_DIR, src.pdf)

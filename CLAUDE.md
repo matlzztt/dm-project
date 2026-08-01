@@ -293,6 +293,19 @@ the fix here was the length check the clan parser already had.
 Discipline levels; if extraction drifts, entries stop matching. Note that this
 PDF printing already incorporates most of the errata — do not assume otherwise.
 
+**Console output is UTF-8, and had to be made so explicitly.** Windows defaults
+a Python process's stdout to the ANSI code page, so an em dash left as cp1252
+`0x97` and every UTF-8 consumer rendered it as a replacement character. The
+books are full of em dashes, bullets and curly quotes, so each CLI entry point
+now calls `sys.stdout.reconfigure(encoding="utf-8")`. `mcp_server.py` is
+deliberately **not** patched: its stdout is a protocol channel and the MCP
+library owns the encoding there.
+
+Do not confuse that with real corruption. `player-s-guide.chunks.jsonl` holds
+10,714 genuine U+FFFD on disk -- the book's alphabetical index at pp.243-248,
+whose dot leaders PyMuPDF cannot map. Nine chunks, and they never reach a
+result; see the roadmap.
+
 ## Running long jobs on this machine
 
 **7.8 GB of RAM, and `torch` needs about a gigabyte of commit just to load its

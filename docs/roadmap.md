@@ -426,6 +426,12 @@ done       you  predator types + creation limits          <- 2026-07-31
            me   coterie types; xrefs at query time
            you  more verified tables
            me   the chunker's Stadium defect (batch it)
+           me   drop the Player's Guide index pages (pp.243-248): 9 chunks of
+                alphabetical index whose dot leaders come out as 10,714 U+FFFD.
+                chunk_book skips chapters named 'index' but the stale heading
+                trail labels these 'Consolidated Antagonists'. Measured: they
+                never surface in the top 5 for seven representative queries, so
+                this is tidiness, not a retrieval fix -- batch it
 
 BLOCKING   you  ten paraphrase questions  (one evening)
   \_ blocked    me   bge-base encode, and every other retrieval change
