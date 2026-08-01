@@ -17,20 +17,25 @@ between us.
 are consistent — the fingerprint stored in the vector file matches the one the
 index computes, which is the check that catches a stale build.
 
-**Phase 3 exists.** The feeding-scene generator, the legality validator, the
-street coterie generator and the district generator are built, and the
-Toolkit's 200 victims and sites are typed records. None of it changed the
-corpus: `load_docs` still returns 9,460 documents, checked rather than assumed,
-so the vectors did not need rebuilding and the MCP server does not need
-restarting.
+**Phase 3 is four generators.** Feeding scenes, the legality validator, the
+street coterie and the district builder. All of Phase 1's typed records feed
+them and none of them writes to the corpus.
 
 | | |
 |---|---|
-| Indexed documents | 9,460 (unchanged by Phase 3) |
-| Vectors | 12,031 (`vectors.baai-bge-small-en-v1-5.npz`) |
-| Fingerprint | `259d879707ce4063`, matching |
+| Indexed documents | 9,460 |
+| Vectors | 12,032 (`vectors.baai-bge-small-en-v1-5.npz`) |
 | Toolkit victims / sites | 100 / 100 typed records, 0 problems |
-| Generated characters validated | 500 coterie + 600 district, 0 errors, on 11 error checks shown to fire |
+| Skills / thin-blood traits | 27 / 16, cross-checked against p.62 |
+| Generated characters validated | 1,200 across three kinds, 0 errors, on 11 error checks shown to fire |
+
+**The last corpus change was 2026-08-01 and it was not obvious.** Adding the 27
+Skill names to `character_creation.json` grew the one `reference` document
+`v5index` builds from it, so the fingerprint stopped matching and the vectors
+had to be rebuilt. Nothing about that was visible in the document *count*, which
+stayed at 9,460 — the fingerprint hashes each document's id and text length,
+and that is the only reason it was caught. **Check the fingerprint, not the
+count, after touching anything Phase 1 writes.**
 
 **Both transcriptions are parsed** (2026-08-01): 27 Skills and 16 thin-blood
 Merits and Flaws, cross-checked against the Player's Guide p.62 summary sheet
@@ -148,7 +153,23 @@ week.
 
 ---
 
-## 2. Session 0 — what is already in the corpus for this setting
+## 2. Session 0
+
+**The district is built:** [`session-0-the-kettle.md`](../session-0-the-kettle.md)
+in the repo root. Six places, sixteen mortals, two Kindred, and a fifteen-link
+chain of dependency, generated with
+`neighbourhood.py --mortals 16 --kindred 2 --places 6 --seed 21` and then
+arranged for play. Printed content and invented content are separated
+throughout, and every person and place carries its Toolkit page.
+
+Two judgements in it that the generator could not make are recorded in its own
+provenance section: the mortals were redistributed by each site's *printed
+supporting cast* rather than by Resonance (Resonance alone put eleven of
+sixteen in one room), and both Kindred were moved off the tattoo parlour
+because Grim Reapers seek hospices and shelters (PG p.107), which the generator
+cannot see.
+
+### What is already in the corpus for this setting
 
 All of this is extracted, indexed and page-verified. Check the page in the book
 before you use it; the citation is exact, the relevance is your call.
@@ -426,6 +447,9 @@ done       you  predator types + creation limits          <- 2026-07-31
            me   coterie types; xrefs at query time
            you  more verified tables
            me   the chunker's Stadium defect (batch it)
+           me   place a mortal by a site's printed supporting cast, and a
+                Kindred by predator type, not by Resonance alone -- both were
+                overridden by hand when building The Kettle
            me   drop the Player's Guide index pages (pp.243-248): 9 chunks of
                 alphabetical index whose dot leaders come out as 10,714 U+FFFD.
                 chunk_book skips chapters named 'index' but the stale heading

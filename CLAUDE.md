@@ -199,6 +199,14 @@ toggles only the semantic weight, so it once appeared to show the definitions
 pass was worthless on unseen questions while leaving that pass switched on in
 both columns.
 
+**A corpus change is not always visible in the document count.** Adding the 27
+Skill names to `character_creation.json` left `load_docs` returning 9,460 — the
+same number as before — while changing the text of the one `reference` document
+built from that file. The fingerprint caught it and nothing else would have.
+After touching anything Phase 1 writes, compare
+`semantic.fingerprint(v5index.load_docs(...))` against the value stored in the
+vector file, rather than checking that the count is unchanged.
+
 Changing the corpus invalidates `vectors.npz` — the fingerprint check in
 `semantic.py` will refuse to load it, which is intended. Re-run `semantic.py`.
 

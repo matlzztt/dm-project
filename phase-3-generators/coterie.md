@@ -1,52 +1,52 @@
-OANH BELGRAVE  ó  Nosferatu neonate
+OANH BELGRAVE  ‚Äî  Nosferatu neonate
   Generation 12, Blood Potency 1, Humanity 7
   Strength 4, Resolve 3, Dexterity 3, Manipulation 3, Composure 2, Charisma 2, Wits 2, Intelligence 2, Stamina 1
   Disciplines: Animalism 2, Obfuscate 2 (1 + 1 predator)
-  Skills (balanced): 3 ó Intimidation, Larceny, Survival; 2 ó Drive, Etiquette, Finance, Investigation, Politics; 1 ó Animal Ken, Athletics, Brawl, Firearms, Persuasion, Stealth, Subterfuge
-  Predator type: Bagger ó Larceny (Lockpicking); Iron Gullet ïïï (Feeding Merit)  [Vampire: The Masquerade 5th Edition, p.176]
-  Ambition: Lead the cult into becoming vessels for spirits of murder and violence  [after ìPenitentî Bill Butler, Chicago by Night, p.310]
+  Skills (balanced): 3 ‚Äî Intimidation, Larceny, Survival; 2 ‚Äî Drive, Etiquette, Finance, Investigation, Politics; 1 ‚Äî Animal Ken, Athletics, Brawl, Firearms, Persuasion, Stealth, Subterfuge
+  Predator type: Bagger ‚Äî Larceny (Lockpicking); Iron Gullet ‚Ä¢‚Ä¢‚Ä¢ (Feeding Merit)  [Vampire: The Masquerade 5th Edition, p.176]
+  Ambition: Lead the cult into becoming vessels for spirits of murder and violence  [after ‚ÄúPenitent‚Äù Bill Butler, Chicago by Night, p.310]
   Conviction: Never allow a Tradition violation to go unpunished  [after Dawn Nakada, Chicago Supplement - Let the Streets Run Red, p.185]
-  Touchstone: Don Ellard, coach driver ó Drives the horse-drawn coach around the park or through Old Town for tourists and lovers  [Storyteller's Toolkit, p.11]
-  Feeds at: Library (Phlegmatic) ó Libraries provide additional dice to pools for research tasks within their subject area. The size of the bonus depends on the libraryís qual  [Storyteller's Toolkit, p.30]
+  Touchstone: Don Ellard, coach driver ‚Äî Drives the horse-drawn coach around the park or through Old Town for tourists and lovers  [Storyteller's Toolkit, p.11]
+  Feeds at: Library (Phlegmatic) ‚Äî Libraries provide additional dice to pools for research tasks within their subject area. The size of the bonus depends on the library‚Äôs qual  [Storyteller's Toolkit, p.30]
 
-RITA SOBCZAK  ó  Thin-blood
+RITA SOBCZAK  ‚Äî  Thin-blood
   Generation 16, Blood Potency 0, Humanity 8
   Composure 4, Strength 3, Charisma 3, Intelligence 3, Resolve 2, Manipulation 2, Dexterity 2, Stamina 2, Wits 1
-  Skills (balanced): 3 ó Academics, Brawl, Etiquette; 2 ó Athletics, Drive, Melee, Persuasion, Survival; 1 ó Craft, Intimidation, Investigation, Politics, Stealth, Streetwise, Technology
+  Skills (balanced): 3 ‚Äî Academics, Brawl, Etiquette; 2 ‚Äî Athletics, Drive, Melee, Persuasion, Survival; 1 ‚Äî Craft, Intimidation, Investigation, Politics, Stealth, Streetwise, Technology
   Thin-blood Merits: Camarilla Contact, Day Drinker
   Thin-blood Flaws:  Bestial Temper, Mortal Frailty
-  Predator type: Consensualist ó Persuasion (Victims)  [Vampire: The Masquerade 5th Edition, p.177]
+  Predator type: Consensualist ‚Äî Persuasion (Victims)  [Vampire: The Masquerade 5th Edition, p.177]
   Ambition: To steamroll these Midwest Masquerade breaches  [after Dawn Nakada, Chicago Supplement - Let the Streets Run Red, p.185]
   Conviction: Never allow a heresy to pass unchallenged  [after Prince Bruno, Descendant Of Michael, Cults of the Blood Gods, p.273]
-  Touchstone: Kevin Handler, bus driver ó Just a steering wheel in a uniform to you people  [Storyteller's Toolkit, p.10]
-  Feeds at: Morgue (Melancholy) ó Add two to dice pools for Investigation into mysterious deaths. Many Rituals and alchemical formulae involve parts of corpses; a Contact her  [Storyteller's Toolkit, p.31]
+  Touchstone: Kevin Handler, bus driver ‚Äî Just a steering wheel in a uniform to you people  [Storyteller's Toolkit, p.10]
+  Feeds at: Morgue (Melancholy) ‚Äî Add two to dice pools for Investigation into mysterious deaths. Many Rituals and alchemical formulae involve parts of corpses; a Contact her  [Storyteller's Toolkit, p.31]
 
-LAM KOMERKO  ó  Hecata neonate
+LAM KOMERKO  ‚Äî  Hecata neonate
   Generation 12, Blood Potency 1, Humanity 7
   Resolve 4, Strength 3, Dexterity 3, Manipulation 3, Charisma 2, Wits 2, Stamina 2, Intelligence 2, Composure 1
   Disciplines: Auspex 1, Fortitude 2, Presence 1 (predator)
-  Skills (jack of all trades): 3 ó Persuasion; 2 ó Animal Ken, Awareness, Insight, Intimidation, Larceny, Stealth, Subterfuge, Survival; 1 ó Academics, Athletics, Craft, Etiquette, Investigation, Leadership, Melee, Science, Streetwise, Technology
-  Predator type: Siren ó Persuasion (Seduction); Looks ïï (Beautiful)  [Vampire: The Masquerade 5th Edition, p.178]
+  Skills (jack of all trades): 3 ‚Äî Persuasion; 2 ‚Äî Animal Ken, Awareness, Insight, Intimidation, Larceny, Stealth, Subterfuge, Survival; 1 ‚Äî Academics, Athletics, Craft, Etiquette, Investigation, Leadership, Melee, Science, Streetwise, Technology
+  Predator type: Siren ‚Äî Persuasion (Seduction); Looks ‚Ä¢‚Ä¢ (Beautiful)  [Vampire: The Masquerade 5th Edition, p.178]
   Ambition: Turn over a bank some night  [after Tim Roche, Chicago Supplement - The Chicago Folios, p.48]
   Conviction: Always tell and reveal the truth  [after The Romero Twins, Cults of the Blood Gods, p.268]
-  Touchstone: Mohammed Mersal, cabbie ó Driving at night, stopping for most people because they know how racist other cabbies can   [Storyteller's Toolkit, p.10]
-  Feeds at: Tattoo Parlor (Phlegmatic/Choleric/Sanguine) ó Itís very hard to hunt in the parlor unless youíre the tattooist. Some tattoo artists specialize in alchemical ink tattoos that stain ever-h  [Storyteller's Toolkit, p.35]
-  NOTE: Presence is out of clan for a Hecata (in-clan: Auspex, Fortitude, Oblivion). Legal and common ó about 70% of published NPCs' Discipline mentions are in-clan.
+  Touchstone: Mohammed Mersal, cabbie ‚Äî Driving at night, stopping for most people because they know how racist other cabbies can   [Storyteller's Toolkit, p.10]
+  Feeds at: Tattoo Parlor (Phlegmatic/Choleric/Sanguine) ‚Äî It‚Äôs very hard to hunt in the parlor unless you‚Äôre the tattooist. Some tattoo artists specialize in alchemical ink tattoos that stain ever-h  [Storyteller's Toolkit, p.35]
+  NOTE: Presence is out of clan for a Hecata (in-clan: Auspex, Fortitude, Oblivion). Legal and common ‚Äî about 70% of published NPCs' Discipline mentions are in-clan.
 
-BRADEN VOUGHT  ó  Ravnos neonate
+BRADEN VOUGHT  ‚Äî  Ravnos neonate
   Generation 12, Blood Potency 1, Humanity 7
   Charisma 4, Composure 3, Stamina 3, Dexterity 3, Wits 2, Intelligence 2, Manipulation 2, Resolve 2, Strength 1
   Disciplines: Animalism 2, Dominate 1 (predator), Obfuscate 1
-  Skills (specialist): 4 ó Subterfuge; 3 ó Awareness, Medicine, Stealth; 2 ó Craft, Occult, Politics; 1 ó Academics, Insight, Survival
-  Predator type: Scene Queen ó Leadership (specific scene); Fame ï  [Vampire: The Masquerade 5th Edition, p.178]
+  Skills (specialist): 4 ‚Äî Subterfuge; 3 ‚Äî Awareness, Medicine, Stealth; 2 ‚Äî Craft, Occult, Politics; 1 ‚Äî Academics, Insight, Survival
+  Predator type: Scene Queen ‚Äî Leadership (specific scene); Fame ‚Ä¢  [Vampire: The Masquerade 5th Edition, p.178]
   Ambition: Discover what became of the Order of the Broken Branch  [after Edward H. Sullivan, Cults of the Blood Gods, p.171]
   Conviction: To hurt those who wantonly hurt others  [after Evelyn Stephens, Chicago Supplement - Let the Streets Run Red, p.163]
-  Touchstone: Baal Acosta, ghoul ó Not your ghoul, but you can see the tattoos peeking out from under their shirt collar, and  [Storyteller's Toolkit, p.14]
-  Feeds at: Airport (Choleric) ó Any chase through security suddenly adds +3 to Difficulty. Larceny tests to smuggle items through security begin at Difficulty 5; itís often  [Storyteller's Toolkit, p.23]
-  NOTE: Dominate is out of clan for a Ravnos (in-clan: Animalism, Obfuscate, Presence). Legal and common ó about 70% of published NPCs' Discipline mentions are in-clan.
+  Touchstone: Baal Acosta, ghoul ‚Äî Not your ghoul, but you can see the tattoos peeking out from under their shirt collar, and  [Storyteller's Toolkit, p.14]
+  Feeds at: Airport (Choleric) ‚Äî Any chase through security suddenly adds +3 to Difficulty. Larceny tests to smuggle items through security begin at Difficulty 5; it‚Äôs often  [Storyteller's Toolkit, p.23]
+  NOTE: Dominate is out of clan for a Ravnos (in-clan: Animalism, Obfuscate, Presence). Legal and common ‚Äî about 70% of published NPCs' Discipline mentions are in-clan.
 
-The web  (invented ó these are prompts, not rules)
+The web  (invented ‚Äî these are prompts, not rules)
   - Rita Sobczak knows what Oanh Belgrave did to Don Ellard, and has not said so.
   - Lam Komerko sired nobody, but Rita Sobczak believes otherwise and is waiting to be told.
   - Braden Vought hunts Lam Komerko's feeding ground, Tattoo Parlor, when the herd there is thin.
-  - Braden Vought's Touchstone, Baal Acosta, works where Oanh Belgrave feeds ó Library.
+  - Braden Vought's Touchstone, Baal Acosta, works where Oanh Belgrave feeds ‚Äî Library.

@@ -50,7 +50,7 @@ The two phases are joined by files on disk, not by function calls. That is
 deliberate — it means you can rebuild one without the other, and it means a
 stale file on disk is a real failure mode (which is exactly what bit us today).
 
-### The actual numbers, as of 2026-07-31
+### The actual numbers, as of 2026-08-01
 
 | | |
 |---|---|
@@ -60,17 +60,19 @@ stale file on disk is a real failure mode (which is exactly what bit us today).
 | Discipline powers | 121 typed records |
 | Clans | 16 typed records |
 | Predator types | 16 typed records |
+| Skills | 27 typed records |
+| Thin-blood Merits / Flaws | 16 typed records |
 | Verified tables | 24 |
 | Toolkit victims / sites | 100 / 100 typed records |
 | Documents in the search index | 9,460 |
-| Embedding vectors | 12,031 |
+| Embedding vectors | 12,032 |
 
 Not everything here comes from a PDF. Predator types and the
 character-creation limits were **transcribed by hand**, because those pages are
 prose — a paragraph and a bullet list per type — with nothing for a
 style-driven extractor to key on. `out/predator_types.md`,
-`out/character_creation.md` and `out/tables_verified.md` are *source*: nothing
-regenerates them, and they are the most trustworthy data in the project
+`out/character_creation.md`, `out/thin_blood_merits_flaws.md` and
+`out/tables_verified.md` are *source*: nothing regenerates them, and they are the most trustworthy data in the project
 precisely because a human checked them against the printed page.
 
 ---
@@ -425,7 +427,7 @@ Since the vectors here are pre-normalised to length 1, the cosine is just the
 dot product, which is why scoring the whole corpus is one matrix multiply:
 
 ```python
-sims = self.vectors @ q          # 12,031 × 384  ·  384  →  12,031 scores
+sims = self.vectors @ q          # 12,032 × 384  ·  384  →  12,032 scores
 ```
 
 That runs in milliseconds. The slow part is encoding, which happens once.
@@ -455,7 +457,7 @@ document scores as its **best** window:
 np.maximum.at(out, self.owner, sims)   # owner maps window → document
 ```
 
-Hence 12,031 vectors for 9,460 documents.
+Hence 12,032 vectors for 9,460 documents.
 
 #### The fingerprint
 
