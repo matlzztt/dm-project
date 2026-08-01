@@ -5,9 +5,10 @@ a Storyteller can look rules up mid-session and generate mechanically-valid
 content. Matheus runs the games; he knows the lore deeply and the mechanics
 less so, which is what the tool is for.
 
-**Status (2026-07-31):** Phases 1 and 2 built and measured. Phase 3 delivered
-its first three generators — feeding scenes, a legality validator and a street
-coterie builder — and none of them changed the corpus.
+**Status (2026-08-01):** Phases 1 and 2 built and measured. Phase 3 has four
+generators — feeding scenes, a legality validator, a street coterie and a
+district of places and mostly-mortal NPCs — and none of them changed the
+corpus.
 
 ---
 
@@ -95,6 +96,7 @@ python3 ask.py "how does hunger frenzy work"
 cd ../phase-3-generators
 python3 feeding_scene.py
 python3 coterie.py
+python3 neighbourhood.py
 ```
 
 Full pipeline and regression baselines are in [`CLAUDE.md`](CLAUDE.md).

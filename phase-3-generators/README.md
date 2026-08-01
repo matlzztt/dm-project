@@ -1,6 +1,6 @@
 # Phase 3 — generators
 
-Why these three, in this shape. As with the other phase READMEs this is
+Why these four, in this shape. As with the other phase READMEs this is
 written as reasoning rather than changelog, and it keeps the approaches that
 did not work, because those are the load-bearing part.
 
@@ -9,6 +9,7 @@ python3 v5data.py                    # load everything, check it against the cor
 python3 feeding_scene.py             # a victim, a site, and what the blood is worth
 python3 validate_character.py --npcs # legality over the 434 published NPCs
 python3 coterie.py                   # a street crew, with a web between them
+python3 neighbourhood.py             # a district: places, a mostly-mortal cast, the web
 ```
 
 ---
@@ -161,6 +162,55 @@ keeps them), because the chronicle's characters ideally do not know the sects
 exist.
 
 ---
+
+## `neighbourhood.py` — a district
+
+Asked for directly: *NPCs, places and connections, with most of the NPCs not
+vampires and most of the vampires holding no obvious institutional tie.* The
+existing two generators bracket that without hitting it — `feeding_scene.py`
+draws one victim and discards them, `coterie.py` builds the Kindred. Neither
+produces a standing cast tied to somewhere.
+
+Default is twelve mortals, three Kindred, six places. The mortals come first in
+the output and carry the detail, because in this chronicle the Kindred are a
+minority who need them.
+
+**Resonance turned out to make three of the links readable rather than
+invented.** Every Toolkit victim prints one and so does every Toolkit site, and
+the Resonance-to-Discipline map is a verified table. So a mortal is placed at a
+site whose Resonance matches theirs, a Kindred hunts where the Resonance feeds a
+Discipline they actually have, and the output counts how many links came out
+grounded (typically 12/12 mortals and 2 of 3 Kindred). Where no match exists the
+record says so rather than pretending — a thin-blood with only Thin-Blood
+Alchemy has no Resonance it can use, and the render prints that.
+
+**Matching alone clustered everyone in one place.** Railway Station prints four
+Resonances and Diner prints one, so the station matched almost every mortal and
+took five of twelve while two sites stood empty — a magnet created purely by
+breadth. Among matching sites the least crowded now wins.
+
+**The borrowed Ambitions needed a second filter, and writing it found a hole in
+the first.** `SECT_WORDS` catches a sect by name; it did not catch scale, so a
+thin-blood living behind a bus station drew 'See a permanent temple of Set
+established in Kharkiv'. Adding a scale test meant printing what the filters
+removed, which exposed that `\banarch\b` never matched *Anarchs* — so 'Forge a
+permanent place for the Anarchs in Chicago' had been passing a filter written
+to stop exactly that. Plurals fixed.
+
+The scale test is two expressions rather than one, because a single pattern
+could not read both 'establish a temple' and 'a permanent temple … established'
+without becoming unreadable, and the first attempt at it was wrong: a bare
+`establish\w*` threw away 'To establish a place for herself in society', which
+is precisely the right size of goal. It also deliberately keeps 'Be my own man
+outside the Nosferatu's grasp' — that names a clan and is still street level,
+because its subject is getting out from under one rather than running one.
+
+**The web is invented and says so**, under a heading that says so. It is laid
+out as a chain rather than a scatter, because the genre's premise is that
+pressure arrives from above and the person above is replaceable too. Templates
+are dealt without replacement; picking one at random per link produced five
+identical lines out of eleven, which reads as a generator rather than a
+district.
 
 ## What is not here, and why
 

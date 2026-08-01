@@ -142,13 +142,50 @@ def attributes(rng: random.Random) -> dict[str, int]:
 # attack that humiliates the Camarilla' is off-brief however well-cited it is.
 # Filtering is on by default and `--allow-sect` turns it off; the filter is a
 # word list rather than a judgement, so it is easy to see what it drops.
+# Plurals matter, and the missing `s?` was a real hole: `\banarch\b` does not
+# match 'Anarchs', so 'Forge a permanent place for the Anarchs in Chicago' was
+# passing a filter written to stop exactly that. Found by printing what the
+# filter kept rather than by trusting that it worked.
 SECT_WORDS = re.compile(
-    r"\b(camarilla|anarch|sabbat|prince|primogen|sheriff|baron|justicar|"
-    r"archon|elder|methuselah|antediluvian|inner circle|court)\b", re.I)
+    r"\b(camarilla|anarchs?|sabbat|princes?|primogen|sheriffs?|barons?|"
+    r"justicars?|archons?|elders?|methuselahs?|antediluvians?|"
+    r"inner circle|courts?)\b", re.I)
+
+# Naming a sect is the obvious tell. The one that slipped past it is *scale*:
+# 'See a permanent temple of Set established in Kharkiv' and 'Work to unite all
+# Kindred' name no sect and are still an elder's goals, which a nobody living
+# behind a bus station does not hold.
+#
+# This deliberately does not filter every mention of an institution. 'Be my own
+# man outside the Nosferatu's grasp' names a clan and is exactly the right
+# scale, because its subject is getting out from under one rather than running
+# one. What is filtered is the verb: founding, uniting, ruling, deciding for
+# everybody.
+#
+# A bare `establish\w*` was the first attempt and it was too greedy: it threw
+# away 'To establish a place for herself in society', which is precisely the
+# right size of goal. The verb only signals scale when its object is an
+# institution, so the object is required.
+# Two tests rather than one regex, because the two orders a sentence can put
+# them in defeated a single pattern: 'establish a temple' is verb-then-noun and
+# 'a permanent temple of Set established' is noun-then-verb, and requiring
+# either order in one expression is unreadable and was wrong once already.
+GRAND_SCALE = re.compile(
+    r"\b(unite|uniting|all kindred|final decider|praxis|throne|reign|"
+    r"dynasty|seat of|take over the|entire city)\b", re.I)
+INSTITUTION = re.compile(r"\b(temple|cult|coven|dynasty|domain|chantry)\b", re.I)
+BUILDING = re.compile(r"\b(establish\w*|found\w*|build\w*|rebuild\w*|restore\w*)\b", re.I)
+
+
+def grand_scale(text: str) -> bool:
+    """Is this an elder's goal rather than a nobody's?"""
+    if GRAND_SCALE.search(text):
+        return True
+    return bool(INSTITUTION.search(text) and BUILDING.search(text))
 
 
 def borrow(rng: random.Random, field: str, pool: list[dict],
-           sect_free: bool = True) -> tuple[str, str]:
+           sect_free: bool = True, used: set | None = None) -> tuple[str, str]:
     """A published NPC's Ambition or Conviction, with the page it is printed on.
 
     Better than anything this file could write, and checkable: it is V5's own
@@ -159,14 +196,23 @@ def borrow(rng: random.Random, field: str, pool: list[dict],
     # a fragment the extractor cut, so it is skipped rather than shown.
     candidates = [r for r in pool if len((r["fields"].get(field) or "").split()) >= 4]
     if sect_free:
-        candidates = [r for r in candidates if not SECT_WORDS.search(r["fields"][field])]
+        candidates = [r for r in candidates
+                      if not SECT_WORDS.search(r["fields"][field])
+                      and not grand_scale(r["fields"][field])]
+    # `used` lets a caller building several characters at once avoid handing
+    # two of them the same ambition, which reads as a bug even though each
+    # line on its own is fine.
+    if used:
+        fresh = [r for r in candidates
+                 if " ".join(r["fields"][field].split()) not in used]
+        candidates = fresh or candidates
     r = rng.choice(candidates)
     value = " ".join(r["fields"][field].split())
     return value.rstrip("."), f"after {r['name'].title()}, {r['book']}, p.{r['printed_page']}"
 
 
 def character(rng: random.Random, kind: str, npc_pool: list[dict],
-              sect_free: bool = True) -> dict:
+              sect_free: bool = True, used: set | None = None) -> dict:
     limits = D.creation_limits()
     age = limits["age_categories"][age_category(kind)]
     clans = D.clan_disciplines()
@@ -215,8 +261,10 @@ def character(rng: random.Random, kind: str, npc_pool: list[dict],
 
     victim = rng.choice(D.victims())
     site = rng.choice([s for s in D.sites() if s["resonance"]])
-    ambition, ambition_src = borrow(rng, "ambition", npc_pool, sect_free)
-    conviction, conviction_src = borrow(rng, "convictions", npc_pool, sect_free)
+    ambition, ambition_src = borrow(rng, "ambition", npc_pool, sect_free, used)
+    conviction, conviction_src = borrow(rng, "convictions", npc_pool, sect_free, used)
+    if used is not None:
+        used.update({ambition, conviction})
 
     char = {
         "street_name": victim_name(rng),

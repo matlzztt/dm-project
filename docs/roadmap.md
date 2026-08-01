@@ -1,9 +1,9 @@
 # Roadmap and current state
 
-**Last updated 2026-07-31 (Phase 3 generators delivered).** This is the "where
-are we and what is next" document. `CLAUDE.md` is the standing guide to working
-on the repo; this file is the part that changes. A fresh instance should read
-`CLAUDE.md` first, then this.
+**Last updated 2026-08-01** (district generator; two transcriptions awaiting
+parsing). This is the "where are we and what is next" document. `CLAUDE.md` is
+the standing guide to working on the repo; this file is the part that changes.
+A fresh instance should read `CLAUDE.md` first, then this.
 
 Four parts: the state right now, what the tool can and cannot do, the setting
 dossier for the chronicle being run, and the sequenced plan with the work split
@@ -17,9 +17,9 @@ between us.
 are consistent — the fingerprint stored in the vector file matches the one the
 index computes, which is the check that catches a stale build.
 
-**Phase 3 exists.** The feeding-scene generator, the legality validator and the
-street coterie generator are built, and the Toolkit's 200 victims and sites are
-typed records. None of it changed the corpus: `load_docs` still returns 9,460
+**Phase 3 exists.** The feeding-scene generator, the legality validator, the
+street coterie generator and the district generator are built, and the
+Toolkit's 200 victims and sites are typed records. None of it changed the corpus: `load_docs` still returns 9,460
 documents, checked rather than assumed, so the vectors did not need rebuilding
 and the MCP server does not need restarting.
 
@@ -29,7 +29,13 @@ and the MCP server does not need restarting.
 | Vectors | 12,031 (`vectors.baai-bge-small-en-v1-5.npz`) |
 | Fingerprint | `259d879707ce4063`, matching |
 | Toolkit victims / sites | 100 / 100 typed records, 0 problems |
-| Generated characters validated | 500, 0 errors, on 11 error checks shown to fire |
+| Generated characters validated | 500 coterie + 600 district, 0 errors, on 11 error checks shown to fire |
+
+**Awaiting parsing, both transcribed by Matheus on 2026-08-01:** the Skills text
+appended to `out/character_creation.md`, and `thinblood_meritsandflaws.md` in
+the repo root (it belongs beside the other hand-verified sources in
+`phase-1-extraction/out/`). Together these unblock the full character sheet and
+Merits/Flaws on generated Duskborn.
 
 `vectors.npz` sits beside the live file and is **dead** — it predates the
 model-name-in-filename change and was built from an old corpus. `semantic.py`
@@ -409,8 +415,13 @@ report is what produced `CORE_BOOK_BONUS` and the multi-word heading guard.
 done       you  predator types + creation limits          <- 2026-07-31
            me   Toolkit victims/sites, feeding scenes,
                 validator, coterie generator              <- 2026-07-31
+           you  thin-blood merits and flaws, and the Skills
+                text, both transcribed                    <- 2026-08-01
+           me   neighbourhood generator: places, a mostly-
+                mortal cast, and the web between them     <- 2026-08-01
 
-ready      you  thin-blood merits and flaws  (one evening, unblocks the sheet)
+ready      me   parse the two new transcriptions -> the full character
+                sheet, and thin-blood Merits/Flaws on generated Duskborn
            me   coterie types; xrefs at query time
            you  more verified tables
            me   the chunker's Stadium defect (batch it)

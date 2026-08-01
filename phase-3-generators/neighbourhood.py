@@ -1,0 +1,397 @@
+"""
+A district: places, the people in them, and what binds them.
+
+`feeding_scene.py` draws one victim and one site and throws them away.
+`coterie.py` builds the crew of Kindred. Neither produces what a chronicle
+about a *place* actually needs, which is a standing cast that outlives the
+scene -- mostly mortal, anchored to somewhere, and connected to each other.
+
+Two constraints shape this, and they are the same constraint from two sides.
+
+**Most of the cast are not vampires.** The default is twelve mortals to three
+Kindred. In a chronicle about the lowly end of a city, the Kindred are a
+minority who need the mortals, not a court with servants -- so the mortals come
+first in the output and carry the detail.
+
+**The Kindred here have no institutional handle.** No sect, no status, no
+Mawla, no prince. `coterie.py` already filters Ambitions and Convictions that
+name a sect and this keeps that default; nothing here adds a hierarchy back.
+What replaces sect politics as the source of pressure is the web below.
+
+## What is real and what is invented
+
+Phase 3's rule is that anything mechanical must trace to a printed rule and
+anything invented must be visibly invented. A relationship web is invention by
+nature, so the interesting question was how much of it could avoid being one.
+
+More than expected, because **Resonance is printed on both sides**. Every
+Toolkit victim carries one and so does every Toolkit site, and the
+Resonance-to-Discipline map is a verified table. That makes three of the links
+here readable rather than made up:
+
+  * a mortal is placed at a site whose Resonance matches their own;
+  * a Kindred hunts where the Resonance feeds a Discipline they actually have;
+  * what that blood is worth is the printed feeding rule.
+
+The social obligations -- who owes whom, who informs on whom -- are invented,
+and the render prints them under a heading that says so. They are also not
+random noise: each one consumes real drawn data, and they are laid out as a
+chain of dependency rather than a scatter, because the point of the genre is
+that the pressure comes from above and the top of the chain is replaceable.
+
+Run:  python3 neighbourhood.py
+      python3 neighbourhood.py --mortals 16 --kindred 2 --seed 7
+      python3 neighbourhood.py --check 200
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import sys
+from collections import Counter
+
+import v5data as D
+import coterie as C
+
+# Twelve to three. Not a rule from any book -- a reading of the brief, and the
+# reason it is a default rather than a constant is that it is a judgement.
+DEFAULT_MORTALS = 12
+DEFAULT_KINDRED = 3
+
+# How many places a district needs before the same corner starts repeating.
+DEFAULT_PLACES = 6
+
+
+def places(rng: random.Random, n: int) -> list[dict]:
+    """Sites to hang the district on.
+
+    Only sites with a printed Resonance are eligible, because Resonance is the
+    thing every other link in this file is built from. That drops a handful of
+    the hundred rather than inventing one for them.
+    """
+    pool = [s for s in D.sites() if s["resonance"]]
+    if len(pool) < n:
+        raise D.MissingData(
+            f"only {len(pool)} sites carry a printed Resonance, {n} requested; "
+            "run phase-1-extraction/parse_toolkit.py")
+    return rng.sample(pool, n)
+
+
+def place_mortals(rng: random.Random, mortals: list[dict],
+                  sites: list[dict]) -> list[dict]:
+    """Put each mortal somewhere, preferring a Resonance both of them print.
+
+    This is the one link that would otherwise be pure invention, and it does
+    not have to be: a Choleric victim standing in a Choleric site is two
+    printed facts agreeing. Where nothing matches, the mortal is placed anyway
+    and the record says the match failed, because silently pretending a
+    grounded link exists is worse than an honest arbitrary one.
+
+    Matching alone is not enough, and the first run showed why: Railway Station
+    prints four Resonances and Diner prints one, so the station matched almost
+    every mortal and took five of twelve while two sites stood empty. A site
+    with a broad Resonance became a magnet purely by being broad. So among the
+    sites that match, the least crowded wins -- a district is people spread
+    across places, not a queue at the widest one.
+    """
+    out: list[dict] = []
+    load: Counter = Counter()
+    for m in mortals:
+        want = set(m["resonance"])
+        matches = [s for s in sites if want & set(s["resonance"])]
+        pool = matches or sites
+        fewest = min(load[s["name"]] for s in pool)
+        site = rng.choice([s for s in pool if load[s["name"]] == fewest])
+        load[site["name"]] += 1
+        out.append({
+            "person": m,
+            "site": site,
+            "resonance_matched": bool(matches),
+            "shared": sorted(want & set(site["resonance"])),
+        })
+    return out
+
+
+def hunting_ground(rng: random.Random, char: dict, sites: list[dict]) -> dict:
+    """Where this Kindred feeds, chosen by what the blood there is worth.
+
+    Feeding on a Resonance matching a Discipline you have is a printed
+    mechanical benefit, so a vampire preferring such a site is following the
+    rules rather than my taste. `res_map` is read from the verified table, not
+    written here.
+    """
+    res_map, citation = D.resonance_disciplines()
+    mine = set(char["disciplines"])
+    wanted = {res for res, discs in res_map.items() if mine & set(discs)}
+    matches = [s for s in sites if wanted & set(s["resonance"])]
+    site = rng.choice(matches) if matches else rng.choice(sites)
+    return {
+        "site": site,
+        "resonance_feeds_discipline": bool(matches),
+        "why": (f"{'/'.join(site['resonance'])} blood feeds "
+                f"{', '.join(sorted(d for d in mine if d in sum(res_map.values(), [])))}"
+                if matches else "no site here carries a Resonance they can use"),
+        "citation": citation,
+    }
+
+
+# The invented half. Each line consumes drawn data -- a name, a place, a want
+# -- but the obligation itself is made up, and `render` prints these under a
+# heading that says so. They are ordered as a chain rather than a scatter: the
+# genre's point is that pressure arrives from above and the person above is
+# replaceable too.
+CHAIN = [
+    "{lower} works {lower_site} and hands the take to {upper}.",
+    "{upper} decides who is allowed to work {lower_site}, and {lower} is allowed this month.",
+    "{lower} owes {upper} for something that happened at {lower_site} and is not paying it down.",
+    "{upper} has {lower}'s name written somewhere {lower} has not seen.",
+    "{lower} tells {upper} what happens at {lower_site}; {upper} tells someone else.",
+]
+
+LATERAL = [
+    "{a} and {b} both want {a_want} and there is only room for one.",
+    "{a} covers for {b} at {b_site}, and has started keeping count.",
+    "{b} knew {a} before, and has not mentioned it to anyone at {a_site}.",
+    "{a} is the reason {b} can still work {b_site}.",
+]
+
+PREDATION = [
+    "{v} feeds at {v_site}, where {m} works, and does not know {m}'s name.",
+    "{m} has started noticing that people go quiet after {v} has been through {v_site}.",
+    "{v} keeps {m} fed and housed, and calls it looking after them.",
+    "{m} is the closest thing {v} has to a reason not to go further.",
+]
+
+
+def web(rng: random.Random, placed: list[dict], kindred: list[dict]) -> dict:
+    """The invented connections, as a chain plus a few lateral ties."""
+    order = list(placed)
+    rng.shuffle(order)
+
+    # Draw templates without replacement, reshuffling when the deck runs out.
+    # `rng.choice` per link gave five identical "tells X what happens at Y"
+    # lines out of eleven, which reads as a generator rather than a district.
+    def dealer(options: list[str]):
+        deck: list[str] = []
+        while True:
+            if not deck:
+                deck = list(options)
+                rng.shuffle(deck)
+            yield deck.pop()
+
+    chain_deck = dealer(CHAIN)
+    chain = []
+    for lower, upper in zip(order, order[1:]):
+        chain.append(next(chain_deck).format(
+            lower=lower["person"]["names"][0],
+            upper=upper["person"]["names"][0],
+            lower_site=lower["site"]["name"]))
+
+    lateral_deck = dealer(LATERAL)
+    lateral = []
+    if len(order) >= 2:
+        for _ in range(min(3, len(order) // 3)):
+            a, b = rng.sample(order, 2)
+            want = a["person"]["wants"].split(";")[0].strip().rstrip(".")
+            lateral.append(next(lateral_deck).format(
+                a=a["person"]["names"][0], b=b["person"]["names"][0],
+                a_want=want[:1].lower() + want[1:],
+                a_site=a["site"]["name"], b_site=b["site"]["name"]))
+
+    predation = []
+    for k in kindred:
+        near = [p for p in placed
+                if p["site"]["name"] == k["hunting"]["site"]["name"]] or placed
+        m = rng.choice(near)
+        predation.append(rng.choice(PREDATION).format(
+            v=k["char"]["street_name"], m=m["person"]["names"][0],
+            v_site=k["hunting"]["site"]["name"]))
+
+    return {"chain": chain, "lateral": lateral, "predation": predation}
+
+
+def street_level_npcs() -> list[dict]:
+    """The published NPCs a nobody could plausibly resemble.
+
+    `coterie.py` borrows Ambitions and Convictions from published characters,
+    which is right -- they are better than anything this file could write and
+    they carry a page. But borrowing from *all* 434 hands a thin-blood living
+    behind a bus station the ambition 'Be the final decider on the Lasombra
+    proposal', which is a clan-politics line from an elder. The sect filter
+    does not catch it because Lasombra is a clan, not a sect.
+
+    Standing, not vocabulary, is the thing to filter on: borrow only from
+    characters of comparable footing. Thin-bloods, Caitiff, Blood Potency 1 or
+    less, or 12th generation and higher -- which is 99 of the 434, and a pool
+    whose ambitions are about surviving a city rather than running one.
+    """
+    import re
+    out = []
+    for n in D.npcs():
+        f = n.get("fields") or {}
+        clan = str(f.get("clan", "")).lower()
+        def num(key):
+            m = re.search(r"\d+", str(f.get(key) or ""))
+            return int(m.group()) if m else None
+        bp, gen = num("blood_potency"), num("generation")
+        if ("thin" in clan or "caitiff" in clan
+                or (bp is not None and bp <= 1)
+                or (gen is not None and gen >= 12)):
+            out.append(n)
+    if len(out) < 20:
+        raise D.MissingData(
+            f"only {len(out)} street-level NPCs to borrow from; "
+            "run phase-1-extraction/extract_statblocks.py")
+    return out
+
+
+def district(rng: random.Random, n_mortals: int = DEFAULT_MORTALS,
+             n_kindred: int = DEFAULT_KINDRED, n_places: int = DEFAULT_PLACES,
+             sect_free: bool = True) -> dict:
+    sites = places(rng, n_places)
+    mortals = rng.sample(D.victims(), n_mortals)
+    placed = place_mortals(rng, mortals, sites)
+
+    npc_pool = street_level_npcs()
+    # Shared across the district so two of three Kindred do not end up with the
+    # same borrowed Ambition, which happened and reads as a bug even though
+    # each line is individually fine.
+    used: set[str] = set()
+    kindred = []
+    for _ in range(n_kindred):
+        kind = rng.choice(C.KINDS)
+        ch = C.character(rng, kind, npc_pool, sect_free=sect_free, used=used)
+        kindred.append({"char": ch, "hunting": hunting_ground(rng, ch, sites)})
+
+    return {
+        "places": sites,
+        "mortals": placed,
+        "kindred": kindred,
+        "web": web(rng, placed, kindred),
+    }
+
+
+def render(d: dict) -> str:
+    out: list[str] = []
+    n_m, n_k = len(d["mortals"]), len(d["kindred"])
+    out.append(f"A DISTRICT — {len(d['places'])} places, {n_m} mortals, "
+               f"{n_k} Kindred")
+    out.append("")
+
+    out.append("PLACES")
+    for s in d["places"]:
+        res = "/".join(s["resonance"]) or "—"
+        out.append(f"  {s['name']}  [{res}]   "
+                   f"({s['book']}, p.{s['printed_page']})")
+        if s.get("supporting_cast"):
+            out.append(f"      who is around: {s['supporting_cast']}")
+    out.append("")
+
+    out.append("PEOPLE  (mortal — these are the cast, not the scenery)")
+    for p in d["mortals"]:
+        m, s = p["person"], p["site"]
+        tag = "" if p["resonance_matched"] else "   [placed arbitrarily]"
+        out.append(f"  {m['names'][0]} — {m['name'].lower()}, at {s['name']}{tag}")
+        out.append(f"      {m['who']}")
+        out.append(f"      wants: {m['wants']}")
+        out.append(f"      blood: {'/'.join(m['resonance'])}"
+                   + (f" ({m['resonance_note']})" if m.get("resonance_note") else "")
+                   + f"   ({m['book']}, p.{m['printed_page']})")
+    out.append("")
+
+    out.append("KINDRED  (no sect, no status, no one above them that they know of)")
+    for k in d["kindred"]:
+        c, h = k["char"], k["hunting"]
+        discs = ", ".join(f"{n} {v}" for n, v in sorted(c["disciplines"].items()))
+        out.append(f"  {c['street_name']} — {c['clan']}, {c['kind']}, "
+                   f"{c['generation']}th gen, BP {c['blood_potency']}, "
+                   f"Humanity {c['humanity']}")
+        out.append(f"      {c['predator_type']} — feeds at {h['site']['name']}")
+        out.append(f"      {discs or 'no Disciplines'}")
+        out.append(f"      why there: {h['why']}")
+        if c.get("ambition"):
+            out.append(f"      ambition: {c['ambition']}  ({c['ambition_source']})")
+        errs = [f for f in c.get("findings", []) if f.get("level") == "error"]
+        if errs:
+            out.append(f"      !! {len(errs)} legality error(s): "
+                       + "; ".join(e["message"] for e in errs))
+    out.append("")
+
+    out.append("HOW THEY ARE TIED  — invented. Nothing below is from a book.")
+    out.append("  The chain (each answers to the next, and the last is not the top):")
+    for line in d["web"]["chain"]:
+        out.append(f"    - {line}")
+    if d["web"]["lateral"]:
+        out.append("  Sideways:")
+        for line in d["web"]["lateral"]:
+            out.append(f"    - {line}")
+    if d["web"]["predation"]:
+        out.append("  Where the Kindred touch it:")
+        for line in d["web"]["predation"]:
+            out.append(f"    - {line}")
+    out.append("")
+    matched = sum(1 for p in d["mortals"] if p["resonance_matched"])
+    fed = sum(1 for k in d["kindred"] if k["hunting"]["resonance_feeds_discipline"])
+    out.append(f"Grounded links: {matched}/{n_m} mortals placed by matching printed "
+               f"Resonance; {fed}/{n_k} Kindred hunting a Resonance they can use.")
+    return "\n".join(out)
+
+
+def check(rng: random.Random, n: int) -> int:
+    """Generate N districts and validate every Kindred in them.
+
+    The generators' standing habit: a run that never exercises its error paths
+    cannot tell a clean corpus from a broken check.
+    """
+    total = errors = 0
+    unmatched = Counter()
+    for _ in range(n):
+        d = district(rng)
+        for k in d["kindred"]:
+            total += 1
+            errs = [f for f in k["char"].get("findings", [])
+                    if f.get("level") == "error"]
+            errors += len(errs)
+            for e in errs:
+                unmatched[e["message"][:70]] += 1
+        for p in d["mortals"]:
+            if not p["resonance_matched"]:
+                unmatched["mortal placed with no Resonance match"] += 1
+    print(f"districts={n} kindred={total} with_errors={errors}")
+    for msg, c in unmatched.most_common(8):
+        print(f"  {c:5}  {msg}")
+    return 1 if errors else 0
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
+    ap.add_argument("--mortals", type=int, default=DEFAULT_MORTALS)
+    ap.add_argument("--kindred", type=int, default=DEFAULT_KINDRED)
+    ap.add_argument("--places", type=int, default=DEFAULT_PLACES)
+    ap.add_argument("--seed", type=int)
+    ap.add_argument("--allow-sect", action="store_true",
+                    help="keep borrowed lines that name a sect, prince or elder")
+    ap.add_argument("--check", type=int, metavar="N",
+                    help="generate N districts and validate every Kindred")
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args(argv[1:])
+
+    rng = random.Random(a.seed)
+    try:
+        if a.check:
+            return check(rng, a.check)
+        d = district(rng, a.mortals, a.kindred, a.places,
+                     sect_free=not a.allow_sect)
+    except D.MissingData as e:
+        print(f"missing data: {e}", file=sys.stderr)
+        return 1
+
+    print(json.dumps(d, indent=2, ensure_ascii=False, default=str)
+          if a.json else render(d))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

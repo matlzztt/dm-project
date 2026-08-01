@@ -18,7 +18,8 @@ is what the tool is for.
 - **Phase 1 — extraction** (`phase-1-extraction/`): built and verified.
 - **Phase 2 — query interface** (`phase-2-queries/`): hybrid retrieval + MCP endpoint.
 - **Phase 3 — generators** (`phase-3-generators/`): feeding scenes, a legality
-  validator and a street coterie generator. Built and self-checking.
+  validator, a street coterie generator and a district generator (places, a
+  mostly-mortal cast, and the web between them). Built and self-checking.
 - **Phase 4 — dashboard**: not started.
 
 Design rationale and the full structural analysis of the PDFs live in
@@ -75,6 +76,7 @@ python3 v5data.py                     # load the records, check them against the
 python3 feeding_scene.py              # a victim, a site, and what the blood is worth
 python3 validate_character.py --npcs  # legality over the published NPCs -> report
 python3 coterie.py                    # a street crew, validated as it is built
+python3 neighbourhood.py              # a district: places, mortals, and the web
 ```
 
 **Phase 3 reads Phase 1's outputs and adds nothing to the index.** The Toolkit
@@ -123,7 +125,8 @@ speaks to it.
 | `v5data.py` | `clans=16 predator_types=16 victims=100 sites=100 npc_stat_blocks=434 verified_tables=24 problems=0` |
 | `validate_character.py --npcs` | `checked=338 with_errors=0 notes=246` |
 | `validate_character.py --self-test` | `error checks exercised=11 not_firing=0` |
-| `coterie.py --check 500 --seed 1` | `generated=500 with_errors=0 notes=373` |
+| `coterie.py --check 500 --seed 1` | `generated=500 with_errors=0 notes=363` |
+| `neighbourhood.py --check 200 --seed 1` | `districts=200 kindred=600 with_errors=0` |
 
 `parse_toolkit.py`'s `chunk_disagreements=1` is **expected and is not a
 regression**. It is `85 Stadium`, whose supporting cast contains an italicised
