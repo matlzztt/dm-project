@@ -93,11 +93,24 @@ vectors makes `v5index.load()` *raise* on the fingerprint check, so the server
 does not start at all and simply disappears from the client's tool list. Re-run
 `semantic.py` before restarting.
 
-**`.mcp.json` registers the server for Claude Code in this repo only.** Claude
-Desktop reads `%APPDATA%\Claude\claude_desktop_config.json`, which is a
-separate file and does not have `v5-rules` in it. The project entry also uses a
-relative script path, which only resolves when the working directory is the
-repo root; a Desktop entry needs absolute paths.
+**The server is registered twice, and they are different processes.**
+
+| | |
+|---|---|
+| `.mcp.json` (this repo) | Claude Code, and **only** when the working directory is the repo root — its script path is relative |
+| `%APPDATA%\Claude\claude_desktop_config.json` | Claude Desktop, with absolute paths and `-u`; added 2026-07-30 in `8269a5d` |
+
+So "restart the MCP server" means whichever one you are talking to. Quitting
+and reopening Claude Desktop restarts *its* copy and is sufficient for Desktop;
+it does nothing to the instance a running Claude Code session spawned from
+`.mcp.json`, which is a separate process with its own cached index. A stale
+document count in one surface says nothing about the other.
+
+Until 2026-08-01 this section claimed the Desktop config "does not have
+`v5-rules` in it". It has had it since `8269a5d` — a commit whose own subject
+line is "register the server with Claude Desktop". The note was written against
+the state before that commit and outlived it, which is the exact failure this
+file's last section is about.
 
 **Never print to stdout from `mcp_server.py` or anything it imports.** MCP
 frames JSON-RPC on stdout and a stray line kills the session. The HF and
