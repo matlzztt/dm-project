@@ -40,6 +40,8 @@ failed approaches because those are the load-bearing part.
 | Discipline powers | 121 | 0 warnings; every heading reconciled |
 | Clans | 16 | 171/171 fragments trace to their page; names agree with each book's TOC |
 | Predator types | 16 | Discipline pairs agree with an independent printing |
+| Skills | 27 | names and categories agree with the p.62 summary sheet |
+| Thin-blood Merits/Flaws | 16 | every printed exclusion resolves to a real trait |
 | Toolkit victims / sites | 100 / 100 | 733 fragments checked against the raw text layer |
 | Verified tables | 24 | hand-transcribed and checked against the printed book |
 | Cross-references | 92/92 resolved | bounded fallback, so a miss is reported as a miss |
@@ -76,7 +78,7 @@ Three books are not covered: Boston by Night, The Fall of London, In Memoriam.
 3. **Generators** (`phase-3-generators/`) — the point of the project. Feeding
    scenes from the Storyteller's Toolkit, a character-legality validator that
    reports rather than enforces, and a street coterie generator that validates
-   every character it builds. Skills are deliberately absent; see the roadmap.
+   every character it builds. Characters now come with full Skill spreads.
 4. **Dashboard** (`phase-4-dashboard/`) — not started.
 
 ## Quick start

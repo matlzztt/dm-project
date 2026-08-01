@@ -318,16 +318,34 @@ def _creation_checks(char: dict, clan: str | None, clans: dict) -> list[dict]:
         # takes the Thin-Blood Alchemist Merit'. Checking them against the 2+1
         # rule called every generated thin-blood illegal -- 61 errors in a
         # 300-character run, which is how this was found.
+        # Discipline Affinity is the printed exception, and this check was
+        # written before the thin-blood Merits were transcribed, so it did not
+        # know about it: the Merit grants "a dot in this Discipline" and lets
+        # the holder "learn and retain additional dots in it through experience
+        # expenditures, as if you were a normal vampire" (core p.184). A
+        # thin-blood holding it legally has one Discipline that is not
+        # Thin-Blood Alchemy. Second time the test set has corrected this rule.
+        affinity = "Discipline Affinity" in (char.get("thin_blood_merits") or [])
         stray = [d for d in disc if d != "Thin-Blood Alchemy"]
+        if stray and affinity and len(stray) == 1 and disc.get(stray[0], (0, 0))[1] <= 1:
+            stray = []
         if stray:
             out.append(finding(ERROR, "thin-blood-discipline-at-creation",
                                f"a thin-blood created with {', '.join(stray)}: "
                                f"thin-bloods have no Disciplines but Thin-Blood "
                                f"Alchemy, and that only with the Merit", src))
-        elif dots not in ([], [1]):
-            out.append(finding(ERROR, "discipline-dots",
-                               f"a thin-blood with Thin-Blood Alchemy {dots}: "
-                               f"the Merit grants one dot", src))
+        else:
+            # One dot per granting Merit and no more. Thin-Blood Alchemist
+            # grants a dot of Alchemy; Discipline Affinity grants a dot of
+            # something else. Holding both is legal and gives [1, 1], which
+            # the previous form of this check rejected because it was written
+            # when Alchemy was the only dot a thin-blood could have.
+            allowed = 1 + (1 if affinity else 0)
+            if len(dots) > allowed or any(d > 1 for d in dots):
+                out.append(finding(ERROR, "discipline-dots",
+                                   f"a thin-blood with Disciplines {dots}: "
+                                   f"each granting Merit gives exactly one dot",
+                                   src))
     elif dots and dots != [2, 1]:
         out.append(finding(ERROR, "discipline-dots",
                            f"starting Disciplines are {dots}: a new character "

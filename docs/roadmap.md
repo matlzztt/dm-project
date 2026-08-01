@@ -32,11 +32,11 @@ restarting.
 | Toolkit victims / sites | 100 / 100 typed records, 0 problems |
 | Generated characters validated | 500 coterie + 600 district, 0 errors, on 11 error checks shown to fire |
 
-**Awaiting parsing, both transcribed by Matheus on 2026-08-01:** the Skills text
-appended to `out/character_creation.md`, and `thinblood_meritsandflaws.md` in
-the repo root (it belongs beside the other hand-verified sources in
-`phase-1-extraction/out/`). Together these unblock the full character sheet and
-Merits/Flaws on generated Duskborn.
+**Both transcriptions are parsed** (2026-08-01): 27 Skills and 16 thin-blood
+Merits and Flaws, cross-checked against the Player's Guide p.62 summary sheet
+and against the printed page for two dot descriptions the transcription had
+lost. `coterie.py` and `neighbourhood.py` now produce complete character
+sheets.
 
 `vectors.npz` sits beside the live file and is **dead** — it predates the
 model-name-in-filename change and was built from an old corpus. `semantic.py`
@@ -121,12 +121,6 @@ remembering me" will usually fail; `Cloud Memory` will not. The diagnosis is
 specific — held-out paraphrase *recall* is 56% at both @20 and @50, so four of
 nine answers are never retrieved at all, and no amount of reordering reaches
 them.
-
-**Generate a full character sheet.** Phase 3 generates feeding scenes, coteries
-and legality reports, but not Skills — there is no hand-verified list of V5's
-27 Skills in the corpus, only the three dot distributions, and inventing the
-list to fill a sheet is the kind of plausible-looking output this project
-avoids.
 
 **Cover three books.** Boston by Night, The Fall of London and In Memoriam have
 damaged source PDFs that open to zero pages.
@@ -418,11 +412,11 @@ done       you  predator types + creation limits          <- 2026-07-31
                 validator, coterie generator              <- 2026-07-31
            you  thin-blood merits and flaws, and the Skills
                 text, both transcribed                    <- 2026-08-01
+           me   both parsed: 27 Skills and 16 thin-blood traits,
+                so characters now have full sheets        <- 2026-08-01
            me   neighbourhood generator: places, a mostly-
                 mortal cast, and the web between them     <- 2026-08-01
 
-ready      me   parse the two new transcriptions -> the full character
-                sheet, and thin-blood Merits/Flaws on generated Duskborn
            me   place a Kindred by predator type, not only Resonance: a
                 Grim Reaper seeks hospices and shelters (PG p.107) and the
                 generator sent two to a tattoo parlour

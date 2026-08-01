@@ -128,6 +128,68 @@ def discipline_options(pt: dict, clan: str) -> list[str]:
     return out
 
 
+def skills(rng: random.Random) -> tuple[dict[str, int], str]:
+    """Spread a printed distribution over the 27 printed Skills.
+
+    This was the one thing `coterie.py` could not do, and the blocker was data
+    rather than code: the corpus had the three dot distributions and not the
+    Skills they distribute over, so filling a sheet meant inventing the list.
+    Both halves are now transcribed and cross-checked, so neither is invented
+    here -- the distribution is read from `character_creation.json` and the
+    names from `skills.json`.
+    """
+    limits = D.creation_limits()
+    label = rng.choice(sorted(limits["skill_distributions"]))
+    dist = limits["skill_distributions"][label]
+
+    names = [n for group in D.skill_names().values() for n in group]
+    rng.shuffle(names)
+    out: dict[str, int] = {}
+    i = 0
+    for dots, count in sorted(((int(d), c) for d, c in dist.items()), reverse=True):
+        for _ in range(count):
+            if i < len(names):
+                out[names[i]] = dots
+                i += 1
+    return out, label
+
+
+def thin_blood_traits(rng: random.Random) -> tuple[list[dict], list[dict]]:
+    """Between one and three Merits and an equal number of Flaws.
+
+    The count is the printed rule; the exclusions are printed too, and are
+    obeyed rather than checked afterwards -- Dead Flesh and Lifelike cannot be
+    held together, and a generator that produces the pair and lets a validator
+    complain has produced a character nobody can play.
+    """
+    limits = D.creation_limits()
+    lo, hi = limits["thin_blood_merits"]
+    n = rng.randint(lo, hi)
+
+    pool = D.thin_blood_traits()
+    merits = [t for t in pool if t["type"] == "merit"]
+    flaws = [t for t in pool if t["type"] == "flaw"]
+
+    def draw(source: list[dict], count: int, taken: list[dict]) -> list[dict]:
+        chosen: list[dict] = []
+        banned = {t.get("excludes") for t in taken if t.get("excludes")}
+        for cand in rng.sample(source, len(source)):
+            if len(chosen) == count:
+                break
+            if cand["name"] in banned:
+                continue
+            if cand.get("excludes") in {c["name"] for c in chosen + taken}:
+                continue
+            chosen.append(cand)
+            if cand.get("excludes"):
+                banned.add(cand["excludes"])
+        return chosen
+
+    got_flaws = draw(flaws, n, [])
+    got_merits = draw(merits, n, got_flaws)
+    return got_merits, got_flaws
+
+
 def attributes(rng: random.Random) -> dict[str, int]:
     limits = D.creation_limits()
     names = [n for group in limits["attributes"].values() for n in group]
@@ -236,11 +298,25 @@ def character(rng: random.Random, kind: str, npc_pool: list[dict],
                           if d != "Thin-Blood Alchemy"})
     else:
         options = list(clans.get(clan, []))
-    alchemist = False
+    # Which thin-blood Merits and Flaws this character holds is decided before
+    # the Disciplines, because two of the Merits grant one. This replaces a
+    # coin flip -- `alchemist = rng.random() < 0.5` -- with the printed rule:
+    # a thin-blood has Thin-Blood Alchemy exactly when they took the Merit
+    # that grants it (core p.184), and Discipline Affinity likewise grants a
+    # dot in a Discipline of choice. Both were invented or absent before the
+    # Merit list was transcribed.
+    tb_merits, tb_flaws = (thin_blood_traits(rng) if kind == "thin-blood"
+                           else ([], []))
+    held = {t["name"] for t in tb_merits}
+    alchemist = "Thin-blood Alchemist" in held
     if kind == "thin-blood":
-        alchemist = rng.random() < 0.5
         if alchemist:
             starting["Thin-Blood Alchemy"] = 1
+        if "Discipline Affinity" in held:
+            affinity = rng.choice(sorted(
+                {d for ds in clans.values() for d in ds
+                 if d != "Thin-Blood Alchemy"}))
+            starting[affinity] = starting.get(affinity, 0) + 1
     elif len(options) >= 2:
         two, one = rng.sample(options, 2)
         starting = {two: 2, one: 1}
@@ -266,8 +342,14 @@ def character(rng: random.Random, kind: str, npc_pool: list[dict],
     if used is not None:
         used.update({ambition, conviction})
 
+    skill_dots, skill_spread = skills(rng)
+
     char = {
         "street_name": victim_name(rng),
+        "skills": skill_dots,
+        "skill_spread": skill_spread,
+        "thin_blood_merits": [t["name"] for t in tb_merits],
+        "thin_blood_flaws": [t["name"] for t in tb_flaws],
         "kind": kind,
         "clan": clan,
         "generation": generation,
@@ -389,6 +471,16 @@ def render(c: dict) -> str:
                     tag = ""
                 parts.append(f"{name} {dots}{tag}")
             out.append("  Disciplines: " + ", ".join(parts))
+        if m.get("skills"):
+            by_dots: dict[int, list[str]] = {}
+            for n, d in sorted(m["skills"].items()):
+                by_dots.setdefault(d, []).append(n)
+            out.append(f"  Skills ({m['skill_spread']}): " + "; ".join(
+                f"{d} — " + ", ".join(names)
+                for d, names in sorted(by_dots.items(), reverse=True)))
+        if m.get("thin_blood_merits") or m.get("thin_blood_flaws"):
+            out.append("  Thin-blood Merits: " + ", ".join(m["thin_blood_merits"]))
+            out.append("  Thin-blood Flaws:  " + ", ".join(m["thin_blood_flaws"]))
         elif m["kind"] == "thin-blood":
             out.append("  Disciplines: none — no Thin-Blood Alchemist Merit")
         out.append(f"  Predator type: {m['predator_type']} — "

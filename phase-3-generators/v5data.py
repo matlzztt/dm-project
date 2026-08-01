@@ -73,6 +73,26 @@ def creation_limits() -> dict:
     return _load("character_creation.json", "parse_chargen.py")
 
 
+def skills() -> list[dict]:
+    """The 27 Skills, hand-transcribed and cross-checked against the summary
+    sheet at Player's Guide p.62."""
+    return _load("skills.json", "parse_chargen.py")
+
+
+def skill_names() -> dict[str, list[str]]:
+    """category -> Skill names. What a character sheet spreads its dots over."""
+    out: dict[str, list[str]] = {}
+    for s in skills():
+        out.setdefault(s["category"], []).append(s["name"])
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def thin_blood_traits() -> list[dict]:
+    """The 16 thin-blood Merits and Flaws. They carry no dot value and do not
+    count against the Advantage budget -- see the source markdown."""
+    return _load("thin_blood_merits_flaws.json", "parse_chargen.py")
+
+
 def victims() -> list[dict]:
     return _load("toolkit_victims.json", "parse_toolkit.py")
 

@@ -149,11 +149,27 @@ Predator type; cannot be picked at Blood Potency 3 or higher'). Two patterns
 cover both restrictions in the data today; anything else excludes that predator
 type and reports why, rather than being assumed harmless.
 
-**It does not generate Skills.** There is no hand-verified list of V5's Skills
-in the corpus — `character_creation.md` records the three distributions but not
-the 27 Skills they distribute over — so filling a character sheet would mean
-inventing the list. The predator type's Skill specialties are printed instead.
-This is the obvious next thing for a transcription to unblock.
+**It generates Skills now, and the blocker was data rather than code.** The
+corpus had the three dot distributions and not the 27 Skills they distribute
+over, so filling a sheet would have meant inventing the list. Both halves are
+transcribed and cross-checked, so `skills()` reads the distribution from
+`character_creation.json` and the names from `skills.json` and invents neither.
+
+**Thin-blood Merits and Flaws replaced a coin flip.** Whether a Duskborn had
+Thin-Blood Alchemy used to be `rng.random() < 0.5`. It is now the printed
+rule: they have it exactly when they drew the Merit that grants it. The
+exclusions are obeyed at draw time rather than checked afterwards — Dead Flesh
+and Lifelike cannot be held together, and a generator that emits the pair and
+lets the validator complain has produced a character nobody can play.
+
+**Transcribing those Merits proved the validator wrong twice, in one rule.**
+Discipline Affinity grants a thin-blood "a dot in this Discipline… as if you
+were a normal vampire" (core p.184), and the check predated the Merit list, so
+it called every such character illegal. Fixing that exposed the next line down:
+a thin-blood holding both granting Merits legally has two Disciplines at one
+dot each, which the dot-count check also rejected. Both are now written against
+what the Merits actually say. That is the third and fourth time a printed rule
+has corrected this file.
 
 **Ambitions and Convictions are borrowed from published NPCs, with the page.**
 Better than anything this file could write and checkable in the book. Lines

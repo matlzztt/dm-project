@@ -5,8 +5,12 @@ Unlike everything else in Phase 1, the input here is not a PDF. Those pages are
 prose -- a paragraph and a bullet list per predator type -- so there is nothing
 for a style-driven extractor to key on, and the roadmap's assumption that they
 were tables was simply wrong. They were transcribed from the printed books by
-hand instead, and `out/predator_types.md` and `out/character_creation.md` are
-*source*: nothing regenerates them.
+hand instead, and `out/predator_types.md`, `out/character_creation.md` and
+`out/thin_blood_merits_flaws.md` are *source*: nothing regenerates them.
+
+The creation *limits* are still constants in this file rather than parsed out
+of the markdown -- the markdown documents them. The Skills and the thin-blood
+Merits and Flaws genuinely are parsed from it.
 
 That makes verification the interesting part, because a hand transcription can
 be wrong in ways a parser cannot see. Two checks do real work:
@@ -89,6 +93,140 @@ CREATION = {
 }
 
 
+# --------------------------------------------------------------- skills
+#
+# The Skills arrive as a wall of prose, because that is what the chapter is:
+# a heading, a paragraph, five dot descriptions and a specialty list, repeated
+# 27 times with two sidebars dropped in the middle. Splitting it is done on the
+# *known* Skill names rather than on layout, because layout is exactly what the
+# transcription lost.
+#
+# Which is safe only because the names are known independently: the Player's
+# Guide summary sheet at p.62 lists all 27 in a different chapter and a
+# different typesetting, and that list is transcribed in
+# `character_creation.md` as its own section. `verify` requires the two to
+# agree. This is the same shape of check as the predator types' Discipline
+# pairs, and it is the only reason parsing prose by name-matching is defensible
+# here: a name invented by the splitter would have nothing to match against.
+
+SKILL_CATEGORIES = ("Physical", "Social", "Mental")
+
+_SUMMARY_SKILL_RE = re.compile(r"^- ([a-z][a-z ]+):\s*(.+)$")
+_CATEGORY_RE = re.compile(r"^#### (Physical|Social|Mental)\s*$")
+
+
+def parse_skill_summary(text: str) -> dict[str, dict]:
+    """The p.62 list: name -> {category, gloss}. The independent witness."""
+    out: dict[str, dict] = {}
+    section = text.split("### The 27 Skills, as the summary sheet lists them")
+    if len(section) < 2:
+        return out
+    body = section[1].split("\n## ")[0]
+    category = None
+    for line in body.splitlines():
+        m = _CATEGORY_RE.match(line.strip())
+        if m:
+            category = m.group(1)
+            continue
+        m = _SUMMARY_SKILL_RE.match(line.strip())
+        if m and category:
+            out[m.group(1).strip().lower()] = {
+                "name": m.group(1).strip().title(),
+                "category": category,
+                "gloss": m.group(2).strip(),
+            }
+    return out
+
+
+def suspect_splits(text: str) -> list[str]:
+    """Words the PDF's columns broke and the transcription un-hyphenated.
+
+    'at tempting', 'special ties', 'Un armed', 'Carv ing'. These are **reported,
+    not repaired.** The first version of this silently rewrote the source, and
+    it was both dangerous and bad at it: the rule was 'fuse if the second
+    fragment is not a word', which missed `Un armed` and `Carv ing` outright
+    because 'armed' and 'ing' both score as words, and would have had to guess
+    on `special ties`, where both halves are real words and only context says
+    otherwise.
+
+    Editing a hand transcription is Matheus's call, not the parser's. Listing
+    the suspects lets him fix the source, which stays the single origin of the
+    data; a silent repair would make the JSON disagree with the markdown it
+    claims to derive from.
+    """
+    from wordfreq import zipf_frequency
+
+    out: list[str] = []
+    for m in re.finditer(r"\b([A-Za-z]{2,})\s+([a-z]{2,6})\b", text):
+        a, b = m.group(1), m.group(2)
+        fused = (a + b).lower()
+        if zipf_frequency(fused, "en") < 3.5:
+            continue
+        # At least one fragment must be implausible on its own, or the pair is
+        # just two ordinary words ('Bar Fights', 'Black Market').
+        if min(zipf_frequency(a.lower(), "en"), zipf_frequency(b.lower(), "en")) < 2.0:
+            out.append(f"{a} {b} -> {a + b}")
+    return sorted(set(out))
+
+
+def parse_skills(text: str, names: list[str]) -> list[dict]:
+    """Split the prose on the known Skill names and read each entry."""
+    body = text.split("Physical Skills Physical Skills depend")
+    if len(body) < 2:
+        return []
+    body = "Physical Skills " + body[1]
+
+    # Scan forward, in order, rather than taking each name's first mention.
+    #
+    # First-mention fails, and the way it fails is instructive: the 'ADDING NEW
+    # SKILLS' sidebar sits between Firearms and Larceny and name-drops
+    # Academics, Performance and Technology while discussing what should be a
+    # Skill at all. Anchoring on first mention put those three entries hundreds
+    # of characters before their own text, and all three came out with no
+    # specialties -- which is what the check caught.
+    #
+    # The chapter lists Skills in the same order as the summary sheet, so each
+    # entry begins at the first mention *after* the previous entry. A mention
+    # inside an earlier Skill's prose is then skipped for free, and a Skill the
+    # scan cannot find in order is reported rather than silently misplaced.
+    ordered: list[tuple[int, str]] = []
+    at = 0
+    for n in names:
+        m = re.compile(r"(?<![A-Za-z])" + re.escape(n) + r"(?![A-Za-z])").search(body, at)
+        if not m:
+            continue
+        ordered.append((m.start(), n))
+        at = m.end()
+
+    recs: list[dict] = []
+    for i, (pos, name) in enumerate(ordered):
+        end = ordered[i + 1][0] if i + 1 < len(ordered) else len(body)
+        chunk = body[pos:end]
+
+        spec = re.search(r"Special(?:ties|izations):\s*(.+?)(?:\n|$)", chunk, re.S)
+        specialties: list[str] = []
+        if spec:
+            specialties = [s.strip(" .") for s in spec.group(1).split(",") if s.strip()]
+
+        # The specialty list is printed after the fifth dot with no break, so
+        # it lands inside that dot's text unless it is cut off here.
+        dots: dict[int, str] = {}
+        for d, t in re.findall(r"(•+)\s*([^•]+)", chunk):
+            if not 1 <= len(d) <= 5:
+                continue
+            t = re.split(r"Special(?:ties|izations):", t)[0]
+            dots[len(d)] = " ".join(t.split())[:240]
+
+        recs.append({
+            "name": name,
+            "kind": "skill",
+            "specialties": specialties,
+            "dots": dots,
+            "suspect_splits": suspect_splits(chunk),
+        })
+    return recs
+
+
 def parse_predators(path: str) -> list[dict]:
     """Read the hand-verified markdown into records."""
     recs: list[dict] = []
@@ -137,9 +275,95 @@ def parse_predators(path: str) -> list[dict]:
     return recs, summary
 
 
+def parse_thin_blood(path: str) -> list[dict]:
+    """Thin-blood Merits and Flaws from the hand-verified markdown."""
+    recs: list[dict] = []
+    cur: dict | None = None
+    started = False
+    for raw in open(path, encoding="utf-8"):
+        line = raw.rstrip()
+        if line.startswith("---"):
+            started = True
+            continue
+        if line.startswith("## "):
+            title = line[3:].strip()
+            if title.startswith("Repairs made"):
+                cur = None
+                break
+            if not started or title in ("Format", "The rule that makes them different"):
+                cur = None
+                continue
+            cur = {"name": title, "kind": "thin_blood_trait"}
+            recs.append(cur)
+            continue
+        m = re.match(r"^- ([a-z_]+):\s*(.*)$", line)
+        if m and cur is not None:
+            key, val = m.group(1), m.group(2).strip()
+            cur[key] = int(val) if key == "grants_discipline" else val
+    return recs
+
+
 def bare_discipline(option: str) -> str:
     """'Blood Sorcery (Tremere only)' -> 'Blood Sorcery'."""
     return re.sub(r"\s*\(.*?\)\s*", "", option).strip()
+
+
+def verify_skills(skills: list[dict], summary: dict[str, dict]) -> list[str]:
+    """The two printings must name the same 27 Skills."""
+    problems: list[str] = []
+    if len(summary) != 27:
+        problems.append(f"summary sheet lists {len(summary)} Skills, expected 27")
+
+    got = {s["name"].lower() for s in skills}
+    want = set(summary)
+    for n in sorted(want - got):
+        problems.append(f"summary sheet has {n!r} with no detailed entry")
+    for n in sorted(got - want):
+        problems.append(f"detailed entry {n!r} is not on the summary sheet")
+
+    by_cat: dict[str, int] = {}
+    for s in summary.values():
+        by_cat[s["category"]] = by_cat.get(s["category"], 0) + 1
+    for cat in SKILL_CATEGORIES:
+        if by_cat.get(cat) != 9:
+            problems.append(f"{cat} has {by_cat.get(cat, 0)} Skills, expected 9")
+
+    for s in skills:
+        if not s["specialties"]:
+            problems.append(f"{s['name']}: no specialties parsed")
+        # Every Skill is printed with five rated descriptions. A gap is a
+        # transcription defect, and without this check the parse reported
+        # 0 problems while Medicine had no dot 1 (its bullet is missing) and
+        # Occult had no dot 2 (printed with one bullet where two belong).
+        missing = [d for d in range(1, 6) if d not in s["dots"]]
+        if missing:
+            problems.append(
+                f"{s['name']}: no description for dot(s) "
+                + ", ".join(str(d) for d in missing))
+    return problems
+
+
+def verify_thin_blood(traits: list[dict]) -> list[str]:
+    problems: list[str] = []
+    merits = [t for t in traits if t.get("type") == "merit"]
+    flaws = [t for t in traits if t.get("type") == "flaw"]
+    if len(merits) != 8:
+        problems.append(f"{len(merits)} thin-blood Merits, expected 8")
+    if len(flaws) != 8:
+        problems.append(f"{len(flaws)} thin-blood Flaws, expected 8")
+
+    names = {t["name"] for t in traits}
+    for t in traits:
+        if not t.get("text"):
+            problems.append(f"{t['name']}: no text")
+        for key in ("excludes", "requires"):
+            ref = t.get(key)
+            # An exclusion naming something that is not on the list is a
+            # transcription error, not a rules subtlety.
+            if ref and ref not in names:
+                problems.append(f"{t['name']}: {key} {ref!r}, which is not a "
+                                f"thin-blood Merit or Flaw")
+    return problems
 
 
 def verify(recs: list[dict], summary: dict[str, list[str]]) -> list[str]:
@@ -195,6 +419,32 @@ def main() -> int:
     recs, summary = parse_predators(src)
     problems = verify(recs, summary)
 
+    # Skills and thin-blood traits, both from hand-verified markdown.
+    cc_path = os.path.join(OUT, "character_creation.md")
+    cc_text = open(cc_path, encoding="utf-8").read()
+    skill_summary = parse_skill_summary(cc_text)
+    # Summary-sheet order is the chapter's order, which the scan depends on.
+    ordered_names = [v["name"] for v in skill_summary.values()]
+    skills = parse_skills(cc_text, ordered_names)
+    for s in skills:
+        s["category"] = skill_summary[s["name"].lower()]["category"]
+        s["gloss"] = skill_summary[s["name"].lower()]["gloss"]
+    problems += verify_skills(skills, skill_summary)
+
+    tb_path = os.path.join(OUT, "thin_blood_merits_flaws.md")
+    traits = parse_thin_blood(tb_path) if os.path.exists(tb_path) else []
+    problems += verify_thin_blood(traits)
+
+    CREATION["skills"] = {c: sorted(s["name"] for s in skills
+                                    if s["category"] == c)
+                          for c in SKILL_CATEGORIES}
+
+    with open(os.path.join(OUT, "skills.json"), "w", encoding="utf-8") as fh:
+        json.dump(skills, fh, indent=2, ensure_ascii=False)
+    with open(os.path.join(OUT, "thin_blood_merits_flaws.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(traits, fh, indent=2, ensure_ascii=False)
+
     with open(os.path.join(OUT, "predator_types.json"), "w", encoding="utf-8") as fh:
         json.dump(recs, fh, indent=2, ensure_ascii=False)
     with open(os.path.join(OUT, "character_creation.json"), "w", encoding="utf-8") as fh:
@@ -225,6 +475,7 @@ def main() -> int:
         fh.write("\n".join(lines) + "\n")
 
     print(f"predator_types={len(recs)} summary_rows={len(summary)} "
+          f"skills={len(skills)} thin_blood_traits={len(traits)} "
           f"problems={len(problems)}")
     for p in problems:
         print(f"  ! {p}")

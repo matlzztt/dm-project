@@ -120,13 +120,13 @@ speaks to it.
 | `evaluate.py --ablate` | held out: keyword 100% / 100%, paraphrase 0% / 11%, definition 67% / 100% |
 | `evaluate.py --ablate` | held out 2: definition 70% / 100% |
 | `evaluate.py --ablate` | held out 3 (supplement answers): 100% / 100% |
-| `parse_chargen.py` | `predator_types=16 summary_rows=16 problems=0` |
+| `parse_chargen.py` | `predator_types=16 summary_rows=16 skills=27 thin_blood_traits=16 problems=0` |
 | `parse_toolkit.py` | `victims=100 sites=100 problems=0 chunk_disagreements=1` |
 | `v5data.py` | `clans=16 predator_types=16 victims=100 sites=100 npc_stat_blocks=434 verified_tables=24 problems=0` |
 | `validate_character.py --npcs` | `checked=338 with_errors=0 notes=246` |
 | `validate_character.py --self-test` | `error checks exercised=11 not_firing=0` |
-| `coterie.py --check 500 --seed 1` | `generated=500 with_errors=0 notes=363` |
-| `neighbourhood.py --check 200 --seed 1` | `districts=200 kindred=600 with_errors=0` |
+| `coterie.py --check 500 --seed 1` | `generated=500 with_errors=0 notes=384` |
+| `neighbourhood.py --check 100 --seed 1` | `districts=100 kindred=300 with_errors=0` |
 
 `parse_toolkit.py`'s `chunk_disagreements=1` is **expected and is not a
 regression**. It is `85 Stadium`, whose supporting cast contains an italicised
@@ -400,8 +400,8 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
 - **`tables_verified.md`** — hand-transcribed, checked against the printed book
   by Matheus. Nothing regenerates this. `build_tables.py` derives the JSON and
   the review HTML from it. Edit the markdown, then re-run.
-- **`predator_types.md`**, **`character_creation.md`** — likewise hand-verified
-  source. `parse_chargen.py` derives the JSON. **These pages are prose, not
+- **`predator_types.md`**, **`character_creation.md`**,
+  **`thin_blood_merits_flaws.md`** — likewise hand-verified source. `parse_chargen.py` derives the JSON. **These pages are prose, not
   tables**, which is why they are transcribed rather than extracted: a
   paragraph and a bullet list per predator type gives a style-driven extractor
   nothing to key on. The roadmap asked for a table transcription and there was
