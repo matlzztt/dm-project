@@ -1,10 +1,10 @@
-# Session 0 — the Kettle relationship map
+# The Kettle relationship map
 
-A play aid derived from [`session-0-the-kettle.md`](session-0-the-kettle.md).
-**Nothing here is new.** Every link is a re-rendering of something that document
-already states; where it is ambiguous, this file says so instead of choosing.
-Where a fact is *derived* (counted, sorted, inverted) rather than stated, it is
-marked `[derived]`.
+A play aid derived from [`the-machine.md`](the-machine.md).
+**Nothing here is new.** Every link is a re-rendering of something that
+document already states; where it is ambiguous, this file says so instead of
+choosing. Where a fact is *derived* (counted, sorted, inverted) rather than
+stated, it is marked `[derived]`.
 
 NPCs only. No PCs, by design — see *What this map deliberately omits*.
 
@@ -231,6 +231,15 @@ The plain version. Print this if the diagram does not survive your printer.
 `Knows?` answers: does the person on the left understand that this relationship
 exists and what it is? `[derived from the prose, not stated as a field]`
 
+**The `#` column here is this table's own numbering and is one off the source
+document's.** It counts fifteen rungs from the bottom *including* Paul → the
+shark, which *The machine* leaves unnumbered, and *excluding* Rick → Hoffer,
+which *The machine* numbers 1 and which appears here as `—`. So table row 14
+is the link *The machine* calls 15. The bracketed numbers in the spine
+diagram above, and in [`../people/`](../people/), are always *The machine*'s.
+Noted rather than renumbered, because the paragraph below this table already
+cites the source's numbering and both are correct within their own frame.
+
 | # | Answers to | The hold — what actually moves | Knows? |
 |---|---|---|---|
 | 15 | Paul Carson → **the shark** | Employment. Paul is the front; the book is not his | yes |
@@ -281,16 +290,17 @@ negotiated with, because a third of the machine has not noticed it is running.
 ## Who controls which room
 
 Not a relationship, but it is what the map is *for* at the table. All six
-places are printed sites; the control claims are from *The machine*.
+places are printed sites; the control claims are from
+[`the-machine.md`](the-machine.md).
 
 | Place | Who decides what happens there | Who is standing in it |
 |---|---|---|
-| **Tattoo Parlor** *(Toolkit p.35)* | Frank Meyer owns the building. Jie Lin holds the back-door key, because the tattooist's brother owes him. Ybarra gets the back room | Nikodem, Donte, Hoffer, Jie Lin. Rick sleeps in the doorway |
-| **The Squat** *(p.34)* | Frank Meyer owns it and has never collected. Nobody keeps a list | Cal, Bailey, Justin. **Renee, third floor.** Anton hunts it |
-| **Storefront Church** *(p.26)* | The church ladies, who know Nikodem deals at the Tuesday meal and have decided that feeding people matters more | Beto, Lee, Rick |
-| **Loan Shark's "Office"** *(p.31)* | The shark, through Paul Carson. The book is here, on paper | Paul, Vic, Frank |
-| **The Foundry** *(p.28)* | Nobody. Beto's crew strips it two nights a week; Donte's people move it | Duchesne. Renee hunts it. **Animal Blood** |
-| **Nightclub, Exclusive** *(p.31)* | Not the Kettle. It happened *to* the neighbourhood | Braden works the door list; Ybarra takes envelopes in the car park; Jie Lin parks the cars |
+| **[Tattoo Parlor](../places/tattoo-parlor.md)** *(Toolkit p.35)* | Frank Meyer owns the building. Jie Lin holds the back-door key, because the tattooist's brother owes him. Ybarra gets the back room | Nikodem, Donte, Hoffer, Jie Lin. Rick sleeps in the doorway |
+| **[The Squat](../places/the-squat.md)** *(p.34)* | Frank Meyer owns it and has never collected. Nobody keeps a list | Cal, Bailey, Justin. **Renee, third floor.** Anton hunts it |
+| **[Storefront Church](../places/church.md)** *(p.26)* | The church ladies, who know Nikodem deals at the Tuesday meal and have decided that feeding people matters more | Beto, Lee, Rick |
+| **[Loan Shark's "Office"](../places/loan-shark.md)** *(p.31)* | The shark, through Paul Carson. The book is here, on paper | Paul, Vic, Frank |
+| **[The Foundry](../places/the-foundry.md)** *(p.28)* | Nobody. Beto's crew strips it two nights a week; Donte's people move it | Duchesne. Renee hunts it. **Animal Blood** |
+| **[Nightclub, Exclusive](../places/nightclub.md)** *(p.31)* | Not the Kettle. It happened *to* the neighbourhood | Braden works the door list; Ybarra takes envelopes in the car park; Jie Lin parks the cars |
 
 Two people work rooms they are not listed in: **Jie Lin** parks cars at the
 club and holds court at the parlour, and **Rick Aycoke** stands outside the
@@ -443,9 +453,11 @@ flowchart BT
 
 **Printed:** the sixteen mortals, the two Kindred and their stat lines, the six
 places and their Resonances and supporting casts — all from the *Storyteller's
-Toolkit* or published NPC records, cited in the source document.
+Toolkit* or published NPC records, cited in
+[`../people/mortals.md`](../people/mortals.md),
+[`../people/kindred.md`](../people/kindred.md) and [`../places/`](../places/).
 
-**Invented, by whoever wrote `session-0-the-kettle.md`:** every relationship on
+**Invented, in [`the-machine.md`](the-machine.md):** every relationship on
 this page. All fifteen chain links, all three sideways links, both Kindred
 attachments.
 

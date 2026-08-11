@@ -1,11 +1,15 @@
 # Session 0 — building a character at this power level
 
+> **Unverified.** This file's rules citations have not been through this
+> repo's page-by-page verification process — see
+> [`../README.md`](../README.md#how-to-read-anything-in-here).
+
 A walkthrough to a **legal** first-night character, for a table that knows the
 setting cold and would rather not do arithmetic.
 
 Every limit is from the **Player's Guide p.62 summary sheet**, hand-transcribed
 and checked against the printed page by Matheus and living in this repo at
-[`phase-1-extraction/out/character_creation.md`](phase-1-extraction/out/character_creation.md).
+[`character_creation.md`](../../phase-1-extraction/out/character_creation.md).
 That is a higher-trust source than anything I could retrieve, so it is what I
 have used. Core-rulebook pages are cited where they add something the summary
 sheet does not.
@@ -32,8 +36,8 @@ They were Embraced **two nights ago**. Every one of them is a **Childe**, and
 **nobody gets the 15 experience points.** Say that before a player finds the
 row and asks, because "we're playing neonates" is how it has been described and
 the table row called *Neonate* would hand out free XP that the premise does not
-support. The Kettle document already has this right — *Childer or Thin-Blooded*
-— and this is just the reason.
+support. [The Kettle document](../setting/the-kettle.md) already has this
+right — *Childer or Thin-Blooded* — and this is just the reason.
 
 So the only real choice at the top of the sheet is:
 
@@ -140,8 +144,8 @@ drive.
 ## Step 4 — Skills
 
 Pick **one** distribution. All 27 Skills are listed in
-[`character_creation.md`](phase-1-extraction/out/character_creation.md) with
-their dot descriptions.
+[`character_creation.md`](../../phase-1-extraction/out/character_creation.md)
+with their dot descriptions.
 
 | | Shape | Skills with dots | Total dots |
 |---|---|---|---|
@@ -261,7 +265,7 @@ mechanical reward for it, which is a better use than spending it now.
 ### Thin-Blood Merits and Flaws, ranked for this district
 
 Full text in
-[`thin_blood_merits_flaws.md`](phase-1-extraction/out/thin_blood_merits_flaws.md).
+[`thin_blood_merits_flaws.md`](../../phase-1-extraction/out/thin_blood_merits_flaws.md).
 Take between one and three, and an equal number of Flaws.
 
 | Merit | What it changes |
@@ -294,8 +298,9 @@ neighbour who fed the cat, the person they were on their way to see.
 Two things worth saying at the table:
 
 - **Touchstones go on the Relationship Map** (core p.142, PG p.210), and this
-  is where the players start filling in the blank right-hand margin. It is the
-  only PC-side content the premise permits at Session 0, which makes it more
+  is where the players start filling in the blank right-hand margin — see
+  [`../relationships/map.md`](../relationships/map.md). It is the only
+  PC-side content the premise permits at Session 0, which makes it more
   important than usual, not less.
 - **Convictions interlock with Chronicle Tenets** — a Tenet violation
   committed in service of a Conviction earns fewer Stains (p.239). Matheus is
@@ -309,7 +314,7 @@ Two things worth saying at the table:
 | **Humanity** | **7.** Core p.149 lets the ST allow **8** in an all-fledgling chronicle. This is one, and both Kettle Kindred are written at 8. Taking it costs nothing and gains an extra empty box before degeneration, plus the ability to rise an hour before sunset (p.237) |
 | **Health** | Stamina + 3 |
 | **Willpower** | Composure + Resolve |
-| **Hunger** | **Not printed anywhere.** See the gap report in [`session-0-rules-reference.md`](session-0-rules-reference.md). Recommendation: start at **3** |
+| **Hunger** | **Not printed anywhere.** See the gap report in [`../reference/rules-quickref.md`](../reference/rules-quickref.md). Recommendation: start at **3** |
 | **Ambition** | Long-term. **Recovers 1 Aggravated Willpower at the end of any session you worked toward it** (p.159) |
 | **Desire** | Short-term, changes often. **Recovers 1 Superficial Willpower, once per session, the moment you act on it** (p.159) |
 

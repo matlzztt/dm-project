@@ -1,5 +1,9 @@
 # Session 0 — the rules reference
 
+> **Unverified.** This file's rules citations have not been through this
+> repo's page-by-page verification process — see
+> [`../README.md`](../README.md#how-to-read-anything-in-here).
+
 Scoped to **what a first-night, Blood Potency 0–1 character actually touches.**
 No called shots, no advanced conflict, no projects, no blood bonds, no ghouls,
 no sect anything.

@@ -1,7 +1,12 @@
 # Session 0 — what the body knows and the mind doesn't
 
-They wake at dusk on the Foundry pour floor, Embraced the night before. No
-sire. No explanation, then or later. They have never fed and they know nothing.
+> **Unverified.** This file's rules citations have not been through this
+> repo's page-by-page verification process — see
+> [`../README.md`](../README.md#how-to-read-anything-in-here).
+
+They wake at dusk on the [Foundry](../places/the-foundry.md) pour floor,
+Embraced the night before. No sire. No explanation, then or later. They have
+never fed and they know nothing.
 
 Everything below sorts into two tracks, and **the sort is the whole document.**
 
@@ -71,8 +76,9 @@ whether they have solved anything or not.
 
 ### A correction to the Kettle document, and it makes the scene better
 
-`session-0-the-kettle.md` says of the Foundry: *"A vampire who wakes here and
-does not leave will starve surrounded by food they cannot use."*
+[`places/the-foundry.md`](../places/the-foundry.md) says of the Foundry: *"A
+vampire who wakes here and does not leave will starve surrounded by food they
+cannot use."*
 
 **Mechanically, at Blood Potency 0–1, that is not true — and the truth is
 worse.**
@@ -114,9 +120,9 @@ And here is the structural fact that makes the Kettle work: **there is no
 correct teacher in this district.**
 
 - **Renee Galvez** has worked out more of the rules than anyone, entirely from
-  inference, and — the source document's own words — *every conclusion she has
-  reached is slightly wrong in a way she has no means of discovering.* She
-  will teach them confidently and incorrectly.
+  inference, and — [the source document's](../people/kindred.md) own words —
+  *every conclusion she has reached is slightly wrong in a way she has no
+  means of discovering.* She will teach them confidently and incorrectly.
 - **Anton Reyes** believes he and Renee are the only two vampires in the world.
   He cannot teach them anything about a society he does not know exists, and
   the players arriving destroys his cosmology.
@@ -164,11 +170,11 @@ sensation of having done anything wrong. **The consequences arrive as other
 people's behaviour**, weeks later, from a direction they cannot trace — which
 is exactly the tone you asked for, and it is printed rather than imposed.
 
-In the Kettle it arrives with a name attached. The source document already
-sequences it: the first careless feeding gives **Rick Aycoke** a pattern, the
-second gives him a witness, and the second person to notice a pattern is
-**Ronald Duchesne**, who has killed one of you before, by daylight, while it
-slept.
+In the Kettle it arrives with a name attached. [The machine](../relationships/the-machine.md)
+already sequences it: the first careless feeding gives **Rick Aycoke** a
+pattern, the second gives him a witness, and the second person to notice a
+pattern is **Ronald Duchesne**, who has killed one of you before, by daylight,
+while it slept.
 
 ---
 
@@ -346,7 +352,7 @@ flat-footed the first time somebody asks:
 
 Character creation. A player reaching for Advantages will find sect-facing ones
 on the list. Those are ruled out at creation, not in play — see the banned list
-in [`session-0-character-creation.md`](session-0-character-creation.md).
+in [`character-creation.md`](character-creation.md).
 
 ---
 
@@ -360,14 +366,14 @@ against the printed book.
 **Reported absent:** any rule for anticipating dawn. V5 has consequences, not
 premonition.
 
-**Corrected:** `session-0-the-kettle.md` says a vampire waking at the Foundry
-"will starve surrounded by food they cannot use." At Blood Potency 0–1 they can
-feed on the animals normally (core p.216 [verified] — feeding penalty "No
-effect"; core p.212 [verified] — a dozen rats slake 1 over one scene). What the
-Animal Blood Resonance denies them is Discipline empowerment and Dyscrasias
-(core p.227 [verified]), not nourishment. **The Kettle document's conclusion —
-open on the Foundry — survives the correction and is improved by it.** I have
-not edited that file.
+**Corrected:** [`places/the-foundry.md`](../places/the-foundry.md) says a
+vampire waking at the Foundry "will starve surrounded by food they cannot
+use." At Blood Potency 0–1 they can feed on the animals normally (core p.216
+[verified] — feeding penalty "No effect"; core p.212 [verified] — a dozen
+rats slake 1 over one scene). What the Animal Blood Resonance denies them is
+Discipline empowerment and Dyscrasias (core p.227 [verified]), not
+nourishment. **The Kettle's conclusion — open on the Foundry — survives the
+correction and is improved by it.**
 
 **Invented and marked as such:** the two-track split itself; the "no correct
 teacher in this district" reading; the dawn-clock handling; the discovery

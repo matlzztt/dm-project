@@ -645,6 +645,7 @@ Where things belong, so a fresh instance is not hunting:
 | `docs/architecture.md` | how the machinery works, and the schemas |
 | `docs/working-together.md` | division of labour, and mistakes worth not repeating |
 | phase READMEs | why each phase is shaped as it is, including failed approaches |
+| `session-0/` | the chronicle's starting district, one subject per folder. Printed and invented are separated throughout and `session-0/provenance.md` is the single copy of which is which. **`session-0/relationships/` is the source for `people/` and `places/`** — descriptions there may say how somebody comes across, never what they do to whom, so the chain has one copy |
 
 ## Style
 

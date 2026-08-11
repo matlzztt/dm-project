@@ -19,6 +19,7 @@ corpus.
 | To work on this repo | [`CLAUDE.md`](CLAUDE.md) — the standing guide. Start here. |
 | To understand how it works | [`docs/architecture.md`](docs/architecture.md) |
 | What is next, and who does it | [`docs/roadmap.md`](docs/roadmap.md) |
+| The chronicle this is aimed at — a built district, its people and the chain between them | [`session-0/README.md`](session-0/README.md) |
 | How we divide the work, and past mistakes | [`docs/working-together.md`](docs/working-together.md) |
 | Why the extraction is shaped as it is | [`phase-1-extraction/README.md`](phase-1-extraction/README.md) |
 | How the generators are kept honest | [`phase-3-generators/README.md`](phase-3-generators/README.md) |

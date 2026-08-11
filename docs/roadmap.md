@@ -1,8 +1,11 @@
 # Roadmap and current state
 
-**Last updated 2026-08-01** (the batched chunker work: index pages, the inline-
-italic split, and cast-based mortal placement — one re-encode for all three;
-then §3 and §4 reconciled against `git log`, which is where the drift showed).
+**Last updated 2026-08-11** (Session 0 reorganised into one subject per folder,
+and `people/` and `places/` written out from the relationship files — no code
+or corpus change, so every number below still stands. Before that, 2026-08-01:
+the batched chunker work — index pages, the inline-italic split, and
+cast-based mortal placement, one re-encode for all three; then §3 and §4
+reconciled against `git log`, which is where the drift showed).
 This is the "where are we and what is next" document. `CLAUDE.md` is
 the standing guide to working on the repo; this file is the part that changes.
 A fresh instance should read `CLAUDE.md` first, then this.
@@ -194,12 +197,30 @@ week.
 
 ## 2. Session 0
 
-**The district is built:** [`session-0-the-kettle.md`](../session-0-the-kettle.md)
-in the repo root. Six places, sixteen mortals, two Kindred, and a fifteen-link
-chain of dependency, generated with
+**The district is built:** [`session-0/`](../session-0/README.md), one
+subject per folder as of 2026-08-11 (it was a handful of flat files before
+that — see that folder's README for the map). Six places, sixteen mortals, two
+Kindred, and a fifteen-link chain of dependency, generated with
 `neighbourhood.py --mortals 16 --kindred 2 --places 6 --seed 21` and then
 arranged for play. Printed content and invented content are separated
 throughout, and every person and place carries its Toolkit page.
+
+**The people and the places are now written, not tabulated** (2026-08-11).
+`session-0/people/` and `session-0/places/` used to be a table row per mortal
+and three paragraphs per site. Each of the sixteen mortals, both Kindred and
+all six places now carries a full entry: the printed line and want, which
+Disciplines that blood empowers *(core p.227)*, an invented paragraph on how
+they behave in a scene, and a one-line pointer into the chain.
+
+`session-0/relationships/` was the only source, and the rule was that
+**nothing in `people/` or `places/` may add a person, a link or a motive** —
+descriptions say how somebody comes across, the relationship files say what
+they do, and each entry points at a link number rather than restating it. So
+there is still one copy of the machine. Writing it out did surface one real
+inconsistency: the table in `relationships/map.md` numbers its rungs one off
+from `the-machine.md` (it counts Paul → the shark and excludes Rick → Hoffer).
+Both are internally consistent, so the fix was a note saying which column uses
+which numbering, not a renumbering.
 
 Two judgements in it that the generator could not make are recorded in its own
 provenance section: the mortals were redistributed by each site's *printed
@@ -394,6 +415,15 @@ past.
 | **UTF-8 from the CLI tools** | `e48d943`; and the diagnosis that separated it from real corruption |
 | **The batched chunker work** | `712460f`; three fixes, one re-encode — see §0 |
 
+**2026-08-11 — Session 0 reorganised and written out.** No code, no corpus, no
+re-encode; every count in §0 is untouched.
+
+| | |
+|---|---|
+| **One subject per folder** | four flat files plus an `unverified-session-0/` directory became `session-0/{setting,places,people,relationships,hooks,narration,player-guide,reference}/`, one file per subject |
+| **Narration for every space** | `6642d9e`, and a Portuguese translation file-for-file in `narration/pt-br/` (`3dc2761`) |
+| **`people/` and `places/` written from `relationships/`** | sixteen mortals, two Kindred and six sites, each with a printed line, what its blood empowers, an invented scene-level description, and a pointer into the chain — see §2 |
+
 ---
 
 ### Ready to be delivered — nothing blocks these
@@ -549,6 +579,11 @@ done  07-30  me   Phase 1 extraction + Phase 2 retrieval, 5 books -> 19;
                       19 books discarding text, not one field
                     - mortals placed by printed supporting cast
                   8,592 -> 8,052 chunks; 44,423 chars recovered
+      08-11  me   Session 0 reorganised: one subject per folder,
+                  narration for every space + a pt-br translation
+             me   session-0/people and /places written out from
+                  relationships/: entries rather than table rows,
+                  no new links, no code and no re-encode
 
 next         me   place a Kindred by predator type: a Grim Reaper seeks
                   hospices and shelters (PG p.107) and the generator sent
