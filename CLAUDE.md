@@ -69,6 +69,7 @@ python3 chunk_book.py           # whole-book prose chunks, 21 books   (~30s)
 python3 build_tables.py         # verified tables -> JSON + review HTML
 python3 parse_chargen.py        # predator types + creation limits -> JSON
 python3 parse_toolkit.py        # Toolkit victims + sites -> typed records  (~8s)
+python3 parse_coteries.py       # the 21 coterie types -> typed records   (~6s)
 python3 resolve_xrefs.py        # '(see p. N)' -> links between records
 
 cd ../phase-2-queries
@@ -82,7 +83,7 @@ cd ../phase-3-generators
 python3 v5data.py                     # load the records, check them against the corpus
 python3 feeding_scene.py              # a victim, a site, and what the blood is worth
 python3 validate_character.py --npcs  # legality over the published NPCs -> report
-python3 coterie.py                    # a street crew, validated as it is built
+python3 coterie.py                    # a street crew with a printed coterie type
 python3 neighbourhood.py              # a district: places, mortals, and the web
 ```
 
@@ -153,10 +154,11 @@ it could be measured. It was a correctness fix, not a retrieval fix, and the
 held-out sets are what say so.
 | `parse_chargen.py` | `predator_types=16 summary_rows=16 skills=27 thin_blood_traits=16 problems=0` |
 | `parse_toolkit.py` | `victims=100 sites=100 problems=0 chunk_disagreements=0` |
-| `v5data.py` | `clans=16 predator_types=16 victims=100 sites=100 npc_stat_blocks=563 verified_tables=24 problems=0` |
+| `parse_coteries.py` | `coterie_types=21 summary_rows=21 values_checked=61 also_in_core=15 no_sect_standing=13 disagreements=3 problems=0` |
+| `v5data.py` | `clans=16 predator_types=16 coterie_types=21 victims=100 sites=100 npc_stat_blocks=563 verified_tables=24 problems=0` |
 | `validate_character.py --npcs` | `checked=435 with_errors=0 notes=300` |
 | `validate_character.py --self-test` | `error checks exercised=11 not_firing=0` |
-| `coterie.py --check 500 --seed 1` | `generated=500 with_errors=0 notes=378` |
+| `coterie.py --check 500 --seed 1` | `generated=500 with_errors=0 notes=378`; `crews=50 coterie_types_used=12 illegal_types=0` |
 | `neighbourhood.py --check 100 --seed 1` | `districts=100 kindred=300 with_errors=0`; placement 3.6% cast+resonance / 4.6% cast / 82.7% resonance / 9.2% arbitrary; hunting grounds 2.0% predator+resonance / 3.3% predator / 68.3% resonance / 26.3% arbitrary |
 
 `parse_toolkit.py`'s `chunk_disagreements` reached 0 on 2026-08-01, and how it
@@ -181,6 +183,25 @@ it generates: it reported **61 errors** on its first run, which turned out to be
 two real bugs — the validator applying the 2+1 Discipline rule to thin-bloods,
 whom the summary sheet exempts, and the generator handing thin-bloods a predator
 type's free Discipline dot, which they cannot have at all.
+
+`parse_coteries.py` earns its numbers the same way, and its `disagreements`
+column is the interesting one. The Player's Guide prints all 21 coterie types
+**twice** — a summary table at pp.156-157 and detailed entries at pp.158-168 —
+so requiring the two to agree is a check the book itself can fail, and it does:
+**Champions' summary row requires Herd ••• and Suspect (•) while its entry on
+p.159 requires Allies • and Enemies (••)**, and Saboteur's row lists Resources
+where the entry puts Resources under *Possible extras*. Those three are
+editorial, not extraction — confirmed by pulling the table's geometry and
+checking the requirement line sits in Champions' own block rather than being
+reading-order drift from Blood Cult's. They are reported as `~` disagreements
+rather than `!` problems, and counted, so a *new* one shows up as a change
+instead of hiding among them.
+
+Two things that looked like parser bugs and were the book: **`Domain: None` is
+a printed value** (a Fugitive coterie is on the run, a Nomad one has no turf),
+and Saboteur prints its Domain under *Possible extras* rather than as a
+prerequisite. Flagging either as "no Domain parsed" was the check being wrong
+about four real entries.
 
 `parse_chargen.py`'s zero is only meaningful because the checks were shown to
 fire: mutating the source four ways — a Discipline swapped, a Discipline

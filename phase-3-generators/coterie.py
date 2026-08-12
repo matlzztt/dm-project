@@ -48,6 +48,7 @@ import json
 import random
 import re
 import sys
+from collections import Counter
 
 import v5data as D
 import validate_character as VC
@@ -444,11 +445,82 @@ def coterie(rng: random.Random, size: int = 4, thin_bloods: int | None = None,
         b = members[(i + 1) % len(members)]
         if a is not b:
             ties.append(tie(rng, a, b))
-    return {"members": members, "ties": ties}
+    return {"members": members, "ties": ties,
+            "type": coterie_type(rng, members, sect_free)}
+
+
+def coterie_type(rng: random.Random, members: list[dict],
+                 sect_free: bool = True) -> dict:
+    """A printed reason the crew exists, and what it costs them together.
+
+    Until now a crew was four individually-legal characters with nothing at the
+    group level, which is the one part of a V5 coterie the books actually give
+    mechanics for: a shared Domain and a set of Backgrounds bought out of a
+    common pool.
+
+    When `sect_free`, only types whose printed prerequisites name neither
+    Status nor Mawla are eligible -- 13 of the 21. That is the brief's "no sect
+    contact" read off the page rather than decided here: Status is rank inside
+    a sect and Mawla is a patron within one, so a type requiring either assumes
+    somebody in the hierarchy knows the crew exists.
+
+    Two printed constraints are checked rather than assumed, because a type is
+    a set of prerequisites and a street crew cannot always meet them:
+
+      * **Day Watch requires every member to be a thin-blood** with the Day
+        Drinker Merit (core p.198), so it is dropped unless they all are.
+      * **Blood Cult prefers a mixed membership** of Kindred and thin-bloods.
+
+    Anything the crew cannot satisfy is reported beside the type instead of
+    being silently ignored -- the coterie pool is the player's to spend, and a
+    generator that hides an unmet prerequisite produces a crew that is illegal
+    in a way nobody can see.
+    """
+    types = D.coterie_types(no_sect_standing=sect_free)
+    kinds = {m["kind"] for m in members}
+    if kinds != {"thin-blood"}:
+        types = [t for t in types if t["name"] != "Day Watch"]
+    if not types:
+        raise D.MissingData("no coterie type is available to this crew")
+
+    t = rng.choice(types)
+    unmet = []
+    if t["name"] == "Blood Cult" and len(kinds) == 1:
+        unmet.append("Blood Cults usually mix Kindred and thin-bloods; this "
+                     "crew is all one kind")
+    return {
+        "name": t["name"],
+        "source": t["source"],
+        "also_in_core": t.get("also_in", {}).get("printed_page"),
+        "quote": t["quote"],
+        "domain": t["domain"],
+        "domain_printed": t["domain_printed"],
+        "requirements": t["requirements"],
+        "possible_extras": t["possible_extras"],
+        "preferred_resonances": t["preferred_resonances"],
+        "unmet": unmet,
+    }
 
 
 def render(c: dict) -> str:
     out: list[str] = []
+    t = c.get("type")
+    if t:
+        out.append(f"THE CREW  —  {t['name']}   [{t['source']}"
+                   + (f"; core p.{t['also_in_core']}" if t["also_in_core"] else "")
+                   + "]")
+        if t["quote"]:
+            out.append(f"  {t['quote']}")
+        dom = ", ".join(f"{k.title()} {v}" for k, v in sorted(t["domain"].items())) \
+            or (t["domain_printed"] or "none printed")
+        out.append(f"  Domain: {dom}")
+        reqs = ", ".join(r["printed"] for r in t["requirements"])
+        out.append(f"  Also buys, from the shared coterie pool: {reqs or '—'}")
+        if t["preferred_resonances"]:
+            out.append(f"  Preferred Resonances: {t['preferred_resonances']}")
+        for u in t["unmet"]:
+            out.append(f"  !! {u}")
+        out.append("")
     for m in c["members"]:
         label = m["clan"] if m["kind"] in ("caitiff", "thin-blood") \
             else f"{m['clan']} {m['kind']}"
@@ -518,7 +590,30 @@ def check(rng: random.Random, n: int) -> int:
             (errors if f["severity"] == VC.ERROR else notes).append(
                 f"{m['clan']} {m['kind']} / {m['predator_type']}: {f['message']}")
         notes += [f"{m['predator_type']}: {x}" for x in m["notes"]]
+
+    # The coterie type is a group-level constraint, so it needs its own pass:
+    # a crew is what carries one. Both rules checked here are printed, and
+    # both can fail -- Day Watch requires every member to be a thin-blood
+    # (core p.198), and a sect-free crew may not take a type whose printed
+    # prerequisites name Status or Mawla.
+    crews = max(1, n // 10)
+    illegal = 0
+    picked: Counter = Counter()
+    for _ in range(crews):
+        c = coterie(rng, size=4)
+        t = c["type"]
+        picked[t["name"]] += 1
+        if t["name"] == "Day Watch" and {m["kind"] for m in c["members"]} != {"thin-blood"}:
+            illegal += 1
+            errors.append(f"Day Watch given to a crew that is not all thin-bloods")
+        sect = [r["trait"] for r in t["requirements"]
+                if r["trait"] in ("status", "mawla")]
+        if sect:
+            illegal += 1
+            errors.append(f"{t['name']} requires {sect} but the crew has no sect contact")
+
     print(f"generated={n} with_errors={len(errors)} notes={len(notes)}")
+    print(f"crews={crews} coterie_types_used={len(picked)} illegal_types={illegal}")
     for e in sorted(set(errors))[:20]:
         print(f"  ! {e}")
     for x in sorted(set(notes))[:10]:

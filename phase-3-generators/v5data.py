@@ -71,6 +71,19 @@ def predator_types() -> list[dict]:
     return _load("predator_types.json", "parse_chargen.py")
 
 
+def coterie_types(no_sect_standing: bool = False) -> list[dict]:
+    """The 21 printed coterie types, Player's Guide pp.158-168.
+
+    `no_sect_standing` keeps only the types whose printed prerequisites do not
+    require Status or Mawla. That is the filter the chronicle brief asks for --
+    a crew with no sect contact cannot buy rank inside a sect or a patron
+    within one -- and it is read off the prerequisites rather than judged by
+    me, so the reason survives in the record. It leaves 13 of the 21.
+    """
+    recs = _load("coterie_types.json", "parse_coteries.py")
+    return [r for r in recs if not (no_sect_standing and r["needs_sect_standing"])]
+
+
 def creation_limits() -> dict:
     return _load("character_creation.json", "parse_chargen.py")
 
@@ -410,6 +423,17 @@ def check_sources() -> list[str]:
             problems.append(
                 f"{name}: {spec['evidence']!r} is no longer on {spec['citation']}")
 
+    # A coterie type's Domain traits are the three the core prints at p.196.
+    # Anything else means the parse ran into neighbouring text -- the same
+    # closed-set check parse_coteries makes, repeated here because Phase 3
+    # reads the file rather than the parser.
+    for c in coterie_types():
+        for trait in c["domain"]:
+            if trait not in ("chasse", "lien", "portillon"):
+                problems.append(f"coterie type {c['name']}: {trait!r} is not a Domain trait")
+        if c["needs_sect_standing"] and not c["requirements"]:
+            problems.append(f"coterie type {c['name']}: needs sect standing but has no requirements")
+
     for lo, hi, _ in random_temperament_table()[0] + random_resonance_table()[0]:
         if not 1 <= lo <= hi <= 10:
             problems.append(f"random table range {lo}-{hi} is not a d10 range")
@@ -430,6 +454,7 @@ def main() -> int:
     counts = {
         "clans": len(clans()),
         "predator types": len(predator_types()),
+        "coterie types": len(coterie_types()),
         "victims": len(victims()),
         "sites": len(sites()),
         "npc stat blocks": len(npcs()),

@@ -477,14 +477,21 @@ re-encode; every count in §0 is untouched.
 
 Roughly in order of value.
 
-1. **Coterie types** *(mine)* — core p.197, Chicago by Night p.259, Blood
-   Sigils p.160. A printed set with mechanics, and the natural next thing for
-   `coterie.py` to attach to a crew. Needs one decision from you: which types
-   make sense for a crew with no sect contact.
-2. **Place a Kindred by predator type** *(mine)* — a Grim Reaper seeks hospices
-   and shelters (Player's Guide p.107), and the generator sent two to a tattoo
-   parlour. This is the second of the two hand-overrides made when building The
-   Kettle; the first (mortals by supporting cast) landed 2026-08-01.
+1. ~~**Coterie types**~~ **Done 2026-08-12.** `parse_coteries.py` reads all 21
+   from the Player's Guide pp.158-168 and `coterie.py` attaches one to every
+   crew. The page references in the old entry were partly wrong and are worth
+   correcting: core p.197 prints 15 of the same types but its **dot values do
+   not survive extraction**, and Blood Sigils p.160 is coterie *roles*
+   (Experiment, Moral Center), not types. **Your decision was answered by the
+   book rather than by me** — a type requiring Status or Mawla assumes somebody
+   in a sect knows the crew exists, which leaves **13 of the 21** for a crew
+   with no sect contact, and that filter is read off the printed prerequisites.
+   Override it with `--allow-sect` if you disagree.
+2. ~~**Place a Kindred by predator type**~~ **Done 2026-08-12.** Six of the
+   sixteen types name a kind of place in print; the other ten describe a method
+   and fall back to Resonance, and the report says which. It also caught six
+   wrong page citations in the predator-type transcription — the Grim Reaper is
+   p.108, not p.107 as this file said.
 3. **Cross-references at query time** *(mine)* — the records already carry
    `xrefs`, 92/92 resolved, and nothing consumes them yet. A result that
    carries "see also" links is strictly better than one that does not.
@@ -668,14 +675,19 @@ done  07-30  me   Phase 1 extraction + Phase 2 retrieval, 5 books -> 19;
                   relationships/: entries rather than table rows,
                   no new links, no code and no re-encode
 
-next         me   place a Kindred by predator type: a Grim Reaper seeks
-                  hospices and shelters (PG p.107) and the generator sent
-                  two to a tattoo parlour. The second of the two Kettle
-                  hand-overrides; the first landed 08-01
+      08-12  me   place a Kindred by predator type (6 of 16 types name a
+                  place in print), and six wrong predator-type page
+                  citations it caught -- Grim Reaper is PG p.108
+             me   coterie types: parse_coteries.py, 21 types, checked
+                  against the book's own summary table; 13 of them need
+                  no sect standing
+
+next         you  which coterie types suit the chronicle -- the Status/Mawla
+                  filter answers it mechanically, but 13 is still a lot
              you  decide whether districts should cap occupancy: placing by
                   printed cast did NOT fix the clumping (4.90 -> 4.87), and
                   capping trades a printed link for an arbitrary one
-             me   coterie types; xrefs at query time
+             me   xrefs at query time
              you  more verified tables
 
 was BLOCKING me   ~~a clean question set~~ done 08-12: HELD OUT 4, twelve
