@@ -670,7 +670,7 @@ Current honest numbers (held out, all three passes on):
 | **paraphrased questions** | **0%** | **11%** |
 
 Paraphrase is the one real weakness, and the diagnosis is specific: held-out
-paraphrase **recall** is 56% at both @20 and @50. Four of nine answers are never
+paraphrase **recall** is 33% at both @20 and @50. Six of nine answers are never
 retrieved at all, so reranking the top 20 cannot reach them. The constraint is
 recall, not ranking — which is why the parked experiment is a larger embedding
 model rather than a cross-encoder.

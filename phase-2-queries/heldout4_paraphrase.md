@@ -114,7 +114,7 @@ unblocks the bge-base experiment, not a replacement for one.
   chicago' returning Milwaukee's. It is not a falsifier for anything that
   prefers the core book. A supplement batch is still owed.
 - **n=12.** One question is 8 percentage points. Enough to see recall@20 move
-  from 56% to something worth keeping; not enough to see anything small.
+  from 25% to something worth keeping; not enough to see anything small.
 - **Score on book + page, no name fallback.** Name-substring matching is what
   made the definition group unfalsifiable at 83% before pages were made to
   matter. Numbers here will not be comparable to the older paraphrase rows,

@@ -504,13 +504,20 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
 
 ## Next steps
 
-1. **Recover the paraphrase loss from the corpus expansion.** Going from 5 to
+1. **Recover the paraphrase loss from the corpus expansion.** The measured fix
+   named below — a larger embedding model — **was run on 2026-08-12 and
+   rejected**: bge-base leaves `recall@20` identical to bge-small on every set
+   and group, so it reorders without retrieving. Encoder capacity is therefore
+   not the constraint, and what remains to try is representation: chunk
+   granularity, the 3,055 windows past the token limit, or the gap between how a
+   rule is written and how it is asked about. The original reasoning, still
+   sound: going from 5 to
    19 books cost held-out paraphrase hit@3 (33% → 11%) and tuning paraphrase
    hit@3 (80% → 40%): more documents, more competition. Definitions were
-   recovered by `CORE_BOOK_BONUS`; paraphrase was not. The measured fix is a
-   larger embedding model, **not** a cross-encoder rerank — recall, not
-   ranking, is the binding constraint. Held-out paraphrase recall is 56% at
-   *both* @20 and @50, so four of nine answers are never retrieved at all and
+   recovered by `CORE_BOOK_BONUS`; paraphrase was not. Recall, not ranking, is
+   the binding constraint, which is what ruled out a cross-encoder rerank and
+   pointed at the encoder in the first place. Held-out paraphrase recall is 33%
+   at *both* @20 and @50, so six of nine answers are never retrieved at all and
    reranking the top 20 cannot reach them.
 2. **Ranking across 21 books has new confusions.** 'Who is the prince of
    chicago' returns Milwaukee's prince from Let the Streets Run Red at *high*

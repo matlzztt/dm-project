@@ -104,11 +104,36 @@ tries the model-named file first and only falls back to the legacy name, so
 nothing loads it. Safe to delete; kept because deleting someone's 17 MB build
 is their call.
 
-### The parked experiment
+### The parked experiment — run and rejected, 2026-08-12
 
-An embedding upgrade (bge-small → **bge-base**) was attempted twice and produced
-**no result** — it reached 16% and was killed. Nothing was learned, and no
-conclusion about bge-base should be drawn from that attempt.
+An embedding upgrade (bge-small → **bge-base**) was attempted twice, killed at
+16% both times, and then finally run to completion on 2026-08-12: 13,165 vectors
+× 768 dims in **2,920s — 49 minutes, not the 2h15m estimated below.**
+
+**It is not adopted.** `recall@20` is identical to bge-small on every set and
+every group — 100% on the keyword and definition groups, 80% / 33% / 25% on the
+three paraphrase sets — so it retrieves *nothing* the smaller model missed. It
+does reorder: tuning paraphrase 20→40% hit@1, HELD OUT 2 definition 60→70%,
+while tuning keyword hit@1 got worse at 93→80%. But the paraphrase gain is on
+the **fitted** set, and on the two paraphrase sets nothing has been tuned
+against — HELD OUT and HELD OUT 4 — the two models are bit-identical.
+
+That is the case this experiment was defined in advance to reject, and the
+definition is why the result is trustworthy rather than negotiable.
+
+**What it rules out is the valuable part.** The premise was that the answers are
+in the corpus and the encoder is too weak to reach them. Tripling the parameters
+reached zero of them, so encoder capacity is not the constraint. Look at
+representation instead: chunk granularity, the 3,055 windows that spill past the
+token limit, or a real mismatch between how a rule is written and how it is
+asked about. A cross-encoder rerank stays ruled out for the original reason — it
+cannot reach what retrieval never returns.
+
+`vectors.baai-bge-base-en-v1-5.npz` (37.5 MB) is kept rather than deleted:
+re-encoding to re-check costs 49 minutes and the disk is cheap. `MODEL_NAME`
+stays `bge-small-en-v1.5`. Full table in `phase-2-queries/README.md`.
+
+The original framing, kept because the reasoning still holds:
 
 The bet: paraphrase is the one real weakness, and a larger encoder is the
 standard fix. It is unproven and may buy nothing. The cost is ~2h15m of wall
@@ -517,17 +542,20 @@ measures nothing.
 
 ### Blocked by the main blockage
 
-- **Paraphrase retrieval: the larger embedding model** *(mine)*. Recall is the
-  constraint, not ranking — held-out paraphrase recall is 56% at both @20 and
-  @50, so four of nine answers are never retrieved at all and no rerank can
-  reach them. `bge-base` is ~2h15m of encode, it is unproven, and it may buy
-  nothing. Judge it on `recall@20`, not `hit@3`: **a model that lifts hit@3
-  while leaving recall@20 at 56% has reordered rather than retrieved.**
-- **The parked bge-base attempt** — tried twice, killed at 16%, *no result*.
-  Nothing was learned and no conclusion about bge-base follows from it. See §0.1
-  for the exact command.
+- ~~**Paraphrase retrieval: the larger embedding model.**~~ **Run and rejected
+  2026-08-12.** It was judged on `recall@20` exactly as specified, and that
+  column is identical to bge-small on all eight set/group rows — nothing new
+  retrieved anywhere. Held-out paraphrase recall is **33%** at both @20 and @50
+  (the 56% this file carried predates the 21-book corpus), so six of nine
+  answers are still never retrieved and no rerank can reach them. Details in
+  §0's parked-experiment entry.
+- **What to try instead of a bigger encoder** *(mine)*. Capacity is ruled out,
+  so the next candidates are about representation: chunk granularity, the 3,055
+  windows spilling past the token limit, and whether a rule's prose and a
+  player's question are simply too far apart to embed close together.
 - **Any other retrieval tuning at all.** Weights, fusion constants, the
-  definitions pass — all of it is currently unfalsifiable for the same reason.
+  definitions pass — HELD OUT 4 exists now, so these are falsifiable again, with
+  the caveat that at 8% it detects gain and not harm.
 
 ---
 
@@ -633,7 +661,10 @@ next         me   place a Kindred by predator type: a Grim Reaper seeks
 
 was BLOCKING me   ~~a clean question set~~ done 08-12: HELD OUT 4, twelve
                   paraphrase questions, 8% hit@1 / 25% recall@20, flat across
-                  every pass. bge-base and the rest are unblocked
+                  every pass
+             me   ~~bge-base~~ done 08-12 and REJECTED: recall@20 identical to
+                  bge-small on all eight rows. Encoder size is not the
+                  constraint; try representation next
              you  ten paraphrase questions in your own words (one evening) --
                   still wanted: HELD OUT 4 was written by the same party that
                   tunes against it, and at 8% it cannot detect harm

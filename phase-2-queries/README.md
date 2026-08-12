@@ -272,7 +272,7 @@ rather than a formatting artefact: no pass this repo has built moves it by even
 one question. Its recall is the number to read — **25% at both @20 and @50**, so
 nine of twelve answers are never retrieved at any depth. That is a harsher
 version of the same diagnosis that motivated the larger encoder (held-out
-paraphrase recall 56% at both depths) and it says the constraint is recall, not
+paraphrase recall 33% at both depths) and it says the constraint is recall, not
 ranking, more emphatically than the older set did.
 
 The corollary is that **HELD OUT 4 can currently detect a gain but not a
@@ -401,6 +401,57 @@ questions would manufacture a number rather than measure one.
 
 `DEFINITION_WEIGHT = 0.7` sits on a plateau — 0.5 through 0.9 give identical
 results on every group — so it is not balanced on a lucky point.
+
+### A bigger encoder does not fix paraphrase — measured negative, 2026-08-12
+
+`bge-base-en-v1.5` was the standing plan for the one real weakness, on the
+reasoning that recall rather than ranking is the binding constraint and a larger
+encoder is the standard fix. It was built (13,165 vectors × 768 dims, 37.5 MB,
+2,920s — 49 minutes, not the 2h15m the roadmap predicted) and measured against
+`bge-small-en-v1.5` on the same corpus with `compare_models.py`.
+
+| set / group | small @1/@3 | small recall@20 | base @1/@3 | base recall@20 |
+|---|---|---|---|---|
+| TUNING / keyword | 93% / 100% | 100% | 80% / 100% | 100% |
+| TUNING / paraphrase | 20% / 40% | 80% | **40% / 60%** | 80% |
+| HELD OUT / definition | 67% / 100% | 100% | 67% / 100% | 100% |
+| HELD OUT / keyword | 100% / 100% | 100% | 100% / 100% | 100% |
+| HELD OUT / paraphrase | 0% / 11% | 33% | 0% / 11% | 33% |
+| HELD OUT 2 / definition | 60% / 100% | 100% | **70%** / 100% | 100% |
+| HELD OUT 3 / supplement | 100% / 100% | 100% | 100% / 100% | 100% |
+| HELD OUT 4 / paraphrase | 8% / 8% | 25% | 8% / 8% | 25% |
+
+**`recall@20` is identical on every row.** Not one additional answer is
+retrieved anywhere in the corpus. That is the column the experiment was defined
+to be judged on, precisely so that a flattering hit@3 could not be quoted
+instead, and it says the larger encoder reorders what the small one already
+found and retrieves nothing new.
+
+The gains are real but they are reordering, and where they appear matters: the
+paraphrase improvement (20→40% hit@1) is on **TUNING**, the fitted set. On the
+two paraphrase sets nothing has been tuned against — HELD OUT and HELD OUT 4 —
+both models are bit-identical, 0%/11% and 8%/8%. Keyword hit@1 on TUNING got
+*worse*, 93→80%.
+
+So the model is not adopted. `MODEL_NAME` stays `bge-small-en-v1.5`;
+`vectors.baai-bge-base-en-v1-5.npz` is kept for now rather than deleted, because
+re-encoding to check something costs 49 minutes and the file costs 37.5 MB.
+
+**The useful part is what it rules out.** The premise was that the answers are
+in the corpus but the encoder is not strong enough to reach them. Tripling the
+parameter count reached exactly zero of them, so encoder capacity is not the
+constraint. Nine of HELD OUT 4's twelve answers are still never retrieved at any
+depth to 50. That points at representation rather than model size — chunk
+granularity, the 3,055 windows spilling past the token limit, or a genuine
+mismatch between how a rule is written and how it is asked about — and a
+cross-encoder rerank remains ruled out for the original reason: it cannot reach
+what retrieval never returns.
+
+**One number in the older docs was wrong.** Held-out paraphrase recall was
+recorded as 56% at @20 and @50; measured here it is **33%** on both models. The
+corpus grew from 19 to 21 books in between, so competition is the likely cause,
+but this was not measured before the change and the drop cannot be attributed
+with confidence. It is corrected wherever it appeared.
 
 ### The remaining definition failures are one problem
 
