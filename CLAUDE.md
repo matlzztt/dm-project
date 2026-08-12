@@ -141,6 +141,8 @@ speaks to it.
 | `evaluate.py --ablate` | held out 2: definition 60% / 100% |
 | `evaluate.py --ablate` | held out 3 (supplement answers): 100% / 100% |
 | `evaluate.py --ablate` | held out 4 (paraphrase): 8% / 8%, flat across all four pass configurations; recall@20 and @50 both 25% |
+| `evaluate.py --ablate` | held out 5 (paraphrase, supplement answers): 0% / 0%, flat across all four; recall@20 and @50 both 25% |
+| `check_question_set.py` | `HELDOUT5` problems=0; TOTAL problems=11, all of them pre-existing overlaps between TUNING, HELD OUT and HELD OUT 2 |
 
 The 2026-08-01 chunker work moved the tuning row (keyword 87→100% hit@1,
 paraphrase 20→40% / 40→60%) and left **all three held-out sets bit-identical**.
@@ -210,8 +212,21 @@ otherwise have been silent.
 The `evaluate.py` rows are not interchangeable, and the ordering is the point:
 TUNING is fitted, HELD OUT was spent developing the definitions pass, HELD OUT 2
 was spent on `CORE_BOOK_BONUS`, HELD OUT 3 was spent as the falsifier for it,
-and **HELD OUT 4 is the only set nothing has been tuned against**. Judge a
-retrieval change by the newest one, and when you spend it, write another.
+HELD OUT 4 was written to replace them, and **HELD OUT 5 (2026-08-12) is the
+newest and, with HELD OUT 4, one of the two nothing has been tuned against**.
+Judge a retrieval change by the newest one, and when you spend it, write
+another.
+
+HELD OUT 5 is twelve paraphrase questions whose answers are printed **only in
+supplements**, across eight books — the falsifier HELD OUT 3 is for
+definitions, one group over: anything that prefers the core book breaks it
+visibly. It reads **0% hit@1 / 0% hit@3, recall@20 and @50 both 25%**, flat
+across all four pass configurations. Before reporting that zero, both checks
+were run: every expectation is reachable (`problems=0`), and an on-vocabulary
+probe reaches all twelve answers, eleven in the top two. So the misses are real
+retrieval failures, and **two independent sets now agree the constraint is
+recall rather than ranking**. At 0% it detects gain and cannot detect harm.
+Provenance and the twelve verified quotes: `phase-2-queries/heldout5_supplement_paraphrase.md`.
 
 HELD OUT 4 (2026-08-12) is twelve paraphrase questions scored on book+page with
 no name fallback, written by reading the core rulebook rather than by consulting

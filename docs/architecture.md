@@ -65,7 +65,7 @@ stale file on disk is a real failure mode (which is exactly what bit us today).
 | Verified tables | 24 |
 | Toolkit victims / sites | 100 / 100 typed records |
 | Documents in the search index | 10,110 |
-| Embedding vectors | 11,654 |
+| Embedding vectors | 13,165 |
 
 Not everything here comes from a PDF. Predator types and the
 character-creation limits were **transcribed by hand**, because those pages are
@@ -427,7 +427,7 @@ Since the vectors here are pre-normalised to length 1, the cosine is just the
 dot product, which is why scoring the whole corpus is one matrix multiply:
 
 ```python
-sims = self.vectors @ q          # 11,654 × 384  ·  384  →  11,654 scores
+sims = self.vectors @ q          # 13,165 × 384  ·  384  →  13,165 scores
 ```
 
 That runs in milliseconds. The slow part is encoding, which happens once.
@@ -457,9 +457,10 @@ document scores as its **best** window:
 np.maximum.at(out, self.owner, sims)   # owner maps window → document
 ```
 
-Hence 11,654 vectors for 8,920 documents — the figures for the corpus as it
-stood before 2026-08-12. The corpus is now 10,110 documents and the vector file
-on disk is stale; both numbers change when `semantic.py` is next run.
+Hence **13,165 vectors for 10,110 documents**: 3,046 documents need more than
+one window, for 3,055 extra vectors. (These were 11,654 and 8,920 before the
+two books added on 2026-08-12; the re-encode ran the same day, so the file on
+disk matches the corpus fingerprint.)
 
 #### The fingerprint
 

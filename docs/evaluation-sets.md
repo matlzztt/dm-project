@@ -29,6 +29,7 @@ each one was created to replace the credibility of the one before it.
 | **HELD OUT 2** | 10 | definition | judge the definitions pass | `CORE_BOOK_BONUS` |
 | **HELD OUT 3** | 8 | definition-supplement | falsify `CORE_BOOK_BONUS` | nothing yet |
 | **HELD OUT 4** | 12 | paraphrase | judge bge-base | nothing yet |
+| **HELD OUT 5** | 12 | paraphrase-supplement | catch a book-selection error | nothing yet |
 
 **A set is spent the moment it is used to choose a parameter.** Not corrupted,
 not useless — but it can no longer answer "does this generalise", because the
@@ -37,8 +38,8 @@ OUT was written to check it and then itself became fitted when the definitions
 pass was developed against it; and so on. The ordering is the whole point, and
 it is why `evaluate.py` prints them separately and never totals them.
 
-The current state: **HELD OUT 3 and HELD OUT 4 are the only unspent sets.**
-Judge a retrieval change by those, then write another.
+The current state: **HELD OUT 3, HELD OUT 4 and HELD OUT 5 are the unspent
+sets.** Judge a retrieval change by those, then write another.
 
 ### The groups mean different things
 
@@ -53,6 +54,10 @@ Judge a retrieval change by those, then write another.
   rank users of the term alongside its definition.
 - **definition-supplement** — definitions the core rulebook does not contain.
   Exists as a **falsifier**, not as coverage. See §4.
+- **paraphrase-supplement** — a paraphrase question whose answer is printed
+  only in a supplement. The same falsifier logic applied to the harder group:
+  a core-book preference cannot fail against a set that expects core answers,
+  and every HELD OUT 4 answer is in the core book.
 
 ---
 
@@ -268,6 +273,16 @@ All passes on, 21 books, `bge-small-en-v1.5`, 2026-08-12.
 | HELD OUT 2 / definition | 60% | 100% | 100% |
 | HELD OUT 3 / supplement | 100% | 100% | 100% |
 | HELD OUT 4 / paraphrase | 8% | 8% | 25% |
+| HELD OUT 5 / paraphrase-supplement | 0% | 0% | 25% |
+
+**HELD OUT 5 (2026-08-12) is on the floor, and it was investigated before it
+was reported.** Every expectation is reachable (`check_question_set.py` reports
+`problems=0`) and an on-vocabulary probe reaches all twelve answers, eleven of
+them in the top two results — so the zero is a real retrieval failure and not a
+broken instrument. Nine of the twelve answers are never retrieved at any depth
+up to 50. It is flat across all four pass configurations, exactly as HELD OUT 4
+is, which makes **two independent sets saying the constraint is recall rather
+than ranking.** At 0% it can show a gain and cannot show a harm.
 
 **The keyword rows are a property of the questions, not the tool.** All nine
 held-out keyword questions are near-exact heading matches (`messy critical`,

@@ -13,7 +13,7 @@ pip install sentence-transformers
 ```
 
 The CPU index matters: the default PyPI `torch` bundles CUDA and pulls ~2.5 GB
-for no benefit here, since 11,654 vectors encode once and only the query is
+for no benefit here, since 13,165 vectors encode once and only the query is
 embedded at query time.
 
 The encode needs roughly a gigabyte of commit to load `torch` at all. On a
@@ -196,7 +196,7 @@ the Blood*. Matching the first four characters of heading tokens bridges
 
 ## The semantic pass
 
-`bge-small-en-v1.5` (384 dims, 11,654 vectors, 16.6 MB) over the then-8,920
+`bge-small-en-v1.5` (384 dims, 13,165 vectors, 18.7 MB) over the 10,110
 documents. Three decisions were not obvious:
 
 **Embed the name and breadcrumb with the body.** A power's identity is its
@@ -204,13 +204,13 @@ name; its body is mechanics prose that reads like every other power's. *Quell
 the Beast* is the part of that record a question about calming a vampire can
 actually reach.
 
-**Window rather than truncate.** 485 documents exceed the model's 512-token
+**Window rather than truncate.** 3,046 documents exceed the model's 512-token
 limit — prose chunks are heading-bounded, so a chunk runs as long as its
 section. Truncating would silently drop the tail of exactly the long rules
 sections most worth retrieving. Documents are split into overlapping windows
-and score as their best window: 11,654 vectors for 8,920 documents. Those are
-the pre-2026-08-12 figures; the corpus is now 10,110 documents and the vector
-file is stale until re-encoded.
+and score as their best window: 13,165 vectors for 10,110 documents, of which
+3,055 are extra windows. (11,654 over 8,920 before the two books added on
+2026-08-12; the re-encode ran the same day.)
 
 **Fuse by rank, not by score.** This is the part that took two attempts, and
 the failed one is more instructive. BM25 is unbounded; bge cosines sit in
@@ -230,7 +230,7 @@ never the problem; the calibration was.
 
 ## Measured quality
 
-Three question sets, because each was compromised by being used and the next
+Six question sets, because each was compromised by being used and the next
 one exists to replace it. That progression is the honest history of this file:
 
 | Set | n | Status |
@@ -240,17 +240,18 @@ one exists to replace it. That progression is the honest history of this file:
 | **HELD OUT 2** | 10 | Written to evaluate the definitions pass — then spent validating `CORE_BOOK_BONUS`. |
 | **HELD OUT 3** | 8 | Definitions whose answers are **not** in the core rulebook. The falsifier for `CORE_BOOK_BONUS`. |
 | **HELD OUT 4** | 12 | Paraphrase, scored on book+page with no name fallback, aimed at pages none of the four sets above expect. Written 2026-08-12; unspent. See `heldout4_paraphrase.md` for provenance and its two structural weaknesses. |
+| **HELD OUT 5** | 12 | Paraphrase whose answers are printed **only in supplements**, across eight books — the falsifier for a book-selection error, which HELD OUT 4 structurally cannot be. Written 2026-08-12; unspent. See `heldout5_supplement_paraphrase.md`. |
 
 Run `evaluate.py --ablate` to reproduce all of the below.
 
 **Each pass's contribution, hit@1 / hit@3:**
 
-| | definition (H2) | definition (H1) | supplement (H3) | keyword (H1) | paraphrase (H1) | paraphrase (H4) |
-|---|---|---|---|---|---|---|
-| lexical only | 40% / 90% | 33% / 75% | 100% / 100% | 100% / 100% | 0% / 0% | 8% / 8% |
-| + semantic | 30% / 90% | 50% / 83% | 100% / 100% | 100% / 100% | 0% / **11%** | 8% / 8% |
-| + definitions | 70% / 100% | 50% / **100%** | 88% / 100% | 100% / 100% | 0% / 0% | 8% / 8% |
-| **all three** | **60%** / 100% | **67%** / **100%** | **100%** / 100% | 100% / 100% | 0% / **11%** | 8% / 8% |
+| | definition (H2) | definition (H1) | supplement (H3) | keyword (H1) | paraphrase (H1) | paraphrase (H4) | paraphrase-supp (H5) |
+|---|---|---|---|---|---|---|---|
+| lexical only | 40% / 90% | 33% / 75% | 100% / 100% | 100% / 100% | 0% / 0% | 8% / 8% | 0% / 0% |
+| + semantic | 30% / 90% | 50% / 83% | 100% / 100% | 100% / 100% | 0% / **11%** | 8% / 8% | 0% / 0% |
+| + definitions | 70% / 100% | 50% / **100%** | 88% / 100% | 100% / 100% | 0% / 0% | 8% / 8% | 0% / 0% |
+| **all three** | **60%** / 100% | **67%** / **100%** | **100%** / 100% | 100% / 100% | 0% / **11%** | 8% / 8% | 0% / 0% |
 
 Measured on the 19-book corpus. Paraphrase is the one real weakness and the
 corpus expansion made it worse (held-out hit@3 was 33% at 5 books).
@@ -274,6 +275,25 @@ nine of twelve answers are never retrieved at any depth. That is a harsher
 version of the same diagnosis that motivated the larger encoder (held-out
 paraphrase recall 33% at both depths) and it says the constraint is recall, not
 ranking, more emphatically than the older set did.
+
+**HELD OUT 5 says the same thing from a second, independent direction.**
+Twelve paraphrase questions whose answers are only in supplements, written and
+frozen 2026-08-12, read **0% hit@1 / 0% hit@3, recall 25% at both @20 and
+@50** — and are flat across all four pass configurations, exactly as HELD OUT 4
+is. Nine of its twelve answers are never retrieved at any depth to 50, though
+an on-vocabulary probe reaches all twelve (eleven in the top two), so the
+expectations are sound and the misses are real. Two sets written independently
+of each other now agree that **recall is the binding constraint and no pass in
+this file moves it.**
+
+The failures have a recognisable shape rather than being random: question 1
+("who actually calls the shots in a city where there is no prince") returns a
+section titled *"No Prince"* from **The Fall of London**, with the Anarch
+answer at rank 5 — the right words in the wrong book. Question 9 puts Prince
+Jackson's entry at rank 18 behind another Chicago by Night page.
+
+At 0%, HELD OUT 5 is even more firmly a gain-detector than HELD OUT 4: it has
+nowhere at all to fall.
 
 The corollary is that **HELD OUT 4 can currently detect a gain but not a
 harm.** At 8% it has almost nowhere left to fall, which is exactly the property

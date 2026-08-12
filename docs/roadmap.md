@@ -1,6 +1,12 @@
 # Roadmap and current state
 
-**Last updated 2026-08-11** (Session 0 reorganised into one subject per folder,
+**Last updated 2026-08-12** (HELD OUT 5 written, frozen and measured: twelve
+supplement paraphrase questions, 0% hit@1 / 25% recall@20, flat across every
+pass. No code or corpus change, so every count below still stands. Earlier the
+same day: the two recovered books entered the corpus, the re-encode ran, and
+bge-base was run to completion and rejected.)
+
+**Before that, 2026-08-11** (Session 0 reorganised into one subject per folder,
 and `people/` and `places/` written out from the relationship files — no code
 or corpus change, so every number below still stands. Before that, 2026-08-01:
 the batched chunker work — index pages, the inline-italic split, and
@@ -18,14 +24,16 @@ between us.
 
 ## 0. State right now
 
-**The vectors are stale and the next thing to run is the encode.** As of
-2026-08-12 the corpus gained two books (The Fall of London, In Memoriam), so the
-index holds 10,110 documents with fingerprint `12599e2470080acb` while
-`vectors.baai-bge-small-en-v1-5.npz` still carries `8920` /
-`c8ad325b87a43e9a`. That mismatch makes `v5index.load()` raise, which is
-intended and which means **the MCP server will not start until `semantic.py` has
-been re-run.** Nothing is half-written; the corpus and lexical index are
-complete and consistent with each other.
+**Everything is built and consistent.** The corpus gained two books on
+2026-08-12 (The Fall of London, In Memoriam) and the re-encode ran the same day:
+the index holds 10,110 documents with fingerprint `12599e2470080acb`, and
+`vectors.baai-bge-small-en-v1-5.npz` carries 13,165 vectors under that same
+fingerprint. `v5index.load()` loads without complaint and the MCP server starts.
+
+*(This section said the opposite until 2026-08-12 — "the vectors are stale and
+the next thing to run is the encode" — which was true when written and stopped
+being true one commit later, in `bf74f31`, whose subject line is "Re-encode on
+the 21-book corpus". Exactly the failure `CLAUDE.md`'s last section is about.)*
 
 **Phase 3 is four generators.** Feeding scenes, the legality validator, the
 street coterie and the district builder. All of Phase 1's typed records feed
@@ -34,7 +42,7 @@ them and none of them writes to the corpus.
 | | |
 |---|---|
 | Indexed documents | 10,110 |
-| Vectors | 11,654 (`vectors.baai-bge-small-en-v1-5.npz`) |
+| Vectors | 13,165 (`vectors.baai-bge-small-en-v1-5.npz`) |
 | Prose chunks | 9,107, containing zero unmappable characters |
 | Toolkit victims / sites | 100 / 100 typed records, 0 problems |
 | Skills / thin-blood traits | 27 / 16, cross-checked against p.62 |
@@ -554,8 +562,19 @@ measures nothing.
   windows spilling past the token limit, and whether a rule's prose and a
   player's question are simply too far apart to embed close together.
 - **Any other retrieval tuning at all.** Weights, fusion constants, the
-  definitions pass — HELD OUT 4 exists now, so these are falsifiable again, with
-  the caveat that at 8% it detects gain and not harm.
+  definitions pass — HELD OUT 4 and HELD OUT 5 exist now, so these are
+  falsifiable again, with the caveat that at 8% and 0% respectively they detect
+  gain and not harm.
+- **HELD OUT 5 (2026-08-12) narrows the diagnosis rather than widening it.**
+  Twelve paraphrase questions whose answers are printed only in supplements —
+  the falsifier for a book-selection error, which HELD OUT 4 structurally could
+  not be. It reads **0% hit@1, recall@20 and @50 both 25%**, flat across all
+  four pass configurations. Nine of twelve answers are never retrieved at any
+  depth to 50, though an on-vocabulary probe reaches all twelve. So two
+  independently written sets now agree: **recall is the constraint, and no pass
+  in this repo moves it.** The failures are near misses of a specific kind —
+  question 1 returns a section literally titled "No Prince" from the wrong
+  book, with the right answer at rank 5.
 
 ---
 
@@ -668,9 +687,10 @@ was BLOCKING me   ~~a clean question set~~ done 08-12: HELD OUT 4, twelve
              you  ten paraphrase questions in your own words (one evening) --
                   still wanted: HELD OUT 4 was written by the same party that
                   tunes against it, and at 8% it cannot detect harm
-             me   a supplement paraphrase set (HELD OUT 5): every HELD OUT 4
-                  answer is in the core book, so it cannot catch a
-                  book-selection error. Brief: docs/writing-a-question-set.md
+             me   ~~a supplement paraphrase set (HELD OUT 5)~~ done 08-12:
+                  twelve questions, answers in eight supplements, 0% hit@1
+                  and 25% recall@20, flat across every pass. All twelve
+                  probe-reachable, so the zero is real retrieval failure
 
 separately   me   ~~re-extract the three damaged PDFs~~ done 08-12: truncated,
                   not damaged. Fall of London + In Memoriam are in the corpus

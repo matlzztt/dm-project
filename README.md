@@ -47,7 +47,7 @@ failed approaches because those are the load-bearing part.
 | Verified tables | 24 | hand-transcribed and checked against the printed book |
 | Cross-references | 92/92 resolved | bounded fallback, so a miss is reported as a miss |
 | **Indexed documents** | **10,110** | — |
-| Embedding vectors | 11,654 | fingerprinted against the corpus they were built from |
+| Embedding vectors | 13,165 | fingerprinted against the corpus they were built from |
 
 No OCR anywhere — every V5 PDF has a real text layer. The official errata is
 applied as a patch layer, so the base is correct by construction rather than

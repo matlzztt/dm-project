@@ -15,26 +15,30 @@ provenance in a markdown file beside `heldout4_paraphrase.md`.
 
 The point is not more questions. It is an **unspent measuring instrument**: a
 set that no parameter has been chosen against, so it can still answer "does this
-change generalise". Every existing set except HELD OUT 3 and HELD OUT 4 has been
-spent, and both of those have known limits.
+change generalise". Every existing set except HELD OUT 3, HELD OUT 4 and
+HELD OUT 5 has been spent, and all three of those have known limits.
 
 ### Which gap to fill
 
 Pick one and say which you picked. In current priority order:
 
-1. **Supplement paraphrase (the biggest gap).** Every HELD OUT 4 question expects
-   a core-rulebook answer, so that set cannot expose a book-selection error —
-   the known failure where *"who is the prince of chicago"* returns Milwaukee's
-   prince from *Let the Streets Run Red* at high confidence while *Chicago by
-   Night* names Prince Jackson. Draw answers from the Player's Guide, the
-   Chicago books, Cults of the Blood Gods, the Companion, Anarch, Camarilla,
-   Gehenna War, Blood Sigils, Blood-Stained Love, The Fall of London or In
-   Memoriam.
-2. **Keyword questions that can fail.** The nine held-out keyword questions are
+1. ~~**Supplement paraphrase.**~~ **Filled 2026-08-12 by HELD OUT 5** — twelve
+   questions across eight supplements, `heldout5_supplement_paraphrase.md`. It
+   reads 0% hit@1 and 25% recall@20, so the gap is *measured* rather than
+   closed: the set exists, and what it measures is that nine of twelve
+   supplement answers are never retrieved. A second, larger supplement set is
+   worth writing eventually, but it is no longer the biggest gap.
+2. **Keyword questions that can fail (now the biggest gap).** The nine held-out
+   keyword questions are
    near-exact heading matches and score 100% by construction. Replacements must
    be answerable by lexical search in principle but not be the heading itself.
 3. **More core paraphrase**, extending HELD OUT 4 — useful, but the least new
    information per question.
+
+**A warning HELD OUT 5 earned.** Both paraphrase sets now sit near zero, so a
+new paraphrase set will probably land there too, and a set on the floor cannot
+show harm. If you write one, deliberately include two or three questions the
+tool can already answer — otherwise the instrument only points one way.
 
 **Boston by Night is not in the corpus.** Its extraction recovers 60% of the
 text layer. Never source an answer from it.

@@ -2,7 +2,61 @@
 
 **Written 2026-08-12 against the brief in
 [`docs/writing-a-question-set.md`](../docs/writing-a-question-set.md). Frozen
-by commit before the first measurement.**
+by commit `415be6e` before the first measurement.**
+
+## Measured, 2026-08-12
+
+| | hit@1 | hit@3 | recall@20 | recall@50 |
+|---|---|---|---|---|
+| lexical only | 0% | 0% | — | — |
+| + semantic | 0% | 0% | — | — |
+| + definitions | 0% | 0% | — | — |
+| **all three** | **0%** | **0%** | **25%** | **25%** |
+
+**Zero, flat across all four pass configurations.** Nine of the twelve answers
+are never retrieved at any depth up to 50; the three that are reached come back
+at ranks 5, 16 and 18. No retrieval pass this repo has built moves this set by
+a single question, which is the same result HELD OUT 4 gives and the same
+diagnosis: **the binding constraint is recall, not ranking.** Two independent
+sets now say so.
+
+**At 0% this set detects gain and cannot detect harm.** It is on the floor,
+with nowhere left to fall — the exact property that made HELD OUT 3's original
+25% worthless as evidence of no harm. Do not quote "HELD OUT 5 unchanged" as
+evidence a change was harmless.
+
+### The 0% was investigated before it was reported
+
+A set reading 0% is as much a claim to investigate as one reading 100%. Both
+checks the norms require were run, after the freeze, changing nothing:
+
+1. **Reachable.** `check_question_set.py HELDOUT5` reports every expectation
+   satisfied by real indexed documents (3 to 15 each), and `problems=0`. None
+   of the twelve is unsatisfiable by construction.
+2. **Probes.** Each expectation was hit with a deliberately on-vocabulary query
+   — *"winding back the clock memoriam traits past discipline dot"*,
+   *"institution of blood marriage vitae consecrate regnae"*. **All twelve
+   reach their answer**, eleven of them in the top two results. The documents
+   are there and the expectations match them; the paraphrase misses are real
+   retrieval results.
+
+The probes are throwaway diagnostics, not evaluation questions. No committed
+question or expectation was altered in response to one.
+
+### What the top results were instead
+
+Worth recording, because it says what kind of failure this is. Question 1
+("who actually calls the shots in a city where there is no prince") returns
+*The Fall of London* p.213, a section titled **"No Prince"** — a heading match
+in the wrong book, with the right answer sitting at rank 5. Question 9 ("who
+runs the kindred in chicago now") does not reproduce the Milwaukee failure
+under this phrasing, but it returns *Chicago by Night* p.79 "The Collar" and
+puts Prince Jackson's entry at rank **18**: right book, wrong page, far down.
+Questions 5 and 12 both return *Camarilla* p.179 "THE THIN-BLOODED", which is
+about thin-bloods generally rather than either specific rule.
+
+That is the shape of the problem across the set — the ranker lands in the right
+neighbourhood of the corpus and does not find the page that carries the rule.
 
 ## Which gap this fills
 
