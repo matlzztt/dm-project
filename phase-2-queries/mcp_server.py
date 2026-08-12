@@ -179,8 +179,24 @@ def _cite(h: dict) -> str:
 
 @mcp.tool()
 def search_rules(query: str, limit: int = 5, kind: str | None = None,
-                 book: str | None = None, include_fiction: bool = False) -> dict:
+                 book: str | None = None, include_fiction: bool = False,
+                 rephrasings: list[str] | None = None) -> dict:
     """Search the V5 rules corpus. Returns passages with book and page citations.
+
+    PASS A REPHRASING FOR ANY QUESTION IN A PLAYER'S OWN WORDS. This is the
+    single largest measured improvement available here, and it depends on you:
+    add one rephrasing in V5's own vocabulary and results are fused across
+    both. Measured on the two question sets nothing has been tuned against,
+    `recall@20` went **25% -> 83% on both**. For comparison, tripling the
+    embedding model's parameters moved it by nothing at all.
+
+    "can I make someone forget they saw me" -> rephrasings=["Dominate Cloud
+    Memory erasing a mortal's memory"]. "how do I stop a frenzy" ->
+    rephrasings=["Quell the Beast, resisting frenzy with Willpower"].
+
+    Name the mechanic you think is involved, not a synonym of the question. If
+    you have no idea which term applies, omit it rather than guessing -- a
+    rephrasing about the wrong mechanic pushes good results down the list.
 
     COVERAGE: 21 books -- core rulebook, Player's Guide, Companion, Anarch,
     Camarilla, Chicago by Night and its three supplements, Cults of the Blood
@@ -200,13 +216,21 @@ def search_rules(query: str, limit: int = 5, kind: str | None = None,
         book: restrict to books whose name contains this substring.
         include_fiction: include in-world fiction passages. Off by default --
             they read like rules text but are not rules.
+        rephrasings: one or two restatements of the question in V5 rules
+            vocabulary. Results are fused across all phrasings by rank, so a
+            passage either finds is kept.
 
     Returns a dict with `confidence` (see `confidence_note`), and `results`,
-    each carrying `citation`, `book`, `page`, `text` and `found_by`.
+    each carrying `citation`, `book`, `page`, `text`, `found_by`, `see_also`
+    and -- when rephrasings were given -- `matched_by`, the indices of the
+    phrasings that found it (0 is your original question).
     """
     ix = index()
-    hits = ix.search(query, k=max(1, min(limit, 20)), kind=kind, book=book,
-                     exclude_flavour=not include_fiction)
+    k = max(1, min(limit, 20))
+    phrasings = [query] + [r for r in (rephrasings or []) if r and r.strip()]
+    kw = dict(kind=kind, book=book, exclude_flavour=not include_fiction)
+    hits = (ix.search_many(phrasings, k=k, **kw) if len(phrasings) > 1
+            else ix.search(query, k=k, **kw))
     band, score = _confidence(query)
 
     results = []
@@ -236,6 +260,11 @@ def search_rules(query: str, limit: int = 5, kind: str | None = None,
                  "printed_as": l["printed_as"],
                  "sections": l["sections"][:4]}
                 for l in (h.get("see_also") or [])],
+            # Present only when rephrasings were given. A result matched only
+            # by a rephrasing is one the original wording could not reach --
+            # which is the whole point -- and one matched only by the original
+            # is a hint that the rephrasing drifted off the question.
+            **({"matched_by": h["matched_by"]} if "matched_by" in h else {}),
         })
 
     return {

@@ -208,12 +208,21 @@ where the thing is.
 
 ### It cannot
 
-**Answer a question phrased in your own words.** This is the one real weakness
-and it is severe: **0% hit@1, 11% hit@3** on paraphrase. "How do I stop someone
-remembering me" will usually fail; `Cloud Memory` will not. The diagnosis is
-specific — held-out paraphrase *recall* is 56% at both @20 and @50, so four of
-nine answers are never retrieved at all, and no amount of reordering reaches
-them.
+**Answer a question phrased in your own words — unless the caller helps.**
+This was the one real weakness and it is now a *conditional* one. Asked bare,
+"how do I stop someone remembering me" still usually fails where `Cloud Memory`
+succeeds: 0-8% hit@1 on the paraphrase sets, with recall@20 at 25%.
+
+**Add one rephrasing in V5's vocabulary and recall@20 goes to 83%** on both
+unspent sets (`rewrite_probe.py`, 2026-08-12), which is why `search_rules` now
+takes a `rephrasings` argument and its docstring tells the caller to use it.
+The live example: *"can I make someone forget they saw me"* returns three
+Gehenna War and Camarilla loresheets on its own, and returns Implant
+Suggestion, Guided Memory and **Cloud Memory (core p.256)** when the caller
+adds "Dominate Cloud Memory erasing a mortal memory".
+
+So the honest statement of the weakness is now: **the tool cannot bridge the
+gap between a player's words and the book's, and the caller can.**
 
 **Cover three books.** Boston by Night, The Fall of London and In Memoriam are
 not in the corpus. Their PDFs are readable again as of 2026-08-12; the
@@ -584,12 +593,32 @@ measures nothing.
   Cost: a few hundred paragraph encodings, no re-encode, nothing written. That
   is the point of defining the test before spending the 16 minutes.
 
-  **What is left is the query side.** Some topically-plausible other passage is
-  nearer the question than the answer is, by about 0.056 cosine, and no way of
-  cutting the corpus up moves that. The cheapest untried candidate is rewriting
-  the question into rules vocabulary *before* it reaches the ranker — and the
-  natural place for that is the caller, which is already a language model.
-  Neither of us has tested it; it is the next thing on this line.
+  **What was left was the query side, and it works.** Some topically-plausible
+  passage is nearer the question than the answer is, by about 0.056 cosine, and
+  no way of cutting the corpus up moves that — but a *second phrasing* is a
+  second draw from the same space. `rewrite_probe.py`, measured 2026-08-12:
+
+  | set | | hit@1 | hit@3 | recall@20 |
+  |---|---|---|---|---|
+  | HELD OUT 4 | question alone | 8% | 8% | 25% |
+  | HELD OUT 4 | + one rephrasing | **0%** | 25% | **83%** |
+  | HELD OUT 5 | question alone | 0% | 0% | 25% |
+  | HELD OUT 5 | + one rephrasing | 17% | 33% | **83%** |
+
+  **`recall@20` 25% → 83% on both sets nothing has been tuned against.** That
+  is the metric bge-base was rejected for failing to move, and this is the only
+  thing that has ever moved it. Nineteen of 24 answers that were previously
+  unreachable at any depth to 50 now come back in the top 20.
+
+  Three things to be honest about. **HELD OUT 4's hit@1 went 8% → 0%** —
+  fusing two queries can demote a result the first phrasing found at rank 1, so
+  this buys recall and can cost precision at the very top. **The rewrites were
+  written by the party that also wrote the questions**, and though they were
+  written from each question's own words and frozen in `rewrites.json` before
+  measuring, that still makes the figure an optimistic bound. And **it is a
+  protocol change, not an index change**: `evaluate.py` still reads 8% and 0%
+  because it measures the bare question, which is exactly what it should
+  measure. The gain is only available when the caller supplies the rephrasing.
 - **Any other retrieval tuning at all.** Weights, fusion constants, the
   definitions pass — HELD OUT 4 and HELD OUT 5 exist now, so these are
   falsifiable again, with the caveat that at 8% and 0% respectively they detect

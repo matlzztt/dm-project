@@ -1,0 +1,31 @@
+{
+  "_about": "One rules-vocabulary rewrite per held-out question, as the caller (a language model with general V5 knowledge) would produce before querying. Written from each question's own words on 2026-08-12, frozen before measuring. See rewrite_probe.py for what this can and cannot show.",
+  "HELDOUT4": {
+    "one of them wants to hold a guy down so he cannot run off": "grapple restrain a target in close combat",
+    "we are getting shot at from across the street, does crouching behind a car help": "cover modifier in ranged combat, hard cover difficulty",
+    "my character is already badly hurt and gets hit again, can something be permanently broken": "taking damage while Impaired, crippling injury",
+    "if someone tears my character apart verbally in front of a crowd, does that do anything mechanically": "social conflict damage to Willpower with an audience",
+    "is it easier to catch someone alone in a bad part of town than in a rich one": "hunting Difficulty by neighbourhood when feeding",
+    "how does a thin blood cook up one of their potions, and what makes it come out strong or weak": "Thin-Blood Alchemy distillation, formula ingredients and successes",
+    "can we rig a door handle so another vampire gets burned when they grab it": "Blood Sorcery ritual warding an object, Aggravated damage on touch",
+    "how can our characters warn off other vampires from a block without saying anything out loud": "Kindred cant, marks signalling claimed territory",
+    "how do i write down how deep the group's roots go in the streets they claim": "coterie Domain traits Chasse Lien Portillon",
+    "a priest holds up a cross at my vampire, does anything actually happen": "True Faith contest against a vampire",
+    "the break-in has three separate obstacles, do they roll once for each or is there a system for the whole job": "extended test, series of rolls needing a number of wins",
+    "how much game time passes while everybody takes one action each": "turn and scene, units of time in play"
+  },
+  "HELDOUT5": {
+    "who actually calls the shots in a city where there is no prince": "Anarch Baron holding territory and authority in a domain",
+    "one of my players wants to play the human servant instead of a vampire, how do we build them": "creating a ghoul character, domitor and Discipline access",
+    "she wants a crowd of mortals who worship her, what does she actually need to pull that off": "how to build a cult of mortal followers",
+    "what does one of them roll to work the death magic, and what does it cost to do it": "Oblivion Ceremony system, Rouse Check and Resolve test",
+    "one of the full-blooded ones drank the thin-blood's brew, is there a downside for them": "side effects when a vampire drinks a Thin-Blood Alchemy formula",
+    "how do i decide how much trouble it should be to track down a rare ingredient": "obtaining rare ritual components and how hard it should be",
+    "we want to play out something that happened eighty years ago, is my character as capable in that scene as they are now": "playing a scene set in the past, adjusting Traits for the flashback",
+    "one of them has fallen in love with someone i play, how do i handle that at the table": "storytelling a romance between a character and a supporting character",
+    "who runs the kindred in chicago now": "Prince of Chicago, current ruler of the city's Kindred",
+    "how do i track how much attention the authorities are paying to us as things go wrong": "Second Inquisition threat level escalating against the Kindred",
+    "is there any custom of two of us being formally wed to seal a pact between elders": "Blood Marriage between vampires as an institution",
+    "can one of the weak-blooded ever become a proper vampire, or go back to being alive": "thin-blood strengthening their Blood or regaining mortality"
+  }
+}

@@ -450,6 +450,52 @@ class Index:
             ranks[i] = tuple(p.get(i, 0) for p, _ in passes)
         return combined, ranks
 
+    def search_many(self, queries: list[str], k: int = 8, **kw) -> list[dict]:
+        """Search several phrasings of one question and fuse the result lists.
+
+        This is the query-side counterpart to `_blend`, and it exists because
+        of what three measurements ruled out. Encoder capacity is not the
+        constraint (bge-base retrieved nothing new), ranking is not (HELD OUT 4
+        and 5 are flat across every pass), and representation is not
+        (`granularity_probe.py`: the answer's own paragraph never outscores the
+        document that won). What is left is the *question*: a topically
+        plausible passage sits nearer the question than the answer does, by
+        about 0.056 cosine, and nothing done to the corpus moves that.
+
+        A second phrasing is a second draw from that space. It cannot help when
+        the answer is far from every phrasing, and it costs nothing when the
+        first phrasing already works, so the honest claim is narrow: it widens
+        recall, and only where the rewrite lands nearer the rules vocabulary
+        than the player's words did.
+
+        Fused by rank with the same RRF constant as the passes, for the same
+        reason: the fused scores of two different queries are on two different
+        scales and are not comparable, but their orderings are.
+        """
+        seen: dict[str, dict] = {}
+        ranks: dict[str, dict[int, int]] = {}
+        pool = max(k, 50)
+        for qi, q in enumerate(queries):
+            if not q or not q.strip():
+                continue
+            for rank, hit in enumerate(self.search(q, k=pool, **kw), 1):
+                seen.setdefault(hit["id"], hit)
+                ranks.setdefault(hit["id"], {})[qi] = rank
+
+        fused = []
+        for doc_id, per_query in ranks.items():
+            score = sum(1.0 / (RRF_K + r) for r in per_query.values())
+            hit = dict(seen[doc_id])
+            hit["score"] = round(score, 6)
+            # Which phrasing found it, and where. A result found only by the
+            # rewrite is the case this method exists for, and one found only by
+            # the original is the case where the rewrite drifted off-topic.
+            hit["matched_by"] = sorted(per_query)
+            hit["rank_per_query"] = per_query
+            fused.append(hit)
+        fused.sort(key=lambda h: (-h["score"], h["id"]))
+        return fused[:k]
+
     def search(self, query: str, k: int = 8, kind: str | None = None,
                book: str | None = None, exclude_flavour: bool = True,
                semantic_weight: float | None = None,

@@ -571,8 +571,18 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
    and 29% of those missed, and missed answer documents are *shorter* on
    average (1,489 chars against 1,736). What is left is the gap between how a
    rule is written and how it is asked about — a query-side problem, not a
-   corpus-side one, and the cheapest thing to try next is query rewriting at
-   the *caller*, since the caller is already a language model. The original reasoning, still
+   corpus-side one.
+   **That was then tested and it works.** `rewrite_probe.py`: adding one
+   rules-vocabulary rephrasing and fusing the two result lists takes
+   `recall@20` from **25% to 83% on both unspent sets**. It is the only thing
+   that has ever moved that metric — the number bge-base was rejected for
+   failing to move. Two honest costs: HELD OUT 4's hit@1 went 8% → 0%, because
+   fusing two queries can demote a result the original found first, and the
+   rewrites were written by the party that also wrote the questions, so read
+   the figure as an optimistic bound. **The improvement lives at the caller,
+   not in the index** — `search_rules(query, rephrasings=[...])` — so
+   `evaluate.py`'s numbers are unchanged by design: they measure the bare
+   question, which is still 8% and 0%. The original reasoning, still
    sound: going from 5 to
    19 books cost held-out paraphrase hit@3 (33% → 11%) and tuning paraphrase
    hit@3 (80% → 40%): more documents, more competition. Definitions were
