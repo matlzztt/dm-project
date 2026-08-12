@@ -8,8 +8,10 @@ the *encoder*.
 
 Reports recall@20 alongside hit@1 and hit@3, and recall is the column to read.
 The reason a larger model was tried at all is that held-out paraphrase recall
-sits at 56% at both @20 and @50: four of nine answers are never retrieved, so
-no amount of reranking can reach them. A model that improves hit@3 without
+sits at 33% at both @20 and @50 on the 21-book corpus (it was 56% on the
+5-book one, which is the figure this file used to quote): six of nine answers
+are never retrieved, so no amount of reranking can reach them. A model that
+improves hit@3 without
 improving recall@20 has reordered what was already found rather than found more,
 and has not addressed the binding constraint.
 
@@ -50,7 +52,7 @@ def measure(model: str):
 
     import v5index
     from evaluate import (CASES, HELDOUT, HELDOUT2, HELDOUT3, HELDOUT4,
-                          matches, at)
+                          HELDOUT5, matches, at)
 
     ix = v5index.load()
     if ix.semantic is None:
@@ -58,7 +60,7 @@ def measure(model: str):
     out = {}
     for label, cases in (("TUNING", CASES), ("HELD OUT", HELDOUT),
                          ("HELD OUT 2", HELDOUT2), ("HELD OUT 3", HELDOUT3),
-                         ("HELD OUT 4", HELDOUT4)):
+                         ("HELD OUT 4", HELDOUT4), ("HELD OUT 5", HELDOUT5)):
         for group in sorted({c[1] for c in cases}):
             ranks = []
             for q, g, exp in cases:

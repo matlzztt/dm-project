@@ -305,6 +305,77 @@ HELDOUT4 = [
      "paraphrase", {"name": [], "pages": [115, 116], "book": CORE}),
 ]
 
+# ------------------------------------------- paraphrase, answers NOT in CORE
+#
+# HELD OUT 4 closed one circularity and left another open: all twelve of its
+# answers are in the core rulebook, so no question in this file can expose a
+# *book-selection* error. That is the failure behind 'who is the prince of
+# chicago' returning Milwaukee's prince from Let the Streets Run Red at high
+# confidence -- a wrong book, confidently ranked, on a question the corpus
+# genuinely answers.
+#
+# These twelve are the falsifier for that, and they are the same construction
+# as HELD OUT 3 one group over: every answer is printed only in a supplement,
+# so anything that prefers the core book -- CORE_BOOK_BONUS today, anything
+# similar later -- breaks them visibly instead of quietly. Written 2026-08-12
+# by reading the eight books' text layers directly; the ranker, ask.py,
+# v5index, semantic and the v5-rules MCP tools were not consulted. Provenance,
+# the twelve verified quotes and the known limits are in
+# `heldout5_supplement_paraphrase.md`.
+#
+# Scored on book+page with no name fallback, as HELD OUT 4 is. Question 4 uses
+# `loc` because the Oblivion Ceremony rules are printed twice in identical
+# terms (Cults p.208 and Player's Guide p.91) -- pinning one and rejecting the
+# other is the bug that made HELD OUT 3 read 25% when it was really 100%.
+#
+# Question 9 is deliberately the known failure itself, written as a player
+# would ask it. It is the one question here whose answer the tool has been
+# observed to get wrong, so it is the set's most direct test and the one to
+# read first.
+HELDOUT5 = [
+    ("who actually calls the shots in a city where there is no prince",
+     "paraphrase-supplement", {"name": [], "pages": [39], "book": "Anarch"}),
+    ("one of my players wants to play the human servant instead of a vampire, "
+     "how do we build them",
+     "paraphrase-supplement",
+     {"name": [], "pages": [139, 140, 141, 142], "book": "Player's Guide"}),
+    ("she wants a crowd of mortals who worship her, what does she actually "
+     "need to pull that off",
+     "paraphrase-supplement",
+     {"name": [], "pages": [176], "book": "Cults of the Blood Gods"}),
+    ("what does one of them roll to work the death magic, and what does it "
+     "cost to do it",
+     "paraphrase-supplement",
+     {"name": [], "pages": [],
+      "loc": [("Cults of the Blood Gods", [208]), ("Player's Guide", [91])]}),
+    ("one of the full-blooded ones drank the thin-blood's brew, is there a "
+     "downside for them",
+     "paraphrase-supplement", {"name": [], "pages": [81], "book": "Blood Sigils"}),
+    ("how do i decide how much trouble it should be to track down a rare "
+     "ingredient",
+     "paraphrase-supplement", {"name": [], "pages": [43], "book": "Blood Sigils"}),
+    ("we want to play out something that happened eighty years ago, is my "
+     "character as capable in that scene as they are now",
+     "paraphrase-supplement", {"name": [], "pages": [138], "book": "In Memoriam"}),
+    ("one of them has fallen in love with someone i play, how do i handle "
+     "that at the table",
+     "paraphrase-supplement",
+     {"name": [], "pages": [48], "book": "Blood-Stained Love"}),
+    ("who runs the kindred in chicago now",
+     "paraphrase-supplement",
+     {"name": [], "pages": [209], "book": "Chicago by Night"}),
+    ("how do i track how much attention the authorities are paying to us as "
+     "things go wrong",
+     "paraphrase-supplement",
+     {"name": [], "pages": [27, 28], "book": "Fall of London"}),
+    ("is there any custom of two of us being formally wed to seal a pact "
+     "between elders",
+     "paraphrase-supplement", {"name": [], "pages": [95, 96], "book": "Camarilla"}),
+    ("can one of the weak-blooded ever become a proper vampire, or go back to "
+     "being alive",
+     "paraphrase-supplement", {"name": [], "pages": [132], "book": "Player's Guide"}),
+]
+
 
 def matches(hit: dict, exp: dict) -> bool:
     """Does this result satisfy the expectation?
@@ -393,7 +464,8 @@ def ablate(ix) -> int:
                ("+ definitions", 0.0, None), ("all three", None, None)]
     sets = [("TUNING", CASES), ("HELD OUT", HELDOUT), ("HELD OUT 2", HELDOUT2),
             ("HELD OUT 3 (supplement answers)", HELDOUT3),
-            ("HELD OUT 4 (paraphrase, book+page only)", HELDOUT4)]
+            ("HELD OUT 4 (paraphrase, book+page only)", HELDOUT4),
+            ("HELD OUT 5 (paraphrase, supplement answers)", HELDOUT5)]
 
     for title, cases in sets:
         present = sorted({g for _q, g, _e in cases})
@@ -428,7 +500,9 @@ def main() -> int:
             ("HELD OUT 2 (written after the pass; nothing tuned on these)",
              HELDOUT2),
             ("HELD OUT 3 (answers are NOT in the core rulebook)", HELDOUT3),
-            ("HELD OUT 4 (paraphrase; nothing tuned on these)", HELDOUT4)]
+            ("HELD OUT 4 (paraphrase; nothing tuned on these)", HELDOUT4),
+            ("HELD OUT 5 (paraphrase; answers are NOT in the core rulebook)",
+             HELDOUT5)]
 
     weights = [(None, "with semantic")] if not a.compare else \
               [(0.0, "lexical only"), (None, "with semantic")]

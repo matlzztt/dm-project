@@ -38,6 +38,7 @@ SETS = {
     "HELDOUT2": E.HELDOUT2,
     "HELDOUT3": E.HELDOUT3,
     "HELDOUT4": E.HELDOUT4,
+    "HELDOUT5": E.HELDOUT5,
 }
 
 # Words too common in the question or the corpus to say anything about overlap.
@@ -133,7 +134,10 @@ def check(name: str, cases, docs: list[dict], df: dict[str, int],
         # question has to name the term it asks about -- 'what is torpor'
         # cannot avoid the word torpor. Flagging those would be flagging the
         # design.
-        if _group == "paraphrase":
+        # 'paraphrase-supplement' (HELD OUT 5) is a paraphrase group whose
+        # answers are all outside the core rulebook, and it needs the same
+        # overlap scrutiny as a plain paraphrase question.
+        if _group.startswith("paraphrase"):
             if heading:
                 flags.append("SHARES-HEADING")
             if len(rare) >= 2:
