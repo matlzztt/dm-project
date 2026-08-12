@@ -579,7 +579,15 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
    grew.
 3. **Harder held-out keyword questions.** The nine in `evaluate.py` are
    near-exact heading matches, so they score 100% and cannot fail.
-4. **Use the resolved cross-references at query time** — records carry `xrefs`.
+4. ~~**Use the resolved cross-references at query time.**~~ Done 2026-08-12.
+   `v5index.attach_xrefs` hangs them on the documents as `see_also` and both
+   `ask.py` and `search_rules` print them. **71 documents, 89 links**, grouped
+   by the page the book cites rather than by chunk — a printed `(see p. 219)`
+   points at a page, and the resolver faithfully returns all four prose chunks
+   on it, which would otherwise read as four separate references. Metadata
+   only: no new documents, `text` untouched, so the fingerprint holds and the
+   vectors stay valid. `evaluate.py --ablate` is bit-identical across all six
+   sets, which is the check that it changed nothing it should not have.
 5. **Boston by Night extracts at 60% and is held out of the corpus.** The
    other two formerly-"damaged" books went in on 2026-08-12; all three PDFs had
    been *truncated* by the `.7z` extraction rather than corrupted, and all three

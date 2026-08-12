@@ -227,6 +227,15 @@ def search_rules(query: str, limit: int = 5, kind: str | None = None,
             # Which passes found it. 'keyword' alone on a paraphrased question
             # is a standing hint that the match may be vocabulary coincidence.
             "found_by": found,
+            # The book's own '(see p. N)' cross-references from this passage,
+            # resolved to pages that are actually in the corpus. These are
+            # printed links, not similarity -- unlike everything else in this
+            # result, a see_also entry is something the book states.
+            "see_also": [
+                {"citation": f"{l['book']}, p.{l['page']}",
+                 "printed_as": l["printed_as"],
+                 "sections": l["sections"][:4]}
+                for l in (h.get("see_also") or [])],
         })
 
     return {

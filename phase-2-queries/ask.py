@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 import textwrap
 
@@ -53,6 +54,21 @@ def render(hits: list[dict], full: bool) -> str:
             out.append(f"   {h['book']}, {page}   score {h['score']}")
         if h.get("breadcrumb"):
             out.append(f"   {h['breadcrumb']}")
+        # The book's own cross-references out of this passage. Printed links
+        # rather than ranked guesses, which is why they are worth showing even
+        # when the result itself is a weak match.
+        for l in (h.get("see_also") or [])[:3]:
+            sections = ", ".join(l["sections"][:3])
+            # The core rulebook is in the corpus under two names -- the typed
+            # records call it 'Vampire: The Masquerade 5th Edition (Core)' and
+            # the prose chunks 'Vampire The Masquerade 5th Edition' -- so a
+            # same-book reference would otherwise read as a different book.
+            # Compared on letters only, and the name is dropped when it matches.
+            def bare(s):
+                return re.sub(r"[^a-z]", "", (s or "").lower()).replace("core", "")
+            where = "" if bare(l["book"]) == bare(h["book"]) else f"{l['book']}, "
+            out.append(f"   see also ({l['printed_as']}): {where}"
+                       f"p.{l['page']}" + (f" — {sections}" if sections else ""))
 
         f = h.get("fields") or {}
         if h["kind"] in ("power", "ritual", "formula"):

@@ -492,9 +492,11 @@ Roughly in order of value.
    and fall back to Resonance, and the report says which. It also caught six
    wrong page citations in the predator-type transcription — the Grim Reaper is
    p.108, not p.107 as this file said.
-3. **Cross-references at query time** *(mine)* — the records already carry
-   `xrefs`, 92/92 resolved, and nothing consumes them yet. A result that
-   carries "see also" links is strictly better than one that does not.
+3. ~~**Cross-references at query time**~~ **Done 2026-08-12.** 71 documents
+   carry 89 `see_also` links, grouped by cited page, shown by `ask.py` and by
+   `search_rules`. They are the one part of a result the book *states* rather
+   than the ranker guessing, so they are worth showing even on a weak match.
+   Retrieval numbers are unchanged — verified, not assumed.
 4. **More verified tables** *(yours, whenever)* — anything you consult
    mid-session and would rather trust than search. Flag unusual structure; all
    four errors human review has ever found were *grouping* errors.
@@ -687,7 +689,7 @@ next         you  which coterie types suit the chronicle -- the Status/Mawla
              you  decide whether districts should cap occupancy: placing by
                   printed cast did NOT fix the clumping (4.90 -> 4.87), and
                   capping trades a printed link for an arbitrary one
-             me   xrefs at query time
+             me   (nothing queued -- see 'ready to be delivered')
              you  more verified tables
 
 was BLOCKING me   ~~a clean question set~~ done 08-12: HELD OUT 4, twelve

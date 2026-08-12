@@ -222,7 +222,63 @@ def load_docs(corpus: str) -> list[dict]:
                                                   c.get("subsection")) if x),
                 page=c["printed_page"], page_end=c.get("printed_page_end"),
                 text=c["text"])
+
+    attach_xrefs(docs, corpus)
     return docs
+
+
+def attach_xrefs(docs: list[dict], corpus: str) -> int:
+    """Hang each record's resolved '(see p. N)' links on the document.
+
+    `resolve_xrefs.py` has been resolving these since 2026-07-30 and nothing
+    consumed them, so a result that the book itself cross-references to another
+    page arrived with that link thrown away.
+
+    Two things this deliberately does not do. It does not add documents, so the
+    corpus is unchanged. And it does not touch `text`, so the fingerprint --
+    which hashes id and text *length* -- does not move and the vectors stay
+    valid. That is the whole reason this is a metadata pass: the alternative,
+    appending 'see also' text to the indexed body, would have changed what
+    every affected document means to the ranker and cost a re-encode to find
+    out whether it helped.
+
+    Only targets that are themselves in the index are kept. A link to a
+    document that is not indexed -- a flagged stat block, a page in Boston by
+    Night -- is a link that would render as a dead reference.
+    """
+    known = {d["id"]: d for d in docs}
+    attached = 0
+    for path in _glob(corpus, ".linked.json"):
+        for rec in json.load(open(path, encoding="utf-8")):
+            doc = known.get(rec.get("id"))
+            if doc is None or not rec.get("xrefs"):
+                continue
+            # Grouped by the page the book actually cites, not by chunk. A
+            # printed '(see p. 219)' points at a page, and the resolver
+            # faithfully returns every record on it -- four prose chunks in
+            # that one case. Listing them as four separate 'see also' links
+            # would imply the book made four references. One link per cited
+            # page, naming the sections on it, is what the citation says.
+            pages: dict[tuple, dict] = {}
+            for x in rec["xrefs"]:
+                for t in x.get("targets", []):
+                    if t["id"] not in known or t["id"] == doc["id"]:
+                        continue
+                    tgt = known[t["id"]]
+                    key = (tgt.get("book", ""), t.get("printed_page"))
+                    link = pages.setdefault(key, {
+                        "book": key[0], "page": key[1],
+                        "printed_as": x.get("raw", "").strip("( "),
+                        "sections": [], "ids": []})
+                    name = (t.get("name") or "").strip()
+                    if name and name not in link["sections"]:
+                        link["sections"].append(name)
+                    link["ids"].append(t["id"])
+            if pages:
+                doc["see_also"] = sorted(pages.values(),
+                                         key=lambda l: (l["book"], l["page"] or 0))
+                attached += 1
+    return attached
 
 
 def slugify(text: str) -> str:
