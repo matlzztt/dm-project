@@ -15,6 +15,8 @@ Label-cluster detection applied across books with no per-book code.
 | Chicago Supplement - The Chicago Folios | 177 | 71 | 70 | 1 | {'npc': 59, 'power': 12} | Cormorant-Regular 10.0pt | 1 |
 | Gehenna War, the | 162 | 48 | 38 | 10 | {'npc': 31, 'power': 17} | EBGaramond-Regular 10.7pt | 2 |
 | Blood-Stained Love | 158 | 14 | 14 | 0 | {'npc': 7, 'power': 7} | EBGaramond-Regular 10.7pt | 2 |
+| Fall of London | 266 | 77 | 77 | 0 | {'npc': 74, 'power': 3} | Cormorant-Light 10.0pt | 2 |
+| In Memoriam | 162 | 60 | 58 | 2 | {'npc': 57, 'power': 3} | EBGaramond-Regular 10.5pt | 2 |
 
 ## Most common fields per book
 
@@ -29,3 +31,5 @@ Label-cluster detection applied across books with no per-book code.
 - **Chicago Supplement - The Chicago Folios**: `secondary_attributes`×46, `attributes`×42, `skills`×42, `disciplines`×42, `clan`×41, `sire`×41, `embraced`×41, `ambition`×41
 - **Gehenna War, the**: `disciplines`×30, `difficulty`×21, `standard_dice_pools`×21, `secondary_attributes`×21, `exceptional_dice_pools`×21, `blood_potency`×19, `system`×17, `clan`×16
 - **Blood-Stained Love**: `disciplines`×7, `system`×7, `difficulty`×6, `secondary_attributes`×6, `standard_dice_pools`×5, `exceptional_dice_pools`×5, `cost`×5, `duration`×3
+- **Fall of London**: `secondary_attributes`×60, `disciplines`×38, `clan`×37, `blood_potency`×32, `standard_dice_pools`×31, `generation`×31, `exceptional_dice_pools`×30, `attributes`×29
+- **In Memoriam**: `standard_dice_pools`×56, `exceptional_dice_pools`×56, `secondary_attributes`×54, `difficulty`×53, `disciplines`×43, `clan`×39, `generation`×39, `humanity`×39

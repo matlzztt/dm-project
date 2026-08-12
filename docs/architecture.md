@@ -55,8 +55,8 @@ stale file on disk is a real failure mode (which is exactly what bit us today).
 | | |
 |---|---|
 | Books extracted | 19 (3 more readable since 2026-08-12, not yet extracted) |
-| Prose chunks | 8,052 |
-| Stat blocks | 691 (679 clean, 12 quarantined) |
+| Prose chunks | 9,107 |
+| Stat blocks | 828 (814 clean, 14 quarantined) |
 | Discipline powers | 121 typed records |
 | Clans | 16 typed records |
 | Predator types | 16 typed records |
@@ -64,7 +64,7 @@ stale file on disk is a real failure mode (which is exactly what bit us today).
 | Thin-blood Merits / Flaws | 16 typed records |
 | Verified tables | 24 |
 | Toolkit victims / sites | 100 / 100 typed records |
-| Documents in the search index | 8,920 |
+| Documents in the search index | 10,110 |
 | Embedding vectors | 11,654 |
 
 Not everything here comes from a PDF. Predator types and the
@@ -280,7 +280,7 @@ right is not a gate — it is a filter deleting good records.
 
 Walks an entire book and emits heading-bounded chunks of at most 2,400
 characters, tagged `prose`, `flavour` (in-fiction italic) or `sidebar`. This is
-what covers the ~95% of each book that isn't a stat block. 8,052 chunks.
+what covers the ~95% of each book that isn't a stat block. 9,107 chunks.
 
 ### 2.4 The record schemas
 
@@ -457,7 +457,9 @@ document scores as its **best** window:
 np.maximum.at(out, self.owner, sims)   # owner maps window → document
 ```
 
-Hence 11,654 vectors for 8,920 documents.
+Hence 11,654 vectors for 8,920 documents — the figures for the corpus as it
+stood before 2026-08-12. The corpus is now 10,110 documents and the vector file
+on disk is stale; both numbers change when `semantic.py` is next run.
 
 #### The fingerprint
 
@@ -616,7 +618,7 @@ assertion into a check.
 | File | What it does |
 |---|---|
 | `feeding_scene.py` | draws a Toolkit victim and site, rolls temperament on a printed table and says which one, prices the drink |
-| `validate_character.py` | legality as `error` (a printed rule contradicted) or `note` (legal, worth knowing); 434 published NPCs are the test set |
+| `validate_character.py` | legality as `error` (a printed rule contradicted) or `note` (legal, worth knowing); 563 published NPCs are the test set |
 | `coterie.py` | a street crew built to the creation limits, each member validated as it is built |
 
 The interesting property is that the validator and the generator check each
@@ -683,7 +685,7 @@ python3 parse_disciplines.py      # ~2s
 python3 parse_clans.py            # ~8s
 python3 apply_errata.py
 python3 extract_statblocks.py     # ~90s, all 11 books
-python3 chunk_book.py             # ~27s, all 19 books
+python3 chunk_book.py             # ~30s, all 21 books
 python3 build_tables.py
 python3 parse_chargen.py          # predator types + creation limits
 python3 parse_toolkit.py          # ~8s, Toolkit victims and sites

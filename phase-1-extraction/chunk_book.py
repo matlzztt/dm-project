@@ -44,7 +44,7 @@ SKIP_CHAPTERS = {"index", "table of contents", "credits", "back cover",
 #
 # Detect it by what it is rather than by where it is: a page whose text layer
 # is mostly unmappable characters carries no retrievable text, whatever the
-# breadcrumb claims. Measured over all 19 books, exactly three pages exceed
+# breadcrumb claims. Measured over all 21 books, exactly three pages exceed
 # zero and all three are that index, at density 0.734-0.746; every other page
 # in the corpus is at 0.000. The threshold has the whole interval to itself,
 # so it is set well clear of both ends rather than fitted to either.
@@ -302,10 +302,27 @@ def run(pdf_dir: str, books: list[str], out_dir: str) -> int:
 # numbers is a trap, and the identical one had already been fixed in
 # `extract_statblocks.py`.
 #
-# Boston by Night, The Fall of London and In Memoriam are absent because they
-# have not been extracted yet. Their PDFs were truncated on disk until
-# 2026-08-12 and open fine now; adding them here is a corpus change and costs a
-# re-encode, so it is a deliberate run rather than a default.
+# Boston by Night, The Fall of London and In Memoriam were absent because their
+# PDFs were truncated on disk. Re-extracted from the .7z on 2026-08-12; all
+# three now open with is_repaired=False, real text layers and zero U+FFFD, so
+# they were added here on 2026-08-12. That is a corpus change and it invalidates
+# the vectors: re-run semantic.py after this.
+#
+# Boston by Night is deliberately NOT here, and the reason is measured rather
+# than suspected. Chunked, it keeps **60.1%** of its own text layer (76,250
+# chars of 126,907) against 93-95% for every other book, and 28 of its 90 pages
+# yield nothing at all. Reading order was the predicted problem and is not the
+# actual one: the book has no PDF outline whatsoever (0 entries) and sets body
+# text in three different faces -- EBGaramond-Regular in white, EBGaramond-
+# Medium in near-black, and whole pages of EBGaramond-MediumItalic. The
+# profiler locks onto one of the three and everything in the other two falls
+# off. Fixing that is a profiler change, which moves all six extraction
+# numbers, so it is its own measured piece of work rather than a passenger on
+# a corpus batch.
+#
+# Shipping it at 60% would be worse than leaving it out: `coverage()` would
+# declare Boston covered while two fifths of it is missing, which is exactly
+# the confidently-wrong answer this project treats as worse than a gap.
 DEFAULT_BOOKS = [
     "CORE - Vampire The Masquerade 5th Edition.pdf",
     "CORE - Storyteller's Toolkit - V5E.pdf",
@@ -326,6 +343,8 @@ DEFAULT_BOOKS = [
     "SOURCE - Cults Supplement - Children of the Blood - V5E.pdf",
     "SOURCE - Cults Supplement - Forbidden Religions - V5E.pdf",
     "SOURCE - Cults Supplement - Trails of Ash and Bone - V5E.pdf",
+    "SOURCE - Fall of London - V5E.pdf",
+    "SOURCE - In Memoriam - V5E.pdf",
 ]
 
 

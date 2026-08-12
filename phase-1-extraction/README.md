@@ -5,7 +5,7 @@ Implementation of the design in
 
 Scope has grown well past the original prototype. It began as the CORE
 rulebook's Disciplines chapter end to end, with the official errata applied as a
-patch layer; it now covers **19 books** — typed records for Disciplines, clans,
+patch layer; it now covers **21 books** — typed records for Disciplines, clans,
 stat blocks, tables and predator types, plus whole-book prose chunking and
 resolved cross-references.
 
@@ -34,8 +34,8 @@ right, while 86 blocks with a field full of foreign prose passed it. Both are
 written up under [Stat blocks from the new books](#stat-blocks-from-the-new-books),
 because the reasoning is more reusable than the fix.
 
-**Whole-book prose chunking (complete, verified).** **8,052 retrieval chunks
-across 19 books** — the 5 mechanics books plus the setting, city and cult
+**Whole-book prose chunking (complete, verified).** **9,107 retrieval chunks
+across 21 books** — the 5 mechanics books plus the setting, city and cult
 supplements — with breadcrumbs, page spans and prose/flavour/sidebar tagging.
 99.89% of sampled words trace to their chunk's own page span on the original
 five; the 14 added books sampled at **100%** (0 untraceable words of 17,812 on
@@ -382,7 +382,7 @@ pipeline avoids.
 ## Whole-book prose chunking
 
 `chunk_book.py` walks an entire book and emits heading-bounded retrieval chunks:
-**8,052 chunks, 9.9M characters, across 19 books**, each carrying a breadcrumb
+**9,107 chunks, 11.2M characters, across 21 books**, each carrying a breadcrumb
 (chapter / section / subsection), a printed page *span* and a content kind.
 `out/chunks_report.md` has the per-book table; the largest five:
 
@@ -420,7 +420,7 @@ outline stops at *Consolidated Antagonists* and the index inherited that name.
 The obvious rule — drop chunks by U+FFFD density — would have destroyed a real
 record, because the index begins *mid-page* and the first affected chunk was
 two-thirds Homuncular Servant stat block. So the rule is per **page**: more
-than 20% unmappable and the page is furniture. Across all 19 books exactly
+than 20% unmappable and the page is furniture. Across all 21 books exactly
 three pages exceed zero, all three are that index, at 0.734–0.746, and every
 other page in the corpus sits at 0.000 — the threshold has an empty interval to
 itself rather than a fitted boundary.
@@ -905,7 +905,7 @@ Three independent checks, all in the generated reports:
 
 Three items on this list were "embed and index the chunks", "resolve the
 `(see p. N)` cross-references" and "chunk the prose-shaped books". All three
-are done — Phase 2 indexes 8,920 documents, 92/92 references resolve, and 19
+are done — Phase 2 indexes 10,110 documents, 93/93 references resolve, and 21
 books are chunked. What is actually left:
 
 - ~~Fix the chunker's italic flush.~~ **Done 2026-08-01**, and it was 1,756

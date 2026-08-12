@@ -35,9 +35,9 @@ failed approaches because those are the load-bearing part.
 
 | Asset | Count | How it is verified |
 |---|---|---|
-| Books extracted | 19 | 3 more are readable since 2026-08-12 but not yet run through the pipeline |
-| Prose chunks | 8,052 | words traced to their chunk's own page span; 0 unmappable characters corpus-wide |
-| Stat blocks | 691 (679 clean, 12 quarantined) | 685/685 names found in the text layer of their pages |
+| Books extracted | 21 | Boston by Night is readable but held out — chunking recovers only 60% of it |
+| Prose chunks | 9,107 | words traced to their chunk's own page span; 0 unmappable characters corpus-wide |
+| Stat blocks | 828 (814 clean, 14 quarantined) | 685/685 names found in the text layer of their pages — that check was run on the 691-block corpus and has **not** been re-run over the 137 blocks added 2026-08-12 |
 | Discipline powers | 121 | 0 warnings; every heading reconciled |
 | Clans | 16 | 171/171 fragments trace to their page; names agree with each book's TOC |
 | Predator types | 16 | Discipline pairs agree with an independent printing |
@@ -46,7 +46,7 @@ failed approaches because those are the load-bearing part.
 | Toolkit victims / sites | 100 / 100 | 733 fragments checked against the raw text layer |
 | Verified tables | 24 | hand-transcribed and checked against the printed book |
 | Cross-references | 92/92 resolved | bounded fallback, so a miss is reported as a miss |
-| **Indexed documents** | **8,920** | — |
+| **Indexed documents** | **10,110** | — |
 | Embedding vectors | 11,654 | fingerprinted against the corpus they were built from |
 
 No OCR anywhere — every V5 PDF has a real text layer. The official errata is
@@ -68,7 +68,7 @@ Paraphrase is the one real weakness and it is severe. Ask with V5 nouns
 (`predator type`, `Blood Potency`, `Rouse Check`), not in your own phrasing.
 Every result carries its book and printed page — check them.
 
-Three books are not covered: Boston by Night, The Fall of London, In Memoriam.
+One book is not covered: Boston by Night.
 Their PDFs were truncated on disk and are now whole (2026-08-12), so this is a
 pending extraction run rather than a permanent gap.
 

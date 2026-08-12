@@ -18,9 +18,14 @@ between us.
 
 ## 0. State right now
 
-**Nothing is running and nothing is half-written.** Corpus, index and vectors
-are consistent — the fingerprint stored in the vector file matches the one the
-index computes, which is the check that catches a stale build.
+**The vectors are stale and the next thing to run is the encode.** As of
+2026-08-12 the corpus gained two books (The Fall of London, In Memoriam), so the
+index holds 10,110 documents with fingerprint `12599e2470080acb` while
+`vectors.baai-bge-small-en-v1-5.npz` still carries `8920` /
+`c8ad325b87a43e9a`. That mismatch makes `v5index.load()` raise, which is
+intended and which means **the MCP server will not start until `semantic.py` has
+been re-run.** Nothing is half-written; the corpus and lexical index are
+complete and consistent with each other.
 
 **Phase 3 is four generators.** Feeding scenes, the legality validator, the
 street coterie and the district builder. All of Phase 1's typed records feed
@@ -28,16 +33,24 @@ them and none of them writes to the corpus.
 
 | | |
 |---|---|
-| Indexed documents | 8,920 |
+| Indexed documents | 10,110 |
 | Vectors | 11,654 (`vectors.baai-bge-small-en-v1-5.npz`) |
-| Prose chunks | 8,052, containing zero unmappable characters |
+| Prose chunks | 9,107, containing zero unmappable characters |
 | Toolkit victims / sites | 100 / 100 typed records, 0 problems |
 | Skills / thin-blood traits | 27 / 16, cross-checked against p.62 |
 | Generated characters validated | 1,200 across three kinds, 0 errors, on 11 error checks shown to fire |
 
-**The last corpus change was 2026-08-01: the batched chunker work.** Three
-things landed together, because each one alone would have cost a ~16-minute
-re-encode:
+**The last corpus change was 2026-08-12: two of the three recovered books.**
+The Fall of London (634 chunks, 77 stat blocks) and In Memoriam (421 chunks, 60
+blocks) were added; both keep ~95% of their own text layer, in line with every
+other book. **Boston by Night was deliberately left out** — it keeps only 60.1%
+(76,250 of 126,907 characters) because it has no PDF outline at all and sets
+body text in three different faces, one of them a whole-page italic. Shipping it
+would make `coverage()` declare a book covered while two fifths of it is
+missing. The fix is a profiler change and is its own piece of work.
+
+Before that, 2026-08-01: the batched chunker work. Three things landed together,
+because each one alone would have cost a ~16-minute re-encode:
 
 - **The Player's Guide index is gone**, and with it the corpus's last 10,714
   U+FFFD. The rule is per page — a page more than 20% unmappable carries no
@@ -522,12 +535,18 @@ measures nothing.
 
 These block things of their own, and none of them wait on the questions.
 
-- ~~Three source PDFs are damaged.~~ **Unblocked 2026-08-12.** They were
-  truncated, not damaged — the `.7z` unpack had never finished, so Fall of
+- ~~Three source PDFs are damaged.~~ **Done 2026-08-12, two of three.** They
+  were truncated, not damaged — the `.7z` unpack had never finished, so Fall of
   London was 221 KB of a 58 MB file and PyMuPDF found no page tree. Re-extracted
-  from the archive; 90 / 266 / 162 pages, clean text layers. What is left is the
-  pipeline run, which is a corpus change and costs a re-encode.
-- **Ranking across 19 books has near misses.** 'Who is the prince of chicago'
+  from the archive; 90 / 266 / 162 pages, clean text layers. The Fall of London
+  and In Memoriam went through the pipeline the same day and are in the corpus.
+- **Boston by Night extracts at 60% and is held out.** 76,250 of its 126,907
+  characters survive chunking, against 93-95% for every other book, and 28 of
+  its 90 pages produce nothing. It has no PDF outline (0 entries) and sets body
+  text in three faces, one of them whole pages of italic, so `profile_book`
+  locks onto one and loses the rest. This is a profiler change: expect all six
+  extraction numbers to move, and batch it with other corpus work.
+- **Ranking across 21 books has near misses.** 'Who is the prince of chicago'
   returns Milwaukee's prince from Let the Streets Run Red at *high* confidence,
   though Chicago by Night names Prince Jackson. More books make near misses
   closer, so the confidence signal got less useful as coverage grew.
@@ -541,11 +560,10 @@ These block things of their own, and none of them wait on the questions.
 - ~~A full character sheet waits on the Skill list.~~ **Unblocked 2026-08-01**
   — you transcribed the 27 Skills, `parse_chargen.py` derives them, and
   `coterie.py` and `neighbourhood.py` now print complete sheets.
-- **Coverage of the three missing books** now waits only on a pipeline run —
-  the PDFs were repaired 2026-08-12 and the blocker is gone. Every
-  "what does Boston by Night say" question currently returns the nearest thing
-  in the other nineteen, which is exactly the failure mode `coverage()` exists
-  to declare.
+- **Coverage of Boston by Night** now waits on the profiler, not on the PDF.
+  Every "what does Boston by Night say" question still returns the nearest thing
+  in the other twenty-one, which is exactly the failure mode `coverage()` exists
+  to declare — and `coverage()` names Boston explicitly for that reason.
 - **A useful confidence signal** waits on the ranking problem above. The bands
   overlap measurably — absent questions reached 0.704, answerable ones dropped
   to 0.620 — so it separates clearly-missing from clearly-present and is close
@@ -620,9 +638,10 @@ was BLOCKING me   ~~a clean question set~~ done 08-12: HELD OUT 4, twelve
                   still wanted: HELD OUT 4 was written by the same party that
                   tunes against it, and at 8% it cannot detect harm
 
-separately   me   ~~re-extract the three damaged PDFs~~ done 08-12: they were
-                  truncated, not damaged. Extracting the three books into the
-                  corpus is still to do, and is a re-encode
+separately   me   ~~re-extract the three damaged PDFs~~ done 08-12: truncated,
+                  not damaged. Fall of London + In Memoriam are in the corpus
+                  (10,110 docs). Boston held out at 60% extraction -> profiler
+             me   Boston's profiler defect; the stale 'Ways Out' section name
              me   rewrite the keyword set so it can fail
 ```
 

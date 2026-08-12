@@ -1,6 +1,6 @@
 # Phase 2 — Query interface
 
-Retrieval over the Phase 1 corpus. **8,920 documents across 19 books** in one index: Discipline
+Retrieval over the Phase 1 corpus. **10,110 documents across 21 books** in one index: Discipline
 records, stat blocks, verified tables and prose chunks from all five mechanics
 books, plus typed clan records. Hybrid: BM25 over five weighted passes, fused
 with an embedding pass and a definitions pass by reciprocal rank.
@@ -79,7 +79,7 @@ answer beats no answer inverts here, so three things are built in:
 **Citations on every result.** The only thing that lets a caller notice a
 question about Chicago was answered out of *Cults of the Blood Gods*.
 
-**Coverage is declared, not implied.** 19 books are indexed and three named
+**Coverage is declared, not implied.** 21 books are indexed and one named
 ones cannot be, and the limit is repeated in every tool description, because
 tool descriptions are what a model actually reads. `coverage()` also reports the
 measured hit rates, including the 0% paraphrase hit@1, so the caller can weight
@@ -138,11 +138,11 @@ table.
 
 | Kind | Count |
 |---|---|
-| prose | 7,912 |
-| flavour (fiction) | 456 |
-| npc | 434 |
-| power / ritual / formula | 356 |
-| sidebar | 224 |
+| prose | 8,307 |
+| flavour (fiction) | 521 |
+| npc | 563 |
+| power / ritual / formula | 362 |
+| sidebar | 279 |
 | table | 24 |
 | clan | 16 |
 | predator_type | 16 |
@@ -150,7 +150,7 @@ table.
 | outcome_table | 10 |
 | reference (character creation) | 1 |
 
-Stat blocks Phase 1 flagged for review are **excluded** — 12 of 691.
+Stat blocks Phase 1 flagged for review are **excluded** — 14 of 828.
 Quarantined means not shipped as fact, and serving them would produce exactly
 the plausible-but-wrong answers the gate exists to catch. That filter was
 missing until the setting books were added, and the omission was invisible
@@ -196,7 +196,7 @@ the Blood*. Matching the first four characters of heading tokens bridges
 
 ## The semantic pass
 
-`bge-small-en-v1.5` (384 dims, 11,654 vectors, 16.6 MB) over the same 8,920
+`bge-small-en-v1.5` (384 dims, 11,654 vectors, 16.6 MB) over the then-8,920
 documents. Three decisions were not obvious:
 
 **Embed the name and breadcrumb with the body.** A power's identity is its
@@ -208,7 +208,9 @@ actually reach.
 limit — prose chunks are heading-bounded, so a chunk runs as long as its
 section. Truncating would silently drop the tail of exactly the long rules
 sections most worth retrieving. Documents are split into overlapping windows
-and score as their best window: 11,654 vectors for 8,920 documents.
+and score as their best window: 11,654 vectors for 8,920 documents. Those are
+the pre-2026-08-12 figures; the corpus is now 10,110 documents and the vector
+file is stale until re-encoded.
 
 **Fuse by rank, not by score.** This is the part that took two attempts, and
 the failed one is more instructive. BM25 is unbounded; bge cosines sit in

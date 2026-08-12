@@ -65,7 +65,7 @@ python3 parse_disciplines.py    # CORE Disciplines -> typed records   (~2s)
 python3 parse_clans.py          # Clans, CORE + Player's Guide        (~8s)
 python3 apply_errata.py         # patch records with official errata
 python3 extract_statblocks.py   # stat blocks, all 11 books           (~90s)
-python3 chunk_book.py           # whole-book prose chunks, 19 books   (~27s)
+python3 chunk_book.py           # whole-book prose chunks, 21 books   (~30s)
 python3 build_tables.py         # verified tables -> JSON + review HTML
 python3 parse_chargen.py        # predator types + creation limits -> JSON
 python3 parse_toolkit.py        # Toolkit victims + sites -> typed records  (~8s)
@@ -89,7 +89,7 @@ python3 neighbourhood.py              # a district: places, mortals, and the web
 **Phase 3 reads Phase 1's outputs and adds nothing to the index.** The Toolkit
 victims and sites are already searchable as prose chunks, so indexing typed
 duplicates would change the corpus and cost a re-encode to duplicate what
-retrieval already returns. `load_docs` returns 8,920 — check it rather
+retrieval already returns. `load_docs` returns 10,110 — check it rather
 than assume it after any Phase 1 change.
 
 **The MCP server caches the index at startup and never reloads it.** Rebuilding
@@ -133,9 +133,9 @@ speaks to it.
 | `parse_disciplines.py` | `powers=121 disciplines=11 chunks=29 warnings=0` |
 | `parse_clans.py` | `clans=16 traced=171/171 warnings=0` (CORE 9/87, Player's Guide 7/84) |
 | `apply_errata.py` | `in_scope=4 -> {'already-fixed': 3, 'applied': 1}` |
-| `extract_statblocks.py` | 691 blocks total, 679 clean, **12 flagged** |
-| `chunk_book.py` | 8,052 chunks across 19 books (all 19 are the default) |
-| `resolve_xrefs.py` | `references=92 resolved=92 cross_book=40` |
+| `extract_statblocks.py` | 828 blocks total, 814 clean, **14 flagged** |
+| `chunk_book.py` | 9,107 chunks across 21 books (all 21 are the default) |
+| `resolve_xrefs.py` | `references=93 resolved=93 cross_book=40` |
 | `evaluate.py --ablate` | tuning: keyword 100% hit@1 / 100% hit@3, paraphrase 40% / 60% |
 | `evaluate.py --ablate` | held out: keyword 100% / 100%, paraphrase 0% / 11%, definition 67% / 100% |
 | `evaluate.py --ablate` | held out 2: definition 70% / 100% |
@@ -151,8 +151,8 @@ it could be measured. It was a correctness fix, not a retrieval fix, and the
 held-out sets are what say so.
 | `parse_chargen.py` | `predator_types=16 summary_rows=16 skills=27 thin_blood_traits=16 problems=0` |
 | `parse_toolkit.py` | `victims=100 sites=100 problems=0 chunk_disagreements=0` |
-| `v5data.py` | `clans=16 predator_types=16 victims=100 sites=100 npc_stat_blocks=434 verified_tables=24 problems=0` |
-| `validate_character.py --npcs` | `checked=338 with_errors=0 notes=246` |
+| `v5data.py` | `clans=16 predator_types=16 victims=100 sites=100 npc_stat_blocks=563 verified_tables=24 problems=0` |
+| `validate_character.py --npcs` | `checked=435 with_errors=0 notes=300` |
 | `validate_character.py --self-test` | `error checks exercised=11 not_firing=0` |
 | `coterie.py --check 500 --seed 1` | `generated=500 with_errors=0 notes=384` |
 | `neighbourhood.py --check 100 --seed 1` | `districts=100 kindred=300 with_errors=0`; placement 4.8% cast+resonance / 4.6% cast / 82.6% resonance / 8.0% arbitrary |
@@ -363,7 +363,7 @@ The fix is worth knowing because the obvious one was wrong. Dropping chunks by
 their U+FFFD density would have deleted a real record: the index begins
 mid-page, so the first affected chunk was 65% Homuncular Servant stat block and
 35% dot leaders. The rule is per *page* instead — a page whose text layer is
-more than 20% unmappable carries no readable text. Across all 19 books exactly
+more than 20% unmappable carries no readable text. Across all 21 books exactly
 three pages exceed zero and all three are that index, at 0.734-0.746; every
 other page is at 0.000, so the threshold is set in an empty interval rather
 than fitted to anything.
@@ -512,7 +512,7 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
    ranking, is the binding constraint. Held-out paraphrase recall is 56% at
    *both* @20 and @50, so four of nine answers are never retrieved at all and
    reranking the top 20 cannot reach them.
-2. **Ranking across 19 books has new confusions.** 'Who is the prince of
+2. **Ranking across 21 books has new confusions.** 'Who is the prince of
    chicago' returns Milwaukee's prince from Let the Streets Run Red at *high*
    confidence, though Chicago by Night names Prince Jackson. More books make
    near misses closer, so the confidence signal got less useful as coverage
@@ -520,15 +520,18 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
 3. **Harder held-out keyword questions.** The nine in `evaluate.py` are
    near-exact heading matches, so they score 100% and cannot fail.
 4. **Use the resolved cross-references at query time** — records carry `xrefs`.
-5. **Three books are readable but not extracted** — Boston by Night (90 pp),
-   The Fall of London (266 pp) and In Memoriam (162 pp). Their PDFs were not
-   damaged: the `.7z` extraction had been *truncated*, so PyMuPDF found no page
-   tree and reported `is_repaired=True`. Re-extracted 2026-08-12 and all three
-   now open clean with real text layers and zero U+FFFD. What remains is the
-   pipeline run — `chunk_book.py`, `extract_statblocks.py`, `resolve_xrefs.py`,
-   then the index and a ~16 min re-encode — which moves every corpus count in
-   these docs. Boston is A4 at 1,410 chars/page and the only book from that
-   production pipeline, so treat its column reading order as unproven.
+5. **Boston by Night extracts at 60% and is held out of the corpus.** The
+   other two formerly-"damaged" books went in on 2026-08-12; all three PDFs had
+   been *truncated* by the `.7z` extraction rather than corrupted, and all three
+   now open clean. Boston is the one that does not survive chunking: 76,250 of
+   126,907 characters, against 93-95% for every other book, with 28 of its 90
+   pages yielding nothing. Reading order was the predicted cause and is not the
+   actual one — the book has **no PDF outline at all** (0 entries) and sets body
+   text in three faces, `EBGaramond-Regular` in white, `EBGaramond-Medium` in
+   near-black, and whole pages of `EBGaramond-MediumItalic`. `profile_book`
+   picks one and the other two fall off. Fixing it is a profiler change, so
+   expect it to move all six extraction numbers, and batch it with any other
+   corpus work because it costs a re-encode.
 6. **Place a Kindred by predator type**, not by Resonance alone — a Grim Reaper
    seeks hospices and shelters (Player's Guide p.107). The second of the two
    overrides made by hand when building The Kettle.
@@ -605,7 +608,7 @@ one is not a call to make silently.
 Out-of-clan Disciplines are legal and common, so "not in-clan" can only ever be
 a note. An `error` claims a printed rule is contradicted — and an error against
 a published character means **the validator is wrong until shown otherwise.**
-That is what makes the 434 extracted NPCs a test set rather than a rubber
+That is what makes the 563 extracted NPCs a test set rather than a rubber
 stamp, and it has already bitten twice:
 
 - A thin-blood at Blood Potency 1 looked like a contradiction of core p.215.

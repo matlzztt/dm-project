@@ -722,6 +722,13 @@ DEFAULT_BOOKS = [
     "SOURCE - Chicago Supplement - The Chicago Folios - V5E.pdf",
     "SOURCE - Gehenna War, the - V5E.pdf",
     "SOURCE - Blood-Stained Love - V5E.pdf",
+    # Added 2026-08-12 with the two recovered books that extract cleanly.
+    # Whether they yield stat blocks at all is a result, not an assumption --
+    # the list already carries two books that correctly yield none. Boston by
+    # Night is excluded for the reason recorded in chunk_book.py: it keeps only
+    # 60% of its text layer.
+    "SOURCE - Fall of London - V5E.pdf",
+    "SOURCE - In Memoriam - V5E.pdf",
 ]
 
 

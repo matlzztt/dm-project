@@ -1,6 +1,6 @@
 # Cross-reference resolution
 
-**92 page references** found in extracted content; **92 resolved** (100%). 40 point at a different book.
+**93 page references** found in extracted content; **93 resolved** (100%). 40 point at a different book.
 
 | Citing book | References |
 |---|---|
@@ -10,6 +10,7 @@
 | cults-of-the-blood-gods | 11 |
 | chicago-by-night | 2 |
 | chicago-supplement-let-the-streets-run-red | 1 |
+| fall-of-london | 1 |
 
 ## Sample of resolved links
 
@@ -57,7 +58,9 @@ Resolution is bounded by how much of each book has been extracted. A reference t
 | cults-supplement-children-of-the-blood | 278 | 1–108 (65 pages) |
 | cults-supplement-forbidden-religions | 232 | 1–94 (74 pages) |
 | cults-supplement-trails-of-ash-and-bone | 562 | 2–195 (163 pages) |
+| fall-of-london | 690 | 2–264 (208 pages) |
 | gehenna-war-the | 404 | 1–160 (132 pages) |
+| in-memoriam | 438 | 1–160 (135 pages) |
 | player-s-guide | 708 | 2–243 (208 pages) |
 | storyteller-s-toolkit | 225 | 3–40 (35 pages) |
 | vtm-companion | 137 | 2–65 (54 pages) |

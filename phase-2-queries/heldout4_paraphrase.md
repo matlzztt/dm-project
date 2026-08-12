@@ -39,7 +39,9 @@ bit-identical before and after.
 A set reading 0% is as much a claim to investigate as one reading 100%. Two
 checks were run before believing it:
 
-1. **Coverage.** Every target page has documents in the index (`docs=8920`).
+1. **Coverage.** Every target page has documents in the index (`docs=8920`,
+   the corpus as it stood when this set was measured; two books were added
+   later the same day).
    None of the twelve is unsatisfiable by construction.
 2. **Probes.** Each expectation was hit with a deliberately on-vocabulary query
    — *"grappling restrain a foe close combat"*, *"cover dice modifier hard

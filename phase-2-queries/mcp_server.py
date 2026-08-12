@@ -105,23 +105,26 @@ INDEXED_BOOKS = [
     "Storyteller's Toolkit",
 ]
 
-# Three books are readable but not yet extracted. Their PDFs used to be
-# truncated on disk, which read as damage -- no page tree, is_repaired=True --
-# and were re-extracted whole from the .7z on 2026-08-12. They are named
-# explicitly because 'not indexed' and 'not yet indexed' are different facts and
-# a caller may want to know which one it is looking at.
+# One book is readable but not indexed, and the distinction matters to a
+# caller: 'not indexed' and 'not yet indexed' are different facts. All three
+# formerly-damaged PDFs turned out to be truncated on disk rather than corrupt
+# and were re-extracted whole from the .7z on 2026-08-12; two of them were added
+# to the corpus the same day. Boston by Night was held back because chunking
+# recovers only 60% of its text layer -- it has no PDF outline and sets body
+# text in three faces -- and a book indexed at 60% would be declared covered
+# while two fifths of it was missing.
 NOT_INDEXED = (
-    "Boston by Night, The Fall of London and In Memoriam (readable but not yet "
-    "extracted), plus the Storyteller's Screen, the starter-set material and "
-    "the loose one-page handouts"
+    "Boston by Night (readable, but extraction currently recovers only 60% of "
+    "it, so it is deliberately excluded), plus the Storyteller's Screen, the "
+    "starter-set material and the loose one-page handouts"
 )
 
 COVERAGE_NOTE = (
-    "Covers 19 V5 books, including the core rulebook, Player's Guide, "
+    "Covers 21 V5 books, including the core rulebook, Player's Guide, "
     "Companion, Anarch, Camarilla, Chicago by Night and its supplements, "
     "Cults of the Blood Gods and its supplements, Blood Sigils, Gehenna War, "
-    "Blood-Stained Love and the Book of Nod. NOT covered: Boston by Night, "
-    "The Fall of London, In Memoriam. Check the book and page on every result."
+    "Blood-Stained Love, The Fall of London, In Memoriam and the Book of Nod. "
+    "NOT covered: Boston by Night. Check the book and page on every result."
 )
 
 mcp = FastMCP("v5-rules", instructions=(
@@ -179,12 +182,13 @@ def search_rules(query: str, limit: int = 5, kind: str | None = None,
                  book: str | None = None, include_fiction: bool = False) -> dict:
     """Search the V5 rules corpus. Returns passages with book and page citations.
 
-    COVERAGE: 19 books -- core rulebook, Player's Guide, Companion, Anarch,
+    COVERAGE: 21 books -- core rulebook, Player's Guide, Companion, Anarch,
     Camarilla, Chicago by Night and its three supplements, Cults of the Blood
     Gods and its three supplements, Blood Sigils, Gehenna War, Blood-Stained
-    Love, both Books of Nod, Storyteller's Toolkit. NOT indexed: Boston by
-    Night, The Fall of London, In Memoriam (not yet extracted). A question
-    those would answer still returns results here, drawn from the 19 above.
+    Love, The Fall of London, In Memoriam, both Books of Nod, Storyteller's
+    Toolkit. NOT indexed: Boston by Night (extraction recovers only 60% of it,
+    so it is excluded rather than shipped incomplete). A question it would
+    answer still returns results here, drawn from the 21 above.
     Always check the `book` field before citing, and call `coverage()` if
     unsure.
 
@@ -309,7 +313,7 @@ def coverage() -> dict:
             "note": ("Two known weak spots. Paraphrase: a question in a "
                      "player's own words often does not surface the right "
                      "rule at all -- prefer looking up V5 terms by name. "
-                     "Ranking across 19 books: a term with equally-titled "
+                     "Ranking across 21 books: a term with equally-titled "
                      "sections in several books can return the wrong book's "
                      "section, so check the book and breadcrumb on every "
                      "result."),
