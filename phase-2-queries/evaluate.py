@@ -231,6 +231,80 @@ HELDOUT3 = [
                                        ("Anarch", [179, 180])]}),
 ]
 
+# ------------------------------------------------- fourth held-out batch
+#
+# Twelve paraphrase questions, written 2026-08-12 because all four sets above
+# had been used to pick a parameter and the project had no clean instrument
+# left. Provenance, method and known limits are in `heldout4_paraphrase.md`;
+# read that before trusting a number from here. In short: the answers were
+# found by reading the core rulebook's text layer, the ranker was never
+# consulted, and the target pages deliberately avoid every page the four sets
+# above already expect -- a held-out set aimed at tuned passages is spent on
+# arrival.
+#
+# Scored on book+page with no name fallback, for the reason the definition
+# group needed it: a name substring is far too generous and made that group
+# read 83% before pages were made to matter. Numbers here are therefore not
+# comparable to the paraphrase rows in TUNING or HELD OUT, which do have a name
+# fallback. That is fine -- an instrument is compared against itself.
+#
+# The set was written by Claude rather than by the Storyteller, which leaves
+# two weaknesses it cannot fix: the author is also the tuner, and the phrasing
+# comes from the same distribution the embedding model was trained on, so these
+# paraphrases may be systematically easier than a real table's. If this set
+# scores far above HELD OUT's paraphrase group, suspect that first.
+HELDOUT4 = [
+    ("one of them wants to hold a guy down so he cannot run off",
+     "paraphrase", {"name": [], "pages": [301], "book": CORE}),
+    ("we are getting shot at from across the street, does crouching behind a "
+     "car help",
+     "paraphrase", {"name": [], "pages": [302], "book": CORE}),
+    ("my character is already badly hurt and gets hit again, can something be "
+     "permanently broken",
+     "paraphrase", {"name": [], "pages": [303], "book": CORE}),
+    ("if someone tears my character apart verbally in front of a crowd, does "
+     "that do anything mechanically",
+     "paraphrase", {"name": [], "pages": [305], "book": CORE}),
+    ("is it easier to catch someone alone in a bad part of town than in a "
+     "rich one",
+     "paraphrase", {"name": [], "pages": [308], "book": CORE}),
+    ("how does a thin blood cook up one of their potions, and what makes it "
+     "come out strong or weak",
+     "paraphrase", {"name": [], "pages": [283], "book": CORE}),
+    ("can we rig a door handle so another vampire gets burned when they grab it",
+     "paraphrase", {"name": [], "pages": [275], "book": CORE}),
+    ("how can our characters warn off other vampires from a block without "
+     "saying anything out loud",
+     "paraphrase", {"name": [], "pages": [322, 323], "book": CORE}),
+    ("how do i write down how deep the group's roots go in the streets they "
+     "claim",
+     "paraphrase", {"name": [], "pages": [196], "book": CORE}),
+    ("a priest holds up a cross at my vampire, does anything actually happen",
+     "paraphrase", {"name": [], "pages": [222], "book": CORE}),
+    ("the break-in has three separate obstacles, do they roll once for each or "
+     "is there a system for the whole job",
+     "paraphrase", {"name": [], "pages": [294], "book": CORE}),
+    # p.115, not p.116 as first written. The defining line -- 'Turn: The amount
+    # of time needed to take a fairly simple action' -- opens on p.115 and only
+    # its tail ('in social scenes. It takes longer to buy someone a drink than
+    # to fire a gun') lands on p.116. The first attribution was taken from the
+    # raw text of the p.116 page, which is the reading-order trap CLAUDE.md
+    # records: a page's text layer can start mid-sentence. Corrected after the
+    # freeze because it is an error in the expectation rather than a result
+    # that displeased us -- the same class as the HELD OUT 3 expectations bug
+    # that turned 25% into 100%.
+    #
+    # Be clear that it *did* move the number: this set read 0% hit@1 before the
+    # correction and 8% after, because the p.115 chunk was already coming back
+    # at rank 1 and the expectation was rejecting it. The safeguard is not that
+    # the fix was harmless -- it wasn't -- but that the page was wrong on the
+    # book's own evidence, and the correction was decided by reading the
+    # chunk's text before re-running anything. Both pages are accepted; the
+    # section spans them.
+    ("how much game time passes while everybody takes one action each",
+     "paraphrase", {"name": [], "pages": [115, 116], "book": CORE}),
+]
+
 
 def matches(hit: dict, exp: dict) -> bool:
     """Does this result satisfy the expectation?
@@ -318,7 +392,8 @@ def ablate(ix) -> int:
     configs = [("lexical only", 0.0, 0.0), ("+ semantic", None, 0.0),
                ("+ definitions", 0.0, None), ("all three", None, None)]
     sets = [("TUNING", CASES), ("HELD OUT", HELDOUT), ("HELD OUT 2", HELDOUT2),
-            ("HELD OUT 3 (supplement answers)", HELDOUT3)]
+            ("HELD OUT 3 (supplement answers)", HELDOUT3),
+            ("HELD OUT 4 (paraphrase, book+page only)", HELDOUT4)]
 
     for title, cases in sets:
         present = sorted({g for _q, g, _e in cases})
@@ -352,7 +427,8 @@ def main() -> int:
             ("HELD OUT (used to develop the definitions pass)", HELDOUT),
             ("HELD OUT 2 (written after the pass; nothing tuned on these)",
              HELDOUT2),
-            ("HELD OUT 3 (answers are NOT in the core rulebook)", HELDOUT3)]
+            ("HELD OUT 3 (answers are NOT in the core rulebook)", HELDOUT3),
+            ("HELD OUT 4 (paraphrase; nothing tuned on these)", HELDOUT4)]
 
     weights = [(None, "with semantic")] if not a.compare else \
               [(0.0, "lexical only"), (None, "with semantic")]

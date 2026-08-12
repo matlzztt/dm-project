@@ -1,9 +1,54 @@
 # HELD OUT 4 — twelve paraphrase questions
 
-**Status: written, not yet measured.** Nothing here has been run against the
-index. Commit this file before running `evaluate.py`; if the results are
-disappointing, write a fifth set rather than editing this one. An edited set is
-a tuned set.
+**Status: frozen (commit `5b4362b`), wired into `evaluate.py`, measured
+2026-08-12.**
+
+| | hit@1 | hit@3 | hit@5 | recall@20 | recall@50 |
+|---|---|---|---|---|---|
+| all passes on | 8% | 8% | 8% | 25% | 25% |
+
+Flat across all four pass configurations — lexical only, +semantic,
++definitions, all three — so **no retrieval pass this repo has built moves this
+set by even one question.** Nine of twelve answers are never retrieved at any
+depth up to 50, which is a harsher restatement of the diagnosis behind the
+larger-encoder experiment: the constraint is recall, not ranking.
+
+At 8% the set detects gain but not harm. Do not quote it as evidence a change
+was harmless.
+
+## One expectation was corrected after the freeze
+
+Question 12 was written against p.116 and is scored against p.115-116. The
+defining line — *"Turn: The amount of time needed to take a fairly simple
+action"* — opens on p.115, and only its tail lands on p.116. The original
+attribution came from reading the raw text of the p.116 page, which begins
+mid-sentence; that is the reading-order trap `CLAUDE.md` records.
+
+**It moved the number**, from 0% hit@1 to 8%: the p.115 chunk was already
+coming back at rank 1 and the expectation was rejecting it. So the defence is
+not that the fix was harmless — it was not — but that the page was wrong on the
+book's own evidence, and the correction was decided by reading the chunk's text
+before anything was re-run. Same class as the HELD OUT 3 expectations bug that
+turned 25% into 100%.
+
+Nothing else was changed. The other eleven questions and all four older sets are
+bit-identical before and after.
+
+## The expectations are reachable — checked, not assumed
+
+A set reading 0% is as much a claim to investigate as one reading 100%. Two
+checks were run before believing it:
+
+1. **Coverage.** Every target page has documents in the index (`docs=8920`).
+   None of the twelve is unsatisfiable by construction.
+2. **Probes.** Each expectation was hit with a deliberately on-vocabulary query
+   — *"grappling restrain a foe close combat"*, *"cover dice modifier hard
+   cover entrenchment"*. All twelve land between rank 1 and 15. The
+   expectations match real documents; the paraphrase misses are real retrieval
+   results.
+
+The probes are throwaway diagnostics, not evaluation questions, and no
+committed question or expectation was altered in response to one.
 
 ## Provenance
 
@@ -33,6 +78,11 @@ unblocks the bge-base experiment, not a replacement for one.
 - **Pages nothing has been tuned against.** Every page targeted by TUNING,
   HELD OUT, HELD OUT 2 and HELD OUT 3 was excluded before choosing topics. A
   new held-out set aimed at already-tuned passages is partly spent on arrival.
+  **One partial exception, disclosed rather than hidden:** the exclusion was
+  done on *page* expectations, and TUNING contains a name-scored keyword
+  question, `thin-blood alchemy distillation`, with no page. Any tuning that
+  helped it may also have helped question 6 (p.283). Treat that one question's
+  result as weaker evidence than the other eleven.
 - **Overlap measured, not asserted.** Each record's `overlap` line is the
   output of a script that word-boundary-matches the question's content words
   against the target page's raw text. First run used substring matching and
@@ -210,10 +260,11 @@ overlap    : 10 content words, 4 on the page ("once", "roll", "three",
 question   : how much game time passes while everybody takes one action each
 type       : paraphrase
 book       : Vampire The Masquerade 5th Edition
-page(s)    : 116
-quote      : "longer to buy someone a drink than to fire a gun"
-why        : p.116 defines the turn as elastic rather than fixed, longer in
-             social scenes than in a firefight
+page(s)    : 115, 116   [corrected from 116 -- see the note at the top]
+quote      : "Turn: The amount of time needed to take a fairly simple action"
+why        : p.115 defines the turn as elastic rather than fixed; the sentence
+             finishes on p.116 ("longer to buy someone a drink than to fire a
+             gun"), which is why the first attribution was wrong
 overlap    : 7 content words, 3 on the page ("game", "time", "takes").
              "Turn" is absent from the question.
 ```

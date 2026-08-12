@@ -236,21 +236,41 @@ one exists to replace it. That progression is the honest history of this file:
 | **TUNING** | 20 | `NAME_BOOST`, `PHRASE_BOOST`, `PREFIX_BOOST`, `SEMANTIC_WEIGHT` all fitted here. Optimistic. |
 | **HELD OUT** | 30 | Written to evaluate the semantic pass — then used to develop the *definitions* pass, so its `definition` group is now fitted too. |
 | **HELD OUT 2** | 10 | Written to evaluate the definitions pass — then spent validating `CORE_BOOK_BONUS`. |
-| **HELD OUT 3** | 8 | Definitions whose answers are **not** in the core rulebook. The falsifier for `CORE_BOOK_BONUS`, and the only unspent set. |
+| **HELD OUT 3** | 8 | Definitions whose answers are **not** in the core rulebook. The falsifier for `CORE_BOOK_BONUS`. |
+| **HELD OUT 4** | 12 | Paraphrase, scored on book+page with no name fallback, aimed at pages none of the four sets above expect. Written 2026-08-12; unspent. See `heldout4_paraphrase.md` for provenance and its two structural weaknesses. |
 
 Run `evaluate.py --ablate` to reproduce all of the below.
 
 **Each pass's contribution, hit@1 / hit@3:**
 
-| | definition (H2) | definition (H1) | supplement (H3) | keyword (H1) | paraphrase (H1) |
-|---|---|---|---|---|---|
-| lexical only | 40% / 80% | 33% / 75% | 88% / 100% | 100% / 100% | 0% / 0% |
-| + semantic | 40% / 100% | 42% / 83% | 100% / 100% | 100% / 100% | 0% / **11%** |
-| + definitions | 70% / 100% | 42% / **100%** | 100% / 100% | 100% / 100% | 0% / 0% |
-| **all three** | **70%** / 100% | **67%** / **100%** | **100%** / 100% | 100% / 100% | 0% / **11%** |
+| | definition (H2) | definition (H1) | supplement (H3) | keyword (H1) | paraphrase (H1) | paraphrase (H4) |
+|---|---|---|---|---|---|---|
+| lexical only | 40% / 90% | 33% / 83% | 100% / 100% | 100% / 100% | 0% / 0% | 8% / 8% |
+| + semantic | 30% / 100% | 50% / 83% | 100% / 100% | 100% / 100% | 0% / **11%** | 8% / 8% |
+| + definitions | 70% / 100% | 42% / **100%** | 88% / 100% | 100% / 100% | 0% / 0% | 8% / 8% |
+| **all three** | **70%** / 100% | **67%** / **100%** | **100%** / 100% | 100% / 100% | 0% / **11%** | 8% / 8% |
 
 Measured on the 19-book corpus. Paraphrase is the one real weakness and the
 corpus expansion made it worse (held-out hit@3 was 33% at 5 books).
+
+Four cells in the H2/H1/H3 columns were stale and are corrected above against a
+2026-08-12 `--ablate` run; the deltas are single questions moving in small sets,
+not a behaviour change. Nothing in the retriever was touched between the two
+runs, which is the point — a table nobody re-runs drifts from the code silently.
+
+**HELD OUT 4 is flat across all four configurations**, and that is the finding
+rather than a formatting artefact: no pass this repo has built moves it by even
+one question. Its recall is the number to read — **25% at both @20 and @50**, so
+nine of twelve answers are never retrieved at any depth. That is a harsher
+version of the same diagnosis that motivated the larger encoder (held-out
+paraphrase recall 56% at both depths) and it says the constraint is recall, not
+ranking, more emphatically than the older set did.
+
+The corollary is that **HELD OUT 4 can currently detect a gain but not a
+harm.** At 8% it has almost nowhere left to fall, which is exactly the property
+that made HELD OUT 3's original 25% worthless as evidence. Quote it when a
+change is supposed to retrieve *more*; do not quote it as proof a change was
+harmless.
 
 The two passes are close to independent: semantic buys paraphrase, definitions
 buys definition lookups, and neither costs the other anything. On the set that

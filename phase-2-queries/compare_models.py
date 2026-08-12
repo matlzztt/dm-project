@@ -49,14 +49,16 @@ def measure(model: str):
         sys.modules.pop(m, None)
 
     import v5index
-    from evaluate import CASES, HELDOUT, HELDOUT2, HELDOUT3, matches, at
+    from evaluate import (CASES, HELDOUT, HELDOUT2, HELDOUT3, HELDOUT4,
+                          matches, at)
 
     ix = v5index.load()
     if ix.semantic is None:
         return None
     out = {}
     for label, cases in (("TUNING", CASES), ("HELD OUT", HELDOUT),
-                         ("HELD OUT 2", HELDOUT2), ("HELD OUT 3", HELDOUT3)):
+                         ("HELD OUT 2", HELDOUT2), ("HELD OUT 3", HELDOUT3),
+                         ("HELD OUT 4", HELDOUT4)):
         for group in sorted({c[1] for c in cases}):
             ranks = []
             for q, g, exp in cases:

@@ -140,6 +140,7 @@ speaks to it.
 | `evaluate.py --ablate` | held out: keyword 100% / 100%, paraphrase 0% / 11%, definition 67% / 100% |
 | `evaluate.py --ablate` | held out 2: definition 70% / 100% |
 | `evaluate.py --ablate` | held out 3 (supplement answers): 100% / 100% |
+| `evaluate.py --ablate` | held out 4 (paraphrase): 8% / 8%, flat across all four pass configurations; recall@20 and @50 both 25% |
 
 The 2026-08-01 chunker work moved the tuning row (keyword 87→100% hit@1,
 paraphrase 20→40% / 40→60%) and left **all three held-out sets bit-identical**.
@@ -208,9 +209,19 @@ otherwise have been silent.
 
 The `evaluate.py` rows are not interchangeable, and the ordering is the point:
 TUNING is fitted, HELD OUT was spent developing the definitions pass, HELD OUT 2
-was spent on `CORE_BOOK_BONUS`, and **HELD OUT 3 is the only set nothing has
-been tuned against**. Judge a retrieval change by the newest one, and when you
-spend it, write another.
+was spent on `CORE_BOOK_BONUS`, HELD OUT 3 was spent as the falsifier for it,
+and **HELD OUT 4 is the only set nothing has been tuned against**. Judge a
+retrieval change by the newest one, and when you spend it, write another.
+
+HELD OUT 4 (2026-08-12) is twelve paraphrase questions scored on book+page with
+no name fallback, written by reading the core rulebook rather than by consulting
+the ranker, and aimed at pages the four older sets do not expect. Two caveats
+that do not appear in its numbers: it was written by Claude rather than by
+Matheus, so the author is also the tuner, and its phrasing comes from the same
+distribution the embedding model was trained on, so it may be systematically
+easier than a real table's. **At 8% it detects gain but not harm** — a set that
+low has nowhere to fall, the property that made HELD OUT 3's original 25%
+worthless as evidence. Ten questions from Matheus are still worth having.
 
 HELD OUT 3 exists as a *falsifier*, which is the pattern worth copying. Every
 other definition question expects a core-rulebook answer, so a rule that prefers

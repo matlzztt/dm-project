@@ -458,12 +458,27 @@ across 19 books.
 
 ---
 
-### The main blockage — yours: ten paraphrase questions
+### The main blockage — partly lifted 2026-08-12, still worth your evening
 
-**This is the only thing on the critical path I cannot do faster than you.**
+**Status: unblocked by a stopgap, not solved.** `HELD OUT 4` — twelve
+paraphrase questions written by Claude from the core rulebook, ranker never
+consulted — is in `evaluate.py` and `phase-2-queries/heldout4_paraphrase.md`.
+It reads **8% hit@1, recall@20 and @50 both 25%**, and is flat across every
+pass, so bge-base and the other retrieval work can now be judged.
 
-All four evaluation sets have now been used to tune something, so the project
-has no clean measuring instrument left. Until there is one, no retrieval change
+Two things it cannot do, which is why ten from you is still on this list:
+
+- **The author is also the tuner**, and its phrasing comes from the same
+  distribution the embedding model was trained on. It may be systematically
+  easier than a real table's, and there is no way to see that from inside.
+- **At 8% it detects gain but not harm.** A set that low has nowhere to fall —
+  the exact property that made HELD OUT 3's original 25% worthless as evidence.
+
+Ten questions in your own words, from moments at your own table, are the thing
+that fixes the first. Format and method below, unchanged.
+
+All four earlier evaluation sets had been used to tune something, so the project
+had no clean measuring instrument left. Until there is one, no retrieval change
 can be honestly judged.
 
 Format, one per question:
@@ -598,8 +613,12 @@ next         me   place a Kindred by predator type: a Grim Reaper seeks
              me   coterie types; xrefs at query time
              you  more verified tables
 
-BLOCKING     you  ten paraphrase questions  (one evening)
-  \_ blocked      me   bge-base encode, and every other retrieval change
+was BLOCKING me   ~~a clean question set~~ done 08-12: HELD OUT 4, twelve
+                  paraphrase questions, 8% hit@1 / 25% recall@20, flat across
+                  every pass. bge-base and the rest are unblocked
+             you  ten paraphrase questions in your own words (one evening) --
+                  still wanted: HELD OUT 4 was written by the same party that
+                  tunes against it, and at 8% it cannot detect harm
 
 separately   me   ~~re-extract the three damaged PDFs~~ done 08-12: they were
                   truncated, not damaged. Extracting the three books into the
@@ -607,10 +626,11 @@ separately   me   ~~re-extract the three damaged PDFs~~ done 08-12: they were
              me   rewrite the keyword set so it can fail
 ```
 
-The paraphrase questions remain the **only** thing on the critical path that I
-cannot do faster than you, and the only thing standing between the project and
-its last measurable improvement. Everything under "next" is genuinely ready
-today.
+The critical path is no longer blocked: HELD OUT 4 is a usable instrument and
+bge-base can be judged against it today. What your ten questions still buy is
+**independence** — an instrument written by the person the tool is for, rather
+than by the party that tunes it — and a set with enough headroom to show a
+change doing harm. Everything under "next" is genuinely ready today.
 
 Two entries left this block on 2026-08-01 and are noted because their absence
 is otherwise confusing: *the 27 Skills → a full character sheet* was listed
