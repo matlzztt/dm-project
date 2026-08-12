@@ -557,13 +557,22 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
 
 ## Next steps
 
-1. **Recover the paraphrase loss from the corpus expansion.** The measured fix
-   named below — a larger embedding model — **was run on 2026-08-12 and
-   rejected**: bge-base leaves `recall@20` identical to bge-small on every set
-   and group, so it reorders without retrieving. Encoder capacity is therefore
-   not the constraint, and what remains to try is representation: chunk
-   granularity, the 3,055 windows past the token limit, or the gap between how a
-   rule is written and how it is asked about. The original reasoning, still
+1. **Recover the paraphrase loss from the corpus expansion.** Three
+   hypotheses have now been tested and all three are dead, which is worth more
+   than the fix would have been:
+   **capacity** (bge-base leaves `recall@20` identical on every set and group —
+   it reorders without retrieving), **ranking** (HELD OUT 4 and HELD OUT 5 are
+   flat across all four pass configurations), and now **representation**.
+   `granularity_probe.py` asks the oracle question — would the answer's own
+   paragraph have outscored the document that actually won? — and the answer is
+   **no, 14 of 14**: paragraph granularity gains +0.018 mean cosine while the
+   gap to the winner is +0.056. The window hypothesis fails backwards, too:
+   documents *over* the 1,800-char window limit are 60% of the answers found
+   and 29% of those missed, and missed answer documents are *shorter* on
+   average (1,489 chars against 1,736). What is left is the gap between how a
+   rule is written and how it is asked about — a query-side problem, not a
+   corpus-side one, and the cheapest thing to try next is query rewriting at
+   the *caller*, since the caller is already a language model. The original reasoning, still
    sound: going from 5 to
    19 books cost held-out paraphrase hit@3 (33% → 11%) and tuning paraphrase
    hit@3 (80% → 40%): more documents, more competition. Definitions were

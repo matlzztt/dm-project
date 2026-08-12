@@ -566,10 +566,30 @@ measures nothing.
   (the 56% this file carried predates the 21-book corpus), so six of nine
   answers are still never retrieved and no rerank can reach them. Details in
   §0's parked-experiment entry.
-- **What to try instead of a bigger encoder** *(mine)*. Capacity is ruled out,
-  so the next candidates are about representation: chunk granularity, the 3,055
-  windows spilling past the token limit, and whether a rule's prose and a
-  player's question are simply too far apart to embed close together.
+- ~~**What to try instead of a bigger encoder**~~ **Measured 2026-08-12, and
+  both corpus-side candidates are dead.** `granularity_probe.py` asks whether
+  the answer's own *paragraph* — the granularity a re-chunk would produce —
+  would have outscored the document that actually won, for every question whose
+  answer is currently never retrieved. **No, 14 of 14.** Paragraph granularity
+  gains +0.018 mean cosine on the answer; the gap to the winner is +0.056, so
+  it closes under a third of it and never overtakes.
+
+  The window hypothesis fails in the opposite direction from the one predicted:
+  documents *over* the 1,800-character limit are **60% of the answers that are
+  found and only 29% of those missed**, so multi-window documents are retrieved
+  more often rather than less, and missed answer documents are *shorter* on
+  average than found ones (1,489 against 1,736 characters). The "long documents
+  dilute the embedding" story is simply not what the corpus does.
+
+  Cost: a few hundred paragraph encodings, no re-encode, nothing written. That
+  is the point of defining the test before spending the 16 minutes.
+
+  **What is left is the query side.** Some topically-plausible other passage is
+  nearer the question than the answer is, by about 0.056 cosine, and no way of
+  cutting the corpus up moves that. The cheapest untried candidate is rewriting
+  the question into rules vocabulary *before* it reaches the ranker — and the
+  natural place for that is the caller, which is already a language model.
+  Neither of us has tested it; it is the next thing on this line.
 - **Any other retrieval tuning at all.** Weights, fusion constants, the
   definitions pass — HELD OUT 4 and HELD OUT 5 exist now, so these are
   falsifiable again, with the caveat that at 8% and 0% respectively they detect
