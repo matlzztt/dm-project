@@ -136,9 +136,9 @@ speaks to it.
 | `extract_statblocks.py` | 828 blocks total, 814 clean, **14 flagged** |
 | `chunk_book.py` | 9,107 chunks across 21 books (all 21 are the default) |
 | `resolve_xrefs.py` | `references=93 resolved=93 cross_book=40` |
-| `evaluate.py --ablate` | tuning: keyword 100% hit@1 / 100% hit@3, paraphrase 40% / 60% |
+| `evaluate.py --ablate` | tuning: keyword 93% hit@1 / 100% hit@3, paraphrase 20% / 40% |
 | `evaluate.py --ablate` | held out: keyword 100% / 100%, paraphrase 0% / 11%, definition 67% / 100% |
-| `evaluate.py --ablate` | held out 2: definition 70% / 100% |
+| `evaluate.py --ablate` | held out 2: definition 60% / 100% |
 | `evaluate.py --ablate` | held out 3 (supplement answers): 100% / 100% |
 | `evaluate.py --ablate` | held out 4 (paraphrase): 8% / 8%, flat across all four pass configurations; recall@20 and @50 both 25% |
 

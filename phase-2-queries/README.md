@@ -247,18 +247,25 @@ Run `evaluate.py --ablate` to reproduce all of the below.
 
 | | definition (H2) | definition (H1) | supplement (H3) | keyword (H1) | paraphrase (H1) | paraphrase (H4) |
 |---|---|---|---|---|---|---|
-| lexical only | 40% / 90% | 33% / 83% | 100% / 100% | 100% / 100% | 0% / 0% | 8% / 8% |
-| + semantic | 30% / 100% | 50% / 83% | 100% / 100% | 100% / 100% | 0% / **11%** | 8% / 8% |
-| + definitions | 70% / 100% | 42% / **100%** | 88% / 100% | 100% / 100% | 0% / 0% | 8% / 8% |
-| **all three** | **70%** / 100% | **67%** / **100%** | **100%** / 100% | 100% / 100% | 0% / **11%** | 8% / 8% |
+| lexical only | 40% / 90% | 33% / 75% | 100% / 100% | 100% / 100% | 0% / 0% | 8% / 8% |
+| + semantic | 30% / 90% | 50% / 83% | 100% / 100% | 100% / 100% | 0% / **11%** | 8% / 8% |
+| + definitions | 70% / 100% | 50% / **100%** | 88% / 100% | 100% / 100% | 0% / 0% | 8% / 8% |
+| **all three** | **60%** / 100% | **67%** / **100%** | **100%** / 100% | 100% / 100% | 0% / **11%** | 8% / 8% |
 
 Measured on the 19-book corpus. Paraphrase is the one real weakness and the
 corpus expansion made it worse (held-out hit@3 was 33% at 5 books).
 
-Four cells in the H2/H1/H3 columns were stale and are corrected above against a
-2026-08-12 `--ablate` run; the deltas are single questions moving in small sets,
-not a behaviour change. Nothing in the retriever was touched between the two
-runs, which is the point — a table nobody re-runs drifts from the code silently.
+Measured on the **21-book** corpus after The Fall of London and In Memoriam
+were added (2026-08-12). Adding two books cost three single-question moves and
+nothing else: tuning keyword 100→93% hit@1, tuning paraphrase 40→20% / 60→40%
+(n=5, so that is one question at each depth), and HELD OUT 2 definition
+70→60% hit@1. Every other cell is identical. This is the same competition
+effect the 5→19 expansion showed, at a much smaller scale.
+
+**HELD OUT 4 did not move — and that is not evidence it was unharmed.** At 8%
+it has one question above the floor and nowhere to fall, exactly the property
+that made HELD OUT 3's original 25% worthless. Its recall is also unchanged at
+25% @20 and @50.
 
 **HELD OUT 4 is flat across all four configurations**, and that is the finding
 rather than a formatting artefact: no pass this repo has built moves it by even

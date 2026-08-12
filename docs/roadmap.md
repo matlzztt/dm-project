@@ -161,7 +161,7 @@ Discipline levels above 3. It moves the whole Phase 3 priority order.
 |---|---|
 | Look up a V5 term **by name** | 100% hit@1, 100% hit@3 |
 | Define a term from a supplement (Lasombra, the Beckoning, the Rack) | 100% hit@1 |
-| Define a core-rulebook term | 70% hit@1, 100% hit@3 |
+| Define a core-rulebook term | 60% hit@1, 100% hit@3 |
 | Give an exact citation — book and printed page | verified against the pages |
 | `get_clan` for all 16 clans — in-clan Disciplines and Bane | exact lookup, no ranking |
 | Look up any of the 16 predator types | typed records, `kind="predator_type"` |

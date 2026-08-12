@@ -7,6 +7,14 @@
 |---|---|---|---|---|---|
 | all passes on | 8% | 8% | 8% | 25% | 25% |
 
+Identical on the 19-book corpus it was written against and on the 21-book corpus
+after The Fall of London and In Memoriam were added later the same day. **Read
+that as "no information", not as "no harm"**: at 8% the set has one question
+above the floor, and a set with nowhere to fall cannot demonstrate the absence
+of harm. The three sets that *could* move did — tuning keyword 100→93% hit@1,
+tuning paraphrase 40→20%, HELD OUT 2 definition 70→60% — so the corpus
+expansion was not free.
+
 Flat across all four pass configurations — lexical only, +semantic,
 +definitions, all three — so **no retrieval pass this repo has built moves this
 set by even one question.** Nine of twelve answers are never retrieved at any
