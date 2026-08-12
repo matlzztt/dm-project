@@ -187,25 +187,94 @@ def place_mortals(rng: random.Random, mortals: list[dict],
     return out
 
 
-def hunting_ground(rng: random.Random, char: dict, sites: list[dict]) -> dict:
-    """Where this Kindred feeds, chosen by what the blood there is worth.
+def predator_term(char: dict, site: dict) -> str | None:
+    """The word by which this Kindred's predator type names this kind of place.
 
-    Feeding on a Resonance matching a Discipline you have is a printed
-    mechanical benefit, so a vampire preferring such a site is following the
-    rules rather than my taste. `res_map` is read from the verified table, not
-    written here.
+    A Grim Reaper "seeks out hospice care facilities, assisted living homes and
+    shelters" (Player's Guide p.108), so putting one in a homeless shelter is
+    reading the book rather than guessing. `v5data` holds the terms with the
+    printed sentence each paraphrases, and `check_sources()` re-reads that
+    sentence off the page.
+
+    Matched against the site's printed **name** as whole words, not against its
+    supporting-cast prose. Matching the prose too was tried and thrown away: a
+    hundred short descriptions share enough ordinary English that a Siren linked
+    to 61 of the 100 sites on words like "through" and "many" -- the same
+    failure as `Car Thief` matching Gas Station on *car*.
+    """
+    spec = D.predator_hunting_grounds().get(char.get("predator_type") or "")
+    if not spec:
+        return None
+    name = site["name"].lower()
+    tokens = set(re.findall(r"[a-z']+", name))
+    for term in spec["terms"]:
+        if " " in term:
+            if term in name:
+                return term
+        elif _variants(term) & tokens:
+            return term
+    return None
+
+
+def hunting_ground(rng: random.Random, char: dict, sites: list[dict]) -> dict:
+    """Where this Kindred feeds, by what their predator type hunts and what the
+    blood is worth.
+
+    Two printed signals, and as with the mortals they are not equally good:
+
+      * the **predator type** names this kind of place -- a Grim Reaper at a
+        shelter, a Graverobber at a morgue; and
+      * the site's **Resonance** feeds a Discipline this character has, which
+        is a printed mechanical benefit (core p.227).
+
+    Resonance alone was the original rule, and it is why The Kettle sent two
+    Grim Reapers to a tattoo parlour: Resonance says what the blood is worth
+    once you are there and nothing about who hunts where. The predator type is
+    the sharper signal because it names a place rather than a temperament, so
+    it goes first and Resonance is the fallback.
+
+    **Only six of the sixteen predator types name a place in print**, so most
+    characters still land on Resonance, and the tier is reported rather than
+    averaged into one flattering "grounded" count -- the mistake the mortal
+    placement made and this file now avoids twice.
     """
     res_map, citation = D.resonance_disciplines()
     mine = set(char["disciplines"])
     wanted = {res for res, discs in res_map.items() if mine & set(discs)}
-    matches = [s for s in sites if wanted & set(s["resonance"])]
-    site = rng.choice(matches) if matches else rng.choice(sites)
+
+    terms = {s["name"]: predator_term(char, s) for s in sites}
+    by_pred = [s for s in sites if terms[s["name"]]]
+    by_res = [s for s in sites if wanted & set(s["resonance"])]
+    both = [s for s in by_pred if wanted & set(s["resonance"])]
+
+    for pool, basis in ((both, "predator+resonance"), (by_pred, "predator"),
+                        (by_res, "resonance"), (sites, "arbitrary")):
+        if pool:
+            break
+    site = rng.choice(pool)
+    feeds = bool(wanted & set(site["resonance"]))
+    spec = D.predator_hunting_grounds().get(char.get("predator_type") or "")
+
+    if terms[site["name"]]:
+        why = (f"a {char['predator_type']} hunts here — the type's own entry "
+               f"says \"{terms[site['name']]}\" ({spec['citation']})")
+        if feeds:
+            why += (f"; and {'/'.join(site['resonance'])} blood feeds a "
+                    f"Discipline they have ({citation})")
+    elif feeds:
+        why = (f"{'/'.join(site['resonance'])} blood feeds "
+               f"{', '.join(sorted(d for d in mine if d in sum(res_map.values(), [])))}"
+               f" ({citation})")
+    else:
+        why = "no site here matches their predator type or carries a Resonance they can use"
+
     return {
         "site": site,
-        "resonance_feeds_discipline": bool(matches),
-        "why": (f"{'/'.join(site['resonance'])} blood feeds "
-                f"{', '.join(sorted(d for d in mine if d in sum(res_map.values(), [])))}"
-                if matches else "no site here carries a Resonance they can use"),
+        "chosen_by": basis,
+        "predator_term": terms[site["name"]],
+        "predator_citation": spec["citation"] if spec else None,
+        "resonance_feeds_discipline": feeds,
+        "why": why,
         "citation": citation,
     }
 
@@ -421,11 +490,14 @@ def render(d: dict) -> str:
     # credit.
     by = Counter(p["placed_by"] for p in d["mortals"])
     fed = sum(1 for k in d["kindred"] if k["hunting"]["resonance_feeds_discipline"])
+    pred = sum(1 for k in d["kindred"] if k["hunting"]["predator_term"])
     out.append(
         f"Mortals placed: {by['cast+resonance']} by printed supporting cast with "
         f"Resonance agreeing, {by['cast']} by supporting cast alone, "
         f"{by['resonance']} by Resonance alone, {by['arbitrary']} arbitrarily "
-        f"(of {n_m}). {fed}/{n_k} Kindred hunting a Resonance they can use.")
+        f"(of {n_m}). {pred}/{n_k} Kindred hunting where their predator type "
+        f"says they hunt, {fed}/{n_k} where the Resonance feeds a Discipline "
+        f"they have.")
     spread = Counter(p["site"]["name"] for p in d["mortals"])
     out.append(f"Spread across {len(spread)}/{len(d['places'])} places; "
                f"fullest holds {max(spread.values())}.")
@@ -441,11 +513,13 @@ def check(rng: random.Random, n: int) -> int:
     total = errors = 0
     unmatched = Counter()
     basis = Counter()
+    hunt = Counter()
     fullest = Counter()
     for _ in range(n):
         d = district(rng)
         for k in d["kindred"]:
             total += 1
+            hunt[k["hunting"]["chosen_by"]] += 1
             errs = [f for f in k["char"].get("findings", [])
                     if f.get("level") == "error"]
             errors += len(errs)
@@ -464,6 +538,12 @@ def check(rng: random.Random, n: int) -> int:
     # the change was made to move.
     worst = sum(k * v for k, v in fullest.items()) / max(1, sum(fullest.values()))
     print(f"  mean occupancy of the fullest site: {worst:.2f}")
+    # The same honesty the mortal placement needed: four bases, reported apart.
+    # Only six of the sixteen predator types name a place in print, so this
+    # column is expected to be small -- and quoting it merged with the
+    # Resonance one would let the weaker signal borrow the stronger's credit.
+    for b in ("predator+resonance", "predator", "resonance", "arbitrary"):
+        print(f"  hunting ground by {b:18} {hunt[b]:6}  ({hunt[b] / max(1, total):5.1%})")
     for msg, c in unmatched.most_common(8):
         print(f"  {c:5}  {msg}")
     return 1 if errors else 0

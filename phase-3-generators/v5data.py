@@ -231,6 +231,55 @@ TEMPERAMENT_EFFECTS = {
 }
 TEMPERAMENT_SOURCE = (CORE, 228)
 
+# Where a predator type hunts, for the types whose printed description names a
+# *kind of place*. Same shape as TEMPERAMENT_EFFECTS and for the same reason:
+# this is prose with no table behind it, so each entry carries the phrase it
+# paraphrases and `check_sources()` fails if that phrase leaves the page.
+#
+# **Six of sixteen. The gap is the finding, not an omission.** Most predator
+# types describe a *method* rather than a location -- a Cleaver feeds on their
+# own family, a Blood Leech on other vampires, a Pursuer on whoever will not be
+# missed -- and none of those names a place a district could contain. Inventing
+# a site preference for them would be exactly the plausible-looking assertion
+# this phase exists to avoid, so they have no entry and fall back to Resonance.
+#
+# `terms` are matched against a Toolkit site's printed *name* only, as whole
+# words. Matching the site's supporting-cast prose as well was tried and
+# abandoned: a hundred short descriptions share enough ordinary English that a
+# Siren linked to 61 of the 100 sites on words like "through" and "many". A
+# term here is a word the book itself uses for a place, and the generator
+# prints which word made the link so the Storyteller can overrule it.
+PREDATOR_HUNTING_GROUNDS = {
+    "Bagger": {
+        "terms": ["hospital", "market"],
+        "evidence": "Perhaps you still work the night shift at the hospital",
+    },
+    "Farmer": {
+        "terms": ["animal"],
+        "evidence": "You only feed from animals",
+    },
+    "Osiris": {
+        "terms": ["church"],
+        "evidence": "you run a cult, a church, or something similar",
+    },
+    "Graverobber": {
+        "terms": ["church", "hospital", "morgue"],
+        "evidence": "maintain connections to a church, hospital, or morgue",
+    },
+    "Grim Reaper": {
+        # 'shelter' also matches Animal Shelter, which is wrong and is left
+        # visible rather than special-cased: the generator names the linking
+        # word, and a wrong link the Storyteller can see is better than a
+        # hand-maintained exception list nothing checks.
+        "terms": ["hospice", "shelter", "home"],
+        "evidence": "You seek out hospice care facilities, assisted living homes and shelters",
+    },
+    "Trapdoor": {
+        "terms": ["amusement park", "bath"],
+        "evidence": "you may lurk in an amusement park dark ride or a steamy Turkish bath",
+    },
+}
+
 # The Toolkit prints its own intensity roll for its hundred victims (p.8), and
 # it is not the core book's: it has no 'well-balanced' band, because none of
 # its victims are well-balanced. Both are in print, so the generator says which
@@ -238,6 +287,33 @@ TEMPERAMENT_SOURCE = (CORE, 228)
 TOOLKIT_TEMPERAMENT = [(1, 6, "Fleeting"), (7, 9, "Intense"), (10, 10, "Acute")]
 TOOLKIT_TEMPERAMENT_EVIDENCE = "1-6: Fleeting; 7-9: Intense"
 TOOLKIT_SOURCE = ("Storyteller's Toolkit", 8)
+
+
+_BOOK_SLUG = {
+    "Vampire: The Masquerade 5th Edition": "vampire-the-masquerade-5th-edition",
+    "Player's Guide": "player-s-guide",
+}
+
+
+def predator_hunting_grounds() -> dict[str, dict]:
+    """Predator type -> the place terms its own entry prints, with a citation.
+
+    The page comes from the predator type record rather than from a constant
+    here, so a re-transcription that moves a type to another page moves this
+    citation with it -- and `check_sources()` then re-reads the new page.
+    """
+    by_name = {p["name"]: p for p in predator_types()}
+    out = {}
+    for name, spec in PREDATOR_HUNTING_GROUNDS.items():
+        pt = by_name.get(name)
+        if pt is None:
+            raise MissingData(
+                f"{name!r} has printed hunting grounds recorded but is not a "
+                "predator type; run phase-1-extraction/parse_chargen.py")
+        book, page = pt["source"].rsplit(", p.", 1)
+        out[name] = {**spec, "book": book.strip(), "page": int(page),
+                     "citation": pt["source"]}
+    return out
 
 
 def roll_on(table_rows, die: int) -> str | None:
@@ -316,6 +392,23 @@ def check_sources() -> list[str]:
             bare = re.sub(r"\s*\(.*?\)\s*", "", d).strip()
             if bare not in known:
                 problems.append(f"predator type {p['name']}: {bare!r} is no clan's Discipline")
+
+    # Each predator type's hunting ground is a paraphrase of one printed
+    # sentence, so the sentence has to still be on the page the record cites.
+    # This is the check that catches the mapping drifting away from the book --
+    # without it, `PREDATOR_HUNTING_GROUNDS` is just an assertion in a dict.
+    for name, spec in predator_hunting_grounds().items():
+        slug = _BOOK_SLUG.get(spec["book"])
+        if slug is None:
+            problems.append(f"{name}: no chunk file known for book {spec['book']!r}")
+            continue
+        found = page_contains(slug, spec["page"], spec["evidence"])
+        if found is None:
+            problems.append(f"{spec['book']} p.{spec['page']} chunks not found; "
+                            "run chunk_book.py")
+        elif not found:
+            problems.append(
+                f"{name}: {spec['evidence']!r} is no longer on {spec['citation']}")
 
     for lo, hi, _ in random_temperament_table()[0] + random_resonance_table()[0]:
         if not 1 <= lo <= hi <= 10:

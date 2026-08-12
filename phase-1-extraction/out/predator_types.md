@@ -9,6 +9,21 @@ one of the 16 Discipline pairs, agree with the Player's Guide summary sheet
 (p.62), which is an independent printing — that agreement is the check worth
 having, and it is enforced by the parser.
 
+**Six page citations were corrected on 2026-08-12** — Sandman (178→177),
+Extortionist (106→107), and Graverobber, Grim Reaper, Montero and Pursuer
+(→108). Each was verified three ways: the PDF outline, the folio printed on the
+page itself, and the paragraph's own text. The Player's Guide numbers had been
+taken from where the *Predator Types* section starts rather than from where
+each type is printed, which is why five of six were low by one or two. Nothing
+else in this file changed, and the Discipline pairs still agree with the p.62
+summary sheet.
+
+The error was found by a check aimed at something else: `v5data` now records
+where six predator types hunt, each with the printed sentence it paraphrases,
+and `check_sources()` re-reads that sentence off the cited page. Two entries
+failed immediately. **A citation nothing re-reads is an assertion**, and these
+had been asserted since 2026-07-31.
+
 **These pages are prose, not tables.** The roadmap originally asked for a table
 transcription; there is no table to transcribe. Each predator type is a
 paragraph followed by a bullet list, which is why this file exists in this
@@ -91,7 +106,7 @@ pp.106–110, once per type. The Player's Guide introduced the concept.
 - note: Banu Haqim may take Blood Sorcery with this type (Player's Guide, p.106).
 
 ## Sandman
-- source: Vampire: The Masquerade 5th Edition, p.178
+- source: Vampire: The Masquerade 5th Edition, p.177
 - specialty: Medicine (Anesthetics) | Stealth (Break-in)
 - discipline: Auspex | Obfuscate
 - advantages: Resources •
@@ -111,7 +126,7 @@ pp.106–110, once per type. The Player's Guide introduced the concept.
 - flaws: Enemy • (a spurned lover or jealous partner)
 
 ## Extortionist
-- source: Player's Guide, p.106
+- source: Player's Guide, p.107
 - specialty: Intimidation (Coercion) | Larceny (Security)
 - discipline: Dominate | Potence
 - advantages: three dots between Contacts and Resources
@@ -120,7 +135,7 @@ pp.106–110, once per type. The Player's Guide introduced the concept.
 - note: also printed in Cults of the Blood Gods, p.150, as a Hecata feeding style; the mechanics are identical.
 
 ## Graverobber
-- source: Player's Guide, p.106
+- source: Player's Guide, p.108
 - specialty: Occult (Grave Rituals) | Medicine (Cadavers)
 - discipline: Fortitude | Oblivion
 - advantages: Iron Gullet ••• (Feeding Merit); Haven •
@@ -129,7 +144,7 @@ pp.106–110, once per type. The Player's Guide introduced the concept.
 - note: the Cults of the Blood Gods p.150 printing omits the Haven dot and is otherwise identical. A cold corpse slakes up to 3 Hunger with the same penalties as bagged blood; a body already fed on, drained afterwards, or missing parts slakes less.
 
 ## Grim Reaper
-- source: Player's Guide, p.107
+- source: Player's Guide, p.108
 - specialty: Awareness (Death) | Larceny (Forgery)
 - discipline: Auspex | Oblivion
 - humanity: +1
@@ -138,7 +153,7 @@ pp.106–110, once per type. The Player's Guide introduced the concept.
 - pool: Intelligence + Awareness | Intelligence + Medicine
 
 ## Montero
-- source: Player's Guide, p.107
+- source: Player's Guide, p.108
 - specialty: Leadership (Hunting Pack) | Stealth (Stakeout)
 - discipline: Dominate | Obfuscate
 - humanity: -1
@@ -146,7 +161,7 @@ pp.106–110, once per type. The Player's Guide introduced the concept.
 - pool: Intelligence + Stealth with an experienced team; Resolve + Stealth waiting for the game to arrive
 
 ## Pursuer
-- source: Player's Guide, p.107
+- source: Player's Guide, p.108
 - specialty: Investigation (Profiling) | Stealth (Shadowing)
 - discipline: Animalism | Auspex
 - humanity: -1

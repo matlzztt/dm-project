@@ -369,7 +369,7 @@ p.133).
 
 ### 99 street-level Kindred
 
-Of the 434 clean NPC records, **99 are plausibly street-level** — thin-bloods,
+Of the 563 clean NPC records, **119 are plausibly street-level** — thin-bloods,
 Caitiff, or Blood Potency ≤1 / 12th generation and higher. The thin-bloods
 specifically:
 

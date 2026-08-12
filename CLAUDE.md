@@ -156,8 +156,8 @@ held-out sets are what say so.
 | `v5data.py` | `clans=16 predator_types=16 victims=100 sites=100 npc_stat_blocks=563 verified_tables=24 problems=0` |
 | `validate_character.py --npcs` | `checked=435 with_errors=0 notes=300` |
 | `validate_character.py --self-test` | `error checks exercised=11 not_firing=0` |
-| `coterie.py --check 500 --seed 1` | `generated=500 with_errors=0 notes=384` |
-| `neighbourhood.py --check 100 --seed 1` | `districts=100 kindred=300 with_errors=0`; placement 4.8% cast+resonance / 4.6% cast / 82.6% resonance / 8.0% arbitrary |
+| `coterie.py --check 500 --seed 1` | `generated=500 with_errors=0 notes=378` |
+| `neighbourhood.py --check 100 --seed 1` | `districts=100 kindred=300 with_errors=0`; placement 3.6% cast+resonance / 4.6% cast / 82.7% resonance / 9.2% arbitrary; hunting grounds 2.0% predator+resonance / 3.3% predator / 68.3% resonance / 26.3% arbitrary |
 
 `parse_toolkit.py`'s `chunk_disagreements` reached 0 on 2026-08-01, and how it
 got there is the point. It sat at 1 for months: `85 Stadium`, whose supporting
@@ -266,6 +266,23 @@ built from that file. The fingerprint caught it and nothing else would have.
 After touching anything Phase 1 writes, compare
 `semantic.fingerprint(v5index.load_docs(...))` against the value stored in the
 vector file, rather than checking that the count is unchanged.
+
+**And the fingerprint cannot see metadata.** It hashes each document's `id`
+and the *length* of its text, so a corrected `page`, `book` or `fields` value
+changes what the tool cites while leaving the fingerprint identical — which is
+correct for the vectors (the embedded text really is unchanged, so no re-encode
+is needed) and wrong for the index. Six predator-type page citations were fixed
+on 2026-08-12 and `index.pkl` had to be rebuilt by hand; nothing would have
+complained if it had not been. After a metadata-only correction: re-run
+`v5index.py`, skip `semantic.py`, restart the server.
+
+**A citation nothing re-reads is an assertion.** Those six wrong pages had been
+in a *hand-verified* transcription since 2026-07-31 and were found only when
+`v5data.check_sources()` started re-reading one printed sentence per predator
+type off the page each record cites — two failed on the first run. The
+transcription's Discipline pairs were checked against an independent printing
+and were right; its page numbers were checked against nothing. Verify each
+field against something, not the record as a whole.
 
 Changing the corpus invalidates `vectors.npz` — the fingerprint check in
 `semantic.py` will refuse to load it, which is intended. Re-run `semantic.py`.

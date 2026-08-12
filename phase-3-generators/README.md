@@ -7,7 +7,7 @@ did not work, because those are the load-bearing part.
 ```bash
 python3 v5data.py                    # load everything, check it against the corpus
 python3 feeding_scene.py             # a victim, a site, and what the blood is worth
-python3 validate_character.py --npcs # legality over the 434 published NPCs
+python3 validate_character.py --npcs # legality over the 563 published NPCs
 python3 coterie.py                   # a street crew, with a web between them
 python3 neighbourhood.py             # a district: places, a mostly-mortal cast, the web
 ```
@@ -76,7 +76,7 @@ specifies for that site.
 
 ## `validate_character.py` — roadmap step 4
 
-Reports, never enforces, and the 434 published NPC stat blocks are the test
+Reports, never enforces, and the 563 published NPC stat blocks are the test
 set. A validator with no test set states only what its author believed; one
 that flags a published *Chicago by Night* character as illegal is wrong about
 the rules.
@@ -116,7 +116,7 @@ right (Humanity 10 is described at p.236, and losing the last point from 1 to 0
 at p.241) and the citation was wrong. It took thirty seconds to find because
 `check_bounds()` re-reads the pages rather than trusting the comment.
 
-**Zero errors over 434 records is exactly the kind of number this project has
+**Zero errors over 435 checkable records is exactly the kind of number this project has
 been burned by.** So `--self-test` runs eleven characters that are each illegal
 in one specific way, and asserts the matching check fires. It runs on every
 report, and the count is printed there. Without it, an error path that quietly
