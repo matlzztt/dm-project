@@ -668,6 +668,9 @@ was BLOCKING me   ~~a clean question set~~ done 08-12: HELD OUT 4, twelve
              you  ten paraphrase questions in your own words (one evening) --
                   still wanted: HELD OUT 4 was written by the same party that
                   tunes against it, and at 8% it cannot detect harm
+             me   a supplement paraphrase set (HELD OUT 5): every HELD OUT 4
+                  answer is in the core book, so it cannot catch a
+                  book-selection error. Brief: docs/writing-a-question-set.md
 
 separately   me   ~~re-extract the three damaged PDFs~~ done 08-12: truncated,
                   not damaged. Fall of London + In Memoriam are in the corpus
