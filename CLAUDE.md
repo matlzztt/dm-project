@@ -50,6 +50,13 @@ The V5 PDFs are **not** in the repo (copyrighted, 1.5 GB). Extract
 `V5E - All Official Assets.7z` to `pdfs/V5E - All Official Assets/`, or point
 `V5_PDF_DIR` at wherever they live. Every script honours it.
 
+**Then check the unpack finished.** `7z l` prints every member's size, so diff
+that against the directory. Three books spent a year documented as *damaged*
+because their files were truncated — a PDF missing its tail opens to zero pages
+and looks exactly like a corrupt one — and the Storyteller's Toolkit PDF was
+missing from disk entirely without anything noticing. Both were found by that
+one-line comparison, not by anything in the pipeline.
+
 ## Run the pipeline
 
 ```bash
@@ -502,9 +509,15 @@ These are V5 typesetting habits that broke naive extraction. All are handled in
 3. **Harder held-out keyword questions.** The nine in `evaluate.py` are
    near-exact heading matches, so they score 100% and cannot fail.
 4. **Use the resolved cross-references at query time** — records carry `xrefs`.
-5. **Three source PDFs are damaged** — Boston by Night, The Fall of London and
-   In Memoriam open to zero pages (`is_repaired=True`, no page tree) despite
-   valid headers and 148 MB / 82 MB sizes. Try re-extracting from the `.7z`.
+5. **Three books are readable but not extracted** — Boston by Night (90 pp),
+   The Fall of London (266 pp) and In Memoriam (162 pp). Their PDFs were not
+   damaged: the `.7z` extraction had been *truncated*, so PyMuPDF found no page
+   tree and reported `is_repaired=True`. Re-extracted 2026-08-12 and all three
+   now open clean with real text layers and zero U+FFFD. What remains is the
+   pipeline run — `chunk_book.py`, `extract_statblocks.py`, `resolve_xrefs.py`,
+   then the index and a ~16 min re-encode — which moves every corpus count in
+   these docs. Boston is A4 at 1,410 chars/page and the only book from that
+   production pipeline, so treat its column reading order as unproven.
 6. **Place a Kindred by predator type**, not by Resonance alone — a Grim Reaper
    seeks hospices and shelters (Player's Guide p.107). The second of the two
    overrides made by hand when building The Kettle.

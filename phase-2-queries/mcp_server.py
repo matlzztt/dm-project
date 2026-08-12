@@ -18,7 +18,8 @@ it is the only thing that lets a caller notice that a question about Chicago was
 answered out of Cults of the Blood Gods.
 
 **Coverage is declared, not implied.** 19 of the V5 line's books are indexed and
-three more cannot be (damaged source PDFs). Silence about that would read as
+three more are not yet (their PDFs were truncated on disk until 2026-08-12 and
+the extraction run has not happened). Silence about that would read as
 absence of evidence -- if the tool never says what it does not know, a model
 will assume a confident answer means the source was consulted. `coverage()`
 exists to be called, and the limitation is repeated in every tool description
@@ -104,14 +105,15 @@ INDEXED_BOOKS = [
     "Storyteller's Toolkit",
 ]
 
-# Three source PDFs are damaged -- PyMuPDF repairs them to zero pages, so there
-# is nothing to extract. They are named explicitly because 'not indexed' and
-# 'could not be indexed' are different facts and a caller may want to know it is
-# a file problem rather than a decision.
+# Three books are readable but not yet extracted. Their PDFs used to be
+# truncated on disk, which read as damage -- no page tree, is_repaired=True --
+# and were re-extracted whole from the .7z on 2026-08-12. They are named
+# explicitly because 'not indexed' and 'not yet indexed' are different facts and
+# a caller may want to know which one it is looking at.
 NOT_INDEXED = (
-    "Boston by Night, The Fall of London and In Memoriam (the source PDFs for "
-    "these three are damaged and cannot be read), plus the Storyteller's "
-    "Screen, the starter-set material and the loose one-page handouts"
+    "Boston by Night, The Fall of London and In Memoriam (readable but not yet "
+    "extracted), plus the Storyteller's Screen, the starter-set material and "
+    "the loose one-page handouts"
 )
 
 COVERAGE_NOTE = (
@@ -181,7 +183,7 @@ def search_rules(query: str, limit: int = 5, kind: str | None = None,
     Camarilla, Chicago by Night and its three supplements, Cults of the Blood
     Gods and its three supplements, Blood Sigils, Gehenna War, Blood-Stained
     Love, both Books of Nod, Storyteller's Toolkit. NOT indexed: Boston by
-    Night, The Fall of London, In Memoriam (damaged source files). A question
+    Night, The Fall of London, In Memoriam (not yet extracted). A question
     those would answer still returns results here, drawn from the 19 above.
     Always check the `book` field before citing, and call `coverage()` if
     unsure.

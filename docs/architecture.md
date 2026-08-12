@@ -54,7 +54,7 @@ stale file on disk is a real failure mode (which is exactly what bit us today).
 
 | | |
 |---|---|
-| Books extracted | 19 (3 more have damaged PDFs) |
+| Books extracted | 19 (3 more readable since 2026-08-12, not yet extracted) |
 | Prose chunks | 8,052 |
 | Stat blocks | 691 (679 clean, 12 quarantined) |
 | Discipline powers | 121 typed records |

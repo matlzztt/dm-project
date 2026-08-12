@@ -302,8 +302,10 @@ def run(pdf_dir: str, books: list[str], out_dir: str) -> int:
 # numbers is a trap, and the identical one had already been fixed in
 # `extract_statblocks.py`.
 #
-# Boston by Night, The Fall of London and In Memoriam are absent because their
-# source PDFs are damaged and open to zero pages.
+# Boston by Night, The Fall of London and In Memoriam are absent because they
+# have not been extracted yet. Their PDFs were truncated on disk until
+# 2026-08-12 and open fine now; adding them here is a corpus change and costs a
+# re-encode, so it is a deliberate run rather than a default.
 DEFAULT_BOOKS = [
     "CORE - Vampire The Masquerade 5th Edition.pdf",
     "CORE - Storyteller's Toolkit - V5E.pdf",

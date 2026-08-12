@@ -460,13 +460,26 @@ unusable or not a book.
 | Sects | Anarch, Camarilla | 704 |
 | Other | Blood Sigils, Gehenna War, Blood-Stained Love, Book of Nod (+Apocrypha), Storyteller's Toolkit | 1,488 |
 
-**Three books cannot be extracted: the PDFs are damaged.** Boston by Night,
-The Fall of London and In Memoriam all open to *zero pages* — PyMuPDF reports
-`is_repaired=True` with no page tree, despite valid headers and plausible file
-sizes (148 MB and 82 MB for two of them). This is a source-file problem, not an
-extraction one; re-extracting them from the `.7z` is the thing to try. They are
-named explicitly in the MCP coverage declaration, because "not indexed" and
-"could not be indexed" are different facts.
+**Three books are not extracted yet: Boston by Night, The Fall of London and In
+Memoriam.** They are named explicitly in the MCP coverage declaration, because
+"not indexed" and "could not be indexed" are different facts.
+
+Until 2026-08-12 this said the PDFs were *damaged* — all three opened to zero
+pages, PyMuPDF reporting `is_repaired=True` with no page tree despite valid
+headers and 148 MB / 82 MB sizes. The files were not damaged; they were
+**truncated**, and a big file that is 84% present looks exactly like a corrupt
+one. Boston's linearization dictionary declares `/L 176479814` against
+148,279,296 bytes on disk, and Fall of London declares 58,578,326 against
+221,184 — 0.4% of the file. The `.7z` holds all three at their declared sizes,
+so the previous unpack had simply not finished. Re-extracting gave 90, 266 and
+162 pages, matching the `/N` counts in those same dictionaries; none reports
+`is_repaired` and none has a single U+FFFD.
+
+The general lesson is cheap to apply: **compare the file against its manifest
+before concluding the file is broken.** A `7z l` and a size diff would have
+answered this in seconds at any point in the preceding year, and the same check
+found the Storyteller's Toolkit PDF missing from disk outright — which nothing
+had noticed, because its records were already extracted and committed.
 
 The remainder are the Storyteller's Screen, the character sheet, the errata
 (already applied as a patch layer), the starter-set material and the loose
@@ -905,8 +918,9 @@ books are chunked. What is actually left:
   skipped for the wrong reason.
 - **Extend the errata layer** to the remaining 11 out-of-scope entries once
   their chapters are extracted.
-- **The three damaged PDFs** — Boston by Night, The Fall of London, In
-  Memoriam — open to zero pages. Try re-extracting them from the `.7z`.
+- **The three unextracted books** — Boston by Night, The Fall of London, In
+  Memoriam. The PDFs were truncated, not damaged, and are whole as of
+  2026-08-12; what is left is a pipeline run over them.
 - **Chicago by Night's Oblivion powers still report `chapter: WAUNEKA`.**
   Neither the distance bound nor the identity test can fix it; see
   [Details worth knowing](#details-worth-knowing), and do not reach for a

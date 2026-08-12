@@ -169,8 +169,9 @@ specific — held-out paraphrase *recall* is 56% at both @20 and @50, so four of
 nine answers are never retrieved at all, and no amount of reordering reaches
 them.
 
-**Cover three books.** Boston by Night, The Fall of London and In Memoriam have
-damaged source PDFs that open to zero pages.
+**Cover three books.** Boston by Night, The Fall of London and In Memoriam are
+not in the corpus. Their PDFs are readable again as of 2026-08-12; the
+extraction run has not happened yet.
 
 **Tell "mentions" from "defines" perfectly.** A page that uses a term genuinely
 resembles a question about it. That is what the definitions pass is for, and it
@@ -506,10 +507,11 @@ measures nothing.
 
 These block things of their own, and none of them wait on the questions.
 
-- **Three source PDFs are damaged.** Boston by Night, The Fall of London and In
-  Memoriam open to zero pages (`is_repaired=True`, no page tree) despite valid
-  headers and 148 MB / 82 MB sizes. Next thing to try: re-extract them from the
-  `.7z`.
+- ~~Three source PDFs are damaged.~~ **Unblocked 2026-08-12.** They were
+  truncated, not damaged — the `.7z` unpack had never finished, so Fall of
+  London was 221 KB of a 58 MB file and PyMuPDF found no page tree. Re-extracted
+  from the archive; 90 / 266 / 162 pages, clean text layers. What is left is the
+  pipeline run, which is a corpus change and costs a re-encode.
 - **Ranking across 19 books has near misses.** 'Who is the prince of chicago'
   returns Milwaukee's prince from Let the Streets Run Red at *high* confidence,
   though Chicago by Night names Prince Jackson. More books make near misses
@@ -524,7 +526,8 @@ These block things of their own, and none of them wait on the questions.
 - ~~A full character sheet waits on the Skill list.~~ **Unblocked 2026-08-01**
   — you transcribed the 27 Skills, `parse_chargen.py` derives them, and
   `coterie.py` and `neighbourhood.py` now print complete sheets.
-- **Coverage of the three missing books** waits on the damaged PDFs. Every
+- **Coverage of the three missing books** now waits only on a pipeline run —
+  the PDFs were repaired 2026-08-12 and the blocker is gone. Every
   "what does Boston by Night say" question currently returns the nearest thing
   in the other nineteen, which is exactly the failure mode `coverage()` exists
   to declare.
@@ -598,7 +601,9 @@ next         me   place a Kindred by predator type: a Grim Reaper seeks
 BLOCKING     you  ten paraphrase questions  (one evening)
   \_ blocked      me   bge-base encode, and every other retrieval change
 
-separately   me   re-extract the three damaged PDFs -> three more books
+separately   me   ~~re-extract the three damaged PDFs~~ done 08-12: they were
+                  truncated, not damaged. Extracting the three books into the
+                  corpus is still to do, and is a re-encode
              me   rewrite the keyword set so it can fail
 ```
 

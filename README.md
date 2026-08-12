@@ -35,7 +35,7 @@ failed approaches because those are the load-bearing part.
 
 | Asset | Count | How it is verified |
 |---|---|---|
-| Books extracted | 19 | 3 more have damaged PDFs and open to zero pages |
+| Books extracted | 19 | 3 more are readable since 2026-08-12 but not yet run through the pipeline |
 | Prose chunks | 8,052 | words traced to their chunk's own page span; 0 unmappable characters corpus-wide |
 | Stat blocks | 691 (679 clean, 12 quarantined) | 685/685 names found in the text layer of their pages |
 | Discipline powers | 121 | 0 warnings; every heading reconciled |
@@ -69,6 +69,8 @@ Paraphrase is the one real weakness and it is severe. Ask with V5 nouns
 Every result carries its book and printed page — check them.
 
 Three books are not covered: Boston by Night, The Fall of London, In Memoriam.
+Their PDFs were truncated on disk and are now whole (2026-08-12), so this is a
+pending extraction run rather than a permanent gap.
 
 ## Phases
 
