@@ -1,10 +1,16 @@
 # Roadmap and current state
 
-**Last updated 2026-08-12** (HELD OUT 5 written, frozen and measured: twelve
-supplement paraphrase questions, 0% hit@1 / 25% recall@20, flat across every
-pass. No code or corpus change, so every count below still stands. Earlier the
-same day: the two recovered books entered the corpus, the re-encode ran, and
-bge-base was run to completion and rejected.)
+**Last updated 2026-08-13 — the board is cancelled and the table is the
+priority.** `docs/phase-4-dashboard.md` is deleted; no code was ever written
+for it. Matheus's call: *"estaremos jogando fora tempo e dinheiro em algo
+secundário. montar a mesa vem primeiro."* The tool (phases 1–3) is finished and
+verified; the chronicle is the live work. Everything below still stands
+numerically — no corpus change, so every count holds.
+
+*Previously, 2026-08-12: Phase 4 specified. Earlier the same day: HELD OUT 5
+written, frozen and measured — twelve supplement paraphrase questions, 0% hit@1 / 25% recall@20,
+flat across every pass; and before that, the two recovered books entered the
+corpus, the re-encode ran, and bge-base was run to completion and rejected.*
 
 **Before that, 2026-08-11** (Session 0 reorganised into one subject per folder,
 and `people/` and `places/` written out from the relationship files — no code
@@ -253,7 +259,7 @@ week.
 
 ## 2. Session 0
 
-**The district is built:** [`session-0/`](../session-0/README.md), one
+**The district is built:** [`chronicle/`](../chronicle/README.md), one
 subject per folder as of 2026-08-11 (it was a handful of flat files before
 that — see that folder's README for the map). Six places, sixteen mortals, two
 Kindred, and a fifteen-link chain of dependency, generated with
@@ -262,13 +268,13 @@ arranged for play. Printed content and invented content are separated
 throughout, and every person and place carries its Toolkit page.
 
 **The people and the places are now written, not tabulated** (2026-08-11).
-`session-0/people/` and `session-0/places/` used to be a table row per mortal
+`chronicle/people/` and `chronicle/places/` used to be a table row per mortal
 and three paragraphs per site. Each of the sixteen mortals, both Kindred and
 all six places now carries a full entry: the printed line and want, which
 Disciplines that blood empowers *(core p.227)*, an invented paragraph on how
 they behave in a scene, and a one-line pointer into the chain.
 
-`session-0/relationships/` was the only source, and the rule was that
+`chronicle/relations/` was the only source, and the rule was that
 **nothing in `people/` or `places/` may add a person, a link or a motive** —
 descriptions say how somebody comes across, the relationship files say what
 they do, and each entry points at a link number rather than restating it. So
@@ -514,6 +520,21 @@ Roughly in order of value.
    clumping (4.90 → 4.87 mean occupancy of the fullest site). Capping would fix
    it by trading a printed link for an arbitrary one, which is a call about
    what the generator should value. See §2.
+6. **The chronicle restructure** *(mine, specified 2026-08-12)* —
+   [`chronicle-model.md`](chronicle-model.md). Entities become permanent and
+   sessions become thin records that refer to them, because `session-0/` as a
+   *container* means session 7 creates a second Nikodem and breaks the one-copy
+   rule by directory layout rather than by anyone's mistake. Entity data moves
+   into frontmatter, which Obsidian edits natively and which makes a checker
+   possible at all. Markdown only — no code, no corpus, no re-encode.
+   **Steps 1–3 are mine; rewriting prose into pt-br is yours**, being a
+   judgement about voice. **This is now the top item, not the sixth**: with the
+   board gone, the folder layout *is* the interface.
+7. ~~**Phase 4, the board**~~ — **cancelled 2026-08-13**, brief deleted, no
+   code ever written. Setting up the table beats building a second interface to
+   it, and Obsidian already opens these files. The durable half of that brief —
+   entities as markdown with typed frontmatter — moved into
+   [`chronicle-model.md`](chronicle-model.md) and is item 6.
 
 Delivered out of this list on 2026-08-01: ~~thin-blood merits and flaws~~
 (transcribed and parsed) and ~~the chunker's one known defect~~ — which was
@@ -733,12 +754,33 @@ done  07-30  me   Phase 1 extraction + Phase 2 retrieval, 5 books -> 19;
                   against the book's own summary table; 13 of them need
                   no sect standing
 
-next         you  which coterie types suit the chronicle -- the Status/Mawla
-                  filter answers it mechanically, but 13 is still a lot
+      08-12  me   Phase 4 specified, then reframed the same day on your brief:
+                  not a V5 table screen but a general file-backed board over
+                  typed entities. Docs only -- no code, no corpus
+             me   docs/chronicle-model.md: entities permanent, sessions refer
+                  to them; frontmatter as the data layer; invented content
+                  written in pt-br from now on. Specified, not migrated
+
+      08-13  you  session 0 played: they woke in the Foundry, fed on rats,
+                  drained muggers in an alley, ended up at the club
+             you  the year: early 2000s, 2005 at the latest
+             you  the shipment is thin-blood vitae; the shark is Kindred and a
+                  government asset; Cal Bremer retconned into the athanor
+             me   the operation written, the lost floor plans recovered from
+                  git, the basement and coal tunnel drawn, narration for both
+                  descents, the dossier, and the trigger ladder
+      08-13  you  PHASE 4 CANCELLED. "montar a mesa vem primeiro."
+                  Brief deleted; the table is the priority from here
+
+next         you  a comprehensive session-0 report (owed, and it unblocks
+                  chronicle/sessions/000)
+             you  was one of the muggers Matt Hoffer? It breaks two links
+             you  who Embraced Cal -- if it was the shark, the operation stops
+                  being exploitation and becomes creation
+             me   the chronicle restructure (chronicle-model.md) -- entities
+                  out of session folders, onto that schema. Now item 1
              you  decide whether districts should cap occupancy: placing by
-                  printed cast did NOT fix the clumping (4.90 -> 4.87), and
-                  capping trades a printed link for an arbitrary one
-             me   (nothing queued -- see 'ready to be delivered')
+                  printed cast did NOT fix the clumping (4.90 -> 4.87)
              you  more verified tables
 
 was BLOCKING me   ~~a clean question set~~ done 08-12: HELD OUT 4, twelve

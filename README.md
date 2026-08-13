@@ -19,11 +19,12 @@ corpus.
 | To work on this repo | [`CLAUDE.md`](CLAUDE.md) — the standing guide. Start here. |
 | To understand how it works | [`docs/architecture.md`](docs/architecture.md) |
 | What is next, and who does it | [`docs/roadmap.md`](docs/roadmap.md) |
-| The chronicle this is aimed at — a built district, its people and the chain between them | [`session-0/README.md`](session-0/README.md) |
+| **The chronicle being played** — the district, its nineteen people, the chain and the operation | [`chronicle/README.md`](chronicle/README.md), and [`chronicle/MESA.md`](chronicle/MESA.md) at the table |
 | How we divide the work, and past mistakes | [`docs/working-together.md`](docs/working-together.md) |
 | Why the extraction is shaped as it is | [`phase-1-extraction/README.md`](phase-1-extraction/README.md) |
 | How the generators are kept honest | [`phase-3-generators/README.md`](phase-3-generators/README.md) |
 | Why retrieval is shaped as it is | [`phase-2-queries/README.md`](phase-2-queries/README.md) |
+| How chronicle content is structured, and why invented content is written in pt-br | [`docs/chronicle-model.md`](docs/chronicle-model.md) — specified, not migrated |
 | The PDF forensics behind Phase 1 | [`docs/phase-1-pdf-structure-analysis.md`](docs/phase-1-pdf-structure-analysis.md) |
 
 The phase READMEs are written as *reasoning*, not changelog. They keep the
@@ -83,7 +84,11 @@ pending extraction run rather than a permanent gap.
    reports rather than enforces, a street coterie generator that validates
    every character it builds, and a district generator: places, a mostly-mortal
    cast, and the web between them. Characters come with full Skill spreads.
-4. **Dashboard** (`phase-4-dashboard/`) — not started.
+**There is no phase 4.** A board over typed entities was specified on
+2026-08-12 and cancelled on 2026-08-13, before any code existed — setting up
+the table beats building a second interface to it, and Obsidian already opens
+these files. The idea worth keeping, entities as markdown with typed
+frontmatter, lives in [`docs/chronicle-model.md`](docs/chronicle-model.md).
 
 ## Quick start
 

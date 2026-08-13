@@ -20,7 +20,16 @@ is what the tool is for.
 - **Phase 3 — generators** (`phase-3-generators/`): feeding scenes, a legality
   validator, a street coterie generator and a district generator (places, a
   mostly-mortal cast, and the web between them). Built and self-checking.
-- **Phase 4 — dashboard**: not started.
+- **Phase 4 — the board: cancelled 2026-08-13.** It was specified the day
+  before as a general file-backed board over typed entities, and `git rm`'d
+  without a line of code being written. Matheus's call and it is the right one:
+  *"estaremos jogando fora tempo e dinheiro em algo secundário. montar a mesa
+  vem primeiro."* The tool is finished; the chronicle is alive and is the
+  product. **Do not resurrect it, and do not propose a UI.** The one durable
+  idea in that brief — entities as markdown files with typed frontmatter —
+  survived, moved into [`docs/chronicle-model.md`](docs/chronicle-model.md),
+  and is now the whole schema rather than a layer under a board. Obsidian is
+  the interface.
 
 Design rationale and the full structural analysis of the PDFs live in
 [`docs/phase-1-pdf-structure-analysis.md`](docs/phase-1-pdf-structure-analysis.md).
@@ -759,9 +768,44 @@ Where things belong, so a fresh instance is not hunting:
 | `docs/architecture.md` | how the machinery works, and the schemas |
 | `docs/evaluation-sets.md` | the five question sets, and how inclusion/exclusion decided every number |
 | `docs/writing-a-question-set.md` | the brief for writing a new held-out set — hand it to a fresh instance |
+| `docs/chronicle-model.md` | entities are permanent and sessions refer to them; frontmatter is the data layer; the pt-br rule. **Specified 2026-08-12, not yet migrated** |
 | `docs/working-together.md` | division of labour, and mistakes worth not repeating |
 | phase READMEs | why each phase is shaped as it is, including failed approaches |
-| `session-0/` | the chronicle's starting district, one subject per folder. Printed and invented are separated throughout and `session-0/provenance.md` is the single copy of which is which. **`session-0/relationships/` is the source for `people/` and `places/`** — descriptions there may say how somebody comes across, never what they do to whom, so the chain has one copy |
+| `chronicle/CLAUDE.md` | **working on the chronicle rather than the tool: read that first.** Reading order, the five rules of that folder, recipes for adding a person or a session, and the four failures already recorded there. Scoped, auto-loaded, and deliberately shares no facts with this file |
+| `chronicle/` | the chronicle: the district, its people, its places and the two webs between them. **Renamed from `session-0/` on 2026-08-13** — entities are permanent, sessions refer to them, and the old name encoded the opposite. **Start at `chronicle/MESA.md`** if you are looking for something mid-session; it is derived and says so. One file per entity under `people/`, `places/`, `districts/`, each with typed frontmatter carrying `id`, `kind`, `source` and `status` — schema in `docs/chronicle-model.md`. Printed and invented are separated throughout and `chronicle/provenance.md` is the single copy of which is which. **Never assume a `pt-br` file is a translation of its English neighbour.** Under the language rule new material is written in pt-br *first*, so the pt-br copy is where unique content accumulates. Commit `b4822eb` treated the pt-br dossier as a translation while splitting it into folders and deleted a whole chapter of floor plans that existed nowhere else; it went unnoticed for months and was found only because Matheus remembered a room. Recovered as `chronicle/places/floor-plans.md`. **Before inventing a fact for this chronicle, grep the history, not just the tree.** **A person can cross the printed/invented line**: Cal Bremer was a printed Toolkit victim and is now an invented thin-blood wearing a printed name (2026-08-13). When that happens, record it at the person, list which printed fields still check out, and fix the *tables* they appear in, not only the paragraph. **`chronicle/relations/` is the source for `people/` and `places/`** — descriptions there may say how somebody comes across, never what they do to whom, so the chain has one copy. `chronicle/narration/` is pt-br at the root with the English originals under `narration/en/`, which is the way round actual use runs. |
+
+## Language — invented content is written in pt-br
+
+**Standing rule from 2026-08-12. This is easy to violate by reflex, because we
+work in English.**
+
+The table is played in Portuguese. So **anything invented for the chronicle —
+descriptions, narration, threads, session records — is written in pt-br**, not
+written in English and translated afterwards. A translation step is a second
+copy and a chance to drift, and `chronicle/narration/en/` is eleven files of
+exactly that risk, already built.
+
+Two things stay English, and the reason is the printed/invented line this
+project already draws:
+
+- **Printed quotations and citations**, verbatim. A translated quotation is no
+  longer evidence you can check against p.13 — it is a paraphrase by us, and
+  `provenance.md`'s whole distinction collapses. A translation may sit *beside*
+  it, marked as ours.
+- **Mechanical vocabulary**, because it is a set of keys into an English
+  corpus. `resonance: Fleumático` cannot match `toolkit_victims.json` and
+  `search_rules` cannot find the rule. `Phlegmatic`, `Dominate`, `Blood
+  Potency`, `Rouse Check` are identifiers. They stay English **in the data**
+  and are translated **at display**.
+
+**Working communication stays English**: this file, `README.md`, the roadmap,
+commit messages, code and comments. Those are how we work, not what is played.
+
+**Existing content is not retro-translated.** The rule applies to what is
+generated from now on. Retranslating verified content to satisfy a rule is how
+verified content stops being verified.
+
+Full reasoning and the layer table: [`docs/chronicle-model.md`](docs/chronicle-model.md) §5.
 
 ## Style
 
