@@ -1,3 +1,9 @@
+---
+id: index.narration
+kind: index
+district: district.the-kettle
+---
+
 # O Caldeirão — narração
 
 Descrição sensorial de cada espaço em
@@ -16,8 +22,15 @@ declarado foi esticado até virar sensação, é isso que são os tópicos de
 inventado que a fonte não sugere de jeito nenhum, está marcado **[inventado]**.
 Veja [`provenance.md`](provenance.md).
 
-Esta é a versão em português, arquivo por arquivo, da pasta
-[`../`](../README.md) em inglês.
+**Esta pasta é a única cópia da narração.** Existiu um espelho em inglês em
+`narration/en/`, doze arquivos, deletado em 2026-08-18: a mesa joga em pt-br,
+nada consumia o inglês, e foi de lá que veio a única divergência de tradução
+conhecida da crônica (`loan-shark`, 2011 contra 2001). Antes de apagar, os pares
+foram diffados por cabeçalho e por citação impressa — as quatro frases que só
+existiam do lado inglês eram re-citações de
+[`../districts/district.the-kettle.md`](../districts/district.the-kettle.md),
+que continua sendo a fonte delas. O inglês está no git se alguém precisar:
+`git show HEAD:chronicle/narration/en/<arquivo>`.
 
 ## O que tem aqui
 

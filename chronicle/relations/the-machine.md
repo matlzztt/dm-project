@@ -1,3 +1,9 @@
+---
+id: relations.the-machine
+kind: relations
+district: district.the-kettle
+---
+
 # The machine *(invented — none of this is from a book)*
 
 The generator produced a fifteen-link chain of dependency. What follows keeps
@@ -12,21 +18,27 @@ For the same information as a diagram, a table, and a Mermaid flowchart, see
 Each person answers to the next. **The last name is not the top: Paul Carson
 answers to the shark, who is deliberately not in this document.**
 
-**1 · Rick Aycoke → Matt Hoffer.**
+**1 · Rick Aycoke → Matt Hoffer. `BROKEN, 2026-08-24 — Hoffer is dead.`**
 Rick stands outside the parlour with his board and shouts at the street until
 about two. He is not employed and does not think he works for anyone. But
 Hoffer has noticed that when Rick goes quiet, it is because Rick has seen
 police — so Hoffer buys him cigarettes, listens to four minutes of the theory
 once a week, and calls it charity. Rick is the parlour's early-warning system
-and has no idea. He believes, finally, that someone is listening.
+and has no idea. He believes, finally, that someone is listening. *Hoffer was
+one of the two muggers the table drained in the alley in session 0. Rick has
+lost his listener and does not know why he stopped coming.*
 
-**2 · Matt Hoffer ← Jie Lin.**
+**2 · Matt Hoffer ← Jie Lin. `BROKEN, 2026-08-24 — Hoffer is dead.`**
 The parlour's queue at closing is the best mugging in the Kettle: drunk,
 pleased with themselves, phone already in hand. Only one person is allowed to
 work it, because two would end it. Jie Lin decides who, on the strength of
 holding the back-door key — the tattooist's brother owes him and this is how
 it is being repaid. Hoffer has it this month. Jie Lin takes a third in cash and
-puts it in a coffee tin, and the tin is for a car.
+puts it in a coffee tin, and the tin is for a car. *Hoffer stopped showing up
+the same week he died. Jie Lin has a queue with nobody working it and a cut he
+is no longer collecting — he needs a replacement within the week, and
+[`quest.loan-shark-paul-sent-me.md`](../quests/quest.loan-shark-paul-sent-me.md)
+already assumes one exists.*
 
 **3 · Jie Lin ← Jon Bailey.**
 Bailey keeps a notebook of everyone in the Kettle he considers a collaborator,

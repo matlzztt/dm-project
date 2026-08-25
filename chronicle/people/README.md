@@ -3,104 +3,126 @@ id: index.people
 kind: index
 ---
 
-# As pessoas do Caldeirão
+# The Kettle's people
 
-**Dezenove arquivos, um por pessoa.** Quinze mortais impressos, três Kindred, e
-o agiota — que fica fora do mapa de propósito e mesmo assim é uma entidade,
-porque tem Vínculo, tem livro e tem operação.
+**Twenty-four files, one per person.** Fifteen printed mortals, three resident
+Kindred, the shark — who stays off the map on purpose and is still an entity,
+because he holds a Bond, holds the book, and holds the operation — and, since
+2026-08-24, the five player characters.
 
-Foi assim a partir de 2026-08-13. Antes eram dois arquivos, `mortals.md` e
-`kindred.md`, e a prosa deles está aqui dentro **palavra por palavra** — o
-split moveu texto, não reescreveu nenhum. O motivo está em
-[`../../docs/chronicle-model.md`](../../docs/chronicle-model.md): uma pessoa
-existe uma vez, atravessa quantas sessões for, e muda de estado com a edição de
-**um** arquivo. O Cal virando thin-blood custou sete arquivos no modelo antigo.
+That's how it's been since 2026-08-13. Before that there were two files,
+`mortals.md` and `kindred.md`, and their prose is in here **word for word** —
+the split moved text, it didn't rewrite any. The reason is in
+[`../../docs/chronicle-model.md`](../../docs/chronicle-model.md): a person
+exists once, appears across however many sessions, and changes state by
+editing **one** file. Cal becoming a thin-blood cost seven files under the old
+model.
 
-## Como ler um arquivo
+## How to read a file
 
-| Parte | O que é |
+| Part | What it is |
 |---|---|
-| O frontmatter | **Dados.** `id`, `source` apontando para o registro impresso da Fase 1, `resonance`, `place`, `rung`, `status`. Em inglês porque são chaves — ver a regra de idioma em [`chronicle-model.md`](../../docs/chronicle-model.md) §5 |
-| A citação em bloco | **Impresso.** A linha do *Toolkit*, o que a pessoa quer, e a Resonance |
-| A nota de Resonance | **Impresso**, de outra página: quais Disciplines aquele sangue potencializa *(core p.227)* |
-| O itálico | **Inventado.** Quem a pessoa é numa cena |
-| **In the machine** | Um ponteiro, não um resumo. Os números entre colchetes são os elos de [`../relations/the-machine.md`](../relations/the-machine.md) |
+| The frontmatter | **Data.** `id`, `source` pointing at Phase 1's printed record, `resonance`, `place`, `rung`, `status`. English because these are keys |
+| The block quote | **Printed.** The *Toolkit* line, what the person wants, and the Resonance |
+| The Resonance note | **Printed**, from a different page: which Disciplines that blood empowers *(core p.227)* |
+| The italics | **Invented.** Who the person is in a scene |
+| **In the machine** | A pointer, not a summary. The bracketed numbers are links in [`../relations/the-machine.md`](../relations/the-machine.md) |
 
-**Um aviso sobre a linha de Resonance.** Estas pessoas **não** estão em sangue
-que combina com o site onde foram colocadas — elas foram movidas pelo elenco
-impresso de cada lugar, não pela Resonance. **Alimente-se da pessoa, não da
-sala.** A Resonance individual está no frontmatter e não mudou.
+**One note on the Resonance line.** These people are **not** standing in
+blood that matches the site they were placed at — they were moved by each
+location's printed cast, not by Resonance. **Feed on the person, not the
+room.** Individual Resonance is in the frontmatter and hasn't changed.
 
-## O elenco, numa tela
+## The cast, on one screen
 
-Rungs são de [`../relations/map.md`](../relations/map.md); o degrau de baixo é
-o 16. Para a versão de mesa, com relógios e o que os jogadores sabem, use
-[`../MESA.md`](../MESA.md).
+Rungs come from [`../relations/map.md`](../relations/map.md); the bottom rung
+is 16. For the table version, with clocks and what the players know, use
+[`../dossier.md`](../dossier.md) §4.
 
-| Rung | Quem | Ofício | Onde | Resonance | A coisa única |
+| Rung | Who | Trade | Where | Resonance | The single thing |
 |---|---|---|---|---|---|
-| 1 | [Paul Carson](person.paul-carson.md) | vendedor *(p.17)* | Agiota | Melancholy | A fachada do agiota; também nunca o conheceu |
-| 2 | [Ronald Duchesne](person.ronald-duchesne.md) | **caçador** *(p.19)* | Fundição | Melancholy | Já matou um de vocês, de dia — **e era o errado** |
-| 3 | [Nikodem Petrovsky](person.nikodem-petrovsky.md) | traficante *(p.13)* | Estúdio | Phlegmatic | Sabe de tudo, e tem a chave da porta seca |
-| 4 | [Lee Pan](person.lee-pan.md) | balada *(p.11)* | Igreja | Sanguine | 11 mil fotos, uma delas é prova |
-| 5 | [Donte Mitchell](person.donte-mitchell.md) | motoqueiro *(p.9)* | Estúdio | Choleric | Juntando pra ir embora; o cobre é o caminho |
-| 6 | [Beto Tejada](person.beto-tejada.md) | peão *(p.15)* | Igreja | Phlegmatic | A lista de papel, e onze semanas nela |
-| 7 | [Cal Bremer](person.cal-bremer.md) | punk *(p.17)* | **sumido — subsolo da Ocupação** | *(thin-blood)* | Não é mortal. Está sendo sangrado |
-| 8 | [Frank Meyer](person.frank-meyer.md) | corno *(p.12)* | Agiota | Choleric | Dono do prédio do estúdio e da Ocupação |
-| 9 | [Bastiano Ybarra](person.bastiano-ybarra.md) | detetive *(p.17)* | Boate | Phlegmatic | Comprado, e ainda trabalhando o caso |
-| 10 | [Braden Cortez](person.braden-cortez.md) | ator *(p.9)* | Boate | Sanguine | Quer juventude eterna, e vai reconhecer |
-| 11 | [Justin Kucharski](person.justin-kucharski.md) | passeador *(p.13)* | Ocupação | Sanguine | O único freio da Renee, sem saber |
-| 12 | [Vic Evans](person.vic-evans.md) | bêbado *(p.13)* | Agiota | Melancholy | Lembra de tudo |
-| 13 | [Jon Bailey](person.jon-bailey.md) | anarquista *(p.9)* | Ocupação | Choleric | O caderno, embaixo de um colchão |
-| 14 | [Jie Lin](person.jie-lin.md) | manobrista *(p.21)* | Estúdio + boate | Phlegmatic | A chave, a lata, e o carro que ele não cita |
-| 15 | [Matt Hoffer](person.matt-hoffer.md) | assaltante *(p.16)* | Estúdio | Choleric | Tem a fila este mês — **e talvez tenha morrido no beco** |
-| 16 | [Rick Aycoke](person.rick-aycoke.md) | pregador *(p.17)* | Igreja + porta do estúdio | Choleric | Certo sobre tudo; acreditado por ninguém |
+| 1 | [Paul Carson](person.paul-carson.md) | salesman *(p.17)* | Loan shark | Melancholy | The shark's front; has never met him either |
+| 2 | [Ronald Duchesne](person.ronald-duchesne.md) | **slayer** *(p.19)* | Foundry | Melancholy | Has already killed one of you, by day — **and it was the wrong one** |
+| 3 | [Nikodem Petrovsky](person.nikodem-petrovsky.md) | dealer *(p.13)* | Parlour | Phlegmatic | Knows everything, and holds the key to the dry door |
+| 4 | [Lee Pan](person.lee-pan.md) | clubber *(p.11)* | Church | Sanguine | 11,000 photos, one of them is evidence |
+| 5 | [Donte Mitchell](person.donte-mitchell.md) | biker *(p.9)* | Parlour | Choleric | Saving up to leave; the copper is the way |
+| 6 | [Beto Tejada](person.beto-tejada.md) | labourer *(p.15)* | Church | Phlegmatic | The paper list, eleven weeks on it |
+| 7 | [Cal Bremer](person.cal-bremer.md) | punk *(p.17)* | **gone — the Squat's sub-basement** | *(thin-blood)* | Not mortal. Is being bled |
+| 8 | [Frank Meyer](person.frank-meyer.md) | cuckold *(p.12)* | Loan shark | Choleric | Owns the parlour building and the Squat |
+| 9 | [Bastiano Ybarra](person.bastiano-ybarra.md) | detective *(p.17)* | Club | Phlegmatic | Bought, and still working the case |
+| 10 | [Braden Cortez](person.braden-cortez.md) | actor *(p.9)* | Club | Sanguine | Wants eternal youth, and will recognise it |
+| 11 | [Justin Kucharski](person.justin-kucharski.md) | dog walker *(p.13)* | Squat | Sanguine | Renee's only brake, unknowingly |
+| 12 | [Vic Evans](person.vic-evans.md) | drunk *(p.13)* | Loan shark | Melancholy | Remembers everything |
+| 13 | [Jon Bailey](person.jon-bailey.md) | anarchist *(p.9)* | Squat | Choleric | The notebook, under a mattress |
+| 14 | [Jie Lin](person.jie-lin.md) | valet *(p.21)* | Parlour + club | Phlegmatic | The key, the tin, and the car he won't mention |
+| 15 | [Matt Hoffer](person.matt-hoffer.md) | mugger *(p.16)* | Parlour | Choleric | Has the queue this month — **and may have died in the alley** |
+| 16 | [Rick Aycoke](person.rick-aycoke.md) | ranter *(p.17)* | Church + parlour doorway | Choleric | Right about everything; believed by nobody |
 
-**Duas pessoas trabalham em salas onde não estão listadas.** O Jie Lin
-estaciona carro na boate e faz ponto no estúdio; o Rick fica na frente da
-igreja e dorme na porta do estúdio. Ambos estão listados onde a fonte os coloca.
+**Two people work in rooms where they aren't listed.** Jie Lin parks cars at
+the club and clocks in at the parlour; Rick stands in front of the church and
+sleeps in the parlour doorway. Both are listed where the source places them.
 
-## Os Kindred
+## The Kindred
 
-| Quem | O que é | Onde |
+| Who | What | Where |
 |---|---|---|
-| [Renee Galvez](person.renee-galvez.md) | Caitiff · 13ª · BP 1 · Grim Reaper | Ocupação, 3º andar |
-| [Anton Reyes](person.anton-reyes.md) | Caitiff · 12ª · BP 1 · Grim Reaper · **Blood Bound** | Ocupação, térreo |
-| [Cal Bremer](person.cal-bremer.md) | Thin-blood · BP 0 · `Athanor Corporis` | Ocupação, subsolo, **trancado** |
-| [O agiota](person.the-shark.md) | Kindred · ativo de um governo | **fora do Caldeirão, sempre** |
+| [Renee Galvez](person.renee-galvez.md) | Caitiff · 13th · BP 1 · Grim Reaper | Squat, 3rd floor |
+| [Anton Reyes](person.anton-reyes.md) | Caitiff · 12th · BP 1 · Grim Reaper · **Blood Bound** | Squat, ground floor |
+| [Cal Bremer](person.cal-bremer.md) | Thin-blood · BP 0 · `Athanor Corporis` | Squat, sub-basement, **locked up** |
+| [The shark](person.the-shark.md) | Kindred, full vampire · Ventrue · government asset | **outside the Kettle, always** |
 
-**Nenhum dos três conhece a palavra Camarilla.** A Renee ouviu dizer que
-existem regras e não foi informada de quais.
+## The player characters
 
-### O que a Renee e o Anton são um para o outro
+**Five files, added 2026-08-24** once names and clans settled — before that
+the coterie existed only in the session records, under the players' own
+names. Full sheet in
+[`../sessions/002-control-sheet.md`](../sessions/002-control-sheet.md) §1,
+which is the source for anything that changes session to session (Hunger,
+Bonds, Humanity going forward); these files carry what doesn't.
 
-*Concorrentes, e os dois sabem.* Ambos caçam a Ocupação, ambos comem de quem
-está morrendo, e seis quarteirões não têm isso para dois. *Nenhum dos dois
-disse em voz alta, porque dizer exigiria que um propusesse uma solução.* A
-Renee decidiu que o Anton é um problema sobre o qual talvez precise agir; o
-Anton decidiu que a Renee é companhia.
+| Who | Player | Clan | Predator type | BP | Humanity |
+|---|---|---|---|:---:|:---:|
+| [Zwei](person.zwei.md) | Luana | Malkavian | Scene Queen | 1 | 7 |
+| [Leona](person.leona.md) | Clara | Toreador | Scene Queen | 1 | 7 |
+| [Andreas Maller](person.andreas-maller.md) | Abel | Nosferatu | Trapdoor† | 1 | 7 |
+| [Jonas](person.jonas.md) | Jupiter | Hecata | Grim Reaper | 1 | 8 |
+| [Leonor Sinclair](person.leonor-sinclair.md) | Sofia | Ventrue | *open* | 1 | 7 |
 
-*Os jogadores são a terceira boca, e a conta já não fechava com dois.* A
-chegada deles não cria o conflito — termina ele.
+All five sleep on the Squat's third floor, north room. † Best-fit guess for
+Andreas's concept — see his file's `predator_type_note`. **From here on, refer
+to the coterie by character name, not player name.**
 
-### A colocação dos dois é um override manual
+**None of the three know the word Camarilla.** Renee's heard there are rules
+and hasn't been told which.
 
-Ambos foram colocados por **predator type**, não por Resonance. O gerador os
-mandou para o estúdio de tatuagem porque a Resonance de lá alimenta as
-Disciplines deles, que é uma regra impressa real; mas Grim Reapers, pela
-descrição impressa, procuram *"hospice care facilities, assisted living homes
-and shelters"* *(Player's Guide, p.107)*, e o gerador não consegue ver isso.
-Ver [`../provenance.md`](../provenance.md).
+### What Renee and Anton are to each other
+
+*Rivals, and both know it.* Both hunt the Squat, both feed on the dying, and
+six blocks doesn't have enough of that for two. *Neither has said it aloud,
+because saying it would require one of them to propose a solution.* Renee has
+decided Anton is a problem she may need to act on; Anton has decided Renee is
+company.
+
+*The players are the third mouth, and the arithmetic already failed with
+two.* Their arrival doesn't create the conflict — it ends it.
+
+### Their placement is a manual override
+
+Both were placed by **predator type**, not by Resonance. The generator sent
+them to the tattoo parlour because its Resonance feeds their Disciplines,
+which is a real printed rule; but Grim Reapers, by their printed description,
+seek *"hospice care facilities, assisted living homes and shelters"*
+*(Player's Guide, p.107)*, and the generator can't see that. See
+[`../provenance.md`](../provenance.md).
 
 ---
 
-## Também aqui
+## Also here
 
-- [`appearance.md`](appearance.md) — como cada um é de olhar, em pt-br, feito
-  para ser colado em outro modelo. Não é autoridade sobre nada além de
-  aparência.
+- [`appearance.md`](appearance.md) — what everyone looks like, written to be
+  pasted into another model. Not authoritative on anything but appearance.
 
-**A autoridade sobre quem deve o quê a quem continua sendo
-[`../relations/`](../relations/).** As descrições aqui podem dizer *como alguém
-se apresenta*, nunca *o que essa pessoa faz com quem* — é o que mantém a
-corrente com uma cópia só.
+**Authority over who owes what to whom is still
+[`../relations/`](../relations/).** The descriptions here may say *how
+someone comes across*, never *what that person does to whom* — that's what
+keeps the chain a single copy.

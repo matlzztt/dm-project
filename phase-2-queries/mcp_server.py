@@ -41,6 +41,7 @@ from __future__ import annotations
 import logging
 import os
 import sys
+import time
 import warnings
 
 warnings.filterwarnings("ignore")
@@ -64,6 +65,10 @@ logging.basicConfig(level=logging.WARNING, stream=sys.stderr, force=True)
 for noisy in ("httpx", "httpcore", "huggingface_hub", "sentence_transformers",
               "transformers", "urllib3", "filelock"):
     logging.getLogger(noisy).setLevel(logging.ERROR)
+
+# Startup timings go to stderr, which the client captures into its log. Without
+# them a handshake that expired and a server that died are the same two lines.
+log = logging.getLogger("v5-rules")
 
 from mcp.server.fastmcp import FastMCP
 
@@ -138,6 +143,12 @@ _index = None
 
 
 def index():
+    """The index, built once at startup.
+
+    Nothing may call this for the first time after mcp.run() has started --
+    see the comment at the bottom of this file. It stays lazy only so that
+    importing this module for a test does not load a gigabyte of torch.
+    """
     global _index
     if _index is None:
         _index = v5index.load()
@@ -364,10 +375,45 @@ def coverage() -> dict:
 
 
 if __name__ == "__main__":
-    # Load eagerly. The embedding model takes a few seconds on first use, and
-    # paying that at startup rather than inside the first tool call keeps a
-    # client from timing out on its opening request.
+    # Load everything before mcp.run(), and time it to stderr.
+    #
+    # This is not a performance choice, it is the only arrangement that works,
+    # and the obvious improvement to it deadlocks. **Once the stdio transport
+    # is up, this process can no longer import a C extension.** mcp reads stdin
+    # on a worker thread, that thread sits in a blocking read whenever no
+    # request is in flight, and a `import numpy` on any other thread then stops
+    # forever inside `create_module` -- the same frame at 25s, 50s and 75s.
+    # Ten lines reproduce it with no mcp and no asyncio involved: start a
+    # thread reading lines from a stdin pipe, then import numpy from the main
+    # thread. Without the thread the import takes 0.1s; with it, the process
+    # never finishes. So a lazy `index()` on the first tool call hangs the tool
+    # call, and a background thread overlapping the handshake hangs the thread.
+    # Both were tried on 2026-08-19.
+    #
+    # That leaves the client's deadline as the thing to live with rather than
+    # engineer around, and it is what "v5-rules keeps crashing" actually is.
+    # The process does not read stdin until mcp.run(), so `initialize` goes
+    # unanswered for the whole load, and Claude Desktop cancels the handshake
+    # at exactly 60 seconds. Nothing crashes: the client tears down a server
+    # that is still starting, which in its log looks identical to a crash.
+    #
+    # The load is ~6s with the page cache hot and 20-30s cold, almost all of it
+    # `import sentence_transformers` pulling in torch -- about a gigabyte of
+    # DLLs off disk. So the deciding factor is whether those pages are resident,
+    # which is why it fails when the machine is under memory pressure and
+    # succeeds when it is not. The Desktop log bears that out: successful
+    # handshakes spread from 20s to 56s and one answered at 62s, two seconds
+    # late. Nothing in this file can shorten that; see CLAUDE.md.
+    #
+    # The warm-up query stays for the same reason the load does: encoding
+    # pulls in further torch modules, and anything still unimported when
+    # mcp.run() starts can never be imported afterwards.
+    t0 = time.time()
     ix = index()
+    log.warning("index loaded in %.1fs", time.time() - t0)
     if ix.semantic is not None:
+        t1 = time.time()
         ix.search("warm up the model", k=1)
+        log.warning("model warm in %.1fs (%.1fs total; the client gives 60s)",
+                    time.time() - t1, time.time() - t0)
     mcp.run()

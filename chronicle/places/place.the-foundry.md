@@ -106,3 +106,33 @@ pattern is standing.*
 
 **Read-aloud version:** [`narration/the-foundry.md`](../narration/the-foundry.md)
 and [`narration/opening.md`](../narration/opening.md) for the suggested start.
+
+## Session 1 — there are two drained bodies on this site
+
+*See [`../sessions/001-the-fourth-presence.md`](../sessions/001-the-fourth-presence.md).*
+
+At about 05:30, rather than sleep beside an alley with two of session 0's bodies
+in a bin, **Abel moved them here.** He dragged both to the fence of the
+industrial complex and put them on a warehouse roof. One stayed on the roof.
+**The other went through a window panel and landed inside**, noisily and
+messily. *That is the current state of this location and it is worse than the
+alley was.*
+
+**Why it is worse, in three lines nobody at the table has worked out yet:**
+
+- **This is the slayer's building.** Ronald Duchesne walks this site — it is his
+  `place:` — and he is already on step 1 of his ladder with a photograph of the
+  alley. He now has a second scene, on ground he covers by routine, with the
+  same signature.
+- **Beto's crew come twice a week**, Tuesdays and Saturdays, four men and a van,
+  and they are stripping the very galleries under the pour floor. They are not
+  supposed to be here either, *which is exactly why what they do with a body is
+  unpredictable — reporting it costs them the site.*
+- **Renee hunts here.** She may find them before either of the above, and she is
+  currently auditioning for an authority she has invented. *Consider what she
+  thinks a tidy person does with two drained corpses on her hunting ground the
+  night after five strangers moved into her building.*
+
+**Nobody has found them yet.** *When they are found and by whom is the open
+question, and it is a better clock than a date: the roof one may sit for weeks,
+and the one on the shop floor is at eye level for anyone who opens that door.*

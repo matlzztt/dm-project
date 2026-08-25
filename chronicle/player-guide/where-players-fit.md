@@ -1,3 +1,9 @@
+---
+id: guide.where-players-fit
+kind: guide
+district: district.the-kettle
+---
+
 # Where the players fit *(invented)*
 
 They are a third party in a district that already has two, arriving into an

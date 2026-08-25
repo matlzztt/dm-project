@@ -1,4 +1,10 @@
-# Session 0 — building a character at this power level
+---
+id: guide.character-creation
+kind: guide
+district: district.the-kettle
+---
+
+# Building a character at this power level
 
 > **Unverified.** This file's rules citations have not been through this
 > repo's page-by-page verification process — see

@@ -1,4 +1,10 @@
-# Session 0 — what the body knows and the mind doesn't
+---
+id: guide.first-night
+kind: guide
+district: district.the-kettle
+---
+
+# The first night — what the body knows and the mind doesn't
 
 > **Unverified.** This file's rules citations have not been through this
 > repo's page-by-page verification process — see

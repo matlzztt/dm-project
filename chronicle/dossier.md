@@ -1,430 +1,366 @@
-# O Caldeirão — o dossiê
+---
+id: index.dossier
+kind: index
+---
 
-**Escrito em 2026-08-13, em pt-br.** É a leitura corrida do distrito: a
-história, os lugares, as pessoas, o que liga uma coisa na outra e o que está
-prestes a quebrar. Serve para ler antes de uma sessão e para entregar a quem
-está chegando no projeto.
+# The dossier — the Kettle's panel
 
-> **Nada aqui é fonte de nada.** Este documento *re-renderiza* o que está em
-> `setting/`, `places/`, `people/`, `relationships/` e `hooks/`. Se ele
-> discordar de qualquer um deles, **eles ganham**. É a mesma disciplina que
-> [`relationships/map.md`](relations/map.md) declara sobre si mesmo, e
-> existe pelo mesmo motivo: um dossiê bonito que vira segunda fonte é como
-> duas versões do distrito começam a existir.
->
-> Onde este documento **deduz** alguma coisa em vez de re-render, está marcado
-> `[deduzido]`.
+**Open this when you play, and you should not need anything else.** Four things,
+in this order: what is live right now, what you can play tonight, what is armed
+and waiting, and the tables.
 
-Citações impressas ficam em inglês e verbatim, com página, porque são
-verificáveis. Vocabulário mecânico fica em inglês porque é chave de busca.
+> **Derived. It is the source of nothing.** Every line here summarises a file
+> that outranks it — if they disagree, the file wins. The links exist for you to
+> **check**, not to read before playing.
+
+**Chicago, 2004–2005, late autumn.** Salt on the road, fog until ten, last bus at
+00:40, and it is **before the smoking ban** — the parlour is smoky inside. The
+Kettle is a **newly designated Anarch free zone**: no Prince, no Sheriff, nobody
+with authority watching. That is what makes everything below possible
+*(Camarilla p.114 — [`districts/district.the-kettle.md`](districts/district.the-kettle.md))*.
+
+Printed quotations stay English and verbatim, with the page, because they are
+checkable. Mechanical vocabulary stays English because it is a search key.
 
 ---
 
-## O que mudou em 13/08/2026
+# 1 · The state of things
 
-Tudo abaixo foi decidido ou corrigido nesta sessão, e os detalhes de cada linha
-estão em [`provenance.md`](provenance.md).
+## What is live right now
 
-| O quê | De | Para |
+**After session 1** *(played 2026-08-23, record revised 2026-08-24 —
+[`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md))*.
+**Sessions 0 and 1 are the same night.**
+
+| What is live | What it has already cost | Check |
 |---|---|---|
-| **O ano** | "entre 2000 e 2010" | **early 2000s, no máximo 2005** |
-| Agência bancária | 2011 | **1998**, quatro anos depois da fundição |
-| Aluguel da Ocupação | 2019 | **dois invernos atrás** |
-| Lei antifumo | dial em aberto | resolvido: **antes de 2006**, estúdio enfumaçado por dentro |
-| A carga do Nikodem | "algo grande, acima do nível dele" | **sangue de thin-blood**, cortado e vendido na rua |
-| O agiota | uma voz no telefone | **Kindred, e ativo de um governo** que acabou de descobrir que vampiros existem |
-| O distrito | sem explicação política | **zona livre** recém-designada *(Camarilla p.114)* |
-| Cal Bremer | vítima mortal impressa *(Toolkit p.17)* | **thin-blood**, `Athanor Corporis`, trancado |
-| Anton Reyes | carcereiro por conta própria | **Blood Bound** ao agiota; não escolhe nada |
-| Nikodem | paga o Duchesne por medo | **sabe de tudo, tem a chave da porta seca**, e paga por cálculo |
-| O irmão do Duchesne | vingado | **retcon: ele matou o vampiro errado** |
-| A cela | não existia | subsolo alagado da Ocupação — que **já estava na planta** |
-| As plantas | apagadas em `b4822eb` | **recuperadas do git**, mais o subsolo e o túnel, novos |
+| **The coterie sleeps on the Squat's third floor** | Renee offered. They are **two floors above Cal** and three metres above Anton, and know about neither | [`places/place.the-squat.md`](places/place.the-squat.md) |
+| **Zwei sensed four in her first and only vision, and the fourth answered** | She reached for the shark's node once — the roll came back with two dice failing — and was shut off. **He knows she exists** — the top found out before any product hit the street. **The fourth is a full vampire, Ventrue**, decided 2026-08-24 | [`people/person.the-shark.md`](people/person.the-shark.md) |
+| **Matt Hoffer was one of session 0's muggers** | He is dead. Links [1] and [2] broke that night, and Jie Lin is looking for a replacement within the week | [`people/person.matt-hoffer.md`](people/person.matt-hoffer.md) · [`relations/the-machine.md`](relations/the-machine.md) |
+| **Renee felt the vision** | Something looked directly at the woman who has spent two years waiting to be summoned. She will not file that under coincidence | [`people/person.renee-galvez.md`](people/person.renee-galvez.md) |
+| **The bodies are at the Foundry and the alley is clean** | One on the warehouse roof, one inside through a window panel. It is Duchesne's ground, and Beto's crew dig there Tue/Sat. **Duchesne photographs an empty alley this morning** | [`places/place.the-foundry.md`](places/place.the-foundry.md) · [`hooks/the-hunter.md`](hooks/the-hunter.md) |
+| **Anton found out there are not two of them** | Broke one of their elbows with Prowess and spent the rest of the night making up for it: calmed them down and **taught Abel to heal** | [`people/person.anton-reyes.md`](people/person.anton-reyes.md) |
+| **They waded the cellar water** | The cell's lock is a rule that does not apply to them, and they do not know it was a lock. What holds the door now is an iron bar on the dry side | [`places/floor-plans.md`](places/floor-plans.md) |
+| **Two mutual Blood Bonds forming inside the coterie** | Leona↔Zwei **2/3**, Andreas Maller↔Jonas **1/3**. One drink separates the first pair *(core pp.233-234, the Blood wedding)* | [`sessions/002-control-sheet.md`](sessions/002-control-sheet.md) §1 |
+| **Rick saw the five walk into the Squat with Anton and Renee** | Not a bite — a group, which keeps it private to him instead of turning it into a police report. **He knows where they sleep**, and he is the trigger that moves Duchesne | [`people/person.rick-aycoke.md`](people/person.rick-aycoke.md) |
+| **Jonas refused to kill, and nobody fed in session 1** | Five Rouse Checks at dusk on yesterday's hunger. The easiest hunting in the district is the building they sleep in *(Toolkit p.34)* | [`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md) |
+| **Cal has been off the street for weeks** | His name has been on Beto's paper list for **eleven weeks**. The neighbourhood filed it as one more junkie who left | [`people/person.cal-bremer.md`](people/person.cal-bremer.md) |
+| **The shipment has not arrived** | Until it does, every arrangement on this page holds | [`relations/the-operation.md`](relations/the-operation.md) |
 
-**Duas correções de método**, que valem mais que qualquer linha da tabela e
-estão no [`../CLAUDE.md`](../CLAUDE.md): nunca presumir que um arquivo `pt-br`
-é tradução do vizinho em inglês, e **grepar o histórico antes de inventar um
-fato para esta crônica** — o porão alagado existia, tinha sido apagado, e foi
-inventado do zero num prédio errado antes de alguém procurar direito.
+## What the players know
 
----
+*Edit this table every session. It is the one thing on this sheet that cannot be
+rebuilt from another file — and the one a Storyteller most easily loses track of.*
 
-## 1. O nome, e o buraco
-
-A fundição fechou em **1994** e o nome sobreviveu a ela. Ninguém que mora aqui
-hoje derramou metal; herdaram a palavra dos avós, do jeito que se herda uma
-dívida. De vez em quando ainda aparece o nome da usina fundido numa tampa de
-bueiro ou num suporte de poste, e ninguém lê mais.
-
-Seis quarteirões num fundo de bacia — e a bacia tem explicação: **o chão não
-afunda, tudo em volta foi levantado.** Aterro ferroviário de dois lados, um
-viaduto e o leito elevado de uma expressa. O Caldeirão é baixo porque é o
-bolso que a infraestrutura deixou pra trás. Daí sai o resto: a neblina que fica
-até as dez, o vento que passa por cima e nunca desce, o som que se junta no
-meio, e o sal de rua de novembro a março que come o metal por baixo.
-
-O que o distrito tem: uma linha de ônibus que para às 00:40, uma igreja que
-nunca tranca, um prédio onde ninguém cobra aluguel e onze acres de fábrica
-morta que vale mais desmontada do que de pé. O que não tem: banco, mercado,
-polícia entre os turnos, e ninguém que acredite que a cidade vai voltar.
-
-### A linha do tempo
-
-| Quando | O quê |
+| They know | They don't |
 |---|---|
-| 1994 | A fundição fecha |
-| 1998 | A agência bancária vai embora, seguindo a folha de pagamento |
-| ~1999 | Tudo de valor acima do solo já foi levado; o que sobrou está nas paredes e sob o piso |
-| ~3 anos atrás | Cal Bremer mata o irmão caçula de Ronald Duchesne num frenesi de Hunger |
-| há ~2 anos | **A boate abre**, a 400 m, do lado bom do corte |
-| há ~2 anos | Anton Reyes chega à Ocupação e nunca mais sai |
-| dois invernos atrás | Três homens vêm cobrar o Frank; o Cal fica na porta e apanha |
-| dois invernos atrás | Frank para de cobrar aluguel da Ocupação, e nunca diz por quê |
-| há 18 meses | Vic Evans assina, no fundo da loja do agiota, uma coisa que não leu |
-| há 11 meses | Braden começa a entregar o envelope no estacionamento |
-| há 8 meses | Paul põe Duchesne para cobrar no livro |
-| recentemente | **O distrito é designado zona livre** |
-| há 11 semanas | O nome do Cal entra na lista de pagamento do Beto e não sai |
-| há semanas | **O Cal some da rua.** O bairro registra como mais um viciado que se mandou |
-| agora | A carga ainda não chegou |
+| They woke in the Foundry with no sire and no explanation | That there is an operation |
+| Rats feed you and grant nothing | That Cal exists |
+| The club is the best hunting | That Duchesne exists — though he already knows about them |
+| That there are **four** presences, and the fourth **switched Zwei off** | Who the fourth is, and that it has never set foot in the district |
+| That they can **cross the cellar water** | That it was the lock, and that only they can |
+| That one of them is **below the street and in water** | That she is their own kind, and what is being done to her |
+| The names Anton and Renee, and the faces | That Anton has an owner, and that Renee knows what he does |
+| That there is a **cellar**, a **stair** and a **steel door with a bar** | What is behind it, and that there is a second, dry way in |
+| That Anton hits far harder than he looks | That it is **Potence 2**, and that it cost him blood |
+| That you can call the Blood and close your own body | The price in Hunger, and what happens past 5 |
+
+**The table**, names and clans settled 2026-08-24 — **refer to them by
+character name from here on**: **Zwei** *(Malkavian, Luana's character)*,
+**Leona** *(Toreador, Clara's character)*, **Andreas Maller** *(Nosferatu,
+Abel's character)*, **Jonas** *(Hecata, Jupiter's character)*, **Leonor
+Sinclair** *(Ventrue, Sofia's character)*. Files now exist per character in
+[`people/`](people/README.md). Predator type, Blood Potency, Hunger and
+Humanity are in the [session 2 control sheet](sessions/002-control-sheet.md)
+§1 — settled for all but **Leonor's predator type**. *Leonor's background
+sits in `sof.md` at the repo root and needs folding into her file.*
+
+## Decisions that are yours
+
+*Four resolved on 2026-08-24; the rest are still open.*
+
+- ~~**Was one of the muggers Matt Hoffer?**~~ **Yes.** Dead; links [1] and [2]
+  broke the first night and Jie Lin is looking for a replacement within a week.
+- ~~**Who Embraced Cal?**~~ **Best guess: not the shark** — an unknown, now-gone
+  sire, kept as exploitation rather than creation. Invented and reversible; see
+  [`people/person.the-shark.md`](people/person.the-shark.md).
+- ~~**Is the shark a full vampire or a thin-blood with `Catenating Blood`?**~~
+  **Full vampire, Ventrue.**
+- **What lies south, now that the club has moved north?** Deliberately open since
+  2026-08-24 — [`places/floor-plans.md`](places/floor-plans.md).
+- ~~**Leona's clan**~~ **Toreador.** ~~predator type / BP / Hunger / Humanity for
+  all five~~ **Settled, bar Leonor Sinclair's predator type.**
+- **The nature of Zwei's affliction.** The category is settled: **Physical**
+  *(core p.79)*.
+- **Adopt the vision's `3 cameras` as its one deliberate error?** There are four.
+  Open suggestion in the
+  [session 1 record](sessions/001-the-fourth-presence.md).
+- **Give Anton a second dot of Oblivion?** It makes the elbow retroactively
+  printed — [`people/person.anton-reyes.md`](people/person.anton-reyes.md).
 
 ---
 
-## 2. Por que este distrito é possível
+# 2 · Things that can happen now
 
-**O Caldeirão virou zona livre há pouco**, e é isso que permite tudo o que
-vem depois. O mecanismo é impresso *(Camarilla p.114)*: a Camarilla designa
-partes da cidade para uso exclusivo dos Anarchs, e *"the free zones tend to be
-placed within the least hospitable parts of the city."*
+**Five quests, one per building plus the Club, rewritten from scratch on
+2026-08-21** on a new brief: **investigation and combat**. Cast that already
+exists, no invented people or links, and every fight uses a printed stat block
+with book and page. None of them touches the operation, the shark or the cellar —
+that is §3, deliberately.
 
-**A Torre de Marfim desenhou uma linha em volta do pior pedaço e foi embora.**
-Não há Príncipe para notar, não há Xerife para investigar, e nenhum Anarch
-estabeleceu nada aqui porque não há nada aqui. O distrito não é explorável
-apesar de ser livre — **é explorável porque ser livre significa que ninguém com
-autoridade vai olhar.**
+| Building | Quest | The shape | The fight | What is left behind |
+|---|---|---|---|---|
+| **Parlour** | [**Wet Ink**](quests/quest.parlour-wet-ink.md) | a crime scene with a deadline | two men come back through the door nobody is watching | a cup of ink with vitae in it, and Rick with his listener |
+| **Squat** | [**No One Keeps a List**](quests/quest.squat-no-one-keeps-a-list.md) | hunting an object in a building with no record | a handover in the alley, with dogs — and Anton if they go inside | ninety pages with everybody's name in them, **including theirs** |
+| **Loan shark** | [**Paul Sent Me**](quests/quest.loan-shark-paul-sent-me.md) | a manhunt on a clock | three men with a knife and a chain in a dead-end alley. **The hardest of the four** | Hoffer resolved, and maybe a line in the book |
+| **Church** | [**Nobody Gets Searched**](quests/quest.church-nobody-gets-searched.md) | a theft in a closed room — with no lock | they break a boy's hand in front of thirty people, and **somebody there has True Faith** | a burn that will not close, and a room you can no longer walk into carelessly |
+| **Club** | [**The Car Jie Lin Won't Mention**](quests/quest.nightclub-the-car-jie-lin-wont-mention.md) | an eleven-month cold case, parked in the room where it happened | the car park at three, and **the only firearm in the five** | Ybarra pointed somewhere — and you decide where |
 
-E isso mantém a premissa da crônica de pé: os jogadores continuam sem contato
-nenhum com seita. A relação da seita com o Caldeirão é **ter combinado de não
-vir.**
+**Suggested order:** *Wet Ink* (they get paid well, and properly meet Rick) →
+*No One Keeps a List* (they find out they are already written down) → *Paul Sent
+Me* (they find out they are already being blamed, and it is the hardest fight) →
+*Nobody Gets Searched* (save it: it is the one that teaches them what they are).
 
----
+**Every fight in these five is winnable.** The cost is never whether they win —
+it is who saw, what broke, who went to Hunger, and who is telling the story in
+exchange for the next round. **Three Turns and Out**, core p.130: end it after
+about three exchanges.
 
-## 3. A tese, e as quatro economias
+**The Club is the most lethal of the five** and the only one with a firearm. It
+is also the one that finally says **what the case is** that Ybarra will not close
+— and it goes wherever you want, because it is outside the district.
 
-> **Todo mundo aqui trabalha para alguém, e ninguém conheceu a pessoa do topo.**
+### The main quest
 
-Três economias se sobrepõem, e quase toda relação do distrito é uma delas
-usando um rosto:
+**[The Athanor](quests/quest.main-the-athanor.md)** — four acts, 4 to 6 sessions.
+The operation, the cellar, and the end of Duchesne's three-year mistake. **The
+humane answer and the revenge are the same act**, because Cal is the boy *and*
+the equipment — and there is a third road, and it is printed: **the lock is the
+diet.** El requires `sanguine mortal blood` *(Blood Sigils p.74)* and the Squat is
+a printed Sanguine site *(Toolkit p.34)*. **That is why the cell is under that
+building.**
 
-- **O cobre.** A fundição está sendo comida por dentro — fiação, cano, as
-  galerias de cabo sob o piso de vazamento. Sai à noite em vans e volta como
-  dinheiro na mesma semana. É o dinheiro mais antigo do Caldeirão e a coisa
-  mais próxima de uma indústria.
-- **O livro.** O caderno do agiota, o único registro completo de quem é dono de
-  quem em seis quarteirões. Mais preciso que o cadastro eleitoral, e está em
-  papel porque papel não se intima de um servidor na Virgínia.
-- **A carga.** Nova, e ainda não chegou. É o que quebra o arranjo.
+The five above **do not touch it**, deliberately. Run them while §3's clocks move.
 
-**E a quarta, que ninguém no distrito sabe que existe:** a carga é sangue de
-vampiro, e o distrito é um laboratório.
+**Table handouts, one page per quest, ending in the prop you hand the players:**
+[`quests/handouts/`](quests/handouts/README.md).
 
----
+*Who is in each building, with a line, a want and a d6:*
+[`hooks/the-four-buildings.md`](hooks/the-four-buildings.md) — **a snapshot dated
+after session 0, and session 1 aged three of its premises**; it says so at the
+top.
 
-## 4. Os seis lugares
+## Four one-line triggers, if you need a scene now
 
-**A Fundição** — onze acres. O piso de vazamento é uma catedral com metade do
-telhado no chão e bétulas nascendo nos leitos de areia. Ninguém é dono e duas
-pessoas mandam: a turma do Beto (quatro homens, uma van, duas noites por
-semana) arranca cobre das paredes e das galerias sob o piso; o pessoal do Donte
-escoa. Um passo no lado norte se ouve no lado sul — é o único lugar do distrito
-onde bisbilhotar é propriedade da arquitetura. Tem cachorros e não são de
-ninguém. **Animal Blood**: alimenta, e não potencializa nenhuma Discipline que
-exista neste documento, o que faz dela a primeira lição certa — comida e poder
-são problemas diferentes aqui.
-
-**A Ocupação** — *three-flat* de tijolo, três andares, um apartamento por
-andar, luz de gato, água só no segundo, uma escala na parede da cozinha que
-quatro respeitam e dezenove ignoram, e uma banda ensaiando no antigo quarto da
-frente. A entrada de verdade é a escada de madeira dos fundos. **Sempre tem
-alguém acordado** — é o único endereço onde chegar às 03:00 não exige
-explicação. Ninguém mantém lista, então dá pra sumir dali sem que ninguém tenha
-certeza de que você esteve lá. E **o subsolo está alagado e "inacessível"**,
-que é a frase que os moradores repetem e que ninguém foi conferir.
-
-**O Estúdio de Tatuagem** — aberto até as quatro, o que no Caldeirão faz dele
-instituição pública. Sofá, banheiro sem fiscal, café de graça, sineta na porta,
-e a regra de que você senta o tempo que quiser se estiver esperando. Metade das
-pessoas naquele sofá nunca se tatuou. **É a praça do bairro**: negócio se fecha
-ali porque quem espera é invisível. Três dos quinze elos passam por aquele
-sofá, e o documento de propósito não diz quais três.
-
-**A Igreja** — loja convertida, letreiro fantasma do inquilino anterior ainda
-legível, cadeira de plástico, som preso com fita, e uma refeição de terça que
-roda há nove anos. **É a única sala onde ninguém é revistado e ninguém é
-perguntado o nome** — o lugar mais seguro do distrito e o melhor lugar para
-passar alguma coisa para alguém. As senhoras sabem que o Nikodem vende ali e
-decidiram que alimentar gente importa mais. Estão provavelmente certas.
-
-**O Agiota** — fundo de uma loja de desbloqueio de celular. Duas cadeiras, uma
-mesa, um cofre de bancada e o livro. **É o único cômodo do bairro de onde não
-se vê nada e onde não se é visto.** Se você quer saber quem controla quem, está
-escrito ali, num lugar só.
-
-**A Boate** — 400 metros e uma ponte de trem, o que nesta cidade é outro mundo.
-Lista, sem placa, e uma fila que existe para ser vista da rua. Melhor caça do
-distrito de longe, e por isso a mais perigosa: **as pessoas de lá dão falta.
-Ninguém do Caldeirão dá.**
-
-*Mapa do distrito, distâncias a pé e planta de cada prédio:*
-[`places/floor-plans.md`](places/floor-plans.md).
+1. **Rick approaches them** — not frightened, relieved. He wants one person who listens *(Toolkit p.17)*. **He now has something to say**: he watched them go in with Anton and Renee.
+2. **Duchesne turns up** — camera, polite question, and he collects on the first visit, always.
+3. **Jonas's hunger** pulls toward the Squat on its own. Just wait; the printed rule does the work.
+4. **The product on the street** — somebody has a night where they are stronger than they should be. **Lee Pan** is the cheapest to burn.
 
 ---
 
-## 5. A máquina — a teia horizontal
+# 3 · Things waiting to happen
 
-Quinze elos. Cada um responde ao de cima. A corrente **termina fora da página**:
-acima do Paul Carson tem o agiota, e acima do agiota tem outra coisa. Ninguém
-no distrito enxergou mais que um degrau acima do próprio.
+## The clocks
+
+| Clock | Where it stands | What happens when it lands |
+|---|---|---|
+| **Cal's Hunger** | rises every time Anton feeds — **and Anton spent a Rouse Check on Prowess in session 1** | at 5 production dies and what is locked up stops being a hostage |
+| **The table's hunger** | **nobody fed in session 1**; five Rouse Checks at dusk | Hunger 5 is frenzy, and the easiest hunting is their own building |
+| **The shipment** | has not arrived | the arrangement ends. It comes when you want the chronicle to turn |
+| **Rick finding a listener** | **he saw the five go in, and knows where they sleep** | if the listener is Duchesne, **skip straight to rung 4** |
+| **Duchesne's file** | **rung 1 happens this dawn, over an empty alley** | at 6 he knows where you sleep, and he works by day |
+| **Who finds the bodies first** | nobody yet — he walks the site, Beto's crew dig Tue/Sat, Renee hunts there | it is a question, not a rung: the crew make them vanish, he photographs them, or she draws a conclusion about the table |
+| **The third mouth** | **seven mouths in the Squat**, and Renee put five of them there herself | the arithmetic already failed with two Reapers in six blocks |
+| **The dry copper running out** | Beto's crew, digging downward | they pump the cellar and unlock the cell |
+| **Renee asking what they are** | ✔ **fired in session 1** — she asked on meeting them and they were not the authorities | **the clock is now what she does with that answer.** Two years auditioning for a watcher just confirmed absent: either the invented rules stop binding her, or she promotes herself to the authority and has five people who know less than she does asleep in her building. Still decides whether she stops, copies or reports Anton |
+
+## Duchesne's ladder — six rungs, measured in weeks
+
+**At night he only watches and asks; what he actually does, he does by day.** Do
+not roll dice against him in a chase — the threat is a file getting fatter, and
+the minute it becomes a fight you have traded weeks of tension for three rounds.
+
+| # | He | The table notices |
+|---|---|---|
+| 1 | Photographs the alley in the morning and buys film. **Happens at this dawn — and the alley is empty** | only if they go back: something was dragged, and the direction is south |
+| 2 | Collects from Nikodem and, standing in the doorway, asks who is new in the neighbourhood | Nikodem goes strange around them, and lies badly |
+| 3 | Drives the Kettle in the same three hours, three nights a week | **the same car**, three times, always parked with the engine off |
+| 4 | Gets an image he cannot explain. **Stops investigating and starts preparing** | he greets one of them **by name**, once, and never speaks again |
+| 5 | By day, clipboard and lanyard: tries doors, notes padlocks, buys salt and petrol | **a new padlock on a door that is not yours** |
+| 6 | The day | you wake up or you don't. There is no confrontation scene, and there should not be |
+
+**Brings him down:** looking like people · giving him another explanation that
+works · making him a debtor (and then you are in the book too) · telling him
+about Cal — *which also tells him there are more of you.* **Killing him is the
+worst move available**, and the reason is accounting, not morality:
+[`hooks/the-hunter.md`](hooks/the-hunter.md).
+
+## The ladder into the cellar — six triggers
+
+The order is how likely the table is to trip over them, not the order you present
+them. **None of them delivers the whole thing.**
+
+| # | Who | What they give | What they hold back |
+|---|---|---|---|
+| 1 | **Rick Aycoke** | that there was a boy called Cal, that he changed all at once three years ago, and vanished | where. He thinks "they" took him |
+| 2 | **Beto Tejada** | the full name, and that the person is real and lived in the Squat | any suspicion — to him it is a debt, not a mystery |
+| 3 | **Renee Galvez** | that Anton *does something to somebody*, and that he goes down | the truth. She thinks it is a private larder |
+| 4 | **Anton Reyes** | proximity, and a man who has lived there two years and **does not go down a staircase** | he does not know himself that he is hiding it |
+| 5 | **The product on the street** | a mortal with one dot of a Discipline for one night | nothing — but it pulls Duchesne in days |
+| 6 | **Nikodem Petrovsky** | everything: what the product is, who the boy killed, **and the key to the dry door** | he only talks if he thinks you already know. And he negotiates, he does not confess |
+
+**Triggers 3 and 4 are already running**, because the coterie sleeps in the
+building and met Anton coming *up* the cellar stair. Neither needs introducing.
+
+**Three routes to Cal.** *A* — through Nikodem, early: hard, and the scene becomes
+a judgement rather than a rescue. *B* — through Rick, partly: the table works out
+the date by putting him together with whatever Duchesne says about his brother;
+the most satisfying. *C* — through Cal himself, late: the default, and meant to
+be. **He does not look like a vampire** — `Lifelike` leaves him medically alive,
+with a pulse and warmth, so **the players will think they have found a hostage**
+and the correction lands after they have decided to save him. *They invented a
+vampire detector in session 1 — the missing heartbeat — and it is exactly the
+test that will lie to them here.*
+
+## When the shipment arrives
+
+Every arrangement on this page ends. The product is thin-blood vitae cut with
+`Elevate` *(Blood Sigils p.74)*: it gives a mortal ghoul powers for **one night**
+*(core p.111)* and **creates no Bond**, because a Blood Bond needs three drinks
+straight from the vein *(core pp.233-234)*. **Power with no collar**, on a street
+where everybody already owes somebody. Full ladder and the Malkavian's Calafrios:
+[`hooks/the-blood-trade.md`](hooks/the-blood-trade.md). The whole
+operation, with citations:
+[`relations/the-operation.md`](relations/the-operation.md).
+
+---
+
+# 4 · Tables
+
+## The cast — nineteen rows
+
+One file per person in [`people/`](people/README.md); what each of them looks
+like in [`people/appearance.md`](people/appearance.md).
+
+| # | Who | Trade | Where | Res. | The single thing |
+|---|---|---|---|---|---|
+| 1 | **Paul Carson** | salesman | Loan shark | Mel | the shark's front; has never met him either |
+| 2 | **Ronald Duchesne** | **slayer** | Foundry | Mel | has killed one — **and it was the wrong one** |
+| 3 | **Nikodem Petrovsky** | dealer | Parlour | Phl | knows everything, holds the key to the dry door |
+| 4 | **Lee Pan** | clubber | Church | San | 11,000 photos, one of them is evidence |
+| 5 | **Donte Mitchell** | biker | Parlour | Cho | saving up to leave |
+| 6 | **Beto Tejada** | labourer | Church | Phl | the paper list, eleven weeks on it |
+| 7 | **Cal Bremer** | *thin-blood* | **cellar** | — | being bled. Killed Duchesne's brother |
+| 8 | **Frank Meyer** | cuckold | Loan shark | Cho | owns the parlour and the Squat |
+| 9 | **Bastiano Ybarra** | detective | Club | Phl | bought, and still working the case |
+| 10 | **Braden Cortez** | actor | Club | San | wants eternal youth, and will recognise it |
+| 11 | **Justin Kucharski** | dog walker | Squat | San | Renee's only brake, and does not know it |
+| 12 | **Vic Evans** | drunk | Loan shark | Mel | remembers everything |
+| 13 | **Jon Bailey** | anarchist | Squat | Cho | the notebook, under a mattress |
+| 14 | **Jie Lin** | valet | Parlour | Phl | the key, the tin, the car she will not mention |
+| 15 | **Matt Hoffer** | mugger | Parlour | Cho | this month's turn — *died in the alley?* |
+| 16 | **Rick Aycoke** | ranter | Church | Cho | right about everything; nobody believes him |
+| — | **Renee Galvez** | Caitiff BP1 | Squat, 3rd | — | over-polite; she is auditioning. **Anton's childe**, and neither says it |
+| — | **Anton Reyes** | Caitiff BP1 | Squat, ground | — | friendly, jailer, **Blood Bound** — by Dominate, not by a sire. **Three memory gaps, never pressed** |
+| — | **The shark** | Kindred | **off the map** | — | a government asset. Has never been here |
+
+`Mel` Melancholy · `Phl` Phlegmatic · `San` Sanguine · `Cho` Choleric
+
+**Feed on the person, not the room** — they were placed by printed supporting
+cast, not by Resonance, so an individual's and the site's almost never match.
+
+## The places — six rows
+
+| Place | Res. | Who decides | Who is standing in it |
+|---|---|---|---|
+| [**Foundry**](places/place.the-foundry.md) | Animal | nobody | Duchesne · Beto's crew Tue/Sat · Renee hunts · **two bodies** |
+| [**Squat**](places/place.the-squat.md) | San | nobody, and that is the point | Bailey · Justin · Renee 3rd · Anton ground · **Cal in the cellar** · **the coterie, 3rd** |
+| [**Parlour**](places/place.tattoo-parlor.md) | Phl/Cho/San | Frank owns it; Jie Lin has the back-door key | Nikodem · Donte · Hoffer · Jie Lin · Rick in the doorway |
+| [**Church**](places/place.church.md) | San | the ladies | Beto · Lee · Rick |
+| [**Loan shark**](places/place.loan-shark.md) | Mel | the shark, through Paul | Paul · Vic · Frank |
+| [**Club**](places/place.nightclub.md) | San | not the Kettle — **north, and outside the basin** | Braden on the door · Ybarra in the car park · Jie Lin on the cars |
+
+**Resonance → Discipline** *(core p.227)*: Choleric → Celerity, Potence ·
+Melancholy → Fortitude, Obfuscate · Phlegmatic → Auspex, Dominate · Sanguine →
+Blood Sorcery, Presence · Animal → Animalism, Protean.
+
+**Each building's printed hunting rule** is in
+[`hooks/the-four-buildings.md`](hooks/the-four-buildings.md) — and the Loan shark's
+is the whole chronicle: you can only hunt there by taking the operation **above**
+the shark, who is a person not on the map.
+
+## The chain, in one line
+
+Each **answers to** the next. Link by link in
+[`relations/the-machine.md`](relations/the-machine.md).
 
 ```
 Rick → Hoffer → Jie Lin → Bailey → Vic → Justin → Braden → Ybarra →
-Frank → Cal → Beto → Donte → Lee → Nikodem → Duchesne → Paul → [ o agiota ]
+Frank → Cal → Beto → Donte → Lee → Nikodem → Duchesne → Paul → [ the shark ]
 ```
 
-Duas coisas sobre o *formato* valem mais que os elos individuais.
+**Five of the fifteen links run through somebody who does not know they are in
+one** — Rick, Jie Lin, Bailey/Vic, Justin/Braden, Donte/Lee. That is the answer to
+*"why doesn't it stop"*: a third of the machine cannot be negotiated with because
+it never noticed it was running.
 
-**Um terço da máquina não sabe que está nela.** Cinco dos quinze elos rodam em
-cima de gente que não percebeu: o Rick avisa o Hoffer sobre polícia sem saber
-que avisa; o Bailey fala com o Vic *porque* o Vic está bêbado e não vai lembrar,
-e o Vic lembra de tudo; o Justin abastece o Braden de fofoca e nenhum dos dois
-chama aquilo de transação, o que é justamente por que é o elo mais eficiente; o
-Donte não sabe que existe uma foto dele com a van no portão às 04:12, e o Lee,
-que tirou, também não. **É a resposta para "por que eles não param": um terço
-da máquina não pode ser negociado, porque não notou que está funcionando.**
+## The cellar, in six lines
 
-**As duas pontas soltas estão amarradas uma na outra.** O Paul é o degrau 1 e o
-Rick é o 16, e o Paul tira o Rick da porta da loja antes da gente do agiota
-chegar — umas quarenta vezes, e ele começou a contar, que é o que um homem faz
-pouco antes de parar. O Rick também conheceu o Cal *antes*. Ou seja: **o cara
-que não conta para nada é o único que encosta em três partes separadas da
-máquina.** `[deduzido]`
+Full plan in [`places/floor-plans.md`](places/floor-plans.md).
 
-E existe um bloqueio que não é elo: o **Jie Lin estacionou o carro, lembra do
-carro, e decidiu que homem que aceita envelope não fica sabendo de carro.**
-Única posição de princípio que ele já tomou, e está travando o caso do Ybarra —
-que é comprado *e* está genuinamente trabalhando o caso, e não vive isso como
-contradição.
+- **Door 1** — 15 m of waist-deep water, from inside the building. It is how **Anton** goes in.
+- **The bar** — an iron bar across door 1 **on the dry side**. It is the only thing holding that room now, and it can only be lifted from Cal's side.
+- **Door 2** — a 40 m brick tunnel under the pavement, dry, with a gate and an area stair at the corner. It is how **Nikodem** goes in, and the key is his.
+- **The two routes never meet.** Compartmentation, on purpose.
+- **The coal chute** on the front pavement: drops into the dry side, 2.40 m, no ladder. In but not out. It is how Cal went in.
+- **In the morning the sun comes down the area stair and into the tunnel.** It never reaches him. He watches the corridor change colour.
 
-*Elo por elo:* [`relationships/the-machine.md`](relations/the-machine.md).
-*Diagrama, tabela e quem daria falta de quem:*
-[`relationships/map.md`](relations/map.md).
+## Rules you look up most
 
----
+Full quickref in [`reference/rules-quickref.md`](reference/rules-quickref.md).
+For anything else ask `search_rules` — and **check the book and page it returns**.
 
-## 6. A operação — a teia vertical
-
-**O produto.** Sangue de thin-blood, cortado e vendido sem que ninguém saiba o
-que é. A ficha técnica é impressa:
-
-> *"A Rouse Check worth of thin-blood vitae imbues a mortal with ghoul-like
-> powers, **but only for a single night**."* — core p.111
-
-Vitae normal dá a um mortal **um mês** de poderes de ghoul *(core p.234)*. Um
-mês é um funcionário; uma noite é uma dose. E não vicia por Vínculo, porque o
-Blood Bond exige três goles direto da veia *(core p.233-234)* — **o que sai num
-saquinho não pode criar Bond.** O produto dá poder e não dá coleira, o que é a
-coisa mais perigosa que já circulou nestes seis quarteirões. Chega na rua na
-forma de `Elevate` *(Blood Sigils p.74)*, uma fórmula impressa que *"can act as
-a carrier for regular street drugs"* — é o corte, e é por isso que ninguém
-reconhece o que está comprando.
-
-**Quem manda.** O agiota. Kindred — tem que ser, porque só sangue de vampiro
-cria Vínculo, e ele mantém um. Nunca pisou no Caldeirão. **É ativo de um
-governo**, e a data faz isso funcionar: o core p.360 registra que *"when the
-NSA penetrated and flipped the Nosferatu SchreckNET **after 2004**, the mask
-came off for good"*. Em 2004-2005 a Segunda Inquisição está nascendo. Não
-existe programa, orçamento nem protocolo — existe um homem com um livro-caixa e
-**um espécime**. Não é a versão industrial da analogia do crack; é o piloto,
-rodado num bairro escolhido porque ninguém reclama.
-
-**O forno.** Cal Bremer, thin-blood, `Blood Potency 0`, com os Merits
-`Thin-Blood Alchemist` e `Lifelike`. O segundo explica dois anos de disfarce:
-*"You have a heartbeat, can eat food... All but the most advanced medical
-inspections reveal nothing out of the ordinary"* *(core pp.183-184)*. Todo mundo
-viu um garoto doente que usava, e estava vendo a coisa certa pelo motivo
-errado.
-
-E a linha impressa dele é o retcon inteiro: *"wants to get clean; the junk
-dulls the sound."* **O barulho é a Fera.** A heroína era o que mantinha aquilo
-quieto — e a coisa que o barulho fez ele fazer, três anos atrás, foi matar o
-irmão caçula do Ronald Duchesne.
-
-**O método é o regime carcerário, e é impresso.** Cal usa `Athanor Corporis`:
-o alquimista destila dentro do próprio corpo. A regra de operação *(Blood
-Sigils p.73)*: uma dose por noite *"as long as they keep the mix of the source
-blood the same: no feeding on different Resonances, and don't let yourself get
-to Hunger 5."* Logo: **alimentam ele** (abaixo de 5 ou a produção para),
-**alimentam sempre com a mesma coisa** (Resonance diferente muda o produto), e
-**ele apodrece**, porque ser sangrado cobra dano e um vampiro repara devagar e
-com sangue — que é justamente o que estão tirando. *"Mantido exatamente doente
-o quanto precisa"* estava escrito meses antes e virou especificação técnica.
-
-**O carcereiro.** Anton Reyes, `Blood Bound` ao agiota, incapaz de desobedecer
-— e sem saber, no sentido que importa: *"Many Kindred do not even acknowledge
-that they've been Bound, believing their feelings to be true and even noble"*
-*(core p.233-234)*. Por isso a cosmologia dele sobrevive intacta: ele
-**realmente** acha que ele e a Renee são os únicos dois no mundo, porque o
-Vínculo arquivou o agiota como "o homem que me diz o que fazer" e o Cal como "o
-menino de quem eu cuido", e nenhum dos dois entrou na pasta *vampiro*. **A
-gentileza dele com o rapaz é a única parte daquele cômodo que ainda é dele.**
-
-**As duas travas, ambas impressas.** Alimentar-se direto de outro vampiro
-*"risks a Blood Bond"* *(core p.213)* — num arranjo normal o carcereiro estaria
-vinculado ao prisioneiro em três noites e a operação inverteria sozinha. Mas
-thin-bloods *"cannot create Blood Bonds"* *(core p.111)*: **o gado não pode
-virar o dono.** E mesmo que pudesse, *"a thrall can only have one regnant"*
-*(core p.233-234)*. Ele blindou o carcereiro duas vezes. É gente que planejou
-com o livro aberto.
-
-**A cela.** O subsolo da Ocupação, do outro lado da água — e não é invenção
-nova: a planta do prédio sempre teve `subsolo: alagado, inacessível`. Quinze
-metros de água na altura da cintura, depois tijolo seco e uma porta de aço.
-**A água é a fechadura e a fechadura é uma regra**: um morto não respira, um
-vivo sim.
-
-E existe uma **segunda porta**, seca: um túnel de tijolo de quarenta metros sob
-a calçada — obra de época, feita para mover carvão e caldeira pelo quarteirão —
-terminando numa grade de barras e numa escadaria que sobe direto para a rua,
-três portas adiante. **Duas rotas para o mesmo cômodo que nunca se cruzam.** O
-Anton entra pela água, de dentro do prédio; **o Nikodem entra pela esquina, de
-fora, com a chave, e nunca põe o pé na Ocupação.** Se um cair, não sabe dizer
-nada de útil sobre o outro. É compartimentação, e é o agiota se revelando pelo
-desenho. `[deduzido]`
-
-*E a grade é de barras.* De manhã o sol desce a escadaria e entra no túnel. Não
-chega até ele — mas da porta aberta ele vê o corredor mudar de cor ao longo do
-dia. É a única janela que ele tem, e é a coisa que o mataria.
-
-**O distribuidor.** Nikodem Petrovsky sabe de tudo: o que é o produto, de onde
-vem, quem é o Cal e o que o Cal fez. E tem a chave da porta seca, o que o
-promove de distribuidor a segundo dono operacional — pode descer sozinho,
-quando quiser, sem avisar ninguém. O motivo do elo 14 inverte: **não paga o
-Duchesne por medo de apanhar, paga para manter o caçador apontado para o outro
-lado e de sobreaviso para quando a operação vazar.** *"Não dorme direito desde
-que o Duchesne veio conversar"* foi escrito antes de existir motivo.
-
-**O caçador financiado.** Ronald Duchesne matou o vampiro errado. Acha que
-acabou. É a única pessoa do distrito cuja dor foi resolvida por engano, e a
-última que alguém vai avisar — e ele cobra proteção do homem que distribui o
-irmão dele em forma de droga.
-
-*Tudo isso, com as citações:*
-[`relationships/the-operation.md`](relations/the-operation.md).
-
----
-
-## 7. Os mortos
-
-Três, e um está trancado.
-
-**Renee Galvez** — Caitiff, 13ª geração, `Blood Potency 1`, Humanity 8,
-Oblivion 3 / Potence 1, **Grim Reaper**, mora no terceiro andar da Ocupação.
-Deduziu mais regras que o Anton, tudo por inferência, e cada conclusão está
-levemente errada de um jeito que ela não tem como descobrir. Acredita que
-existe uma autoridade e que ela está olhando, e passou a se comportar como
-quem faz teste para ela. **É a mais perigosa dos dois vivos**, porque vai fazer
-algo medonho se achar que finalmente vai ser notada.
-
-E a armadilha já tinha o nome dela antes de a operação ser escrita: o arquivo
-dela sempre disse que ela sacou o que o Anton faz e não decidiu se impede,
-copia ou **denuncia à autoridade que ela inventou**. A autoridade existe. É o
-agiota. Denunciar é entregar-se na porta da operação. *E ela dorme três lajes
-acima do rapaz.*
-
-**Anton Reyes** — Caitiff, 12ª geração, `Blood Potency 1`, Humanity 8,
-Fortitude 1 / Oblivion 1 / Potence 2, **Grim Reaper**. Ver §6: vinculado,
-carcereiro, e sincero.
-
-**Cal Bremer** — thin-blood, `Blood Potency 0`, o forno. Rung 7 da espinha, e
-ainda é: as duas dívidas que o prendem à máquina continuam de pé e ficaram
-piores, porque agora não têm a quem ser pagas.
-
-**Nenhum dos três conhece a palavra Camarilla.** A Renee ouviu dizer que
-existem regras e não foi informada de quais.
-
-*Quem é cada um numa cena:* [`people/kindred.md`](people/README.md).
-*Como são de olhar:* [`people/appearance.md`](people/appearance.md).
-
----
-
-## 8. O que já estava escrito e agora significa mais
-
-Nada foi jogado fora nesta sessão. Cinco coisas ganharam peso:
-
-- **O Rick Aycoke está literalmente certo.** A placa dele diz `THEY ARE ALL
-  AROUND US AND USE US FOR FUEL`, e o combustível é o amigo dele — ele é o
-  único que conheceu o Cal antes, o único que registraria o sumiço como
-  desaparecimento em vez de mais um viciado que se mandou, e o único em quem
-  ninguém acredita. Ele quer exatamente uma coisa: uma pessoa que escute.
-- **O Beto tem um nome numa lista de papel** há onze semanas e o homem sumiu. A
-  dívida deixou de ser dinheiro e virou culpa sem endereço — e a turma dele
-  está arrancando cobre na direção de nada, enquanto a resposta está a cinco
-  quarteirões, num porão.
-- **O Frank não cobra aluguel da Ocupação** por causa do Cal. O Cal não está
-  lá. A única coisa decente do documento não tem mais em quem cair.
-- **A boca do carvão fica na calçada da frente** e o bairro inteiro pisa nela.
-  O Beto passa por ela indo para o serviço.
-- **O térreo escuro continua lá**, e a narração da Ocupação sempre abriu com
-  *"nenhuma luz no térreo"*. É o caminho para baixo, e foi escrito antes de
-  haver por que descer.
-
----
-
-## 9. Os relógios
-
-Quatro coisas estão andando, e o Storyteller escolhe qual toca primeiro.
-
-| Relógio | O que acontece quando chega |
+| Thing | Where |
 |---|---|
-| **A Hunger do Cal** | Cada vez que o Anton se alimenta, ela sobe. Em 5 a produção morre e o que está trancado naquele cômodo deixa de ser um refém |
-| **A carga** | Quando chegar, o arranjo descrito neste documento acaba. Chega quando você quiser que a crônica vire |
-| **O Rick achar um ouvinte** | Não importa muito se é jogador ou se é o Duchesne. O segundo acaba a crônica em uma noite |
-| **A terceira boca** | Os jogadores. A conta já não fechava com dois Ceifadores em seis quarteirões, e a chegada deles não cria o conflito — termina ele |
+| How much each source slakes | core p.212 — sip 1, largest non-fatal drink 2, drain and kill 5 |
+| Vampire drinking from vampire | core p.213 — 1 for 1; **risks a Blood Bond** |
+| Blood Bond | core pp.233-234 — three drinks, three separate nights, **straight from the vein** |
+| Thin-bloods create no Bond and cannot Embrace | core p.111 |
+| Thin vitae in a mortal | core p.111 — ghoul powers for **one night** |
+| Normal vitae in a mortal | core p.234 — **one month**, and ageing stops |
+| Malkavian Compulsion (Delusion) | core p.210 — −2 Dex/Man/Comp/Wits for the scene |
+| Damage, and Superficial halving | core pp.126-127 — the winner's success margin; halve Superficial, rounded up |
+| Mending | core pp.218-219 — Superficial: a Rouse Check per turn. Aggravated: three at nightfall, one point per night |
+| Hunting in the Squat | Toolkit p.34 — **−1 Difficulty**, fifty percent chance of heroin or oxy in the blood |
 
-*Os três fios de abertura:* [`hooks/three-threads.md`](hooks/three-threads.md).
+## Where everything else is
+
+| If you want… | Open |
+|---|---|
+| who a person is in a scene | [`people/`](people/README.md) · [`appearance.md`](people/appearance.md) |
+| what a person does to whom | [`relations/the-machine.md`](relations/the-machine.md) · [`map.md`](relations/map.md) |
+| the whole operation, with citations | [`relations/the-operation.md`](relations/the-operation.md) |
+| the map, walking distances, the cellar | [`places/floor-plans.md`](places/floor-plans.md) |
+| who is in each building tonight, with a line and a d6 | [`hooks/the-four-buildings.md`](hooks/the-four-buildings.md) |
+| a building's full quest, step by step | [`quests/`](quests/README.md) |
+| text to read aloud | [`narration/`](narration/README.md) — **pt-br, and the only copy** |
+| whether something is printed or invented | [`provenance.md`](provenance.md) |
+| why the district exists, and what surrounds it | [`districts/`](districts/district.the-kettle.md) |
+| what the players get | [`player-guide/`](player-guide/where-players-fit.md) |
+| what happened last session | [`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md) |
+| **writing down what changed, during play** | [`sessions/002-control-sheet.md`](sessions/002-control-sheet.md) |
 
 ---
 
-## 10. O que continua em aberto, de propósito
+*Updated 2026-08-23; translated to English 2026-08-24. **`MESA.md` was merged in
+here** on 2026-08-18 — two derived files carrying the same tables is how two
+versions of the district start to exist. If a clock moved or the players found
+something out, edit **§1** before you close the notebook.*
 
-- **Quem Abraçou o Cal.** A crônica é de gente sem sire que ninguém nomeia, e
-  isso vale para ele também. *Se foi o agiota, a operação inteira muda de
-  natureza — deixa de ser exploração e vira criação.* Não está decidido.
-- **Se o agiota é vampiro pleno ou thin-blood com `Catenating Blood`.** A
-  segunda faz dele um duskborn ordenhando outro duskborn, e o motivo dele
-  vira pessoal. Muda o tom, não a estrutura.
-- **Se algum ramal murado do túnel dá em outro porão do quarteirão.**
-- **Quais três dos quinze elos são transacados no sofá do estúdio.** O
-  documento não diz, e quatro candidatos servem.
-- **Se o Ybarra percebeu que está sendo enrolado pelo Jie Lin.** É a diferença
-  entre um tira com uma lacuna no caso e um tira com um suspeito.
-
----
-
-## Procedência deste documento
-
-**Não é fonte de nada.** Cada afirmação daqui está em `setting/`, `places/`,
-`people/`, `relationships/` ou `hooks/`, e aqueles arquivos ganham em qualquer
-divergência. O que este documento acrescenta é ordem de leitura.
-
-**`[deduzido]` aparece duas vezes**, nos dois lugares onde ele *conclui* em vez
-de re-renderizar: o Rick tocando três partes da máquina, e a compartimentação
-das duas rotas como escolha de projeto do agiota.
-
-**Impresso, citado verbatim:** core pp.111, 183-184, 213, 233-234, 234, 360;
-Blood Sigils pp.73, 74; Camarilla p.114. Todas lidas no corpus indexado, não de
-memória.
-
-**A linha impresso/inventado, e onde ela foi atravessada:**
-[`provenance.md`](provenance.md) é a cópia única. Cal Bremer é o único caso até
-hoje de uma pessoa impressa que virou invenção nossa.
+*Each session's **control sheet**
+([`sessions/002-control-sheet.md`](sessions/002-control-sheet.md) is the next
+night's, copied forward from session 1) is the other half of this and is **not** a
+second dossier: it explains nothing, carries only the columns that change during
+play, and is the **source** of those. The direction is always `sheet → entity file
+→ §1 here`.*

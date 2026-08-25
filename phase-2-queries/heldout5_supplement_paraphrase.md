@@ -1,7 +1,7 @@
 # HELD OUT 5 — twelve supplement paraphrase questions
 
 **Written 2026-08-12 against the brief in
-[`docs/writing-a-question-set.md`](../docs/writing-a-question-set.md). Frozen
+[`docs/tool/writing-a-question-set.md`](../docs/tool/writing-a-question-set.md). Frozen
 by commit `415be6e` before the first measurement.**
 
 ## Measured, 2026-08-12

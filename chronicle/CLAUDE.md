@@ -29,25 +29,50 @@ about it. **It is finished and frozen.** Do not propose work on it.
 
 ## 2. Read in this order — 20 minutes, and skipping is how you get it wrong
 
-1. **[`MESA.md`](MESA.md)** — the table sheet. Cast, places, clocks, what the
-   players know. Gives you the whole shape in one screen.
-2. **[`dossier.md`](dossier.md)** — the district read end to end. Everything in
-   §1–10, with the "what changed" table at the top.
+1. **[`dossier.md`](dossier.md)** — the panel Matheus plays from, and the whole
+   shape in four sections: what is live right now (§1), the quests in summary
+   (§2 — the runnable text is in [`quests/`](quests/README.md)), the ladders
+   that are armed and waiting (§3), and the table tables — cast, places, chain,
+   cellar, rules (§4). **`MESA.md` was merged into
+   it on 2026-08-18**; two derived files carrying the same tables is how two
+   versions of the district start to exist.
+2. **[`districts/district.the-kettle.md`](districts/district.the-kettle.md)** —
+   why this district exists: the basin, the three economies, the free zone. The
+   dossier deliberately no longer explains any of it.
 3. **[`relations/the-machine.md`](relations/the-machine.md)** — the fifteen
    mortal links. This is the horizontal web and it is the district's spine.
 4. **[`relations/the-operation.md`](relations/the-operation.md)** — the vertical
    one: the shark, the product, the athanor, the cell. In pt-br.
+4b. **[`relations/the-first-two.md`](relations/the-first-two.md)** — the third
+   web, two people wide and the oldest: **Anton sired Renee**, and the shark took
+   Anton with two free Dominate powers on three nights, leaving three memory gaps
+   nobody has ever pressed. Added 2026-08-24.
 5. **[`provenance.md`](provenance.md)** — what is printed, what is invented, and
    every correction made to date. **Read this before you write anything.**
 
 Then, when you need them: [`places/floor-plans.md`](places/floor-plans.md) for
 geography, [`people/README.md`](people/README.md) for the roster,
-[`hooks/`](hooks/three-threads.md) for what is live,
+[`quests/`](quests/README.md) for **the main quest**
+([`quest.main-the-athanor.md`](quests/quest.main-the-athanor.md) — the operation,
+the cellar and the end of Duchesne's arc) plus five one-night quests, with
+one-page table sheets in [`quests/handouts/`](quests/handouts/README.md) — **English, and
+that is a deliberate 2026-08-21 exception to rule 3 below** — and
+[`hooks/`](hooks/the-blood-trade.md) for the two long ladders,
 [`sessions/`](sessions/) for what happened.
 
-**`dossier.md` and `MESA.md` are derived and say so.** They re-render; they are
-never the source. If one disagrees with `people/`, `places/` or `relations/`,
-those win and the derived file is the bug.
+**Running a scene inside one of the four buildings**, rather than reading:
+[`hooks/the-four-buildings.md`](hooks/the-four-buildings.md). One printed hunting
+rule, one signature situation and a d6 per building, and an index from what the
+scene needs to who provides it. It is a **snapshot dated after session 0**, not
+a durable fact, and it points at `people/` and `relations/` rather than
+restating them.
+
+**`dossier.md` is derived and says so.** It re-renders; it is never the source.
+If it disagrees with `people/`, `places/` or `relations/`, those win and the
+dossier is the bug. It is also the one file Matheus opens at the table, so a
+stale row there is felt immediately — **§1 is the part that has to be edited
+after every session**, and it is the only content in it that cannot be rebuilt
+from another file.
 
 ---
 
@@ -65,19 +90,52 @@ in italics. A person *can* cross the line — Cal Bremer did — and when that
 happens you record it **at the person**, list which printed fields still check
 out, and fix **the tables they appear in**, not only the paragraph about them.
 
-**3 · New invented content is written in pt-br.** Printed quotations and
-mechanical vocabulary (`Blood Potency`, `Rouse Check`, `Phlegmatic`, `Athanor
-Corporis`) stay English because they are evidence and keys. Frontmatter is
-always English. Working communication — this file, commit messages, the root
-guide — is English. Full reasoning in
-[`../docs/chronicle-model.md`](../docs/chronicle-model.md) §5.
+**3 · Write in English. Matheus's instruction, 2026-08-24, and it reverses the
+old rule.**
 
-**4 · Never assume a `pt-br` file is a translation of an English one.** Under
-rule 3, new material is born in pt-br, so the Portuguese copy is where unique
-content accumulates. `narration/` is pt-br at the root and the English originals
-are under `narration/en/` — that is the way round actual use runs.
-[`narration/the-basement.md`](narration/the-basement.md) has no English original
-and must not be given one.
+> *"i dont know why you are taking the liberty to write in ptbr, you reason
+> better in english, do it in english unless i say otherwise."*
+
+**Everything Claude writes for this chronicle is English** — session records,
+entity files, hooks, control sheets, notes, quests, the lot — **unless he asks
+for a specific piece in Portuguese.** The reason is quality, not policy: generated
+Portuguese is measurably worse here, and this folder has the scar to prove it
+*(the parlour quest was rewritten because "o Nikodem fica devendo" — Nikodem ends
+up owing **them** — had been inverted into the table owing Nikodem, turning a paid
+job into an unpaid shift with a bill)*. **The voice at the table is his and stays
+Portuguese; the documents he works from are English.**
+
+Two things stay as they were:
+
+- **Printed quotations and mechanical vocabulary** (`Blood Potency`, `Rouse
+  Check`, `Phlegmatic`, `Athanor Corporis`) are English because they are evidence
+  and keys, and frontmatter is always English.
+- **Portuguese that already exists is not translated back.** `narration/` is
+  pt-br and stays pt-br; so does every entity file, hook and diagram already
+  written in it. **Prop text inside a handout stays in the voice of whoever wrote
+  it in-world** — Beto's list is Portuguese because Beto is. And when you add to
+  a file that is already Portuguese, ask before making it bilingual: the choice
+  is convert the whole file or leave it, never half.
+
+**The old rule was the opposite** — *"new invented content is written in pt-br"*,
+from 2026-08-12 — and it governed from then until 2026-08-24, with `quests/`
+carved out on 2026-08-21 as the first crack in it. That history is why so much
+of this folder is Portuguese, and it is not a mistake to be cleaned up.
+
+Full reasoning in [`../docs/chronicle-model.md`](../docs/chronicle-model.md) §5.
+
+**4 · Never assume a `pt-br` file is a translation of an English one, in either
+direction.** Under rule 3, new material is born in pt-br, so the Portuguese copy
+is *usually* the superset — and "usually" is not "always". The English
+`narration/chicago-period.md` carried three sections the pt-br one never had, and
+nobody had checked that direction until 2026-08-18. **Diff the headings before
+assuming a pair is a pair.**
+
+`narration/` is now pt-br and nothing else: the twelve-file English mirror was
+deleted on 2026-08-18, after diffing every pair by heading and by printed
+citation, and it is in the git history if it is ever wanted.
+[`narration/the-basement.md`](narration/the-basement.md) never had an English
+original and must not be given one.
 
 **5 · Before inventing a fact for this district, grep the history, not just the
 tree.** See §7.
@@ -105,16 +163,38 @@ status: alive                    # alive | captive | dead | gone | unknown
 ```
 
 Then **update the tables they appear in**: the roster in
-[`people/README.md`](people/README.md) and the cast in [`MESA.md`](MESA.md).
-Both are derived, and a derived table that lies is worse than no table.
+[`people/README.md`](people/README.md) and the cast in
+[`dossier.md`](dossier.md) §4. Both are derived, and a derived table that lies
+is worse than no table.
 
 ### Record a session
 
 `sessions/NNN-name.md`, frontmatter `kind: session`. **A session refers; it
 never re-describes.** If the night changed somebody, the change goes in *their*
 file and the session says that it changed. See
-[`sessions/000-session-zero.md`](sessions/000-session-zero.md), which is a stub
-holding only the facts that move entities, pending Matheus's full report.
+[`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md) for the
+shape to copy — what happened, what it moved and where that now lives, the
+printed rules the night touched, and a section of questions left open rather than
+answered. [`sessions/000-session-zero.md`](sessions/000-session-zero.md) is a
+stub holding only the facts that move entities, pending Matheus's full report.
+
+**Write the record from his log, and keep the log.** Session 1's raw notes are
+`sessions/001-dossie.md`, half English half Portuguese, with floor plans pasted
+in. It stays on disk: the record is derived from it and says so, the same way
+`dossier.md` is derived from the entity files. **Do not silently correct the
+log** — where it disagrees with itself (three cameras or four) or with existing
+material (which alley), that is a question for Matheus and belongs in the
+record's open section.
+
+**The sheet he writes on at the table** is
+`sessions/NNN-folha-de-controle.md` — a per-session tracker, pt-br, carrying
+**only mutable columns**: person status, who has met the coterie and what they
+think the coterie is, debts, clock positions, quest state, and the four
+entity-moving questions condensed from each quest's §8. It is deliberately *not*
+a second dossier — it explains nothing and restates no reference table — and for
+the cells Matheus fills in **it is the source**. The direction is always
+`folha → entity file → dossier §1`, never the reverse. Copy the previous
+session's sheet forward rather than starting one blank.
 
 ### Answer a rules question
 
@@ -146,7 +226,61 @@ In this order:
 
 ---
 
-## 5. Where the chronicle stands right now (2026-08-13)
+## 5. Where the chronicle stands right now (2026-08-23)
+
+**Session 1 has been played and recorded** —
+[`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md), written
+from Matheus's raw log in `sessions/001-dossie.md`, which stays on disk as the
+source. Five things changed that a fresh instance will otherwise get wrong:
+
+- **The coterie lives in the Squat**, third floor, invited by Renee. Seven
+  predators now feed off one building, and the players sleep two floors above Cal
+  without knowing he is there.
+- **They have met Anton and Renee.** Anton broke a player's elbow with Prowess and
+  then taught him to mend it; Renee was disappointed they were not the authorities
+  and gave them a floor anyway.
+- **The Malkavian is Zwei (Luana's character), she sensed four, and the fourth
+  shut her down.** See §6.
+- **Sessions 0 and 1 are one night.** Duchesne's step-1 photograph has *not*
+  happened; it happens at the dawn after session 1, over an alley the coterie had
+  already emptied. **Rick saw them** — not feeding, but entering the Squat by the
+  front door with Anton and Renee, so he knows where they sleep.
+- **They waded the sub-basement water.** The cell's lock was a rule — the dead do
+  not breathe — and it does not apply to them. What holds the door now is an iron
+  bar, invented at the table, barred from Cal's side.
+- **Jonas (Jupiter's character) is the one who refused to kill**, and
+  **nobody fed in session 1**.
+- **The nightclub is north and outside the district**, moved 2026-08-24. What lies
+  south is deliberately open and is Matheus's.
+- **The session-0 bodies are on the Foundry site** — one on a warehouse roof, one
+  through a window panel — moved there by a player, onto the slayer's own ground.
+- **Two mutual Blood Bonds are forming inside the coterie**, at 2/3 and 1/3
+  *(Blood-Stained Love pp.11-12)*.
+
+The sheet for the next night is
+[`sessions/002-control-sheet.md`](sessions/002-control-sheet.md).
+`001-folha-de-controle.md` was never filled in at the table, was deliberately
+**not** back-filled, and was **deleted on 2026-08-24** as superfluous — the record
+carries the night and the 002 sheet carries the state, so a third copy was just a
+way for two versions of the district to start.
+
+**Resolved 2026-08-24:** Leona's clan (**Toreador**); predator type, Blood
+Potency, Hunger and Humanity for four of five (**Zwei** — Malkavian, Scene
+Queen, BP1, Hunger 0, Hum 7 · **Leona** — Toreador, Scene Queen, BP1, Hunger 0,
+Hum 7 · **Andreas Maller** — Nosferatu, Trapdoor†, BP1, Hunger 0, Hum 7 ·
+**Jonas** — Hecata, Grim Reaper, BP1, Hunger 1, Hum 8). All five now have entity
+files in `chronicle/people/`; refer to them by character name, not player name,
+from here on. † Trapdoor is a best-fit guess for Andreas's concept, *"he only
+eats men,"* which has no printed gender-based Prey Exclusion — flag for
+Matheus if he meant a different printed type.
+
+**Still open, and they are Matheus's:** **Leonor Sinclair's predator type**
+(Ventrue, BP1, Hunger 0, Hum 7 — everything else on her row is settled); the
+nature (not the category) of Zwei's Malkavian affliction — **the category is
+Physical**; and what lies south of the Foundry now that the club has moved
+north.
+
+### The 2026-08-13 state, still current except as above
 
 **Decided:** the year (early 2000s, ≤2005, pre-smoking-ban); the shipment is
 thin-blood vitae; the shark is Kindred and a government asset; the district is a
@@ -154,19 +288,26 @@ recently-designated Anarch free zone; Cal Bremer is the athanor, retconned from
 a printed mortal; Anton is Blood Bound to the shark; Nikodem knows everything
 and holds the key to the dry door; Duchesne killed the wrong vampire; the cell
 is the Squat's flooded sub-basement, reached through water or through the coal
-tunnel from the corner.
+tunnel from the corner. **Resolved 2026-08-24:** Matt Hoffer was one of session
+0's muggers and is dead (links 1 and 2 broken); the shark is a full vampire,
+Ventrue; Cal's sire is a best guess — not the shark, kept as exploitation
+rather than creation, invented and reversible.
 
 **Open, and Matheus's to answer — do not decide these:**
 
-- Was one of the muggers drained in session 0 **Matt Hoffer**? Breaks links 1
-  and 2. Marked `undecided:` in his frontmatter.
-- **Who Embraced Cal?** If the shark did, the operation stops being exploitation
-  and becomes creation.
-- **Full vampire or thin-blood with `Catenating Blood`** for the shark?
 - Whether a bricked-up branch of the coal tunnel reaches another basement.
 
-**Owed:** a full session-0 report. **The player characters do not exist as
-entities** — that is the largest gap in the chronicle.
+**Owed:** a full session-0 report. **The player characters now exist as
+entities** in `chronicle/people/` (2026-08-24) — the gap that remains is
+Leonor Sinclair's predator type.
+
+**Being thought about, not decided:** the blocks around the Kettle.
+[`districts/the-edges.md`](districts/the-edges.md) sketches the four ways out and the
+unspent printed sites behind each. It is a working file and invents nobody;
+read it before adding anything outside the six blocks. Two standing decisions
+of 2026-08-13 govern it — a little of all four directions, and **everything
+mortal for now**, so printed sites whose cast contains a Kindred are parked
+rather than used.
 
 **Unverified:** every `source:` id in frontmatter was written programmatically
 from the Phase 1 records but **no checker has confirmed it**. By this repo's
@@ -185,12 +326,32 @@ and is recorded in [`../docs/chronicle-model.md`](../docs/chronicle-model.md) §
   district lost one of its few Choleric outside the parlour.
 - **Cal does not look like a vampire.** `Lifelike` makes him medically alive —
   pulse, warmth. Players will think they found a hostage.
-- **The Malkavian sensed three, not four.** The shark has never set foot in the
-  district, and the bowl only hears what is inside it.
+- **There has been exactly one vision, and it found four.** *"The Malkavian
+  sensed three"* was never played — it came from a prepared read-aloud in
+  `hooks/the-blood-trade.md` §1 and was written into four files as if it had
+  happened. Corrected 2026-08-24. **She does not listen to the bowl, she becomes
+  it** (Matheus's formulation, and the *Shivers* of *Disco Elysium*): there is no
+  distance from a thing you are, so the limit is not range but **opposition** —
+  and the shark, a full vampire (Ventrue, decided 2026-08-24), shut her down on
+  one roll with two dice failing, not two attempts.
+- **Mark prepared narration as prepared, when you write it.** That is the whole
+  lesson of the above, and it is the prose analogue of every "a metric you tuned
+  against is not evidence" rule in the root guide. A planned scene and a played
+  scene look identical once they are written in the same voice.
 - **The shark is off the map on purpose.** Do not give him a face, a name or a
-  scene without Matheus asking.
+  scene without Matheus asking. **Knowing about the coterie is not a face** — he
+  answered the vision by cutting it off, not by speaking, and that is the right
+  shape for him.
 - **Thin-bloods cannot create Blood Bonds** (core p.111). Two locks in the
   operation depend on it.
+- **The shark is not Anton's sire, and Anton has three holes in his memory.**
+  He was taken with `Compel` + `Cloud Memory` — **both Dominate 1, both `Free`**
+  — on three nights (core p.256). Cloud Memory's own text says *"if pressed the
+  victim realizes they have a few minutes missing"*, and **nobody has ever
+  pressed him.** It is the cheapest route into the operation and it is printed:
+  [`relations/the-first-two.md`](relations/the-first-two.md) §2.
+- **Anton sired Renee**, and neither of them says so. Generations 12 and 13
+  always said it; it was read rather than invented, 2026-08-24.
 
 ---
 
@@ -232,4 +393,4 @@ or a date moves, `grep -rn "<old value>" --include=*.md .` before you finish.
 - Do not write generated Portuguese prose into `narration/` and present it as
   finished. Voice is Matheus's call — write it, mark it, and say it needs his
   pass.
-- Do not let `MESA.md` or `dossier.md` become anybody's source.
+- Do not let `dossier.md` become anybody's source.

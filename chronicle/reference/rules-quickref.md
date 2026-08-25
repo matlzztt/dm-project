@@ -1,4 +1,10 @@
-# Session 0 — the rules reference
+---
+id: reference.rules-quickref
+kind: reference
+district: district.the-kettle
+---
+
+# The rules reference
 
 > **Unverified.** This file's rules citations have not been through this
 > repo's page-by-page verification process — see

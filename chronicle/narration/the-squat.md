@@ -1,3 +1,10 @@
+---
+id: narration.the-squat
+kind: narration
+district: district.the-kettle
+place: place.the-squat
+---
+
 # A Ocupação
 
 > *Três andares de um sobrado condenado cujo dono parou de cobrar aluguel dois

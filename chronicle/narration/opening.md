@@ -1,3 +1,10 @@
+---
+id: narration.opening
+kind: narration
+district: district.the-kettle
+place: place.the-foundry
+---
+
 # A abertura — ao anoitecer, no piso de vazamento
 
 A versão mais completa d[a Fundição](the-foundry.md), porque é a primeira

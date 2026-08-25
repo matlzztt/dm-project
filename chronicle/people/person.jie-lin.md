@@ -34,6 +34,7 @@ what he knows they are holding the most dangerous unspoken thing in the
 district.*
 
 **In the machine:** answers to **Jon Bailey** — page two of the notebook, with
-dates, and he does not know it exists [3]. **Matt Hoffer** pays him a third
-for the queue [2]. Sideways: he withholds the car from **Bastiano Ybarra**,
-deliberately.
+dates, and he does not know it exists [3]. **Matt Hoffer** paid him a third
+for the queue [2] — **broken, 2026-08-24: Hoffer died in session 0**, and Jie
+Lin is looking for a replacement within the week. Sideways: he withholds the
+car from **Bastiano Ybarra**, deliberately.

@@ -38,4 +38,6 @@ not work and the failure will be almost impossible to read from outside.*
 the one thing that would move his case — and whether Ybarra has noticed he is
 being stonewalled is
 [deliberately left open](../relations/map.md#where-direction-is-genuinely-ambiguous).
-He is thread three in [`../hooks/three-threads.md`](../hooks/three-threads.md).
+He is the fifth quest, at the club:
+[`../quests/quest.nightclub-the-car-jie-lin-wont-mention.md`](../quests/quest.nightclub-the-car-jie-lin-wont-mention.md)
+— which names, for the first time, what the case he will not close actually is.

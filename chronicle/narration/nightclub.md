@@ -1,3 +1,10 @@
+---
+id: narration.nightclub
+kind: narration
+district: district.the-kettle
+place: place.nightclub
+---
+
 # A Boate
 
 > *Quatrocentos metros e uma ponte ferroviária a partir do portão da Fundição,

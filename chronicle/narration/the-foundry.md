@@ -1,3 +1,10 @@
+---
+id: narration.the-foundry
+kind: narration
+district: district.the-kettle
+place: place.the-foundry
+---
+
 # A Fundição
 
 > *Onze acres. O piso de vazamento é uma catedral com metade do telhado

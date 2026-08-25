@@ -1,3 +1,9 @@
+---
+id: narration.provenance
+kind: provenance
+district: district.the-kettle
+---
+
 # Em que isto se baseia
 
 Esta é a versão em português de
@@ -47,7 +53,7 @@ continua de pé.
 
 **Deliberadamente ausente:** todo nome, toda relação, todo desejo,
 [a máquina](../relations/the-machine.md) (em inglês), os
-[três fios](../hooks/three-threads.md) (em inglês), os dois Kindred, e
+[as quests](../quests/README.md) e [os ganchos](../hooks/the-blood-trade.md), os dois Kindred, e
 qualquer coisa sobre pra que cada lugar serve. Tudo isso está em outras partes
 de `session-0/` e nenhuma dessas informações está nesta pasta de narração —
 então ela continua válida não importa o que aconteça em jogo.

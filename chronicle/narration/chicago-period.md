@@ -1,3 +1,9 @@
+---
+id: narration.chicago-period
+kind: narration
+district: district.the-kettle
+---
+
 # Onde e quando
 
 **Chicago, em algum ponto entre 2000 e 2010.** Não é um bairro com nome real —

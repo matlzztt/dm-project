@@ -12,58 +12,62 @@ entities:
   - person.matt-hoffer
 ---
 
-# Sessão 0 — a primeira noite
+# Session 0 — the first night
 
-> **Isto é um esboço, não o registro.** Matheus deve um relatório completo da
-> sessão 0; escrito em 2026-08-13 a partir do que ele contou de passagem, para
-> que os fatos que **mudam entidades** não se percam enquanto o relatório não
-> vem. Quando ele chegar, este arquivo é substituído.
+> **This is a sketch, not the record.** Matheus owes a full report of session
+> 0; written 2026-08-13 from what he mentioned in passing, translated to
+> English 2026-08-24, so the facts that **change entities** aren't lost while
+> the report is pending. When it arrives, this file gets replaced.
 
-**Um registro de sessão refere; nunca re-descreve.** Se a sessão mudou alguém, a
-mudança vai no arquivo da pessoa e aqui fica a linha dizendo que mudou. Regra
-em [`../../docs/chronicle-model.md`](../../docs/chronicle-model.md) §6.
+**A session record refers; it never re-describes.** If the session changed
+somebody, the change goes in that person's file and the line here just says
+it changed. Rule in
+[`../../docs/chronicle-model.md`](../../docs/chronicle-model.md) §6.
 
-## O que aconteceu
+## What happened
 
-- Os personagens **acordaram no piso de vazamento da Fundição**, ao anoitecer,
-  sem sire e sem explicação — a abertura sugerida em
+- The characters **woke on the Foundry's pour floor**, at dusk, with no sire
+  and no explanation — the suggested opening in
   [`../narration/opening.md`](../narration/opening.md).
-- **A maioria se alimentou de ratos.** Animal Blood sacia normalmente em BP 0–1
-  e não potencializa Discipline nenhuma, que é a primeira lição desenhada para
-  aquele lugar.
-- Saíram para a rua e **foram abordados por assaltantes, consumidos num beco.**
-- **Todos saciados menos um, que se recusou a matar.**
-- Perambularam até **a boate**, do outro lado do corte.
-- Na boate, a personagem **Malkaviana teve a primeira visão** e sentiu as
-  presenças Kindred do bairro. Tratamento, mecânica e o texto da visão em
-  [`../hooks/the-blood-trade.md`](../hooks/the-blood-trade.md) §1.
+- **Most of them fed on rats.** Animal Blood slakes normally at BP 0–1 and
+  empowers no Discipline, which is the first lesson that location was
+  designed to teach.
+- They went out to the street and **were approached by muggers, drained in an
+  alley** — the alley between the parlour and the cellphone shop. The bodies
+  sat in a bin there, and **left that same night**, in session 1. **One of the
+  two muggers was Matt Hoffer** (decided 2026-08-24) — see
+  [`../people/person.matt-hoffer.md`](../people/person.matt-hoffer.md).
+- **Everyone slaked but one: Jonas** (Jupiter's character), who refused to
+  kill.
+- They wandered to **the club**, and **the session stopped there, before the
+  vision.** *The Malkavian's vision belongs to session 1, and it's the only
+  one there has ever been* —
+  [`001-the-fourth-presence.md`](001-the-fourth-presence.md).
 
-## O que isso mudou no distrito
+## What this changed in the district
 
-*Estes são os fatos que precisam viver nas entidades, e é por isso que este
-esboço existe agora em vez de esperar o relatório.*
+*These are the facts that need to live on the entities, which is why this
+sketch exists now instead of waiting for the report.*
 
-| Fato | Consequência | Onde já está registrado |
+| Fact | Consequence | Already recorded where |
 |---|---|---|
-| Corpos secos num beco | O fio 1 deixou de ser hipótese. **O Duchesne vem** — ele é a segunda pessoa a notar um padrão | [`../hooks/three-threads.md`](../hooks/three-threads.md) |
-| O Rick dorme na porta do estúdio, que fecha às quatro | Provavelmente **viu**. Vinte anos gritando sem prova, e acabou de ver | [`../people/person.rick-aycoke.md`](../people/person.rick-aycoke.md) |
-| Um personagem não se alimentou | Hunger alta, e a resposta impressa é a Ocupação — o prédio do porão | [`../places/place.the-squat.md`](../places/place.the-squat.md) |
-| A Malkaviana sentiu **três** | E não sentiu o agiota. Quando a mesa perceber, é a informação mais assustadora da crônica | [`../people/person.the-shark.md`](../people/person.the-shark.md) |
+| Drained bodies in an alley | **Left that same night** (session 1) and are at the Foundry. Duchesne photographs an empty alley this morning, and his rung 1 happens over nothing | [`../hooks/the-hunter.md`](../hooks/the-hunter.md) |
+| Rick sleeps in the parlour doorway, which closes at four | **Saw** — but in session 1, and it wasn't a bite: it was five strangers walking into the Squat with Anton and Renee | [`../people/person.rick-aycoke.md`](../people/person.rick-aycoke.md) |
+| **Jonas** didn't feed | High Hunger, and the printed answer is the Squat — the building with the cellar, where he now sleeps | [`../places/place.the-squat.md`](../places/place.the-squat.md) |
+| ~~The Malkavian sensed three~~ | **Never happened.** This line was written from planning, not from play. The vision belongs to session 1 and found **four** on the first attempt | [`../people/person.the-shark.md`](../people/person.the-shark.md) |
 
-## Em aberto, e trava um registro de entidade
+## Decided, 2026-08-24
 
-**Um dos assaltantes era o Matt Hoffer?** A fila do fechamento do estúdio é de
-uma pessoa só *"porque duas acabariam com ela"*, e este mês é dele. Se era,
-`person.matt-hoffer.md` muda de `status: alive` para `status: dead`, os elos 1
-e 2 quebram, e o Jie Lin procura substituto em uma semana.
+**Was one of the muggers Matt Hoffer?** Yes. `person.matt-hoffer.md` moved
+from `status: alive` to `status: dead`, links 1 and 2 broke, and Jie Lin is
+looking for a replacement within the week.
 
-Está marcado como `undecided:` no frontmatter dele, e é a única entidade da
-crônica cujo estado depende de uma pergunta sobre uma cena já jogada.
+## What this file is still missing
 
-## O que falta neste arquivo
-
-Nomes dos personagens, clãs, predator types, quem se recusou a matar, o que
-cada um fez na boate, e a fala da visão como foi narrada de verdade. Tudo isso
-é o relatório que Matheus deve — e **os personagens jogadores ainda não existem
-como entidades em `people/`**, o que é a maior lacuna da crônica agora que a
-estrutura suporta um arquivo por pessoa.
+The player characters' names, clans, and the vision's text were filled in by
+session 1 — [`001-the-fourth-presence.md`](001-the-fourth-presence.md).
+Predator type, Blood Potency, Hunger and Humanity for four of five, and
+Leona's clan, were settled by Matheus on 2026-08-24 — see
+[`002-control-sheet.md`](002-control-sheet.md) §1. **The player characters now
+exist as entities in `people/`**, one file per character; the only remaining
+gap is **Leonor Sinclair's predator type**.

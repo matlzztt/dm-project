@@ -79,5 +79,7 @@ Kettle is **an agreement not to come.**
 - [The sixteen mortals and two Kindred](../people/)
 - [The machine](../relations/the-machine.md) — who answers to whom, and
   the play-aid map built from it
-- [Three threads to open on](../hooks/three-threads.md)
+- [The four quests, one per building](../quests/README.md) — investigation and
+  combat, English, printed stat blocks — plus a fifth at the club, and
+  [the ladder into the cellar](../hooks/the-blood-trade.md)
 - [Where the players fit](../player-guide/where-players-fit.md)

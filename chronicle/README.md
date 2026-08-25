@@ -3,67 +3,76 @@ id: index.chronicle
 kind: index
 ---
 
-# A crônica — o Caldeirão
+# The chronicle — the Kettle
 
-O distrito onde o jogo acontece: seis quarteirões de Chicago no começo dos anos
-2000, dezenove pessoas, seis lugares, uma corrente de quinze elos e uma
-operação em cima dela.
+The district where the game happens: six blocks of Chicago in the early
+2000s, nineteen people, six places, a fifteen-link chain, and an operation
+running on top of it.
 
-**Isto era `session-0/` até 2026-08-13.** O nome era uma mentira sobre o
-conteúdo — nada aqui pertence a *uma sessão*; pertence à crônica. A sessão zero
-é a noite em que essas coisas foram apresentadas, que é um fato *sobre* elas e
-não um recipiente *para* elas. Ela agora vive em
-[`sessions/000-session-zero.md`](sessions/000-session-zero.md), que é onde o
-termo está certo. A justificativa completa está em
+**This was `session-0/` until 2026-08-13.** The name was a lie about the
+contents — nothing here belongs to *one session*; it belongs to the
+chronicle. Session zero is the night these things were introduced, which is a
+fact *about* them and not a container *for* them. It now lives at
+[`sessions/000-session-zero.md`](sessions/000-session-zero.md), where the term
+is correct. Full reasoning in
 [`../docs/chronicle-model.md`](../docs/chronicle-model.md).
 
+> ## Language: **English**, since 2026-08-24
+>
+> Matheus's instruction. **Everything Claude writes for this chronicle is in
+> English** — session records, entity files, hooks, control sheets — unless he
+> asks for a specific piece in Portuguese. It reverses the 2026-08-12 rule.
+> Most of the chronicle's *existing* content was written under the old rule and
+> stays Portuguese where it isn't superfluous — see
+> [`provenance.md`](provenance.md) for what's been converted since. `narration/`
+> stays pt-br permanently, and the voice at the table stays his. Rule and
+> reasoning: [`CLAUDE.md`](CLAUDE.md) §3.
+
 ---
 
-## Por onde entrar
+## Where to start
 
-**Depende do momento**, e é assim que esta pasta está organizada:
+**Depends on the moment**, and that's how this folder is organised:
 
-| Momento | Abra | O que é |
+| Moment | Open | What it is |
 |---|---|---|
-| **Claude, chegando nesta pasta** | [`CLAUDE.md`](CLAUDE.md) | Ordem de leitura, as cinco regras, as receitas para acrescentar coisas, e o que já deu errado aqui |
-| **No meio da cena** | ★ [`MESA.md`](MESA.md) | Uma tela. Elenco, lugares, relógios, o que os jogadores sabem, e as regras que você mais consulta. Derivado de tudo o mais |
-| **Preparando a sessão** | [`hooks/`](hooks/three-threads.md) e [`sessions/`](sessions/) | No que abrir, o que está vivo, o que aconteceu da última vez |
-| **Chegando frio no projeto** | [`dossier.md`](dossier.md) | A leitura corrida do distrito inteiro, do nome até os relógios |
-| **Escrevendo entre sessões** | `people/` · `places/` · `relations/` | As entidades e a teia. É onde a verdade mora |
-| **Perguntando "isso é impresso?"** | [`provenance.md`](provenance.md) | A cópia única da linha impresso/inventado |
+| **Claude, arriving in this folder** | [`CLAUDE.md`](CLAUDE.md) | Reading order, the five rules, recipes for adding things, and what's already gone wrong here |
+| **Playing, or prepping a session** | ★ [`dossier.md`](dossier.md) | The panel: what's live right now, the quests in summary, what's armed and waiting, and the table tables. Derived from everything else |
+| **Running a quest today** | ★ [`quests/`](quests/README.md) | **One file per night, meant to be the only one open**: floor plan, cast with printed lines, step-by-step with timing, stats, and what to note afterward |
+| **Needing the full text of a long hook** | [`hooks/`](hooks/the-blood-trade.md) and [`sessions/`](sessions/) | The hunter's ladder, the ladder into the cellar, and what happened last time |
+| **Arriving cold on the project** | [`districts/district.the-kettle.md`](districts/district.the-kettle.md) | Why this district exists, the three economies, and the free zone |
+| **Writing between sessions** | `people/` · `places/` · `relations/` | The entities and the web. This is where the truth lives |
+| **Asking "is this printed?"** | [`provenance.md`](provenance.md) | The single copy of the printed/invented line |
 
 ---
 
-## O que tem aqui
+## What's here
 
-| Pasta | O que guarda |
+| Folder | What it holds |
 |---|---|
-| [`people/`](people/README.md) | **Um arquivo por pessoa**, dezenove deles, com frontmatter tipado. Quinze mortais impressos, três Kindred e o agiota. `appearance.md` diz como cada um é de olhar |
-| [`places/`](places/) | Os seis sites impressos, um arquivo cada, mais [`floor-plans.md`](places/floor-plans.md) — mapa do distrito, distâncias a pé e a planta de cada prédio, incluindo o subsolo |
-| [`districts/`](districts/district.the-kettle.md) | O distrito em si: história, economia, a tese, e por que ele é uma zona livre |
-| [`relations/`](relations/the-machine.md) | Duas teias. [`the-machine.md`](relations/the-machine.md) é a horizontal — quinze elos mortais — com [`map.md`](relations/map.md) derivado dela. [`the-operation.md`](relations/the-operation.md) é a vertical: o que o agiota é, e o que tem no porão |
-| [`narration/`](narration/README.md) | Texto de leitura em voz alta, **em pt-br na raiz**, com os originais em inglês em [`narration/en/`](narration/en/README.md) |
-| [`sessions/`](sessions/) | O que aconteceu, por noite. Uma sessão *refere* entidades; nunca as re-descreve |
-| [`hooks/`](hooks/three-threads.md) | Três fios de abertura, mais [`the-blood-trade.md`](hooks/the-blood-trade.md) — a escada de gatilhos até o porão |
-| [`player-guide/`](player-guide/where-players-fit.md) | O que os jogadores recebem: criação, a primeira noite, onde eles encaixam |
-| [`reference/`](reference/rules-quickref.md) | Consulta rápida de regras |
+| [`people/`](people/README.md) | **One file per person**, nineteen of them, typed frontmatter. Fifteen printed mortals, three Kindred and the shark. `appearance.md` says what everyone looks like |
+| [`places/`](places/) | The six printed sites, one file each, plus [`floor-plans.md`](places/floor-plans.md) — the district map, walking distances, and each building's floor plan, including the cellar |
+| [`districts/`](districts/district.the-kettle.md) | The district itself: history, economy, the thesis, and why it's a free zone |
+| [`relations/`](relations/the-machine.md) | Two webs. [`the-machine.md`](relations/the-machine.md) is the horizontal one — fifteen mortal links — with [`map.md`](relations/map.md) derived from it. [`the-operation.md`](relations/the-operation.md) is the vertical one: what the shark is, and what's in the cellar |
+| [`narration/`](narration/README.md) | Read-aloud text, **pt-br and only pt-br** — the English mirror was deleted 2026-08-18 |
+| [`sessions/`](sessions/) | What happened, by night. A session *refers* to entities; it never re-describes them |
+| [`quests/`](quests/README.md) | **Five quests, one file each plus the main arc**, rewritten from scratch 2026-08-21 on an **investigation and combat** brief. Each is self-sufficient: floor plan, cast with printed lines, clue table, printed combat stats, timed steps |
+| [`hooks/`](hooks/the-blood-trade.md) | **The two long threads**, which are ladders rather than closed nights: [`the-hunter.md`](hooks/the-hunter.md) (Duchesne's ladder) and [`the-blood-trade.md`](hooks/the-blood-trade.md) (the ladder into the cellar). Plus [`the-four-buildings.md`](hooks/the-four-buildings.md), who's where tonight |
+| [`player-guide/`](player-guide/where-players-fit.md) | What the players get: character creation, the first night, where they fit |
+| [`reference/`](reference/rules-quickref.md) | Quick rules reference |
 
 ---
 
-## As quatro regras desta pasta
+## This folder's rules
 
-1. **`relations/` é a fonte para `people/` e `places/`.** Uma descrição de
-   pessoa pode dizer *como alguém se apresenta*; nunca *o que essa pessoa faz
-   com quem*. É o que mantém a corrente com uma cópia só.
-2. **Impresso e inventado ficam separados em todo lugar**, e
-   [`provenance.md`](provenance.md) é a cópia única de qual é qual. Uma pessoa
-   pode atravessar essa linha — o Cal Bremer atravessou — e quando atravessa,
-   registra-se **na pessoa**, listando quais campos impressos ainda conferem.
-3. **Conteúdo inventado novo nasce em pt-br.** Citações impressas e vocabulário
-   mecânico ficam em inglês, porque são evidência e são chaves.
-   [`../docs/chronicle-model.md`](../docs/chronicle-model.md) §5.
-4. **Nunca presuma que um arquivo pt-br é tradução do vizinho em inglês.** O
-   commit `b4822eb` presumiu isso e apagou um capítulo inteiro de plantas que
-   não existia em nenhum outro lugar. Foi recuperado em 2026-08-13 e só porque
-   Matheus lembrava de um cômodo. **Antes de inventar um fato para esta
-   crônica, grepe o histórico, não só a árvore.**
+**They're written once, in [`CLAUDE.md`](CLAUDE.md) §3** — five rules, each
+with its reason. Until 2026-08-18 they were also written here, in Portuguese
+and in a different number (four against five), which is exactly what they
+exist to prevent.
+
+One-line summary, so you don't have to open it: **`relations/` is the source
+for `people/` and `places/`; printed and invented never blur and
+[`provenance.md`](provenance.md) is the single copy of which is which; write
+in English unless Matheus asks for Portuguese; never assume a pt-br file is a
+translation of an English neighbour; and before inventing a fact, grep the
+history, not just the tree.**

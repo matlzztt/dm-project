@@ -40,6 +40,13 @@ reorganisation, recovered 2026-08-13, and now in
 the best hiding place in six blocks: everyone in this building already knows
 there is nothing down there and has known for years.*
 
+**Top-down plans of all four levels** — the three flats drawn in 2026-08-23 on
+top of the sub-basement, so they share a footprint and a scale — are in
+[`floor-plans.md`](floor-plans.md), last chapter. The one thing they settle that
+nothing else did: **the boiler house is at the front of the footprint, so Cal is
+two floors directly beneath the room the band practises in.** Nobody designed
+that; it fell out of stacking the two plans.
+
 ***Cal Bremer is behind it.*** Past fifteen metres of standing water, up onto
 dry brick, behind a steel door. The water is the lock, and the lock is a rule —
 *the dead do not breathe and the living do*, so the one barrier in the Kettle
@@ -93,7 +100,48 @@ were there.
 | 11 | **Justin Kucharski**, dog walker | *Hears everything, because nobody is careful around him* |
 | 13 | **Jon Bailey**, anarchist | *The notebook is under a mattress on this floor* |
 | — | **Renee Galvez**, Caitiff | *Third floor. Lives here. Hunts here and the Foundry* |
-| — | **Anton Reyes**, Caitiff | *Does not live here. Hunts here, and keeps Cal here* |
+| — | **Anton Reyes**, Caitiff | *Lives on the ground floor, three metres from the cellar stairs. Hunts here, and keeps Cal here* |
+| — | **The coterie**, five Kindred | *Third floor, northernmost room, the one with the mattresses. Since session 1; Renee invited them* |
+
+## Session 1 — the players moved in
+
+*See [`../sessions/001-the-fourth-presence.md`](../sessions/001-the-fourth-presence.md).*
+The line four paragraphs up — *"it is therefore where you go when you cannot go
+home, which describes most of the people in it and, shortly, the players"* — came
+true on the first night out, at about 05:00, with dawn at 06:12.
+
+They came in through the back door, crossed the dead kitchen, went down the
+cellar stairs, and **waded the water** — four submerged steps, then fifteen metres
+of it. At the far side Abel picked the lock on **steel door 1** and could not open
+it: an **iron bar across it on the dry side** held. He pushed it far enough to
+feel the play and not far enough to see anything. **Nobody saw the boiler house
+and nobody saw Cal.** Then Anton opened it from the other side and walked out.
+Abel attempted a chokehold from behind and lost an elbow to Prowess. **Renee then
+gave them the northernmost room on the third floor**, and they went up **by the
+front door**, where Rick Aycoke was sleeping.
+
+**Three facts about this building are now load-bearing rather than atmospheric:**
+
+- **Seven predators are living off it.** The file already said *there is not
+  enough of it for a third*. There are now seven, and the Sanguine that feeds
+  them is the same Sanguine the cell downstairs has to keep eating
+  *(Blood Sigils p.74 — the diet is the lock)*.
+- **The players sleep two floors directly above Cal.** The stacked plans put the
+  boiler house at the front of the footprint, under the front room; the third
+  floor is above it. They do not know he is there, and **the only person in the
+  building who does is asleep on the ground floor, three metres from the way
+  down.**
+- **They know there is a cellar and they know there is a door.** They tried it.
+  That is a different starting position from every version of *No One Keeps a
+  List* — the ladder's trigger 4 (*a man who has lived here two years and does
+  not go down a staircase*) fired inside-out, because they met him **coming up
+  it.**
+- **And the water has stopped being a lock.** *"A fechadura é uma regra, não uma
+  tranca: um morto não respira e um vivo respira"* — five dead people walked
+  through the one barrier in the Kettle that stops any determined mortal, **and
+  did not notice it was a barrier.** What actually holds that room now is the
+  iron bar, and the bar has an owner. Nothing in the district protects the cell
+  from *them* any more; it only protects it from everybody else.
 
 Full entries in [`../people/mortals.md`](../people/README.md) and
 [`../people/kindred.md`](../people/README.md).

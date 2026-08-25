@@ -1,3 +1,10 @@
+---
+id: narration.the-basement
+kind: narration
+district: district.the-kettle
+place: place.the-squat
+---
+
 # O subsolo da Ocupação
 
 > **Escrito em pt-br, e não tem versão em inglês.** Isso é a regra

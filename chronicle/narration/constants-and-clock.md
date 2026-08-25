@@ -1,3 +1,9 @@
+---
+id: narration.constants-and-clock
+kind: narration
+district: district.the-kettle
+---
+
 # As constantes — valem em todo lugar, então diga cada uma só uma vez
 
 Cinco fatos correm por baixo de toda cena. Estabeleça eles nos primeiros dez

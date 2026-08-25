@@ -20,6 +20,14 @@ cast-based mortal placement, one re-encode for all three; then §3 and §4
 reconciled against `git log`, which is where the drift showed).
 This is the "where are we and what is next" document. `CLAUDE.md` is
 the standing guide to working on the repo; this file is the part that changes.
+
+> **2026-08-18 — the chronicle's folders are being restructured, and that plan
+> lives in [`restructure.md`](restructure.md), not here.** Batch 0 landed the
+> same day: `chronicle/MESA.md` was merged into `chronicle/dossier.md`, which is
+> now the single derived sheet — what is live now, what is playable now, what is
+> armed and waiting, and the tables. That plan also rewrites **this** file
+> (batch 6): §3 *The road ahead* still plans work on a frozen tool, and the
+> roadmap should be chronicle-first.
 A fresh instance should read `CLAUDE.md` first, then this.
 
 Four parts: the state right now, what the tool can and cannot do, the setting

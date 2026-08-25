@@ -32,8 +32,8 @@ is what the tool is for.
   the interface.
 
 Design rationale and the full structural analysis of the PDFs live in
-[`docs/phase-1-pdf-structure-analysis.md`](docs/phase-1-pdf-structure-analysis.md).
-[`docs/architecture.md`](docs/architecture.md) is the structural tour — what
+[`docs/tool/phase-1-pdf-structure-analysis.md`](docs/tool/phase-1-pdf-structure-analysis.md).
+[`docs/tool/architecture.md`](docs/tool/architecture.md) is the structural tour — what
 the pieces are, the record schemas, and how BM25, embeddings and rank fusion
 actually work. [`docs/working-together.md`](docs/working-together.md) records
 which work is Matheus's and which is mine, and why.
@@ -135,6 +135,38 @@ transformers loggers default there via rich, so the environment variables and
 the stderr logging rebind at the top of that file must stay *above* the
 imports. `python mcp_server.py` should emit zero bytes on stdout until a client
 speaks to it.
+
+**The server "crashing" is a 60-second handshake timeout, and it is not a
+crash.** Diagnosed 2026-08-19 from the Desktop log. `mcp_server.py` loads the
+index before `mcp.run()`, and the process does not read stdin until `mcp.run()`
+— so the client's `initialize` request goes unanswered for the whole load, and
+Claude Desktop cancels it at exactly 60s (`notifications/cancelled`, then
+`Server transport closed (renderer released port)`). The client then tears down
+a server that was still starting, which in the log is indistinguishable from a
+process that died. Over the log's history the handshake succeeded at 20-56s and
+failed at the 60s cut; one session answered at **62s**, two seconds late.
+
+**The load cannot be deferred, and the two obvious fixes both deadlock.** Once
+the stdio transport is up, this process can no longer import a C extension:
+mcp reads stdin on a worker thread, that thread sits in a blocking read
+whenever no request is in flight, and an `import numpy` on *any* thread then
+stops forever inside `create_module` — verified by faulthandler showing the
+same frame at 25s, 50s and 75s. So a lazy `index()` hangs the first tool call,
+and a background warm thread hangs itself. Ten lines reproduce it with neither
+mcp nor asyncio present: start a thread reading lines from a stdin pipe, then
+`import numpy` on the main thread — 0.1s without the thread, never with it.
+Windows, CPython 3.14. Everything heavy must be imported before `mcp.run()`,
+including the warm-up query, because encoding pulls in further torch modules.
+
+**What decides whether it makes the deadline is the page cache, not the code.**
+The load is ~6s with torch's DLLs resident and 20-30s cold, and `import
+sentence_transformers` is essentially all of it (torch 2.4s, the rest 16s cold
+/ 6s hot; `USE_TF=0` and friends were measured and change nothing). That is
+about a gigabyte read off disk, so it fails when the machine is under memory
+pressure — the same 7.8 GB constraint as the long-jobs section below. Startup
+now logs `index loaded in %.1fs` and `model warm in %.1fs` to stderr, so the
+client's log says which of the two things happened. Making this reliably fast
+means not importing torch at query time at all; nothing smaller helps.
 
 ## Regression baseline — check these after any change to `v5extract.py`
 
@@ -765,28 +797,53 @@ Where things belong, so a fresh instance is not hunting:
 | `README.md` | the front door: what this is, current counts, where to look |
 | `CLAUDE.md` | how to work here: pipeline, baselines, verification norms, gotchas |
 | `docs/roadmap.md` | current state, what is next, who does it |
-| `docs/architecture.md` | how the machinery works, and the schemas |
-| `docs/evaluation-sets.md` | the five question sets, and how inclusion/exclusion decided every number |
-| `docs/writing-a-question-set.md` | the brief for writing a new held-out set — hand it to a fresh instance |
+| `docs/restructure.md` | **the chronicle's folder restructuring, batch by batch (2026-08-18).** A working file with an end — delete it when the last batch lands |
+| `docs/tool/` | **the frozen pipeline's documentation**, moved out of `docs/` on 2026-08-18 so the chronicle documents are not read past on the way to it |
+| `docs/tool/architecture.md` | how the machinery works, and the schemas |
+| `docs/tool/evaluation-sets.md` | the five question sets, and how inclusion/exclusion decided every number |
+| `docs/tool/writing-a-question-set.md` | the brief for writing a new held-out set — hand it to a fresh instance |
 | `docs/chronicle-model.md` | entities are permanent and sessions refer to them; frontmatter is the data layer; the pt-br rule. **Specified 2026-08-12, not yet migrated** |
 | `docs/working-together.md` | division of labour, and mistakes worth not repeating |
 | phase READMEs | why each phase is shaped as it is, including failed approaches |
 | `chronicle/CLAUDE.md` | **working on the chronicle rather than the tool: read that first.** Reading order, the five rules of that folder, recipes for adding a person or a session, and the four failures already recorded there. Scoped, auto-loaded, and deliberately shares no facts with this file |
-| `chronicle/` | the chronicle: the district, its people, its places and the two webs between them. **Renamed from `session-0/` on 2026-08-13** — entities are permanent, sessions refer to them, and the old name encoded the opposite. **Start at `chronicle/MESA.md`** if you are looking for something mid-session; it is derived and says so. One file per entity under `people/`, `places/`, `districts/`, each with typed frontmatter carrying `id`, `kind`, `source` and `status` — schema in `docs/chronicle-model.md`. Printed and invented are separated throughout and `chronicle/provenance.md` is the single copy of which is which. **Never assume a `pt-br` file is a translation of its English neighbour.** Under the language rule new material is written in pt-br *first*, so the pt-br copy is where unique content accumulates. Commit `b4822eb` treated the pt-br dossier as a translation while splitting it into folders and deleted a whole chapter of floor plans that existed nowhere else; it went unnoticed for months and was found only because Matheus remembered a room. Recovered as `chronicle/places/floor-plans.md`. **Before inventing a fact for this chronicle, grep the history, not just the tree.** **A person can cross the printed/invented line**: Cal Bremer was a printed Toolkit victim and is now an invented thin-blood wearing a printed name (2026-08-13). When that happens, record it at the person, list which printed fields still check out, and fix the *tables* they appear in, not only the paragraph. **`chronicle/relations/` is the source for `people/` and `places/`** — descriptions there may say how somebody comes across, never what they do to whom, so the chain has one copy. `chronicle/narration/` is pt-br at the root with the English originals under `narration/en/`, which is the way round actual use runs. |
+| `chronicle/` | the chronicle: the district, its people, its places and the two webs between them. **Renamed from `session-0/` on 2026-08-13** — entities are permanent, sessions refer to them, and the old name encoded the opposite. **Start at `chronicle/dossier.md`** if you are looking for something mid-session: four sections — what is live now, what is playable now, what is armed and waiting, and the table tables. It is derived and says so, and `MESA.md` was merged into it on 2026-08-18 because two derived files carrying the same tables is how two versions of a district start to exist. One file per entity under `people/`, `places/`, `districts/`, each with typed frontmatter carrying `id`, `kind`, `source` and `status` — schema in `docs/chronicle-model.md`. **`chronicle/quests/` (added 2026-08-21) holds the main quest plus one file per playable night.** `quest.main-the-athanor.md` is the arc — the vitae operation, the cellar, and the resolution of Duchesne's revenge — and its central finding is that **the cell's location was derivable from printed text and nobody had derived it**: `Elevate` requires `sanguine mortal blood` (*Blood Sigils* p.74), the Squat is a printed Sanguine site (Toolkit p.34), and Athanor Corporis production continues only while the source Resonance is unchanged and Hunger stays below 5 (p.73). So the athanor must eat Sanguine forever and is buried under the one address where Sanguine walks in by itself — **and the non-violent way to break the operation is to change his diet.** That file also corrected a mechanical error in `relations/the-operation.md` (the per-dose Aggravated damage is the Calcinatio rule, not Athanor Corporis; what is destroying Cal is Anton feeding on him nightly). The one-night quests are self-sufficient by design — floor plan, cast with printed line and want, clue table, printed stat block for the fight, numbered steps with table timings, and what to write down after — so it is the only file open at the table. **The four building quests were rewritten from scratch the same day on a second brief — investigation and combat — and are in English at Matheus's instruction.** That was the first crack in the old pt-br rule; on 2026-08-24 it became the rule for the whole repo — see §Language. **Do not translate them back.** The trigger was a real defect worth remembering: the parlour quest had the coterie work an unpaid night and end in debt, because *"o Nikodem fica devendo"* — Nikodem ends up owing **them** — had been read backwards. A generated translation can invert a fact while leaving every surrounding sentence plausible, and nothing in this repo checks prose the way it checks numbers. Fights use printed blocks with book and page (BRAWLER and GANG MEMBERS, *Let the Streets Run Red* pp.76 and 99; MOHAWK PUNKS, *Chicago by Night* p.347; Guard Dog and Clergy, core pp.373 and 371) and True Faith is quoted from core p.222. All five were rewritten on that brief, the nightclub last; it invents the cold case Bastiano Ybarra will not close, out of facts already on the page. **`chronicle/quests/handouts/` holds a one-page table sheet per quest**, each ending in a player-facing prop to hand across. `hooks/as-quatro-quests.md` was **deleted on 2026-08-24** as superfluous Portuguese: it had been superseded by `quests/` on 2026-08-21, said so in its own banner, and every night in it lives there expanded. `sessions/001-folha-de-controle.md` went the same day for the same reason — never filled in, fully carried forward into `002`. `hooks/` now means the two long ladders (`the-hunter.md`, `the-blood-trade.md`) plus the per-building handout. Printed and invented are separated throughout and `chronicle/provenance.md` is the single copy of which is which. **Never assume a `pt-br` file is a translation of its English neighbour.** Under the *old* language rule (2026-08-12 to 2026-08-24) new material was written in pt-br *first*, so the pt-br copy is where unique content accumulated — which is why most of `chronicle/` is Portuguese and why none of it may be assumed redundant. Commit `b4822eb` treated the pt-br dossier as a translation while splitting it into folders and deleted a whole chapter of floor plans that existed nowhere else; it went unnoticed for months and was found only because Matheus remembered a room. Recovered as `chronicle/places/floor-plans.md`. **Before inventing a fact for this chronicle, grep the history, not just the tree.** **A person can cross the printed/invented line**: Cal Bremer was a printed Toolkit victim and is now an invented thin-blood wearing a printed name (2026-08-13). When that happens, record it at the person, list which printed fields still check out, and fix the *tables* they appear in, not only the paragraph. **`chronicle/relations/` is the source for `people/` and `places/`** — descriptions there may say how somebody comes across, never what they do to whom, so the chain has one copy. `chronicle/narration/` is pt-br and nothing else — the English mirror was deleted on 2026-08-18 after every pair was diffed, and the rule it leaves behind is that **a pt-br/en pair is not a translation in either direction until the headings say so**. **It is read-aloud text for a table played in Portuguese and has not been converted; whether it should be is Matheus's call.** |
 
-## Language — invented content is written in pt-br
+## Language — write in English
 
-**Standing rule from 2026-08-12. This is easy to violate by reflex, because we
-work in English.**
+**Standing rule from 2026-08-24, and it reverses the previous one.** Matheus's
+instruction, verbatim:
 
-The table is played in Portuguese. So **anything invented for the chronicle —
-descriptions, narration, threads, session records — is written in pt-br**, not
-written in English and translated afterwards. A translation step is a second
-copy and a chance to drift, and `chronicle/narration/en/` is eleven files of
-exactly that risk, already built.
+> *"i dont know why you are taking the liberty to write in ptbr, you reason
+> better in english, do it in english unless i say otherwise."*
 
-Two things stay English, and the reason is the printed/invented line this
-project already draws:
+**Everything Claude writes is English** — code, docs, commit messages, and
+**chronicle content too**: session records, entity files, hooks, control sheets.
+The one thing that switches this off is Matheus asking for a specific piece in
+Portuguese, and then only that piece.
+
+The reason is output quality rather than policy. Generated Portuguese is worse
+here and has already inverted a fact: a quest was rewritten from scratch because
+*"o Nikodem fica devendo"* — Nikodem ends up owing **them** — had been read
+backwards into the table owing Nikodem, turning a paid job into an unpaid shift
+with a bill. **Nothing in this repo checks prose the way it checks numbers**, so
+the cheapest defence is to write in the language the writing is better in.
+`chronicle/quests/` was carved out on 2026-08-21 for exactly this reason; on
+2026-08-24 the carve-out became the rule.
+
+**The old rule, for reading old files:** from 2026-08-12 to 2026-08-24, anything
+invented for the chronicle was written in pt-br, because the table is played in
+Portuguese. That is why most of `chronicle/` is Portuguese, and it is not a
+backlog — see the retro-translation note below. `chronicle/narration/en/` was a
+twelve-file English mirror of the pt-br narration and it produced the failure the
+rule was meant to prevent — the loan shark's page said 2011 in English and 2001 in
+Portuguese. **It was deleted on 2026-08-18** after every pair was diffed by heading
+and by printed citation, and `narration/` is pt-br and stays pt-br.
+
+**The voice at the table is Matheus's and is Portuguese.** This rule is about the
+documents he works from, not about what he says out loud.
+
+Two things stay English regardless, and the reason is the printed/invented line
+this project already draws:
 
 - **Printed quotations and citations**, verbatim. A translated quotation is no
   longer evidence you can check against p.13 — it is a paraphrase by us, and
@@ -798,12 +855,13 @@ project already draws:
   Potency`, `Rouse Check` are identifiers. They stay English **in the data**
   and are translated **at display**.
 
-**Working communication stays English**: this file, `README.md`, the roadmap,
-commit messages, code and comments. Those are how we work, not what is played.
-
-**Existing content is not retro-translated.** The rule applies to what is
-generated from now on. Retranslating verified content to satisfy a rule is how
-verified content stops being verified.
+**Existing content is not retro-translated, in either direction.** The rule
+applies to what is written from now on. Retranslating verified content to satisfy
+a rule is how verified content stops being verified — that was true when the rule
+pointed at pt-br and it is equally true now that it points at English. **Do not
+start an English-ification pass over `chronicle/`.** When you add to a file that
+is already Portuguese, the choice is convert the whole file or leave it in
+Portuguese; never leave it half and half. Ask which.
 
 Full reasoning and the layer table: [`docs/chronicle-model.md`](docs/chronicle-model.md) §5.
 

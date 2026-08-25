@@ -1,3 +1,10 @@
+---
+id: narration.loan-shark
+kind: narration
+district: district.the-kettle
+place: place.loan-shark
+---
+
 # O "Escritório" do Agiota
 
 > *Sala dos fundos de uma loja de desbloqueio de celular.*

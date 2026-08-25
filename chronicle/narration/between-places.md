@@ -1,3 +1,9 @@
+---
+id: narration.between-places
+kind: narration
+district: district.the-kettle
+---
+
 # Entre os lugares
 
 A caminhada também é uma cena, e é sempre a mesma cena, o que é útil.

@@ -12,8 +12,11 @@ judged secondary to running the table — so **the schema now lives here and
 nowhere else**, in §3 and §4. Nothing about the model changed; it stopped
 being a layer on top of something bigger and became the whole thing, which is
 smaller and truer. Every entity is a markdown file with frontmatter carrying
-`id`, `kind`, `name`, `source` and typed fields, and there are four kinds:
-`person`, `place`, `district`, `session`.
+`id`, `kind`, `name`, `source` and typed fields. The four entity kinds are
+`person`, `place`, `district`, `session`; the chronicle has since added three
+non-entity kinds for the play aids built on top of them — `index` (derived
+panels such as `dossier.md`), `hook` (the two long ladders) and `quest` (one
+file per playable night, `chronicle/quests/`, added 2026-08-21).
 
 Two decisions, and everything else follows from them:
 
@@ -58,6 +61,8 @@ chronicle/
   districts/         a named grouping of places   district.the-kettle.md
   relations/         the links, one file per web  relations.the-kettle.md
   sessions/          what happened, per night     000-session-zero.md
+  quests/            one file per playable night  quest.estudio-a-vaga-do-hoffer.md
+  hooks/             the long ladders             the-hunter.md
   narration/         read-aloud text per place
   reference/         rules quick-refs
   provenance.md      printed vs invented, one copy
@@ -157,8 +162,32 @@ in italics. Nothing about the writing changes.
 
 ## 5. Language
 
-**The rule, from 2026-08-12: invented content is written in pt-br. Printed
-content and mechanical vocabulary stay in English.**
+> ### Superseded 2026-08-24 — **the rule is now: write in English.**
+>
+> Matheus's instruction: *"you reason better in english, do it in english unless
+> i say otherwise."* **Everything Claude writes is English**, chronicle content
+> included, unless he asks for a specific piece in Portuguese. The two English
+> carve-outs below (printed quotations, mechanical vocabulary) survive unchanged
+> and are still the interesting part; the third row of the layer table has
+> flipped.
+>
+> **Why the reversal, in one line:** the argument below is about *drift between
+> two copies*, and it is correct about that. What it did not weigh is **quality
+> of the single copy** — generated Portuguese is worse here, and it inverted a
+> fact inside a quest (*"o Nikodem fica devendo"* read backwards, turning a paid
+> job into an unpaid shift), which nothing in this repo would catch, because
+> nothing here checks prose the way it checks numbers. `chronicle/quests/` was
+> carved out for this on 2026-08-21; nine sessions of evidence later the carve-out
+> became the rule.
+>
+> **Nothing is retro-translated.** `narration/` is pt-br and stays pt-br, most of
+> `chronicle/` is pt-br and stays pt-br, and the voice at the table is Matheus's
+> and is Portuguese. This is about the documents he works *from*.
+
+**The old rule, from 2026-08-12: invented content is written in pt-br. Printed
+content and mechanical vocabulary stay in English.** Kept below because it
+explains why the existing files look the way they do, and because two-thirds of
+it is still in force.
 
 That sounds like a compromise and it is not — it is the printed/invented line
 this project already draws, applied to language. The reasoning matters more
@@ -186,12 +215,17 @@ So the layering is:
 |---|---|---|
 | Frontmatter / ids / mechanical terms | English | keys into an English corpus |
 | Printed quotations and citations | English, verbatim | translating breaks provenance |
-| Invented prose — description, narration, threads | **pt-br** | it is played in pt-br |
+| Invented prose — descriptions, session records, hooks, threads | ~~pt-br~~ → **English** *(2026-08-24)* | Claude writes better English, and nothing here checks prose |
+| Read-aloud narration already written | **pt-br**, untouched | `narration/` is not translated back |
 | UI labels and rule glosses | pt-br, from a lookup table | display concern |
+| The voice at the table | **Portuguese** | it is his, and it is not a document |
 
-**Working communication stays English** — this conversation, `CLAUDE.md`,
-`README.md`, the roadmap, commit messages, code and comments. Those are how we
-work, not what is played. If that boundary is wrong, it is one line to move.
+**Working communication was always English** — this file, `CLAUDE.md`,
+`README.md`, the roadmap, commit messages, code and comments. As of 2026-08-24
+the boundary between "working communication" and "invented content" no longer
+decides a language, which is a simplification: **the default is English
+everywhere, and Portuguese is something Matheus asks for.** It was, as predicted,
+one line to move.
 
 **Existing content is not retro-translated.** `session-0/`'s English prose stays
 until it is rewritten for another reason; the rule applies to what is generated
@@ -253,11 +287,22 @@ assertion. Writing it is the next piece of work.
 Step 5 did not run and should not: existing English prose stays until it is
 being rewritten for another reason.
 
-One thing the migration added that this file did not specify: **`chronicle/MESA.md`**,
-a single derived sheet for use mid-session. It exists because organising by
-subject is right for writing and wrong for playing — at the table the question
-is never "where is the information about people", it is "who is in this room
-and what do they want", and the answer has about ten seconds. It declares
-itself derived, and its two hand-maintained tables (the clocks, and what the
-players know) are the only things in the chronicle that cannot be rebuilt from
+One thing the migration added that this file did not specify: a single derived
+sheet for use mid-session. It exists because organising by subject is right for
+writing and wrong for playing — at the table the question is never "where is the
+information about people", it is "who is in this room and what do they want",
+and the answer has about ten seconds.
+
+**It was built twice and there is now one.** The migration produced
+`chronicle/MESA.md`, and `chronicle/dossier.md` — a full narrative read of the
+district — already existed; both were derived, and both carried the cast, the
+places, the clocks and the chain. On **2026-08-18** they were merged into
+`dossier.md`, restructured as *what is live now · what is playable now · what is
+armed and waiting · the tables*, and `MESA.md` was deleted. The dossier's
+narrative half went with it: it no longer explains the basin, the economies or
+the operation, it points at the files that own them. Two derived files carrying
+the same tables is the drift failure this document exists to prevent, and the
+lesson generalises — **a derived file earns its place by being the only one of
+its kind.** Its two hand-maintained tables (the clocks, and what the players
+know) remain the only things in the chronicle that cannot be rebuilt from
 another file.

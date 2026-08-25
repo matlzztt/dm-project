@@ -1,16 +1,28 @@
-# The Kettle relationship map
+---
+id: index.relations-map
+kind: index
+---
 
-A play aid derived from [`the-machine.md`](the-machine.md).
-**Nothing here is new.**
+# The Kettle — the derived views
 
-> **This map is the mortal chain only.** The vertical web above and below it —
-> the shark's nature, the operation, and what Cal Bremer actually is — is
-> [`the-operation.md`](the-operation.md), written 2026-08-13 and not rendered
-> here. Two things on this page are now stale by design and are marked in
-> place: **rung 7** and the **dead layer**. Every link is a re-rendering of something that
-document already states; where it is ambiguous, this file says so instead of
-choosing. Where a fact is *derived* (counted, sorted, inverted) rather than
-stated, it is marked `[derived]`.
+**Everything here is computed from [`the-machine.md`](the-machine.md), never
+restated from it.** Counted, sorted, inverted, or laid out — that is the whole
+test for whether something belongs on this page. Nothing here is new.
+
+> **Trimmed on 2026-08-18, from 489 lines to this.** What went: the spine
+> drawing and the fifteen-link table, because `the-machine.md` owns both and a
+> second copy of a chain is how two chains start to exist; and the dead layer,
+> which was the pre-operation drawing and was wrong in three places by its own
+> admission. The vertical web — the shark, the operation, what Cal actually is —
+> is [`the-operation.md`](the-operation.md), and it is the authority.
+
+The chain in one line, if that is all you came for — bracketed numbers are link
+numbers, `[1]` at the bottom:
+
+```
+Rick → Hoffer → Jie Lin → Bailey → Vic → Justin → Braden → Ybarra →
+Frank → Cal → Beto → Donte → Lee → Nikodem → Duchesne → Paul → [ the shark ]
+```
 
 NPCs only. No PCs, by design — see *What this map deliberately omits*.
 
@@ -52,112 +64,6 @@ the first time a player puts a name to somebody.
 
 ---
 
-## The spine
-
-Read top to bottom. **Each person answers to the one above them.** That
-phrasing is the source document's own, and it is the only direction statement
-in *The machine* that is consistent across all fifteen links — the arrow
-glyphs in its headings are not (see *Where direction is genuinely ambiguous*).
-
-Bracketed numbers are the source document's link numbers, which run the other
-way: `[1]` is the bottom rung.
-
-```
-             (above him, something else — never named, never seen)
-                                  |
-                    +-------------+-------------+
-                    |        THE SHARK          |   off the map, on purpose.
-                    |   a voice on a phone,     |   THE BOOK is his: the only
-                    |   a signature, never here |   complete record of who
-                    |   KINDRED. A GOVERNMENT   |   owns whom for six blocks
-                    |   ASSET. HOLDS ANTON'S    |   -- and since 2026-08-13
-                    |   BLOOD BOND.             |   he has a reason:
-                    +-------------+-------------+   the-operation.md
-                                  |
-                                  | employs · sets the terms
-                                  v
-   1  PAUL CARSON ....... salesman · the shark's front; the patter is a habit
-      |                             he cannot drop. Hasn't sold anything in 4 yrs
-      | decides who is allowed to collect on the book                      [15]
-      v
-   2  RONALD DUCHESNE ... slayer · collects on the first visit, every time,
-      |                            and does not enjoy it
-      | came to see him once, said very little                             [14]
-      v
-   3  NIKODEM PETROVSKY . dealer · hands over part of his take to a grieving
-      |                           man; has not slept properly since
-      | fronted him a bag at the church meal. Never paid                   [13]
-      v
-   4  LEE PAN ........... club kid · owes for the bag. Long enough that it
-      |                              stopped being about the money
-      | holds a timestamped van at the Foundry gate, 04:12, in 11,000
-      | photos he has never looked at twice                                [12]
-      v
-   5  DONTE MITCHELL .... biker · moves what the crew pulls; saving to leave.
-      |                          The copper is the only thing that could
-      | is told which nights the gate is clear                             [11]
-      v
-   6  BETO TEJADA ....... laborer · runs the crew that strips the Foundry —
-      |                            four men, a van, two nights a week
-      | owes eleven weeks' pay, written on a paper list. Means to pay it.
-      | Has begun avoiding the Squat                                       [10]
-      v
-   7  CAL BREMER ........ NOT A MORTAL, AND NOT ON THE STREET. thin-blood,
-      |                         farmed. Took the beating meant for a landlord.
-      |                         Wants to get clean -> see the-operation.md
-      | is never asked for rent, and never will be, and it has never
-      | once been said out loud                                             [9]
-      v
-   8  FRANK MEYER ....... cuckold · one inheritance, two properties (the
-      |                            parlour building and the Squat), no plan
-      | decides who gets the parlour's back room after hours. This month,
-      | and every month, it is Ybarra                                       [8]
-      v
-   9  BASTIANO YBARRA ... detective · bought, and still genuinely working
-      |                              the case. Does not experience this as
-      | takes an envelope in the club car park, monthly, 11 months running  [7]
-      v
-  10  BRADEN CORTEZ ..... actor · skims the door list; has persuaded himself
-      |                          the envelope is a fine, not a bribe
-      | is fed everything from the Squat, dressed up as anecdote            [6]
-      v
-  11  JUSTIN KUCHARSKI .. dog walker · kept the carbon copy of something Vic
-      |                               signed and could not have read
-      | holds a debt with no ceiling, because Vic cannot remember what
-      | it is for                                                           [5]
-      v
-  12  VIC EVANS ......... drunk · repeats what he was told to whoever buys
-      |                          the next round. Remembers all of it
-      | is talked to precisely because he is harmless and will not
-      | remember. He does                                                   [4]
-      v
-  13  JON BAILEY ........ anarchist · keeps a notebook of everyone he
-      |                              considers a collaborator
-      | page two, with the dates. Never mentioned, never will be.
-      | Under a mattress, in a building with no lock                        [3]
-      v
-  14  JIE LIN ........... valet · holds the parlour's back-door key, because
-      |                          the tattooist's brother owes him. Coffee
-      |                          tin. The tin is for a car
-      | decides who works the closing queue, and takes a third in cash      [2]
-      v
-  15  MATT HOFFER ....... mugger · has the queue this month. Only one person
-      |                           is allowed to work it, because two would
-      |                           end it
-      | buys him cigarettes; listens to four minutes of the theory once
-      | a week; calls it charity                                            [1]
-      v
-  16  RICK AYCOKE ....... ranter · the parlour's early-warning system,
-                                   and has no idea. Believes, finally,
-                                   that someone is listening
-```
-
-**The bottom of the page is not the bottom of the chain and the top is not the
-top.** Rick sees everything and counts for nothing, and those are the same
-fact. Above Paul Carson is the shark, and above the shark is something else.
-
----
-
 ## Sideways — links off the spine
 
 ```
@@ -186,122 +92,6 @@ Paul at the top, Rick at the bottom — are tied to each other by an unpaid
 kindness, and Rick is also tied to Cal in the middle. The man who counts for
 nothing is the only person touching three separate parts of the machine.
 `[derived]`
-
----
-
-## The dead layer
-
-```
-        RENEE GALVEZ                          ANTON REYES
-        Caitiff · 13th gen · BP 1             Caitiff · 12th gen · BP 1
-        Humanity 8 · Oblivion 3, Potence 1    Humanity 8 · Fortitude 1,
-        Grim Reaper                                       Oblivion 1, Potence 2
-        hunts the Foundry and the Squat       Grim Reaper · hunts the Squat
-        lives at the Squat, third floor
-              |         \                            /        |
-              |          \   both feed on the       /         |
-              |           \  dying. Six blocks     /          |
-              |            \ does not hold enough /           |
-              |             \  of that for two   /            |
-              |              \                  /             |
-              |               +----------------+              |
-              |               |  competitors, and both        |
-              |               |  hunt the Squat               |
-              |               +----------------+              |
-              |                                               |
-              |  she has worked out what he is doing,         |  keeps him fed,
-              |  and has not decided whether to stop him,     |  housed, and
-              |  copy him, or report him to an authority      |  precisely as
-              |  she invented                                 |  sick as he
-              |                                               |  needs to be,
-              v                                               v  and calls it
-        JUSTIN KUCHARSKI                               CAL BREMER
-        (spine 11)                                     (spine 7)
-        the closest thing she has to a                 wants to get clean.
-        reason not to go further.                      Anton needs him not to be.
-        Has spoken to her four times.
-        Considers her a slightly odd
-        woman from the third floor.
-```
-
-Neither Kindred knows the word Camarilla. Renee has heard there are rules and
-has not been told what they are. Anton thinks the two of them are the only ones
-in the world — **the players arriving is the end of his world.**
-
-**The dead layer above is the pre-operation drawing and is kept because its
-mortal-facing half is still exactly right.** What it does not show: Anton is
-Blood Bound to the shark and does not know it in any way he could report; Cal
-is the third Kindred in the district, not the mortal drawn at rung 7; and
-Anton's belief that he and Renee are alone survives *because* of the Bond
-rather than in spite of the facts. [`the-operation.md`](the-operation.md) is
-the authority on all three.
-
-Note where these two attach: **Cal Bremer and Justin Kucharski are spine rungs
-7 and 11.** The dead are not standing beside the machine, they are already
-inside it, at two of its load-bearing joints. `[derived]`
-
----
-
-## The table — who, whom, why
-
-The plain version. Print this if the diagram does not survive your printer.
-
-`Knows?` answers: does the person on the left understand that this relationship
-exists and what it is? `[derived from the prose, not stated as a field]`
-
-**The `#` column here is this table's own numbering and is one off the source
-document's.** It counts fifteen rungs from the bottom *including* Paul → the
-shark, which *The machine* leaves unnumbered, and *excluding* Rick → Hoffer,
-which *The machine* numbers 1 and which appears here as `—`. So table row 14
-is the link *The machine* calls 15. The bracketed numbers in the spine
-diagram above, and in [`../people/`](../people/), are always *The machine*'s.
-Noted rather than renumbered, because the paragraph below this table already
-cites the source's numbering and both are correct within their own frame.
-
-| # | Answers to | The hold — what actually moves | Knows? |
-|---|---|---|---|
-| 15 | Paul Carson → **the shark** | Employment. Paul is the front; the book is not his | yes |
-| 14 | Ronald Duchesne → **Paul Carson** | Permission. Paul decides who collects on the book, and put Duchesne on it eight months ago | yes |
-| 13 | Nikodem Petrovsky → **Ronald Duchesne** | Fear. Duchesne came to see him once and said very little | yes, and does not understand it |
-| 12 | Lee Pan → **Nikodem Petrovsky** | Debt. A bag fronted at the church's Tuesday meal, unpaid | yes |
-| 11 | Donte Mitchell → **Lee Pan** | Evidence. A timestamped photo of a van at the Foundry gate at 04:12 | **no — neither of them** |
-| 10 | Beto Tejada → **Donte Mitchell** | Trade. Beto's crew pulls the copper; Donte's people move it | yes, both, identically |
-| 9 | Cal Bremer → **Beto Tejada** | Money. Eleven weeks of a day's pay, on a paper list Beto refuses to lose | yes |
-| 8 | Frank Meyer → **Cal Bremer** | Gratitude. Cal stood in a doorway and took a beating meant for Frank | yes, and it has never been spoken |
-| 7 | Bastiano Ybarra → **Frank Meyer** | Access. Frank decides who uses the parlour's back room after hours | yes |
-| 6 | Braden Cortez → **Bastiano Ybarra** | Cash. An envelope in the car park, monthly, for eleven months | yes, misdescribed to himself |
-| 5 | Justin Kucharski → **Braden Cortez** | Supply. Justin feeds him everything from the Squat as anecdote | **no — neither calls it a transaction** |
-| 4 | Vic Evans → **Justin Kucharski** | Debt with no ceiling. Justin kept the carbon copy | Vic knows he owes; not what |
-| 3 | Jon Bailey → **Vic Evans** | Leakage. Bailey talks; Vic repeats it for the next round | **no — neither of them** |
-| 2 | Jie Lin → **Jon Bailey** | The notebook. Page two, with dates. An archive, not a threat | **no** |
-| 1 | Matt Hoffer → **Jie Lin** | The key and a third in cash. Jie Lin decides who works the queue | yes |
-| — | Rick Aycoke → **Matt Hoffer** | Warning. Rick goes quiet when he sees police, and Hoffer noticed | **no — Rick does not think he works for anyone** |
-
-**Five of fifteen links run on somebody who does not know they are in one.**
-Links 1, 3, 4, 6 and 12 in the source document's numbering — Rick, Jie Lin,
-Bailey/Vic, Justin/Braden, and Donte/Lee. `[derived]`
-
-That is the thesis of the district expressed as a count, and it is also the
-answer to "why don't they just stop": a third of the machine cannot be
-negotiated with, because a third of the machine has not noticed it is running.
-
-### Sideways
-
-| Who | Whom | Why | Knows? |
-|---|---|---|---|
-| Paul Carson | Rick Aycoke | Moves him from the shop doorway before the shark's people arrive. ~40 times. Has begun counting | Paul yes, and cannot say why. Rick unstated |
-| Jie Lin | Bastiano Ybarra | Withholds. Parked the car, remembers the car, and will not tell a man who takes envelopes | Jie Lin yes, deliberately |
-| Rick Aycoke | Cal Bremer | Knew him before the board and the shouting. Told nobody | Rick yes. Cal unstated |
-
-### The dead
-
-| Who | Whom | Why | Knows? |
-|---|---|---|---|
-| Anton Reyes | Cal Bremer | Keeps him fed, housed, and exactly as sick as he needs to be. Calls it looking after him | Anton yes, sort of. Cal no |
-| Renee Galvez | Justin Kucharski | The closest thing she has to a reason not to go further. Four conversations | Renee yes. Justin: "a slightly odd woman from the third floor" |
-| Renee Galvez | Anton Reyes | Has worked out what he is doing with Cal. Undecided: stop him, copy him, or report him | yes |
-| Anton Reyes | Renee Galvez | Believes the two of them are the only vampires in the world | yes, and wrongly |
-| Both | each other | Grim Reapers, both feeding on the dying, in six blocks that do not hold enough of it. Both hunt the Squat | yes |
 
 ---
 
@@ -475,12 +265,11 @@ Toolkit* or published NPC records, cited in
 [`../people/mortals.md`](../people/README.md),
 [`../people/kindred.md`](../people/README.md) and [`../places/`](../places/).
 
-**Invented, in [`the-machine.md`](the-machine.md):** every relationship on
-this page. All fifteen chain links, all three sideways links, both Kindred
+**Invented, in [`the-machine.md`](the-machine.md):** every relationship this
+page reads from. All fifteen chain links, all three sideways links, both Kindred
 attachments.
 
-**Derived here, marked `[derived]` above:** the knowing/unknowing count, the
-notice-me-missing table, the observation that Rick touches three parts of the
+**Derived here, marked `[derived]` above:** the notice-me-missing table, the observation that Rick touches three parts of the
 machine, the observation that both Kindred attach to spine rungs, and the two
 people who work rooms they are not listed at. All of these are re-readings of
 statements already in the source; none adds a person, a link, or a motive.

@@ -41,8 +41,20 @@ person in this district whose grief was closed by mistake, and the last one
 anybody will tell. See
 [`../relationships/the-operation.md`](../relations/the-operation.md) §7.
 
+**And he missed by exactly one.** *Invented 2026-08-24:* the vampire he burned
+was **Cal's sire** — the absentee who Embraced Cal, walked away, and was simply
+the nearest thing on the trail three years later. **He killed the one who made
+his brother's killer.** Not the wrong species, not the wrong district, not even
+the wrong bloodline: the wrong *generation of it*, by one step, and he has been
+living inside a closed case ever since.
+
+*What that produces, and none of it needed inventing: his hunt orphaned Cal,
+which is precisely what left an unsupervised thin-blood alchemist available to
+be farmed. **Duchesne created the conditions for the operation he is now paid to
+ignore.*** Detail at
+[`person.cal-bremer.md`](person.cal-bremer.md).
+
 **In the machine:** answers to **Paul Carson**, who put him on the book eight
 months ago [15]. **Nikodem Petrovsky** pays him out of fear, and does not
-understand why he is afraid [14]. He is the back half of thread one in
-[`../hooks/three-threads.md`](../hooks/three-threads.md): the second person to
-notice a pattern of careless feeding is him.
+understand why he is afraid [14]. The second person to notice a pattern of careless feeding is him, and the six
+steps that follow are [`../hooks/the-hunter.md`](../hooks/the-hunter.md).

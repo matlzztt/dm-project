@@ -17,18 +17,38 @@ corpus.
 | If you want | Read |
 |---|---|
 | To work on this repo | [`CLAUDE.md`](CLAUDE.md) — the standing guide. Start here. |
-| To understand how it works | [`docs/architecture.md`](docs/architecture.md) |
+| To understand how it works | [`docs/tool/architecture.md`](docs/tool/architecture.md) |
 | What is next, and who does it | [`docs/roadmap.md`](docs/roadmap.md) |
-| **The chronicle being played** — the district, its nineteen people, the chain and the operation | [`chronicle/README.md`](chronicle/README.md), and [`chronicle/MESA.md`](chronicle/MESA.md) at the table |
+| **The chronicle being played** — the district, its nineteen people, the chain and the operation | [`chronicle/README.md`](chronicle/README.md), and [`chronicle/dossier.md`](chronicle/dossier.md) at the table |
 | How we divide the work, and past mistakes | [`docs/working-together.md`](docs/working-together.md) |
 | Why the extraction is shaped as it is | [`phase-1-extraction/README.md`](phase-1-extraction/README.md) |
 | How the generators are kept honest | [`phase-3-generators/README.md`](phase-3-generators/README.md) |
 | Why retrieval is shaped as it is | [`phase-2-queries/README.md`](phase-2-queries/README.md) |
-| How chronicle content is structured, and why invented content is written in pt-br | [`docs/chronicle-model.md`](docs/chronicle-model.md) — specified, not migrated |
-| The PDF forensics behind Phase 1 | [`docs/phase-1-pdf-structure-analysis.md`](docs/phase-1-pdf-structure-analysis.md) |
+| How chronicle content is structured | [`docs/chronicle-model.md`](docs/chronicle-model.md) — specified, not migrated |
+| **Which language to write in** | **English, since 2026-08-24** — see below |
+| The PDF forensics behind Phase 1 | [`docs/tool/phase-1-pdf-structure-analysis.md`](docs/tool/phase-1-pdf-structure-analysis.md) |
 
 The phase READMEs are written as *reasoning*, not changelog. They keep the
 failed approaches because those are the load-bearing part.
+
+## Language
+
+**Write in English.** Matheus's instruction of 2026-08-24, and it applies to
+everything Claude produces here — code, docs, commit messages, and **chronicle
+content too**: session records, entity files, hooks, control sheets. The
+exception is Matheus asking for a specific piece in Portuguese.
+
+It replaces the rule of 2026-08-12, under which invented chronicle content was
+written in pt-br because the table is played in Portuguese. The reason for the
+reversal is output quality: generated Portuguese is worse here and has already
+inverted a fact in a document, and nothing in this repo checks prose the way it
+checks numbers.
+
+**Existing Portuguese is not translated back.** Most of `chronicle/` is pt-br,
+`narration/` is pt-br and stays that way, and the voice at the table is Matheus's
+and is Portuguese. Full rule and reasoning in
+[`CLAUDE.md`](CLAUDE.md#language--write-in-english) and
+[`chronicle/CLAUDE.md`](chronicle/CLAUDE.md) §3.
 
 ---
 

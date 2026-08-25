@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anton Reyes — Quick Sheet</title>
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --bg: #fafafa;
+      --border: #ccc;
+      --accent: #8b4513;
+      --alt-bg: #f5f5f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --text: #e8e8e8;
+        --bg: #1a1a1a;
+        --border: #444;
+        --accent: #d4a574;
+        --alt-bg: #2a2a2a;
+      }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root[data-theme="dark"] {
+        --text: #e8e8e8;
+        --bg: #1a1a1a;
+        --border: #444;
+        --accent: #d4a574;
+        --alt-bg: #2a2a2a;
+      }
+    }
+
+    body {
+      font-family: Georgia, serif;
+      color: var(--text);
+      background: var(--bg);
+      margin: 0;
+      padding: 1.5rem;
+      line-height: 1.4;
+    }
+
+    .sheet {
+      max-width: 8.5in;
+      margin: 0 auto;
+      background: white;
+      color: #1a1a1a;
+      padding: 0.5in;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin: 0 0 0.25rem 0;
+      font-size: 1.8rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.15rem;
+    }
+
+    .subtitle {
+      font-style: italic;
+      font-size: 0.9rem;
+      margin: 0 0 0.75rem 0;
+      color: #666;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section {
+      background: var(--alt-bg);
+      padding: 0.5rem;
+      border-left: 3px solid var(--accent);
+    }
+
+    .section h2 {
+      margin: 0 0 0.3rem 0;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .stat-line {
+      font-size: 0.85rem;
+      margin: 0.15rem 0;
+    }
+
+    .stat-label {
+      font-weight: bold;
+      display: inline-block;
+      width: 5rem;
+    }
+
+    strong {
+      color: var(--accent);
+    }
+
+    .hooks {
+      background: var(--alt-bg);
+      padding: 0.5rem;
+      border-left: 3px solid #d32f2f;
+      margin-bottom: 0.75rem;
+    }
+
+    .hooks h2 {
+      color: #d32f2f;
+    }
+
+    .hook-item {
+      font-size: 0.85rem;
+      margin: 0.2rem 0 0.3rem 0;
+    }
+
+    .knows {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+
+    .unknown {
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    .interaction {
+      background: var(--alt-bg);
+      padding: 0.5rem;
+      border-left: 3px solid #1976d2;
+      margin-bottom: 0.75rem;
+    }
+
+    .interaction h2 {
+      color: #1976d2;
+    }
+
+    .scene-title {
+      font-weight: bold;
+      margin: 0.2rem 0 0.1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .scene-text {
+      font-size: 0.8rem;
+      margin: 0 0 0.3rem 0;
+      font-style: italic;
+    }
+
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sheet">
+
+<h1>Anton Reyes</h1>
+<p class="subtitle">Caitiff · 12th generation · Blood Potency 1 · Humanity 8</p>
+
+<div class="columns">
+  <div class="section">
+    <h2>Attributes</h2>
+    <div class="stat-line" style="font-size: 0.8rem;"><strong>Physical:</strong> Str 3, Dex 2, Sta 3</div>
+    <div class="stat-line" style="font-size: 0.8rem;"><strong>Social:</strong> Cha 2, Man 2, Com 2</div>
+    <div class="stat-line" style="font-size: 0.8rem;"><strong>Mental:</strong> Int 3, Wit 3, Res 3</div>
+  </div>
+
+  <div class="section">
+    <h2>Disciplines & Powers</h2>
+    <div class="stat-line" style="font-size: 0.8rem;"><strong>Fortitude 1:</strong> Resistance (negates 1 Superficial damage per turn)</div>
+    <div class="stat-line" style="font-size: 0.8rem;"><strong>Potence 2:</strong> Lethal Blow, unflinching (add 2 Superficial damage to melee)</div>
+    <div class="stat-line" style="font-size: 0.8rem;"><strong>Oblivion 1:</strong> Invisibility (see stat block)</div>
+  </div>
+</div>
+
+<div class="hooks">
+  <h2>⚠ What He Thinks vs. What's True</h2>
+
+  <div class="hook-item">
+    <span class="knows">THINKS:</span> He and Renee are the only two vampires in the world.
+  </div>
+
+  <div class="hook-item">
+    <span class="unknown">TRUTH:</span> The shark runs an operation. The Kettle is full of Kindred.
+  </div>
+
+  <div class="hook-item">
+    <span class="knows">THINKS:</span> He's looking after Cal out of kindness.
+  </div>
+
+  <div class="hook-item">
+    <span class="unknown">TRUTH:</span> The Blood Bond. Every instruction to keep Cal fed, housed, and sick is from the shark, not from him.
+  </div>
+
+  <div class="hook-item">
+    <span class="unknown">DOESN'T KNOW:</span> Renee has figured him out. Duchesne hunts here. The boy he feeds on is the one Duchesne wants dead.
+  </div>
+</div>
+
+<div class="interaction">
+  <h2>How He Comes Across</h2>
+
+  <div class="scene-title">First Meeting</div>
+  <div class="scene-text">Settled. Almost hospitable. He acts like he owns the place because for two years he's been the only thing here that never leaves. He will try to be the players' friend within an hour.</div>
+
+  <div class="scene-title">After They Break His Story</div>
+  <div class="scene-text">Frightened. Not scheming — worse than a schemer. A terrified man with a story about himself that he needs to keep intact. The players existing has already destroyed it.</div>
+
+  <div class="scene-title">Under Threat</div>
+  <div class="scene-text">Do not expect him to fight well. Potence 2 and a 12th generation blood pool. What he does is calculate how much food is left and then protect Cal.</div>
+</div>
+
+<div class="section" style="margin-bottom: 0.75rem;">
+  <h2>Combat — First Non-Mortal Fight</h2>
+  <p style="margin: 0 0 0.2rem 0; font-size: 0.85rem;"><strong>Stat block:</strong> BRICKS, <em>Let the Streets Run Red</em> p.150, modified for our Potence 2 / Fortitude 1</p>
+  <p style="margin: 0 0 0.2rem 0; font-size: 0.8rem;"><strong>Skills likely:</strong> Athletics 2, Brawl 2, Intimidation 2, Stealth 2</p>
+  <p style="margin: 0 0 0.2rem 0; font-size: 0.8rem;"><strong>Pool:</strong> Strength 3 + Brawl 2 = 5 dice (unarmed or improvised weapons)</p>
+  <p style="margin: 0; font-size: 0.8rem;"><strong>Damage:</strong> 2 Superficial (Potence 2 adds +2 to melee)</p>
+</div>
+
+<div class="section" style="margin-bottom: 0.75rem; border-left-color: #7b68ee;">
+  <h2 style="color: #7b68ee;">Talking Him Down</h2>
+  <p style="margin: 0; font-size: 0.8rem;"><strong>Charisma + Persuasion</strong> Difficulty 3</p>
+  <p style="margin: 0.15rem 0 0; font-size: 0.8rem;"><strong>The argument that works:</strong> <em>"He will still be fed."</em> Anton's only real concern is Cal. Everything else is secondary to that priority.</p>
+</div>
+
+<div class="bottom-row">
+  <div class="section">
+    <h2>Cal Bremer</h2>
+    <p style="margin: 0; font-size: 0.8rem;">Blood Bound to Anton (rung 7). Fed, housed, and kept sick. Wants to get clean. Cal owes Beto Tejada eleven weeks' pay and carries Frank Meyer's unspoken debt.</p>
+  </div>
+
+  <div class="section">
+    <h2>Ambition</h2>
+    <p style="margin: 0; font-size: 0.8rem;"><em>Escape this glass cage.</em> (Borrowed from Arachne Silverlock, *Chicago Folios* p.61)</p>
+  </div>
+</div>
+
+</div>
+
+</body>
+</html>

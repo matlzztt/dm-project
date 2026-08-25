@@ -1,7 +1,7 @@
 # Phase 1 — Extraction pipeline
 
 Implementation of the design in
-[`docs/phase-1-pdf-structure-analysis.md`](../docs/phase-1-pdf-structure-analysis.md).
+[`docs/tool/phase-1-pdf-structure-analysis.md`](../docs/tool/phase-1-pdf-structure-analysis.md).
 
 Scope has grown well past the original prototype. It began as the CORE
 rulebook's Disciplines chapter end to end, with the official errata applied as a

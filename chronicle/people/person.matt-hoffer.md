@@ -9,16 +9,21 @@ district: district.the-kettle
 place: place.tattoo-parlor
 rung: 15
 relations: [1, 2]
-status: alive
-undecided: >
-  Was he one of the muggers drained in the alley in session 0? The parlour's
-  closing queue is a one-person franchise, and this month it is his. If he was,
-  links 1 and 2 broke on the first night. See sessions/000-session-zero.md.
+status: dead
+decided: >
+  2026-08-24, Matheus: he was one of the two muggers drained in the alley in
+  session 0. Died that night; the bodies moved to the Foundry before dawn
+  (sessions/001-the-fourth-presence.md §3). Links 1 and 2 broke on the first
+  night — see relations/the-machine.md and people/README.md's roster. Jie Lin
+  needs a replacement for the closing queue within a week.
 ---
 
 # Matt Hoffer
 
-*Rung 15 on the spine. Printed victim, *Storyteller's Toolkit*.*
+*Rung 15 on the spine. Printed victim, *Storyteller's Toolkit*. **Dead** —
+one of the two muggers the table drained in the alley in session 0, decided
+2026-08-24. The bodies left the alley for the Foundry that same night; the
+parlour queue and Jie Lin's cut both went with him.*
 
 > "Your fucking phone and wallet — are you deaf?" **Choleric.**
 

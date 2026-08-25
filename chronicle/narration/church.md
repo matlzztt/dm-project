@@ -1,3 +1,10 @@
+---
+id: narration.church
+kind: narration
+district: district.the-kettle
+place: place.church
+---
+
 # A Igreja de Salão
 
 > *Um salão comercial adaptado, com o letreiro fantasma do inquilino anterior

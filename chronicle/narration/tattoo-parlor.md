@@ -1,3 +1,10 @@
+---
+id: narration.tattoo-parlor
+kind: narration
+district: district.the-kettle
+place: place.tattoo-parlor
+---
+
 # O Estúdio de Tatuagem
 
 > *Aberto até as quatro da manhã, o que no Caldeirão faz dele uma instituição

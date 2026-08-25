@@ -55,50 +55,39 @@ them will say [9]. **Anton Reyes** keeps him sick — see
 now have nobody to be paid to, which is worse for the two men holding them than
 being owed was.*
 
-#### 13 · Jon Bailey, anarchist *(Toolkit p.9)*
+## His sire, and the man who burned her
 
-> Black bandana in case the protest breaks out. Wants revolutionary change;
-> the system is rigged and, worse, lousy. **Choleric.**
+*Invented 2026-08-24. Not the shark — see
+[`person.the-shark.md`](person.the-shark.md).*
 
-*Choleric blood empowers Celerity and Potence (core p.227).*
+**He met his sire once, on the night of the Embrace, and never again.** No
+name, no face he could describe now, no explanation, no return. *"No sire,
+nobody to explain what he had become"* — the phrase
+[`../quests/quest.main-the-athanor.md`](../quests/quest.main-the-athanor.md)
+already uses — **stays true in the only sense that matters**, and this adds one
+fact behind it rather than changing it.
 
-*Bailey is the funniest person in the Kettle for about ten minutes and then he
-is exhausting, and the tragedy is that he has correctly diagnosed a system
-that is genuinely eating everyone he knows and can do nothing whatsoever about
-it. He keeps a notebook of everybody he considers a collaborator, against a
-day of reckoning he sincerely expects, and he has never threatened anybody
-with it because to him it is not a weapon — it is an archive, kept for the
-historians. It is under a mattress in a building with no lock. He talks to
-anyone who will sit still, which includes a drunk who remembers everything,
-and this is how the district leaks. If the players want to know who is in
-somebody's pocket, the answer is written down twice in the Kettle: in the
-shark's book, and here.*
+**And that sire is who Ronald Duchesne actually burned.** Three years ago Cal
+frenzied and killed Duchesne's little brother, unsupervised and with nobody to
+tell him what he was. Duchesne hunted, found *a* vampire in the district, and
+killed it by daylight while it slept.
 
-**In the machine:** answers to **Vic Evans** in the only sense that matters —
-he talks, Vic repeats it, and neither of them has noticed [4]. **Jie Lin** is
-on page two, with dates [3]. He is the notebook's only reader and would be
-astonished to hear it called dangerous.
+*He killed the one who made his brother's killer, and missed by one.* Not a
+protector, not a martyr — an absentee who was simply the nearest vampire on the
+trail, and who died in Cal's place by accident, having never once done anything
+for him.
 
-#### 11 · Justin Kucharski, dog walker *(Toolkit p.13)*
+**Two things fall out of it, and neither needed inventing:**
 
-> Is it his dog, or someone else's? Wants to be an actor; this other thing is
-> just part time. **Sanguine.**
+- **It is how the shark came to have something farmable.** With the only other
+  vampire in his line dead, an abandoned thin-blood alchemist — sick, using, and
+  nobody's property — was unowned.
+- **The distance is one staircase.** Duchesne collects protection money forty
+  metres above the boy his hunt orphaned, from
+  [`person.nikodem-petrovsky.md`](person.nikodem-petrovsky.md), who knows
+  everything.
 
-*Sanguine blood empowers Blood Sorcery and Presence (core p.227).*
-
-*Justin is a collector of other people's information who does not think of
-himself as one. He hears everything at the Squat because nobody there
-considers him worth being careful around, and he retails it to a man with an
-actual credit as anecdote, and neither of them has ever called it a
-transaction, which is exactly why it is the most efficient link in the chain.
-He kept the carbon copy of something a drunk signed eighteen months ago and
-cannot articulate why, and has never used it. He is also, without having done
-anything to earn it, the reason a very frightened dead woman on the third
-floor has not yet done something terrible — they have spoken four times and he
-would describe her as a slightly odd neighbour. Remove Justin and two
-completely separate things break at once.*
-
-**In the machine:** answers to **Braden Cortez** — supply, unacknowledged by
-either of them [6]. **Vic Evans** owes him a debt with no ceiling [5]. He is
-**Renee Galvez**'s only restraint and does not know she exists as anything but
-a neighbour — see [`kindred.md`](README.md).
+**Open, and Matheus's:** whether Cal knows a man in this district burned his
+sire, and whether he could name him. It arms or disarms the endgame in
+`quest.main-the-athanor.md`, so it belongs with Duchesne's five endings and not
+here.

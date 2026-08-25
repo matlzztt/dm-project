@@ -214,7 +214,7 @@ Net: Phase 1 is **less risky than the README assumed**, with the risk relocated 
 
 ## 7a. Prototype outcome (built 2026-07-30)
 
-The Disciplines prototype in [`phase-1-extraction/`](../phase-1-extraction/README.md) confirms the design. Results: **121 stat records** (110 powers, 26 rituals, 7 formulae — 121 total across 11 Disciplines), **29 prose chunks**, **0 warnings**, ~2 s runtime.
+The Disciplines prototype in [`phase-1-extraction/`](../../phase-1-extraction/README.md) confirms the design. Results: **121 stat records** (110 powers, 26 rituals, 7 formulae — 121 total across 11 Disciplines), **29 prose chunks**, **0 warnings**, ~2 s runtime.
 
 Design points that survived contact with the data:
 
@@ -232,7 +232,7 @@ Three refinements the analysis did not anticipate:
 
 ## 7b. Multi-book generalisation (built 2026-07-30)
 
-The profiler runs unmodified on all 8 priority books, and `extract_statblocks.py` extracts stat blocks from any of them with no per-book code: **352 blocks, 283 clean (80%)**, 69 flagged for review. Full details in the [pipeline README](../phase-1-extraction/README.md).
+The profiler runs unmodified on all 8 priority books, and `extract_statblocks.py` extracts stat blocks from any of them with no per-book code: **352 blocks, 283 clean (80%)**, 69 flagged for review. Full details in the [pipeline README](../../phase-1-extraction/README.md).
 
 Two findings that revise this document:
 
