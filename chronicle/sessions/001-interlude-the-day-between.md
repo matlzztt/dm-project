@@ -36,7 +36,7 @@ entities:
 > is a sketch on Matheus's premise of 2026-08-25 — *kids playing in the Foundry
 > find the first body, the parents call the police, and Duchesne concludes there
 > are vampires in the Kettle.* Adopt it and the edits it implies are listed in
-> §8; ignore it and it disappears from here.
+> §9; ignore it and it disappears from here.
 >
 > **It is written as prepared material and says so on every page**, because this
 > folder already has the scar: *"the Malkavian sensed three"* was a prepared
@@ -67,20 +67,55 @@ this is.** In any other district in Chicago a drained corpse is a Masquerade
 problem that some authority arrives and solves. Here there is no authority, and
 that is the whole reason the operation lives here.
 
-**So the cover-up has to come from the mortal machine, because the mortal machine
-is all there is.** And the mortal machine is `relations/the-machine.md`, which
-already runs fifteen links deep and terminates off the map. The case gets bought.
-It gets bought by the people whose business depends on nobody looking at these six
-blocks — which is Nikodem, and Paul, and above Paul the shark.
+**And here is the answer, corrected 2026-08-25: nobody in this district can make a
+homicide go away, and neither can the man at the top of it.**
 
-**Duchesne does not lose the case. He watches it get buried, in about seventy-two
-hours, and he collects debts for the man who buys it.** That is worse for him and
-better for the chronicle: the neighbourhood is not merely indifferent, it is
-*organised* against him, and he now has a second reason to believe the thing he
-hunts has help.
+Nikodem cannot buy a homicide; he can pay a debt collector. Paul cannot buy one; he
+can make a call. **And the shark cannot buy one either** — he is a *federal* asset,
+and a homicide file belongs to a *city* department. Wrong jurisdiction, wrong
+plumbing, and asking is how an asset gets burned *(Matheus, 2026-08-25)*.
 
-**Recommendation:** run the premise as written. The police come, and the police
-go, and everybody watches them go.
+> ### **So the case is not bought by anybody in this document. It is tidied, by a network none of them belongs to.**
+>
+> Chicago's police have been rigged by **the Camarilla** for decades, and a file
+> describing an exsanguinated body with punctures at the neck is a Masquerade loose
+> end — which their own printed description says they never leave untied for long
+> *(core pp.49-51)*. **The Kettle being a free zone does not exempt it**, because
+> the Masquerade does not stop at a jurisdictional line.
+>
+> **And burying it is not the end of it.** Somebody had to read that file to know
+> it needed burying, and that person now knows something in the Kettle kills like a
+> vampire. **The Camarilla will send someone.** Worked out at §6.5. This ends the
+> chronicle's no-sect-contact premise, on purpose —
+> [`../districts/district.the-kettle.md`](../districts/district.the-kettle.md).
+
+### And it cannot be instantaneous. **There are three nights of police on these streets.**
+
+*Matheus's constraint, 2026-08-25, and it is the correct one.* Nothing about this
+resolves in an hour. A file has to be read by somebody who understands what it
+describes, and then quietly moved — **and the Camarilla is an institution, not a
+switchboard.** *(§6.4.)* **The nights in between are playable**, and §6 is those
+nights.
+
+**Three, and the number was reasoned rather than picked** — three is where the
+district stops paying its debts, and an unserviced ledger is the only signal in the
+Kettle that reaches off the map *(§6.3)*. **So the duration and the resolution turn
+out to be the same mechanism.**
+
+> **The shark is Lasombra** *(decided 2026-08-25)*, so even the things he *can*
+> arrange are slow — he cannot pick up a telephone without a **Technology test at
+> Difficulty 2 + Bane Severity** *(Player's Guide p.29)*, and the operation's
+> upward channel is a Blood Bound ghoul, a numeric pager and a call box. See
+> [`../people/person.the-shark.md`](../people/person.the-shark.md) §§1 and 4.
+
+**Duchesne does not lose the case. He watches it get taken** — and he will read
+that as the neighbourhood being bought, because money is the mechanism he can see
+and he collects for the book himself. **He is wrong, and it does not matter: a
+wrong explanation that fits is exactly as motivating as a right one.**
+
+**Recommendation:** run the premise as written. The police come, the police stay
+three nights, and then the case leaves — and everybody watches it leave and draws a
+different wrong conclusion. *(§6.6.)*
 
 ---
 
@@ -91,13 +126,22 @@ go, and everybody watches them go.
 is the single most useful number on this page: **the light goes before the scene
 is cleared.** Session 2 opens on a work light burning at the Foundry.
 
-**Which day of the week it is, is Matheus's, and it is load-bearing.** Beto's crew
-dig **Tuesdays and Saturdays**.
+### It is a **Tuesday**, and that was derived rather than chosen
 
-| If last night was… | Then | Effect |
-|---|---|---|
-| **Monday or Friday night** | the crew's van rolls up to a taped gate tonight, in front of the players | **sharpest.** Recommended |
-| any other night | Beto hears it second-hand and has days to decide | slower, and the collision is lost |
+*Matheus's call, 2026-08-25: make it a day the crew works, to emphasise
+consequences. **Three printed placements then pick the day for us**, and none of
+them was written with this premise in mind.*
+
+| Already on the page | Where |
+|---|---|
+| Beto's crew dig **Tuesdays and Saturdays** | `place.the-foundry.md` |
+| The church meal is **Tuesday** — *"nine years of Tuesdays without a break"* | `place.church.md` |
+| **Lee Pan** is at the church on Tuesdays | `person.lee-pan.md` |
+| **Nikodem deals at the church meal**, because it is the one room where nobody is searched and nobody is named | `person.nikodem-petrovsky.md` |
+
+**Saturday gets you the van. Tuesday gets you the van, the meal, the photographer
+and the dealer, on the one night there are police in the street outside.** Take
+Tuesday.
 
 **The kids beat the crew to it because kids play by day and the crew works by
 night.** That is why the premise works at all, and it is how the Foundry file's
@@ -114,6 +158,9 @@ open question — *who finds the bodies first* — resolves.
 | **~13:00** | **Nikodem goes down the dry tunnel in daylight** to check the athanor is still where he left it |
 | **~16:22** | Sun down. Scene not cleared. Portable lights, a generator, two officers on the gate overnight |
 | **~16:45** | Five people wake up on the Squat's third floor with yesterday's hunger |
+| **~18:00** | **The Tuesday meal opens at the church**, as it has for nine years, with a marked car parked where no marked car has ever parked |
+| **~19:00 on** | **The first night of policing in living memory** — §6 |
+| **~22:00** | **Beto's van reaches the north-west gate** and stops |
 
 ---
 
@@ -534,17 +581,300 @@ before a single dose has been sold.*
 | **The parlour back room** | Ybarra is in it tonight, because Frank shouted |
 | **Renee** | cannot hunt her own ground, and is coming up the stairs to ask a polite question |
 | **Nikodem** | has checked the cellar, found it intact, and is more frightened than before |
-| **Duchesne** | off rung 1. **Rungs 2 and 3 both fire tonight** — see §6 |
+| **Duchesne** | off rung 1. **Rungs 2 and 3 both fire tonight** — see §7 |
 | **Rick** | has said the true thing in public and been ignored. **Spent, and now he chooses** |
 | **Bailey's notebook** | has a new page with five faces on it, under a mattress, two floors up |
 | **Jie Lin** | is recruiting for the closing queue, tonight, in the open |
 | **Braden** | has the word *drained* and a memory of five faces at his door |
 | **Lee Pan** | is carrying the crime scene and the 04:12 van in the same cracked phone |
 | **The coterie** | five Rouse Checks on yesterday's hunger, one who has never killed, and the easiest hunting in the Kettle is the building they are standing in *(Toolkit p.34)* |
+| **Anton and Renee** | about to disagree in front of strangers for the first time in two years — §6.2 |
+| **The street** | **police on it for three nights**, the first in living memory. The case cannot be bought for days — and what ends it is **the ledger**, not the corpse — §6.3 |
 
 ---
 
-## 6 · What it does to the two ladders
+## 6 · Three nights of police — *and this is the part to actually play*
+
+*Matheus's constraint, 2026-08-25: the case cannot be bought overnight, so there
+are **three full nights with police on these streets** — the figure is reasoned in
+§6.3.* The Kettle has never had that. Its printed definition includes *"no police presence between shifts"*
+*(`district.the-kettle.md`)* — **the absence is in the district's own spec.**
+
+**And here is the thing to hold on to: they are not here about the body any more.**
+Four officers with a long shift in a place they have never worked simply *become
+police*, and the Kettle at night is wall-to-wall arrestable. **The murder is the
+reason they came and it is not what they spend the nights doing.**
+
+### What they collide with
+
+| Ordinary Tuesday | What it becomes with a marked car on the corner |
+|---|---|
+| **Junkies using in the open**, because there has never been a reason not to | the first arrests, and they are pitiful ones |
+| **Girls working the rail cut end** | moved on, then moved on again, then charged |
+| **Hooligans wanting trouble**, who have never been told no by anyone in uniform | somebody swings, and it goes badly |
+| **The Tuesday meal at the church** — *"the one room where nobody is searched and nobody is named"* | **Nikodem cannot deal tonight**, for the first time in eleven years |
+| **The parlour's four o'clock closing queue**, Hoffer's franchise | nobody works it. **Jie Lin loses a second night's cut** |
+| **Beto's van, 22:00** | pulls up to a taped gate with four men and tools in the back |
+| **El** | **§6.1** |
+
+### 6.1 · El, on the one night there is somebody to notice
+
+**El is already on the street** — that is not new tonight. It is the printed
+street name *(Blood Sigils p.74, glossary: "Short for Elevate")*, Cal makes a dose
+a night, and `quest.main-the-athanor.md` opens on the fact. **What is new is an
+audience.**
+
+**The printed effect is the problem.** `Elevate` gives **+1 Dexterity for the
+scene**, and *"can act as a carrier for regular street drugs"* — which is why
+nobody has ever looked twice, because it arrives wrapped in something ordinary.
+
+> **So: a hooligan on El gets into it with two officers, and is quicker than a man
+> should be.** Not superhuman. **Quicker.** He gets a hand on a baton, or off a
+> wall, or out of a grip he should not have got out of, and it is over in four
+> seconds and everybody involved half-noticed.
+>
+> **And the printed tell cuts the other way too:** *"badly made El makes the user
+> feel great, but **actively degrades Dexterity**"* — **−1 where there should be
+> +1** *(p.74)*. So on the same night, somebody else on the same drug is
+> catastrophically clumsy in front of the same officers. **Two men, one substance,
+> opposite outcomes, and no explanation anywhere in the world.**
+
+**Nobody writes a report that says vampire.** A report gets written that says
+*possible new stimulant, effects inconsistent*, and that report is the first
+document in existence that describes the operation. It is worth exactly nothing
+tonight and it does not go away.
+
+**And Duchesne is driving the district tonight** — rung 3 fired this afternoon
+*(§7)*. He is parked with the engine off. *He is the one person in the Kettle who
+watches a man move faster than he should and does not file it under drugs.*
+
+### 6.2 · What it does between the coterie and Renee and Anton
+
+*Matheus's point, 2026-08-25, and it is the sharpest use of the police in the
+whole day.*
+
+**The Kettle has two hunting grounds for its two residents, and tonight the police
+close one of them.**
+
+- **Renee hunts the Foundry and the Squat.** The Foundry has a generator, portable
+  lights and two officers on the gate. **She has one ground left, and it is the
+  building she just gave away a floor of.**
+- **Anton hunts the Squat and nothing else.** His ground is untouched — *and it is
+  the same ground.*
+- **Seven mouths in one building**, and Renee put five of them there herself,
+  inside five minutes, because it was the first chance in two years to be seen
+  doing the right thing.
+
+> **The accusation writes itself and neither of them has to say it out loud:**
+> *the police are here because of you.*
+>
+> **It is true.** Andreas moved two bodies onto the slayer's ground at half past
+> five yesterday morning and one of them was found nine hours ago.
+
+**Play the two of them differently, because they want opposite things from it.**
+
+| | Renee | Anton |
+|---|---|---|
+| **What she/he actually feels** | that she was *right* — there were rules, she has been keeping them, and these five broke one within a night of arriving | that his world ended yesterday and the only way to survive being outnumbered is to be needed |
+| **So the move is** | **cold correctness.** She does not shout. She asks whether she was supposed to have been told, and she means it as procedure | **he offers to help**, immediately, sincerely, and over-generously |
+| **And the cost** | she has no authority to invoke and they will hear that. *An audition with no panel is just a person telling you the rules she made up* | **the only help he owns is the Squat's hunting**, and it is the one thing he cannot afford to share. *He will offer it anyway, and Renee will watch him do it* |
+
+**That is the fracture, and the players cause it by existing.** Anton and Renee
+have never once disagreed in front of anybody. **Tonight is the first time**, and
+it happens over food, in a stairwell, in front of five strangers.
+
+> **The trap to leave open, and not to spring.** The easiest hunting in the Kettle
+> is the Squat itself — printed, **−1 Difficulty** *(Toolkit p.34)* — and the
+> coterie wakes with five Rouse Checks owed and one member who has never killed.
+> **Every pressure tonight pushes them to feed in the one building where doing so
+> is a declaration of war on their only two allies.** Do not warn them. The
+> arithmetic is already on the page and Renee did it two years ago.
+
+### 6.3 · **Three nights** — and what that number actually means
+
+*Decided 2026-08-25. Matheus asked what "one is the floor, three changes the
+district" meant; it was jargon and here is the plain version.*
+
+**It is not a dial for how much police there is. It is the point where the story
+stops being about the police.**
+
+| | **One night** | **Three nights** |
+|---|---|---|
+| What it is | a **spike**. The district holds its breath, a few people are arrested, and by Thursday it is a thing that happened | a **stoppage** |
+| Nikodem | misses one Tuesday meal | misses a meal **and** a week of moving, holding a shipment he cannot place |
+| The copper | one night's pay | **Beto's crew lose the site for a week.** Four households short. Donte's number moves the wrong way |
+| Jie Lin's queue | dark for a night | dark long enough that **the franchise is worth having** — he must fill it |
+| **The book** | untouched | **this is the whole point.** People who cannot earn cannot pay. **Debts go unserviced, and the ledger is the one thing in the Kettle that reaches Paul, and therefore the shark** |
+
+> ### **Three nights is the number at which the Kettle stops paying its debts.**
+>
+> And that is what makes the duration and the resolution the *same mechanism*: the
+> shark does not act because a corpse embarrassed him. **He acts because his book
+> stopped moving.** *The most reliable way to get the attention of the man at the
+> top of this district was never violence. It was interrupting the cash flow, and
+> five people did it by accident on their second night.*
+
+**Take three.** One night is atmosphere; three is a consequence, which is what you
+asked the premise for.
+
+### 6.4 · What happens to the case — **the file is a beacon, and it lands on the wrong network**
+
+*Matheus's, 2026-08-25, in two moves. The first was the idea; the second corrected
+where it goes.*
+
+> *"the system is sufficiently rigged that eventually someone who is in-the-known
+> will have access to information regarding a certain file of a certain case that
+> reports the usual suspects of a lone-wolf or a rogue coterie (or worse, Sabbat):
+> dead person, no blood, bite marks."*
+>
+> *"He won't act now because it does not make sense for him to be simultaneously a
+> government asset operating rogue on a bad neighborhood and has access to files
+> from the local police department. **The files will hit another node, on another
+> network: Camarilla.**"*
+
+**The file is not a problem to be buried. It is a signal being broadcast** — and
+the correction is that **the shark is not who receives it.** A federal asset does
+not pull a homicide report out of a Chicago precinct: wrong jurisdiction, wrong
+plumbing, and asking is how an asset gets burned.
+
+*(One anchor: the chronicle is **2004–2005**, not the 90s — pre-smoking-ban, 2005
+at the latest *(`district.the-kettle.md`)*. Nothing here depends on the decade; the
+pagers and payphones are period-correct either way.)*
+
+**What the file says**, every line of it already established in §3:
+
+> Adult male, exsanguinated. Puncture wounds, anterior neck. No blood at the
+> scene. Secondary blunt and sharp trauma consistent with a fall through glazing —
+> **none of it perimortem bleeding.** Manner: undetermined, pending.
+
+**Nobody who wrote that knows what it means.** *It is a true description, filed
+correctly, by people doing their jobs properly, and it is the single most dangerous
+document in the chronicle.*
+
+### 6.5 · Who catches it, and what they do next
+
+Chicago's police have been rigged by the **Camarilla** for a long time. The core
+rulebook describes what the sect does with a loose end *(pp.49-51)*:
+
+> *"Their pawns are placed in banking and in Congress, making deals and passing
+> bills. They are masters of disinformation, propaganda, and blackmail, never
+> leaving a loose end untied for long."*
+
+A file about a body with no blood and bite marks on the neck is a loose end. Their
+people in the department make it go away. That part is routine and takes a few
+days.
+
+#### Burying the file is what starts the problem
+
+**This is the important part, and I had it backwards until Matheus corrected it on
+2026-08-25.**
+
+> *"They will surely send someone in the way of the Kettle once word reaches them
+> of an 'unusual file' with the usual characteristics. Even if they on the mortal
+> side of things make it go away. Especially, even."*
+
+Somebody had to read the file to know it needed burying. That person now knows
+there is something in the Kettle that kills the way Kindred kill. Burying the file
+does not answer that. It only stops mortals asking.
+
+And the Prince is personally answerable *(Camarilla p.100)*:
+
+> *"If the Masquerade flickers in a Camarilla city, the Justicars do not look to
+> those who broke the Traditions, but to the Prince who was supposed to enforce
+> them."*
+
+A free zone does not protect him from that. It is still his city.
+
+#### The free zone makes it worse, not better
+
+Normally the Prince would ask whoever holds that territory what happened. **Nobody
+holds the Kettle.** That is what a free zone is. There is no one to ask, no one to
+blame, and no one to send a message to.
+
+**So someone has to come and look.**
+
+#### The old premise is over, and that is correct
+
+This chronicle opened on *no sect contact, ever*. That was a way to introduce the
+world, not a rule about how the world works. Five Kindred woke up here, killed two
+men on their first night, and left one where children found him.
+
+> **A world that did not react to that would be a worse world than one that
+> does.** The premise held until session 1. Session 1 ended it.
+
+#### What comes, and when — **Matheus's, with three options**
+
+**Timing:** not soon. This is a low-priority item in a place nobody cares about,
+right up until it isn't. **Somewhere between two weeks and two months** feels
+right, and it should land when you want the chronicle to change shape.
+
+| Option | What it means | Cost |
+|---|---|---|
+| **Someone sent to look and report** | not an enforcer. Comes, asks, watches, leaves. The table's behaviour decides what comes next | least escalation, most playable. **Recommended for first contact** |
+| **A Sheriff or a deputy** *(Camarilla pp.105-106)* | enforcement. Comes to find who did it and deal with them | fast, dangerous, and hard to walk back |
+| **An Archon** *(core pp.49-51)* | a Justicar's agent. Means the problem went above the Prince | biggest, and probably too big for now |
+
+**What none of them is:** a scene where the table gets arrested. Whoever comes has
+no idea who did it. They are looking at a district, not at five people.
+
+### 6.6 · The case is taken, not closed — and nobody in the Kettle did it
+
+**Around the third or fourth day**, and never in front of anybody:
+
+- **The file leaves the building.** Not closed, not downgraded — **reassigned
+  upward**, to a name Ybarra does not recognise, on authority he cannot query.
+- **Nobody offers him anything.** No envelope, no conversation, no threat. *That is
+  what makes it land.*
+- **The street presence thins** over the same days and is gone by the weekend.
+
+> **Ybarra's printed want is *"to close this case"* — singular.** He now has two he
+> cannot close: **one because a valet will not tell him about a car, and one because
+> somebody above him took it off his desk.** He does not yet know they are the same
+> shape.
+>
+> ***And the part of him that was never for sale has now been shown, twice, that the
+> part of him that was is the only part anybody wanted.***
+
+### The three men who watch it happen and all draw the wrong conclusion
+
+***This is the best thing the premise produces and it costs nothing to run.***
+
+| Who | What he concludes | Why he is wrong |
+|---|---|---|
+| **Duchesne** | *the neighbourhood is bought* — he collects for the book, so money making a case vanish is the mechanism he can see | **The book had nothing to do with it.** He is attributing to the shark's money a thing done by an institution he has no concept of |
+| **Nikodem** | *the shark handled it, as he handles things* — which is why he pays | **Nobody above him lifted a finger.** He is about to be more loyal to a protection he never received |
+| **The shark** | *the Camarilla is reading my free zone* — correct — *and a pack has drawn their eye onto my athanor* | **There is no pack.** Five people woke in a foundry with no sire, and the body is in the open because a Nosferatu did not want to sleep next to it. **He is a Sabbat vampire in a Camarilla city, and the Camarilla is about to send somebody into the district where his athanor is.** This is the worst news anyone gets all week and he is the only one who receives it |
+
+**All three reason correctly from real evidence.** Duchesne killed the wrong
+vampire, Renee invented a licensing board, Nikodem thinks the boy got out — **and
+now the man at the top joins them**, and he is the only one whose wrong answer comes
+with resources.
+
+**And he does not move.** *(Matheus, 2026-08-25.)* Acting means being seen acting,
+by a sect he is not a member of, in a city that would destroy him for what he is,
+over a district whose entire value was that nobody looked at it. **He waits, and
+gets more wrong the longer he waits.**
+
+### 6.7 · By dawn on the third night
+
+**Nobody is arrested for the murder. Eleven people are arrested for other things**,
+and every one of them is somebody's cousin, and the Kettle will remember that part
+far longer than it remembers Matt Hoffer.
+
+**What is left behind when the cars go:**
+
+| | |
+|---|---|
+| **A file**, off the desk of the only detective who knew the district | and in the hands of people who now have a dot on a map |
+| **A week of unpaid debt** in a ledger that reaches off the map | **the shark did not have to act, and that frightens him more than acting would have** |
+| **A report** saying *possible new stimulant, effects inconsistent* | the first document in existence that describes the operation |
+| **Duchesne**, who watched a murder on his own ground go away | and who has never once believed a coincidence |
+| **A man at the top who thinks a pack has moved into his district** | and who is wrong, has resources, and is holding still |
+| **A question**, in the mind of whoever read the file before killing it | **somebody is going to come and look.** Not this week. But it is now on its way |
+
+---
+
+## 7 · What it does to the two ladders
 
 ### Duchesne's — **it compresses it, and that is the real cost of the premise**
 
@@ -563,9 +893,15 @@ That is a fair trade for what the premise buys, but it is a trade, and it should
 be made on purpose.
 
 > **And the free extra rung the premise creates, which is not in the file:** **he
-> watches the case get buried, and he collects debts for the man who buys it.**
-> *He does not have to be told the neighbourhood is bought. He does the
-> collecting.*
+> watches a murder on his own ground get taken off a detective's desk**, and he
+> concludes the neighbourhood is bought. *He does not have to be told. He does the
+> collecting himself.*
+>
+> **He is wrong** — nobody in the Kettle did it *(§6.6)* — **and being wrong makes
+> him more dangerous, not less.** A man who thinks the money can make bodies
+> disappear stops expecting help from anyone and starts preparing on his own. *That
+> is rung 4's psychology arriving three rungs early, without the photograph that
+> rung 4 requires.*
 
 ### The ladder into the cellar — **trigger 6 armed itself and nobody touched it**
 
@@ -581,13 +917,24 @@ open, and none of them required the players to do anything.
 
 ---
 
-## 7 · Open, and they are Matheus's
+## 8 · Open, and they are Matheus's
 
-*This file decides none of these. Six.*
+*This file decides none of these. Seven.*
+
+> **Closed 2026-08-25:** the day is a **Tuesday**, picked by three printed
+> placements once Matheus asked for a day the crew works *(§2)*. The police stay
+> **three nights** *(§6.3)*. The case is **taken, not closed, and by the Camarilla
+> rather than by anybody in this document** *(§6.4–6.6)*. **The shark is Lasombra**,
+> applied across every file. **He does not act** — he holds still and gets more
+> wrong. And **the pager number exists**: `(773) 604-2318`, with its protocol, in
+> [`../people/person.the-shark.md`](../people/person.the-shark.md) §4 — *reaching
+> it is deliberately far-fetched for now.*
 
 | | Blocks |
 |---|---|
-| **Which day of the week was it?** Monday/Friday puts Beto's van at a taped gate tonight | the sharpest scene in §4 |
+| **Does the pager number exist as an object the table could reach** — and does Nikodem have it? | a route to the top that is not the cellar |
+| **Who does the Camarilla send, and when?** Three options in §6.5; I recommend a watcher rather than an enforcer, and two weeks to two months | the shape of the next arc |
+| **Who is the ghoul who carries the shark's voice?** They have a job, a pager and no name | how reachable the top is |
 | **The second mugger's name** — and whether anybody is looking for him | how fast Jie Lin counts to two |
 | **Did Vic see them cross the district last night?** | whether the coterie is already in the transmission medium |
 | **Does Justin mention the third floor to a detective?** Recommend holding it | the coterie's address |
@@ -596,16 +943,16 @@ open, and none of them required the players to do anything.
 
 ---
 
-## 8 · If this is adopted, these are the edits it implies
+## 9 · If this is adopted, these are the edits it implies
 
 **None of them has been made.** Listed so that adopting is one pass rather than a
 hunt, and so a stale table cannot outlive the decision — which is this repo's
 oldest failure mode.
 
-1. `sessions/002-control-sheet.md` — **does not exist yet** and is referenced by
-   `dossier.md`, `CLAUDE.md` §5 and the session 1 record. It should be written
-   before session 2 regardless of this file, and this day is most of its starting
-   state.
+1. **Nothing needs a control sheet.** There is none and there will not be one
+   (Matheus, 2026-08-25). The thirteen references pointing at the deleted
+   `002-control-sheet.md` were removed across nine files the same day; state now
+   goes `session record -> entity file -> dossier` §1.
 2. `dossier.md` §1 — the live table, the *what the players know* table, and §3's
    clocks (**Duchesne's ladder**, *who finds the bodies first*, **Rick finding a
    listener**, **Cal's Hunger**).
@@ -617,8 +964,13 @@ oldest failure mode.
 6. `people/` — a session-interlude section on **Duchesne, Nikodem, Rick, Beto,
    Ybarra, Jie Lin, Braden, Renee, Cal**, in the shape session 1 used.
 7. `provenance.md` — the kids are **printed** *(Toolkit p.28)*; the police
-   response, the coroner's reading, the buried case and every reaction in §4 are
-   **invented 2026-08-25**.
+   response, the coroner's reading, the buried case, the night of policing and
+   every reaction in §4 and §6 are **invented 2026-08-25**.
+8. **Already done, and not waiting on this file:** the shark is **Lasombra**,
+   applied 2026-08-25 across `person.the-shark.md`, `people/README.md`,
+   `dossier.md`, `chronicle/CLAUDE.md`, `hooks/the-blood-trade.md`,
+   `person.zwei.md`, `relations/the-first-two.md`, `relations/the-operation.md`
+   and the session 1 record, with the reversal recorded in `provenance.md`.
 
 ---
 
@@ -637,6 +989,39 @@ own `people/` file.
 the call; the police response and its shape; what the examiner sees beyond the
 absence of blood; the case being bought from above Ybarra; Nikodem's daylight
 descent; and every named reaction in §4.
+
+**Added 2026-08-25 on Matheus's second pass:** the Tuesday derivation *(§2)*; the
+police night and everything in §6, including the two El outcomes and the
+Anton/Renee fracture. *(That pass also claimed only the shark could reach a police
+department; the fourth pass, below, corrected it.)*
+
+**Added on his third pass, the same day:** the **three-night** figure and its
+reasoning through the ledger *(§6.3)*; **the case file as a broadcast signal rather
+than a problem to bury** — Matheus's idea. **The shark being Lasombra is no longer
+proposed: it was decided and applied on 2026-08-25.**
+
+**Corrected on his fourth pass, and it was a real error of mine:** §1 and §6 had the
+**shark** reading the police file and arranging its burial. *"It does not make sense
+for him to be simultaneously a government asset operating rogue on a bad
+neighborhood and has access to files from the local police department"* — **right,
+and those are two different networks.** The file now lands on **the Camarilla's**
+node, Chicago's police having been rigged by them for decades, which is anchored in
+their own printed description *(core pp.49-51: "masters of disinformation,
+propaganda, and blackmail, never leaving a loose end untied for long")*.
+
+**What that fixed beyond the plausibility problem:** the shark no longer acts at
+all — **he braces to arrange a burial and finds it already done**, which tells him
+the free zone is being read, which is worse for him than anything he could have
+arranged. And the district gains a threat that is **a count rather than a
+character** *(§6.5)*. **Printed for §6.5:** the Camarilla passage above; the free
+zone mechanism *(Camarilla p.114)*, already cited in
+`districts/district.the-kettle.md`.
+
+**Printed, for §6:** `Elevate`'s **+1 Dexterity** and *"can act as a carrier for
+regular street drugs"*, and *"badly made El… actively degrades Dexterity"*
+*(Blood Sigils p.74)*; **El** as the street name *(same page, glossary: "Short for
+Elevate")*; the Kettle's *"no police presence between shifts"*
+*(`district.the-kettle.md`)*.
 
 **No new person, place or link.** The unnamed second mugger is left unnamed
 deliberately.

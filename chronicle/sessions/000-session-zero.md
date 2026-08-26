@@ -67,7 +67,7 @@ looking for a replacement within the week.
 The player characters' names, clans, and the vision's text were filled in by
 session 1 — [`001-the-fourth-presence.md`](001-the-fourth-presence.md).
 Predator type, Blood Potency, Hunger and Humanity for four of five, and
-Leona's clan, were settled by Matheus on 2026-08-24 — see
-[`002-control-sheet.md`](002-control-sheet.md) §1. **The player characters now
+Leona's clan, were settled by Matheus on 2026-08-24 — see each character's file
+under [`../people/`](../people/README.md). **The player characters now
 exist as entities in `people/`**, one file per character; the only remaining
 gap is **Leonor Sinclair's predator type**.

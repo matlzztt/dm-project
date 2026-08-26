@@ -186,15 +186,23 @@ log** — where it disagrees with itself (three cameras or four) or with existin
 material (which alley), that is a question for Matheus and belongs in the
 record's open section.
 
-**The sheet he writes on at the table** is
-`sessions/NNN-folha-de-controle.md` — a per-session tracker, pt-br, carrying
-**only mutable columns**: person status, who has met the coterie and what they
-think the coterie is, debts, clock positions, quest state, and the four
-entity-moving questions condensed from each quest's §8. It is deliberately *not*
-a second dossier — it explains nothing and restates no reference table — and for
-the cells Matheus fills in **it is the source**. The direction is always
-`folha → entity file → dossier §1`, never the reverse. Copy the previous
-session's sheet forward rather than starting one blank.
+**There is no control sheet, and that is deliberate.** Matheus's decision,
+2026-08-25: *"I purposefully deleted the control sheet because I saw no usefulness
+in it."* Both are gone — `001-folha-de-controle.md` on 2026-08-24 for never having
+been filled in, and `002-control-sheet.md` on 2026-08-25 for the same reason before
+it ever was. **Do not propose a third.**
+
+**Mutable state lives in three places and none of them is a tracker:**
+
+| What changes | Where it is written |
+|---|---|
+| What a night did — Hunger spent, Bonds advanced, who met whom | the **session record**, `sessions/NNN-name.md`, which is the source for its own night |
+| A character's durable sheet — clan, predator type, Blood Potency, Humanity | that person's **entity file** frontmatter |
+| The current position of every clock, and what the players know | **`dossier.md` §1**, derived from the two above |
+
+**The direction is `session record → entity file → dossier §1`**, and it does not
+pass through a sheet. *A tracker nobody fills in at the table is not a source; it
+is a fourth place for the district to disagree with itself.*
 
 ### Answer a rules question
 
@@ -257,12 +265,37 @@ source. Five things changed that a fresh instance will otherwise get wrong:
 - **Two mutual Blood Bonds are forming inside the coterie**, at 2/3 and 1/3
   *(Blood-Stained Love pp.11-12)*.
 
-The sheet for the next night is
-[`sessions/002-control-sheet.md`](sessions/002-control-sheet.md).
-`001-folha-de-controle.md` was never filled in at the table, was deliberately
-**not** back-filled, and was **deleted on 2026-08-24** as superfluous — the record
-carries the night and the 002 sheet carries the state, so a third copy was just a
-way for two versions of the district to start.
+**There is no control sheet for the next night, and there will not be one.** Both
+were deleted — `001-folha-de-controle.md` on 2026-08-24, `002-control-sheet.md` on
+2026-08-25, Matheus's call both times and for the same reason: neither was ever
+filled in at the table. **The session record carries the night, the entity files
+carry the sheets, `dossier.md` §1 carries the clocks.** See §4, *Record a session*.
+
+**Work in progress, 2026-08-25:**
+[`wip-daytime-networks.md`](wip-daytime-networks.md) — the next piece of chronicle
+work, carried across conversations. It holds what was decided on 2026-08-25, what
+is still open, and the brief for the daytime seen from the shark's network and the
+Camarilla's. **It is a working file with an end; delete it when that work lands.**
+It is not a handoff file and must not become one.
+
+**Proposed and not adopted:**
+[`sessions/001-interlude-the-day-between.md`](sessions/001-interlude-the-day-between.md)
+— the day between sessions 1 and 2, on Matheus's premise of 2026-08-25: the
+Foundry's printed teenagers find Matt Hoffer, the police come for a night, and
+Duchesne stops believing it is over. **Nothing in it has been written into any
+entity file.** Its §9 lists the edits adopting it would imply.
+
+**The shark is Lasombra as of 2026-08-25** — decided, applied across every file
+that named a clan, and the working file that argued it deleted on adoption. The
+surviving reasoning is [`people/person.the-shark.md`](people/person.the-shark.md)
+§§1–2. **Three things it changed that a fresh instance will otherwise get wrong:**
+he physically cannot use a telephone without a **Technology test at Difficulty 2 +
+Bane Severity** *(Player's Guide p.29)*, which is why the operation runs on a
+**Blood Bound ghoul, a numeric pager and a call box** rather than on Dominate —
+Dominate cannot carry a conditional standing instruction *(core p.256)*; he cannot
+be recorded, which is now why he has never been in the Kettle; and **he is Sabbat,
+which is his biography and never a faction** — nobody else in the chronicle knows
+the word.
 
 **Resolved 2026-08-24:** Leona's clan (**Toreador**); predator type, Blood
 Potency, Hunger and Humanity for four of five (**Zwei** — Malkavian, Scene
@@ -290,8 +323,13 @@ and holds the key to the dry door; Duchesne killed the wrong vampire; the cell
 is the Squat's flooded sub-basement, reached through water or through the coal
 tunnel from the corner. **Resolved 2026-08-24:** Matt Hoffer was one of session
 0's muggers and is dead (links 1 and 2 broken); the shark is a full vampire,
-Ventrue; Cal's sire is a best guess — not the shark, kept as exploitation
-rather than creation, invented and reversible.
+a full vampire; Cal's sire is a best guess — not the shark, kept as exploitation
+rather than creation, invented and reversible. **Resolved 2026-08-25: the shark is
+LASOMBRA**, reversing the previous night's Ventrue decision — the clan Bane makes
+his absence from the district a printed fact rather than an authorial one, and in
+2004 it makes him Sabbat with no antitribu argument needed. **Nobody in this
+chronicle knows what a Sabbat is except him, and the word never appears in a
+scene** (Matheus, 2026-08-25).
 
 **Open, and Matheus's to answer — do not decide these:**
 
@@ -332,12 +370,43 @@ and is recorded in [`../docs/chronicle-model.md`](../docs/chronicle-model.md) §
   happened. Corrected 2026-08-24. **She does not listen to the bowl, she becomes
   it** (Matheus's formulation, and the *Shivers* of *Disco Elysium*): there is no
   distance from a thing you are, so the limit is not range but **opposition** —
-  and the shark, a full vampire (Ventrue, decided 2026-08-24), shut her down on
-  one roll with two dice failing, not two attempts.
+  and the shark, a full vampire (**Lasombra**, clan decided 2026-08-25), shut her
+  down on one roll with two dice failing, not two attempts.
 - **Mark prepared narration as prepared, when you write it.** That is the whole
   lesson of the above, and it is the prose analogue of every "a metric you tuned
   against is not evidence" rule in the root guide. A planned scene and a played
   scene look identical once they are written in the same voice.
+- **The no-sect-contact premise is ending, and that is deliberate.** It was how the
+  chronicle opened, not a law about how the world works. **Matheus, 2026-08-25:**
+  *"the consistency of the world can't be superceded by the initial rules of the
+  chronicle... the players made such a mess that the Camarilla is bound to notice
+  and act."* Do not defend the old premise. **World consistency wins.**
+- **A free zone is a boundary, not a blindfold.** The Camarilla agreed not to come.
+  They never agreed to stop reading, and the Masquerade covers the whole city.
+  Chicago's police are rigged by them *(core pp.49-51)*, so a file describing a
+  drained body with bite marks gets buried. **Burying it is what starts the problem,
+  not what ends it** — somebody had to read it to know it needed burying, and that
+  person now has a question mortals can no longer ask. The Prince is personally
+  answerable for a Masquerade flicker *(Camarilla p.100)*, and because nobody holds
+  a free zone **there is no one local to ask**, so someone has to come and look.
+  **They will send someone.** Who and when is Matheus's — see
+  [`districts/district.the-kettle.md`](districts/district.the-kettle.md) and
+  `dossier.md` §3.
+- **The shark cannot see a police file, and an earlier draft said he could.**
+  Federal asset, city department — wrong network. He learns what Paul tells him and
+  nothing else. When the case vanishes without his help, **that is the frightening
+  part**, not the convenient one.
+- **Nobody knows what a Sabbat is except the shark.** He is Lasombra and, in
+  2004, therefore Sabbat — the Camarilla accession is a decade away *(Chicago
+  Supplement — The Folios Follow-up p.142)*. **It is his biography, not a
+  faction.** The word does not appear in a scene. **This rule still stands even
+  though the no-sect-contact premise is ending** — what arrives in the Kettle is
+  the Camarilla, and nobody involved has a reason to say "Sabbat" out loud.
+  Matheus, 2026-08-25.
+- **He cannot use a phone, and that is printed.** Difficulty 2 + Bane Severity on
+  a Technology test *(Player's Guide p.29)*. The operation's upward channel is a
+  ghoul, a pager and a call box — **not** Dominate, which cannot carry a
+  conditional standing order *(core p.256)*.
 - **The shark is off the map on purpose.** Do not give him a face, a name or a
   scene without Matheus asking. **Knowing about the coterie is not a face** — he
   answered the vision by cutting it off, not by speaking, and that is the right

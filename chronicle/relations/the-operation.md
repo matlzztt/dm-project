@@ -50,10 +50,19 @@ Duchesne does not know what it is: it arrives wrapped in something he recognises
 
 ## 2. Who runs it: the shark
 
-A vampire — **a full one, Ventrue** *(decided 2026-08-24)*. He has to be
-Kindred at minimum: only vampire blood creates a Bond, and he holds one *(§5)*.
-He has never set foot in the Kettle, he is a voice on a telephone and a
-signature, and he stays **off the spine** on purpose.
+A vampire — **a full one, Lasombra** *(full vampire decided 2026-08-24; clan
+reversed from Ventrue to Lasombra 2026-08-25)*. He has to be Kindred at minimum:
+only vampire blood creates a Bond, and he holds one *(§5)*.
+
+**He has never set foot in the Kettle, and since 2026-08-25 that is printed rather
+than chosen** — the Lasombra Bane means anyone seeing his image on a recording
+*"can instantly recognize them for what they are"* *(Player's Guide p.29)*.
+
+**He is not "a voice on a telephone" any more**, and this line used to say he was.
+The same Bane puts a **Technology test at Difficulty 2 + Bane Severity** on making
+a call. **The upward channel is a Blood Bound mortal ghoul, a numeric pager and a
+call box** — a pager carries neither an image nor a voice, which is the whole
+reason it works. He stays **off the spine** on purpose.
 
 **He is a government asset.** Not one of their infiltrators: a Kindred working for
 the people who exterminate Kindred, in exchange for being the last one
@@ -398,9 +407,10 @@ for a flooded basement only in the current tree and concluded there was none. Th
 was one, in git, deleted by a reorganisation commit. Matheus remembered it and was
 right.
 
-**Decided 2026-08-24:** the shark is a **full vampire, Ventrue** — not a
-thin-blood with `Catenating Blood`, and **not Anton's sire**; he took Anton with
-Dominate on three consecutive nights *(§5, and
+**Decided 2026-08-24:** the shark is a **full vampire** — not a thin-blood with
+`Catenating Blood`, and **not Anton's sire**; he took Anton with Dominate on three
+consecutive nights. **Clan reversed 2026-08-25: Lasombra, not Ventrue.** Dominate
+is in-clan for both, so this section is unaffected *(§5, and
 [`the-first-two.md`](the-first-two.md) §2)*. **Cal's sire is the vampire Duchesne
 burned** *(§7)* — invented the same day, and the reason an unowned athanor
 existed at all.

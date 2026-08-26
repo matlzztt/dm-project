@@ -48,9 +48,11 @@ it is the job he had.
 
 ## 2 · The shark did not sire him. He recruited him, and it cost nothing
 
-**The shark is not Anton's sire and never was.** He is Ventrue *(see
-[`../people/person.the-shark.md`](../people/person.the-shark.md))*, and what he
-did was simpler, cheaper and worse.
+**The shark is not Anton's sire and never was.** He is **Lasombra** *(clan
+decided 2026-08-25, reversing Ventrue — see
+[`../people/person.the-shark.md`](../people/person.the-shark.md))*, **and Dominate
+is in-clan for both, so nothing in this section changes.** What he did was
+simpler, cheaper and worse than siring him.
 
 He found a masterless Caitiff in a district he was already surveying, and he
 recognised **a nurse**. Because the specification in

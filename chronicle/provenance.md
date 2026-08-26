@@ -672,15 +672,16 @@ book.
 **Printed/decided, not invented:** Matt Hoffer was one of session 0's muggers
 and is dead — links 1 and 2 in `relations/the-machine.md` are marked broken,
 and `people/person.matt-hoffer.md`'s status changed. The shark is a full
-vampire, Ventrue, not a thin-blood with `Catenating Blood` — a fact about an
-invented character, so it is a decision rather than a printed reading, but not
-a guess. Leona's clan is Toreador.
+vampire, Ventrue *(**clan superseded 2026-08-25 — Lasombra**; the "full vampire,
+not thin-blood" half stands)*, not a thin-blood with `Catenating Blood` — a fact
+about an invented character, so it is a decision rather than a printed reading,
+but not a guess. Leona's clan is Toreador.
 
 **Invented, and marked reversible:** Who Embraced Cal is unknown; the best
 guess, reasoned in `people/person.the-shark.md`, is an anonymous, now-gone
-sire rather than the shark himself — Cal is a thin-blood, and a Ventrue with
-enough standing to be a government asset is an unlikely accidental sire of
-one. This keeps the operation **exploitation**, not creation, which was already
+sire rather than the shark himself — Cal is a thin-blood, and a vampire with
+enough standing to be a government asset is an unlikely accidental sire of one.
+*(Said "a Ventrue" until 2026-08-25; the argument never depended on the clan.)* This keeps the operation **exploitation**, not creation, which was already
 its stated character before the question was raised. Overturn it if Matheus
 disagrees; nothing downstream depends on it being right, only on it being
 marked as a guess.
@@ -718,7 +719,8 @@ files:
   this was pure duplication, not a second copy of anything missing elsewhere,
   and it has been trimmed.
 - Four files cited **links [15] and [16]** for the Hoffer scenario —
-  `dossier.md`, `sessions/002-control-sheet.md`, `hooks/the-four-buildings.md`,
+  `dossier.md`, `sessions/002-control-sheet.md` *(itself deleted 2026-08-25)*,
+  `hooks/the-four-buildings.md`,
   and `quests/quest.loan-shark-paul-sent-me.md` §8 — when `relations/the-machine.md`
   has always numbered those two links **1 and 2** (15 and 16 are Hoffer's and
   Rick's *rungs*, a different numbering from the same file). `chronicle/CLAUDE.md`
@@ -768,6 +770,11 @@ descendants only. Plain Compel against a vampire is just a contest.
 
 ### The clan was chosen on mechanics, not flavour
 
+> **SUPERSEDED 2026-08-25 — Lasombra.** Kept in full because *why this was
+> rejected* is the most useful thing in the entry, and because the third bullet
+> below **predicted its own reversal in writing**. See the 2026-08-25 entry at the
+> end of this file.
+
 Matheus narrowed the shark to **Ventrue, Ventrue *antitribu*, or Lasombra** and
 left the pick open. **Ventrue**, on three grounds:
 
@@ -786,6 +793,20 @@ left the pick open. **Ventrue**, on three grounds:
   unphotographable half is a genuine loss — worth remembering if the club's four
   cameras ever matter — but it fights an established fact. ***Antitribu*** was
   rejected for importing Sabbat politics, which the chronicle's brief excludes.
+
+> **Both objections held, and both were answered rather than overruled
+> (2026-08-25).** The phone collision was real — so **the established fact was
+> changed**, not ignored: he is no longer *a voice on a telephone*, he is a pager
+> and a bound mortal with a call box. And *"worth remembering if the club's four
+> cameras ever matter"* was written **the day before session 1's record was
+> revised to show Andreas counting them.** They mattered. The Sabbat objection was
+> answered by Matheus's rule that **nobody in the chronicle knows what a Sabbat is
+> except the shark** — biography, never a faction. *(That was argued at the time as
+> keeping the no-sect-contact brief intact. The brief ended later the same day; the
+> rule about the word still stands on its own.)*
+>
+> ***A rejection note that names its own falsifier is worth as much as the
+> decision it rejected.*** This one did, and it took a day to fire.
 
 **His palate is deliberately not chosen.** It is the one detail that would make
 him a person rather than a procedure.
@@ -810,6 +831,200 @@ sire, and could name him — it arms or disarms the endgame, so it belongs with
 Duchesne's five endings. And **who Embraced Anton**, and why the Kettle keeps
 producing abandoned Caitiff: Anton, Cal, and five player characters is **four
 abandonments in three years**, and this pass deliberately does not explain it.
+
+## The shark became Lasombra, and a clan decision was reversed inside a day (2026-08-25)
+
+**Matheus decided Ventrue on 2026-08-24 and Lasombra on 2026-08-25.** Recorded as
+a **reversal, not a correction** — the Ventrue reading was not wrong, it was
+outargued, and the distinction matters because this document's job is to say which
+facts are load-bearing.
+
+**What made the change nearly free**, and it is why it could be made a day later
+without unpicking anything: **the only thing the shark had ever been shown doing
+was Dominate**, and Dominate is in-clan for both *(Player's Guide p.29)*. The Bond
+over Anton, the thrall limit, the operation, the product and the session-1
+shutdown all survive untouched. **The clan line had been doing thematic work, not
+mechanical work** — which is worth noticing generally: a fact that nothing depends
+on is cheap to change, and a fact that looks equally central but has fifteen
+dependents is not.
+
+**What it bought:**
+
+- **An authorial choice became a printed one.** *"He has never set foot in the
+  Kettle"* was a writing decision wearing a character's clothes. The Lasombra Bane
+  — *"Anyone seeing the reflection or recording (live and otherwise) of a Lasombra
+  vampire can instantly recognize them for what they are"* *(Player's Guide p.29)*
+  — makes it a property of his Blood. **And session 1 had already supplied the
+  counter**: Andreas spent that scene counting the club's four cameras, for his own
+  reasons, the night before the decision.
+- **A judgement call became a mechanic.** Matheus's constraint that the police case
+  could not be bought overnight needed a reason. The same Bane: *"making a simple
+  phone call requires a **Technology test at Difficulty 2 + Bane Severity**"*. At
+  Blood Potency 1 that is Difficulty 3, and **it rises with his power** — so his
+  reach and his strength run in opposite directions.
+- **The Sabbat question answered itself on the calendar.** The accession is *"almost
+  five years since Prince Kevin Jackson agreed to recognize the Lasombra"* *(Chicago
+  Supplement — The Folios Follow-up p.142)*, from V5's late-2010s present, so
+  roughly 2016–17. **This chronicle is 2004–2005.** No antitribu argument was
+  needed; the era supplies it.
+
+**What it cost, and it is recorded because it was real:** the Ventrue-Bane
+paragraph — a vampire locked by his own Blood to one diet, running an operation
+that locks another vampire to one diet — does not survive, and neither does the
+parked open question of what his palate was. The replacement is colder: *an asset
+whose product is data, and who cannot himself be recorded.*
+
+**A printed rule beat an invention for the fourth time in this document.** The
+proposal was to run the operation's upward channel on **Dominate** — precise
+wording, relayed by a ghoul. The printed text rules it out: `Compel` needs *"eye
+contact"*, and `Mesmerize` *"must be carried out immediately"* and **"must not
+contain any conditional actions ('…if you see Henry, give him the document')"**
+*(core p.256)*, which is the exact use case, printed as the thing it cannot do.
+**What does the job is a Blood Bond** — three nights from the vein, standing
+loyalty, no roll, nobody present *(core pp.233-234)* — and the printed cap is on
+*vampire* thralls, so a mortal ghoul does not compete with Anton for the expensive
+slot. *The invention was more complicated and weaker than the rule.*
+
+**Invented on top of it, 2026-08-25:** the ghoul, the numeric pager and the call
+box — though the pager is **derived** rather than invented, since the Bane's stated
+problem is his image and his voice and a numeric page carries neither. Also
+invented: his access to the police file, and the **Sabbat misreading** of it (a kill
+left where it fell, no cleanup, plus a Malkavian who reached for him first, read as
+a pack taking territory). *He is wrong, and he is the fourth person in this
+chronicle to reason correctly from real evidence to a false conclusion — after
+Duchesne, Renee and Nikodem, and the only one of the four with resources.*
+
+**Standing rule from the same day:** **nobody in this chronicle knows what a Sabbat
+is except him.** It is his biography, never a faction, and the word appears in no
+scene. *(Argued at the time as keeping the no-sect-contact premise untouched. That
+premise ended later the same day — see the last entry in this file — but the rule
+about the word survives it: what comes to the Kettle is the Camarilla, and nobody
+there has reason to say "Sabbat" aloud.)*
+
+**Superseded and deleted on adoption:** `people/the-shark-clan-question.md`, the
+working file that argued this. It carried its own instruction to be deleted once
+decided, the way `docs/restructure.md` does. The surviving reasoning is
+`people/person.the-shark.md` §§1–2 and this entry.
+
+**Files changed:** `people/person.the-shark.md` (rewritten), `people/README.md`,
+`dossier.md` §1 and §4, `chronicle/CLAUDE.md` §5 and §6,
+`hooks/the-blood-trade.md`, `people/person.zwei.md`,
+`sessions/001-the-fourth-presence.md`, `relations/the-first-two.md` §2,
+`relations/the-operation.md` §2 and its decisions log.
+
+> **And the sweep was run twice, because the first pass missed three files.**
+> `grep -rn "Ventrue" --include=*.md chronicle/` after the first pass still found
+> the shark named Ventrue in `the-first-two.md` and twice in `the-operation.md` —
+> the two `relations/` files, which are the **source** for `people/` under this
+> folder's rule 1, and therefore the worst possible place to leave it stale.
+> **The entry above had already asserted the grep came back clean before it had
+> been run.** Corrected. *Stating a check's result before running it is the
+> failure the root guide's last section is entirely about, and it happened here in
+> the same commit that documents it.*
+
+**Remaining `Ventrue` matches are all legitimate:** **Leonor Sinclair** is a player
+character and a Ventrue; `player-guide/character-creation.md` lists every clan;
+and the historical entries above deliberately record the superseded decision.
+
+## The police file went to the wrong network, and a free zone stopped being a blindfold (2026-08-25)
+
+**Matheus's correction, and it caught a plausibility error I had already built two
+sections on.** Verbatim:
+
+> *"He won't act now because it does not make sense for him to be simultaneously a
+> government asset operating rogue on a bad neighborhood and has access to files
+> from the local police department. **The files will hit another node, on another
+> network: Camarilla.** The Camarilla must have rigged most of the police
+> departments in Chicago in this era."*
+
+**The error:** the day-between interlude had the **shark** reading the homicide
+file and arranging its burial, on the strength of his `affiliation: government
+asset`. That conflates two networks. **A federal asset does not pull a homicide
+report out of a Chicago precinct** — wrong jurisdiction, wrong plumbing, and asking
+is precisely how an asset gets burned. *The frontmatter field was doing work it
+could not support, and nothing in the file had asked it to prove it.*
+
+**The fix is printed.** The Camarilla's own core description *(pp.49-51)*: *"Their
+pawns are placed in banking and in Congress… **masters of disinformation,
+propaganda, and blackmail, never leaving a loose end untied for long**."* A file
+recording an exsanguinated body with punctures at the neck is a Masquerade loose
+end by their own definition.
+
+**And it repaired a hole in the district's premise that nobody had noticed.** The
+Kettle is a free zone: *"The Ivory Tower drew a line around the worst piece and
+walked away"*, and the chronicle's brief is **no sect contact, ever**. The
+unexamined assumption was that a free zone means the Camarilla stops *seeing* it.
+**It does not. It is a jurisdiction, not a blindfold — they agreed not to come, not
+to stop reading**, and the Masquerade is sect-wide.
+
+> **CORRECTED THE SAME DAY, and the correction is the important part.** The
+> paragraph here originally argued that tidying the file *protects* the
+> no-sect-contact premise, because a Camarilla that quietly untangles the Kettle
+> never has to set foot in it. **Matheus rejected that, and he was right:**
+>
+> > *"the consistency of the world can't be superceded by the initial rules of the
+> > chronicle: no-sect-contact was a way to introduce the world, but the players
+> > made such a mess that the Camarilla is bound to notice and act. They will surely
+> > send someone in the way of the Kettle once word reaches them of an 'unusual
+> > file' with the usual characteristics. Even if they on the mortal side of things
+> > make it go away. **Especially, even.**"*
+
+**Two errors in one, and they are worth naming separately.**
+
+**First, a design error.** I treated an opening premise as a constraint to be
+protected, and built an argument to preserve it. **The premise was a way to
+introduce the world, not a law about how the world behaves.** When a setup rule and
+world consistency disagree, consistency wins. *Defending the premise made the world
+smaller and less believable, which is the opposite of what the premise was for.*
+
+**Second, a logic error, and it was there in Matheus's original idea all along.**
+Burying the file is not the end of a process. **It is the first step of one.** You
+do not quietly kill a homicide file unless you already suspect what is behind it —
+so somebody read it, understood it, and now has a question that mortals can no
+longer be allowed to ask. *The cover-up is the alarm.* And the Prince is personally
+answerable for it *(Camarilla p.100: "the Justicars do not look to those who broke
+the Traditions, but to the Prince who was supposed to enforce them")*.
+
+**The free zone makes it worse rather than better.** Normally the Prince asks
+whoever holds the territory. **Nobody holds a free zone.** There is no one to ask
+and no one to blame, so somebody has to physically come and look.
+
+**So: the Camarilla sends someone into the Kettle.** Timing and who are Matheus's;
+three options are laid out in `sessions/001-interlude-the-day-between.md` §6.5, with
+a watcher rather than an enforcer recommended for first contact. **The
+no-sect-contact premise is over, deliberately, and `chronicle/CLAUDE.md` §6 now says
+so as a standing rule** so that no future instance tries to defend it again.
+
+**What it bought at the table, which is more than the plausibility fix:**
+
+- **The shark no longer acts.** He braces to arrange a burial and **finds it already
+  done**, and can rule out his own side because a federal hand on a Chicago homicide
+  leaves federal fingerprints. **His cover was that nobody watches the Kettle, and
+  he has just watched that not be true.** *Worse for him than anything he could have
+  arranged, and it costs no scene.*
+- **Three men now watch the same event and all three are wrong.** Duchesne reads it
+  as the neighbourhood being bought — money is the mechanism he can see, and he
+  collects for the book himself. Nikodem reads it as the shark protecting him, and
+  will be more loyal for a protection he never received. The shark reads it as a
+  pack drawing Camarilla eyes onto his athanor. **Nobody in the Kettle did it.**
+  *That is Duchesne killing the wrong vampire and Renee inventing a licensing board,
+  now happening to all three tiers of the machine at once.*
+
+**The pager number was created the same day at Matheus's instruction:**
+**`(773) 604-2318`** — 773 being Chicago's non-Loop area code since the 1996 split,
+so period-correct for a 2004 south-side basin. Invented with it: the three-step
+protocol (page, callback number, one status digit — `1` routine, `4` money, `7` a
+problem, `9` stop everything), and the fact that **nothing about the digits marks it
+as a pager; the tell is behavioural.** *It is the only portable piece of the
+operation — the cellar cannot be carried and the shark has no face, but seven digits
+fit in a pocket.* **Reaching it is deliberately far-fetched for now**, and Nikodem
+is the only plausible holder. **The ghoul who carries the voice has a job and no
+name**, left open on purpose.
+
+**Files changed:** `districts/district.the-kettle.md` (new section),
+`people/person.the-shark.md` §§4-5 (§5 rewritten),
+`sessions/001-interlude-the-day-between.md` §1 and §§6.4-6.7 and §7,
+`chronicle/CLAUDE.md` §6 (two new standing rules).
 
 ## Reproduce the raw draw
 

@@ -50,7 +50,7 @@ coming.
 
 *All five character names, clans, and (bar Sofia's predator type) the full
 sheet were settled by Matheus on 2026-08-24 — see
-[`002-control-sheet.md`](002-control-sheet.md) §1 for the working copy and
+[`../people/README.md`](../people/README.md) for the per-character files and
 [`../people/README.md`](../people/README.md) for the new entity files. **From
 here on, refer to them by character name, not player name.*** † Abel's
 concept — *"he only eats men"* — has no printed Prey Exclusion by gender;
@@ -219,7 +219,7 @@ They sleep.
 | **The coterie lives on the Squat's third floor, north room** | Seven predators in one building, two floors above Cal | [`place.the-squat.md`](../places/place.the-squat.md) |
 | **Rick saw the five with Anton and Renee** | He did not find a listener — he found something to say. He is the trigger that moves Duchesne's ladder | [`person.rick-aycoke.md`](../people/person.rick-aycoke.md) · [`the-hunter.md`](../hooks/the-hunter.md) |
 | **The bodies are at the Foundry and the alley is clean** | Duchesne photographs nothing this morning. His own property has two corpses on it and he does not know | [`place.the-foundry.md`](../places/place.the-foundry.md) |
-| **Two mutual Blood Bonds forming** | Leona↔Luana 2/3, Abel↔Jupiter 1/3 | [`002-control-sheet.md`](002-control-sheet.md) §1 |
+| **Two mutual Blood Bonds forming** | Leona↔Zwei 2/3, Andreas Maller↔Jonas 1/3 | §7 above — **this record is the source; there is no control sheet** |
 | **Nobody fed** | Five Rouse Checks at dusk carrying yesterday's hunger, plus Abel's two for the arm | — |
 
 ---
@@ -334,4 +334,4 @@ Adopt one and it becomes record; ignore it and it disappears from here.*
 | **The nature of Luana's affliction** *(the category is already Physical)* | nothing; it is colour |
 | **What lies south now that the club has moved north** | the map in [`floor-plans.md`](../places/floor-plans.md) |
 | ~~**Was one of the muggers Matt Hoffer?**~~ | **Decided 2026-08-24: yes.** Links [1] and [2] |
-| ~~**Who Embraced Cal, and what the shark is**~~ | **Decided 2026-08-24: the shark is a full vampire, Ventrue; Cal's sire is a best guess, not the shark.** |
+| ~~**Who Embraced Cal, and what the shark is**~~ | **Decided 2026-08-24: the shark is a full vampire; Cal's sire is a best guess, not the shark. Clan decided 2026-08-25: Lasombra** (reversing Ventrue). |

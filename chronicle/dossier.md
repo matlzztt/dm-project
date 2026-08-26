@@ -19,6 +19,11 @@ Kettle is a **newly designated Anarch free zone**: no Prince, no Sheriff, nobody
 with authority watching. That is what makes everything below possible
 *(Camarilla p.114 — [`districts/district.the-kettle.md`](districts/district.the-kettle.md))*.
 
+**That is now ending, as of 2026-08-25.** Session 1 left a drained body where
+children found it. The Camarilla's people in the police department will bury the
+file, and **burying it is what tells them something is here.** The agreement not to
+come was an opening condition, not a law. See §3.
+
 Printed quotations stay English and verbatim, with the page, because they are
 checkable. Mechanical vocabulary stays English because it is a search key.
 
@@ -35,13 +40,13 @@ checkable. Mechanical vocabulary stays English because it is a search key.
 | What is live | What it has already cost | Check |
 |---|---|---|
 | **The coterie sleeps on the Squat's third floor** | Renee offered. They are **two floors above Cal** and three metres above Anton, and know about neither | [`places/place.the-squat.md`](places/place.the-squat.md) |
-| **Zwei sensed four in her first and only vision, and the fourth answered** | She reached for the shark's node once — the roll came back with two dice failing — and was shut off. **He knows she exists** — the top found out before any product hit the street. **The fourth is a full vampire, Ventrue**, decided 2026-08-24 | [`people/person.the-shark.md`](people/person.the-shark.md) |
+| **Zwei sensed four in her first and only vision, and the fourth answered** | She reached for the shark's node once — the roll came back with two dice failing — and was shut off. **He knows she exists** — the top found out before any product hit the street. **The fourth is a full vampire, Lasombra**, clan decided 2026-08-25 | [`people/person.the-shark.md`](people/person.the-shark.md) |
 | **Matt Hoffer was one of session 0's muggers** | He is dead. Links [1] and [2] broke that night, and Jie Lin is looking for a replacement within the week | [`people/person.matt-hoffer.md`](people/person.matt-hoffer.md) · [`relations/the-machine.md`](relations/the-machine.md) |
 | **Renee felt the vision** | Something looked directly at the woman who has spent two years waiting to be summoned. She will not file that under coincidence | [`people/person.renee-galvez.md`](people/person.renee-galvez.md) |
 | **The bodies are at the Foundry and the alley is clean** | One on the warehouse roof, one inside through a window panel. It is Duchesne's ground, and Beto's crew dig there Tue/Sat. **Duchesne photographs an empty alley this morning** | [`places/place.the-foundry.md`](places/place.the-foundry.md) · [`hooks/the-hunter.md`](hooks/the-hunter.md) |
 | **Anton found out there are not two of them** | Broke one of their elbows with Prowess and spent the rest of the night making up for it: calmed them down and **taught Abel to heal** | [`people/person.anton-reyes.md`](people/person.anton-reyes.md) |
 | **They waded the cellar water** | The cell's lock is a rule that does not apply to them, and they do not know it was a lock. What holds the door now is an iron bar on the dry side | [`places/floor-plans.md`](places/floor-plans.md) |
-| **Two mutual Blood Bonds forming inside the coterie** | Leona↔Zwei **2/3**, Andreas Maller↔Jonas **1/3**. One drink separates the first pair *(core pp.233-234, the Blood wedding)* | [`sessions/002-control-sheet.md`](sessions/002-control-sheet.md) §1 |
+| **Two mutual Blood Bonds forming inside the coterie** | Leona↔Zwei **2/3**, Andreas Maller↔Jonas **1/3**. One drink separates the first pair *(core pp.233-234, the Blood wedding)* | [`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md) §7 |
 | **Rick saw the five walk into the Squat with Anton and Renee** | Not a bite — a group, which keeps it private to him instead of turning it into a police report. **He knows where they sleep**, and he is the trigger that moves Duchesne | [`people/person.rick-aycoke.md`](people/person.rick-aycoke.md) |
 | **Jonas refused to kill, and nobody fed in session 1** | Five Rouse Checks at dusk on yesterday's hunger. The easiest hunting in the district is the building they sleep in *(Toolkit p.34)* | [`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md) |
 | **Cal has been off the street for weeks** | His name has been on Beto's paper list for **eleven weeks**. The neighbourhood filed it as one more junkie who left | [`people/person.cal-bremer.md`](people/person.cal-bremer.md) |
@@ -71,8 +76,8 @@ character name from here on**: **Zwei** *(Malkavian, Luana's character)*,
 Abel's character)*, **Jonas** *(Hecata, Jupiter's character)*, **Leonor
 Sinclair** *(Ventrue, Sofia's character)*. Files now exist per character in
 [`people/`](people/README.md). Predator type, Blood Potency, Hunger and
-Humanity are in the [session 2 control sheet](sessions/002-control-sheet.md)
-§1 — settled for all but **Leonor's predator type**. *Leonor's background
+Humanity are in each character's own file under [`people/`](people/README.md) —
+settled for all but **Leonor's predator type**. *Leonor's background
 sits in `sof.md` at the repo root and needs folding into her file.*
 
 ## Decisions that are yours
@@ -85,7 +90,11 @@ sits in `sof.md` at the repo root and needs folding into her file.*
   sire, kept as exploitation rather than creation. Invented and reversible; see
   [`people/person.the-shark.md`](people/person.the-shark.md).
 - ~~**Is the shark a full vampire or a thin-blood with `Catenating Blood`?**~~
-  **Full vampire, Ventrue.**
+  **Full vampire.** ~~Ventrue~~ → **Lasombra**, reversed 2026-08-25: the clan
+  Bane makes "he has never been in the Kettle" a fact about his Blood rather
+  than an authorial choice, and in 2004 it makes him Sabbat without an
+  antitribu argument. **Nobody in the chronicle knows what a Sabbat is except
+  him** — see [`people/person.the-shark.md`](people/person.the-shark.md) §2.
 - **What lies south, now that the club has moved north?** Deliberately open since
   2026-08-24 — [`places/floor-plans.md`](places/floor-plans.md).
 - ~~**Leona's clan**~~ **Toreador.** ~~predator type / BP / Hunger / Humanity for
@@ -168,6 +177,7 @@ top.
 | **Cal's Hunger** | rises every time Anton feeds — **and Anton spent a Rouse Check on Prowess in session 1** | at 5 production dies and what is locked up stops being a hostage |
 | **The table's hunger** | **nobody fed in session 1**; five Rouse Checks at dusk | Hunger 5 is frenzy, and the easiest hunting is their own building |
 | **The shipment** | has not arrived | the arrangement ends. It comes when you want the chronicle to turn |
+| **The Camarilla** | **armed 2026-08-25.** A police file describing a drained body with bite marks gets buried by their people in the department — **and burying it is what tells them something is here** | **they send someone into the Kettle.** Not soon, but coming. The free zone means there is nobody local to ask, so somebody has to come and look. Options and reasoning: [`districts/district.the-kettle.md`](districts/district.the-kettle.md) |
 | **Rick finding a listener** | **he saw the five go in, and knows where they sleep** | if the listener is Duchesne, **skip straight to rung 4** |
 | **Duchesne's file** | **rung 1 happens this dawn, over an empty alley** | at 6 he knows where you sleep, and he works by day |
 | **Who finds the bodies first** | nobody yet — he walks the site, Beto's crew dig Tue/Sat, Renee hunts there | it is a question, not a rung: the crew make them vanish, he photographs them, or she draws a conclusion about the table |
@@ -263,7 +273,7 @@ like in [`people/appearance.md`](people/appearance.md).
 | 16 | **Rick Aycoke** | ranter | Church | Cho | right about everything; nobody believes him |
 | — | **Renee Galvez** | Caitiff BP1 | Squat, 3rd | — | over-polite; she is auditioning. **Anton's childe**, and neither says it |
 | — | **Anton Reyes** | Caitiff BP1 | Squat, ground | — | friendly, jailer, **Blood Bound** — by Dominate, not by a sire. **Three memory gaps, never pressed** |
-| — | **The shark** | Kindred | **off the map** | — | a government asset. Has never been here |
+| — | **The shark** | Kindred, **Lasombra** | **off the map** | — | a government asset. **Cannot be recorded, so cannot come** |
 
 `Mel` Melancholy · `Phl` Phlegmatic · `San` Sanguine · `Cho` Choleric
 
@@ -349,7 +359,7 @@ For anything else ask `search_rules` — and **check the book and page it return
 | why the district exists, and what surrounds it | [`districts/`](districts/district.the-kettle.md) |
 | what the players get | [`player-guide/`](player-guide/where-players-fit.md) |
 | what happened last session | [`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md) |
-| **writing down what changed, during play** | [`sessions/002-control-sheet.md`](sessions/002-control-sheet.md) |
+| **writing down what changed, during play** | that night's record in [`sessions/`](sessions/). **There is no control sheet — both were deleted** |
 
 ---
 
@@ -358,9 +368,9 @@ here** on 2026-08-18 — two derived files carrying the same tables is how two
 versions of the district start to exist. If a clock moved or the players found
 something out, edit **§1** before you close the notebook.*
 
-*Each session's **control sheet**
-([`sessions/002-control-sheet.md`](sessions/002-control-sheet.md) is the next
-night's, copied forward from session 1) is the other half of this and is **not** a
-second dossier: it explains nothing, carries only the columns that change during
-play, and is the **source** of those. The direction is always `sheet → entity file
-→ §1 here`.*
+***There is no control sheet.*** Both were deleted for never having been filled in
+at the table — `001-folha-de-controle.md` on 2026-08-24 and `002-control-sheet.md`
+on 2026-08-25, Matheus's call. **What a night changed goes in that night's session
+record; a character's durable sheet is their own file under
+[`people/`](people/README.md); the clocks are §1 above.** The direction is `session
+record → entity file → §1 here`, and it does not pass through a tracker.*

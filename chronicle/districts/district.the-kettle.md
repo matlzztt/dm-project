@@ -68,9 +68,71 @@ anything here either, because there is nothing here to establish. *The district
 is not exploitable in spite of being free. It is exploitable because being free
 means nobody with authority will ever look.*
 
-That is also what keeps the chronicle's premise intact: the players still have
-no sect contact and ideally never will. The sect's entire relationship with the
-Kettle is **an agreement not to come.**
+### The free zone is a boundary, not a blindfold — and the agreement is now ending
+
+**Decided 2026-08-25. This replaces the old assumption that the Camarilla would
+never look here.**
+
+The old reading was that a free zone means the Camarilla stops watching. That was
+convenient rather than true. **They agreed not to come. They never agreed to stop
+reading**, and the Masquerade covers the whole city, not just the parts they run.
+
+Chicago's police have been rigged by the Camarilla for a long time. The core
+rulebook says what the sect does with a loose end *(pp.49-51)*:
+
+> *"Their pawns are placed in banking and in Congress, making deals and passing
+> bills. They are masters of disinformation, propaganda, and blackmail, never
+> leaving a loose end untied for long."*
+
+A police file about a body with no blood in it and bite marks on the neck is a
+loose end. Their people in the department will make it go away. That part is
+routine.
+
+#### Making it go away is what starts the problem
+
+**This is the point.** Somebody had to read the file to know it needed burying.
+That person now knows there is something in the Kettle that kills the way Kindred
+kill. Killing the file does not answer that question. It only stops mortals asking
+it.
+
+And the Prince is personally answerable for it *(Camarilla p.100)*:
+
+> *"If the Masquerade flickers in a Camarilla city, the Justicars do not look to
+> those who broke the Traditions, but to the Prince who was supposed to enforce
+> them."*
+
+A free zone does not protect him from that. It is still his city.
+
+#### And the free zone makes it worse, not better
+
+Normally the Prince would ask whoever holds the territory what happened there.
+**Nobody holds the Kettle. That is what a free zone means.** There is no one to
+ask, no one to blame, and no one to send a message to.
+
+**So someone has to physically come and look.**
+
+> **The Camarilla will send someone into the Kettle.** Not immediately. It is a
+> low-priority item in a place nobody cares about, right up until it isn't. But it
+> is coming, and it is coming *because* the file was buried rather than in spite of
+> it.
+
+**What arrives, and when, is Matheus's** — see `../dossier.md` §3 for the clock and
+the three options.
+
+**That was the chronicle's opening premise: no sect contact, and ideally never
+any.** The sect's whole relationship with the Kettle was an agreement not to come.
+
+**It held until session 1. It is now ending, and that is correct.**
+
+> **Matheus, 2026-08-25:** *"the consistency of the world can't be superceded by
+> the initial rules of the chronicle: no-sect-contact was a way to introduce the
+> world, but the players made such a mess that the Camarilla is bound to notice
+> and act."*
+
+The rule was a way to open the chronicle, not a law about how it works. Five
+Kindred woke up here, killed two men on their first night, and left one of the
+bodies where children found it. **A world that did not react to that would be a
+worse world than one that does.**
 
 ## What's here
 

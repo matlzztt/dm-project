@@ -69,16 +69,16 @@ sleeps in the parlour doorway. Both are listed where the source places them.
 | [Renee Galvez](person.renee-galvez.md) | Caitiff · 13th · BP 1 · Grim Reaper | Squat, 3rd floor |
 | [Anton Reyes](person.anton-reyes.md) | Caitiff · 12th · BP 1 · Grim Reaper · **Blood Bound** | Squat, ground floor |
 | [Cal Bremer](person.cal-bremer.md) | Thin-blood · BP 0 · `Athanor Corporis` | Squat, sub-basement, **locked up** |
-| [The shark](person.the-shark.md) | Kindred, full vampire · Ventrue · government asset | **outside the Kettle, always** |
+| [The shark](person.the-shark.md) | Kindred, full vampire · **Lasombra** · government asset | **outside the Kettle, always — and now for a printed reason** |
 
 ## The player characters
 
 **Five files, added 2026-08-24** once names and clans settled — before that
 the coterie existed only in the session records, under the players' own
-names. Full sheet in
-[`../sessions/002-control-sheet.md`](../sessions/002-control-sheet.md) §1,
-which is the source for anything that changes session to session (Hunger,
-Bonds, Humanity going forward); these files carry what doesn't.
+names. **These five files are the sheet** — clan, predator type, Blood Potency and
+Humanity live in their frontmatter. **What a given night changed** (Hunger spent,
+Bonds advanced) is in that night's session record; **there is no control sheet, and
+both were deleted.**
 
 | Who | Player | Clan | Predator type | BP | Humanity |
 |---|---|---|---|:---:|:---:|

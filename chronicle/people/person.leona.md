@@ -23,9 +23,8 @@ bond: [person.zwei]
 character name before 2026-08-24.*
 
 **Toreador · Scene Queen · Blood Potency 1 · Humanity 7.** Clan decided
-2026-08-24 — until then this file said *undecided*. Hunger and the rest of the
-sheet are tracked in
-[`../sessions/002-control-sheet.md`](../sessions/002-control-sheet.md) §1.
+2026-08-24 — until then this file said *undecided*. **Hunger and Bond progress are
+recorded in each night's session record**; there is no control sheet.
 
 **Bond:** drinking from **Zwei** since session 1, 2/3 toward the mutual **Blood
 wedding** *(core pp.233-234; house ruling on the two-drinks-one-night question

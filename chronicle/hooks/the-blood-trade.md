@@ -193,7 +193,7 @@ beating inside her head, and the centre everything runs to is her. *There is no
 distance from a thing you are* — which is exactly why she reached something
 outside the district, which the prepared version said was impossible.
 
-**The fourth is the shark — a full vampire, Ventrue** *(decided 2026-08-24)*.
+**The fourth is the shark — a full vampire, Lasombra** *(full vampire decided 2026-08-24; clan reversed from Ventrue to Lasombra 2026-08-25)*.
 No height, no building, no direction — a knot. She put a hand out once — the
 roll came back with two dice failing — and was **shut off**, and **he
 registered it**. One roll, not two attempts: corrected 2026-08-24. Consequences
