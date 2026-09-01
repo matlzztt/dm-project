@@ -71,9 +71,10 @@ for how long, with what after-effects.
 
 **The date is what makes this work.** Core p.360 dates the Masquerade's collapse:
 *"when the NSA penetrated and flipped the Nosferatu SchreckNET **after 2004**, the
-mask came off for good"*, with the War on Terror as the pivot. The chronicle is in
-2004–2005. **The Second Inquisition is being born right now.** There is no
-programme, no budget, no protocol — there is a man with a ledger and a specimen,
+mask came off for good"*, with the War on Terror as the pivot. **The chronicle is
+2002, so that collapse is two years away and the War on Terror is fourteen months
+old.** The Second Inquisition is not being born; it is being *thought of*. There is
+no programme, no budget, no protocol — there is a man with a ledger and a specimen,
 and core p.364 authorises exactly this tone: *"the entire operation is being done
 without government approval"*, local agents *"badly briefed"*. This is not the
 industrial version of the crack analogy. It is the pilot, run in a neighbourhood

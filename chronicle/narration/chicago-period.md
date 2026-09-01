@@ -6,7 +6,8 @@ district: district.the-kettle
 
 # Onde e quando
 
-**Chicago, em algum ponto entre 2000 e 2010.** Não é um bairro com nome real —
+**Chicago, 2002.** *(Ano fixado por Matheus em 2026-08-26. Este arquivo dizia
+"em algum ponto entre 2000 e 2010".)* Não é um bairro com nome real —
 o que este cenário toma emprestado é o caráter do lado sudeste industrial da
 cidade e dos corredores ferroviários: aço morto, tijolo, aterros, becos, e um
 lago que decide o clima.
@@ -15,14 +16,20 @@ Três coisas que esse período traz de graça, e as três são textura, não
 política.
 
 **As datas da fundição já batem.** Ela fechou em 1994, e a fonte diz que tudo
-de valor acima do chão sumiu nos primeiros cinco anos. Rode uma cena em 2005 e
-o prédio está vazio há onze anos e limpo há seis — exatamente no ponto de
-decadência que o texto descreve, sem precisar ajustar nada.
+de valor acima do chão sumiu nos primeiros cinco anos. Em 2002 o prédio está
+vazio há oito anos e limpo há três — exatamente no ponto de decadência que o
+texto descreve, sem precisar ajustar nada.
 
-**O cobre está no auge.** O disparo do preço em meados dos anos 2000 é o
-motivo real pelo qual gente andava arrancando metal de prédios nessa cidade. A
-economia do cobre do bairro é fiel à época sem que ninguém tenha planejado
-isso.
+**O cobre está barato, e isso muda o que o trabalho significa.** *(Corrigido em
+2026-08-26, quando o ano virou 2002. Esta seção dizia o contrário — "o cobre
+está no auge" — e isso era verdade para 2005, não para 2002.)* Em 2002 o preço
+está perto do fundo de quinze anos. O disparo que transformou roubo de metal em
+epidemia nacional começa no fim de 2003 e vai até 2006, **depois desta
+crônica.** Então a turma do Beto não arranca metal porque paga bem. Arranca
+porque não há outra coisa: duas noites por semana, pouco dinheiro, e quatro
+casas dependem disso. **O bairro fica mais pobre com essa correção, não mais
+rico** — e isso combina melhor com um lugar que não consegue pagar as próprias
+dívidas.
 
 **Ninguém tem smartphone.** Essa é a maior diferença em relação a hoje, e ela
 muda a cara dos ambientes.

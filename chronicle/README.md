@@ -5,8 +5,7 @@ kind: index
 
 # The chronicle — the Kettle
 
-The district where the game happens: six blocks of Chicago in the early
-2000s, nineteen people, six places, a fifteen-link chain, and an operation
+The district where the game happens: six blocks of Chicago in 2002, nineteen people, six places, a fifteen-link chain, and an operation
 running on top of it.
 
 **This was `session-0/` until 2026-08-13.** The name was a lie about the

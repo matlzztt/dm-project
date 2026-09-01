@@ -13,7 +13,7 @@ and waiting, and the tables.
 > that outranks it — if they disagree, the file wins. The links exist for you to
 > **check**, not to read before playing.
 
-**Chicago, 2004–2005, late autumn.** Salt on the road, fog until ten, last bus at
+**Chicago, 2002, late autumn.** Salt on the road, fog until ten, last bus at
 00:40, and it is **before the smoking ban** — the parlour is smoky inside. The
 Kettle is a **newly designated Anarch free zone**: no Prince, no Sheriff, nobody
 with authority watching. That is what makes everything below possible
@@ -92,7 +92,7 @@ sits in `sof.md` at the repo root and needs folding into her file.*
 - ~~**Is the shark a full vampire or a thin-blood with `Catenating Blood`?**~~
   **Full vampire.** ~~Ventrue~~ → **Lasombra**, reversed 2026-08-25: the clan
   Bane makes "he has never been in the Kettle" a fact about his Blood rather
-  than an authorial choice, and in 2004 it makes him Sabbat without an
+  than an authorial choice, and in 2002 it makes him Sabbat without an
   antitribu argument. **Nobody in the chronicle knows what a Sabbat is except
   him** — see [`people/person.the-shark.md`](people/person.the-shark.md) §2.
 - **What lies south, now that the club has moved north?** Deliberately open since
@@ -106,6 +106,41 @@ sits in `sof.md` at the repo root and needs folding into her file.*
   [session 1 record](sessions/001-the-fourth-presence.md).
 - **Give Anton a second dot of Oblivion?** It makes the elbow retroactively
   printed — [`people/person.anton-reyes.md`](people/person.anton-reyes.md).
+
+*Carried here on 2026-08-26 from `wip-daytime-networks.md`, which was deleted the
+same day when its work landed. These were already open; only their address
+changed.*
+
+- **Who does the Camarilla send, and when?** The menu was corrected on 2026-08-26
+  for a city with no Prince — a Sheriff is now impossible and an Archon is more
+  likely, not less. Three options and the reasoning:
+  [`sessions/001-interlude-the-networks-above.md`](sessions/001-interlude-the-networks-above.md)
+  §6. **Recommendation is still a watcher rather than an enforcer, two weeks to
+  two months.**
+- **Who is the ghoul who carries the shark's voice?** Deliberately without a name,
+  a face or a gender. **Naming them decides how reachable the top is.**
+- **The shark's Blood Potency.** It sets Bane Severity, which sets how hard every
+  phone call is for him — [`people/person.the-shark.md`](people/person.the-shark.md) §1.
+- **The second mugger's name**, and whether anybody is looking for him.
+- **Did Vic Evans see the coterie cross the district?** Decides whether they are
+  already in the district's gossip.
+- **Does Justin mention the third floor to a detective?** Recommendation: hold it.
+- **Does Frank walk through the Squat as a landlord?** A daylight visit past a
+  staircase that goes down.
+- **Is the Oblivion overlap a thread?** Anton has Oblivion 1, Renee 3, both
+  Caitiff, Anton's sire unknown — and Oblivion is in-clan for Lasombra.
+- **What lies south of the Foundry?**
+
+*New on 2026-08-26, from the Camarilla layer:*
+
+- **Is Hazel Mroz adopted, and under that name?** The Nosferatu who reads the
+  autopsy report — [`people/person.hazel-mroz.md`](people/person.hazel-mroz.md).
+  **Invented and reversible in every detail.**
+- **Who does she sell it to?** The printed constraint is that during the
+  interregnum the Ventrue held the city's spheres and **nobody printed holds the
+  police** *(Folios Follow-up p.183)*. That empty seat is the natural buyer, and
+  naming him decides how fast the Kettle escalates.
+- **Who is her sire?** Left blank on purpose.
 
 ---
 
@@ -177,7 +212,7 @@ top.
 | **Cal's Hunger** | rises every time Anton feeds — **and Anton spent a Rouse Check on Prowess in session 1** | at 5 production dies and what is locked up stops being a hostage |
 | **The table's hunger** | **nobody fed in session 1**; five Rouse Checks at dusk | Hunger 5 is frenzy, and the easiest hunting is their own building |
 | **The shipment** | has not arrived | the arrangement ends. It comes when you want the chronicle to turn |
-| **The Camarilla** | **armed 2026-08-25.** A police file describing a drained body with bite marks gets buried by their people in the department — **and burying it is what tells them something is here** | **they send someone into the Kettle.** Not soon, but coming. The free zone means there is nobody local to ask, so somebody has to come and look. Options and reasoning: [`districts/district.the-kettle.md`](districts/district.the-kettle.md) |
+| **The Camarilla** | **armed 2026-08-25.** A file describing a drained body with bite marks gets read and then buried — **and burying it is what tells them something is here.** The chain behind it is proposed, not adopted: a bound technician in the county morgue, a broker who needs a buyer, a Kindred who wants a favour owed | **somebody comes into the Kettle.** Not soon, and **nobody can be ordered to go** — there is no Prince in 2002, so whoever comes, comes because it suits them. Options and reasoning: [`districts/district.the-kettle.md`](districts/district.the-kettle.md) and [`sessions/001-interlude-the-networks-above.md`](sessions/001-interlude-the-networks-above.md) §6 |
 | **Rick finding a listener** | **he saw the five go in, and knows where they sleep** | if the listener is Duchesne, **skip straight to rung 4** |
 | **Duchesne's file** | **rung 1 happens this dawn, over an empty alley** | at 6 he knows where you sleep, and he works by day |
 | **Who finds the bodies first** | nobody yet — he walks the site, Beto's crew dig Tue/Sat, Renee hunts there | it is a question, not a rung: the crew make them vanish, he photographs them, or she draws a conclusion about the table |

@@ -36,7 +36,7 @@ not reinvented.
 Reaper`, and each archetype's printed name in parentheses in the heading,
 because they're search keys into `toolkit_victims.json` and the corpus.
 
-**Period.** Chicago, around 2005, south-east industrial zone — see
+**Period.** Chicago, 2002, south-east industrial zone — see
 [`../narration/chicago-period.md`](../narration/chicago-period.md). No
 smartphones, no thin screens: flip phones, disposable cameras, work boots,
 bootcut jeans, cargo pockets. That stays out of the wardrobe of anyone who
@@ -219,7 +219,7 @@ sentences, and the fact that his breath doesn't fog on a cold staircase.
 
 Three things worth pinning in the prompt, because models slip on them:
 
-- **Chicago, ~2005, south-east industrial zone.** Brick, dead steel, a rail
+- **Chicago, 2002, south-east industrial zone.** Brick, dead steel, a rail
   embankment, sodium-vapour light. Not present day, not neon cyberpunk.
 - **Nobody here is glamorous.** The Toolkit's cast is poor people and people
   who become prey. Braden Cortez is the only one attempting glamour, and it

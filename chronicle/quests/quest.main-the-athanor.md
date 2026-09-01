@@ -281,7 +281,7 @@ from strangers.**
 > **Disciplines changed to ours, and marked as ours: Potence 2, Fortitude 1**
 > *(printed block is Fortitude 2, Protean 2 — the block is a power-tier
 > reference, not the character; that Anarch is Embraced in 2010 and this
-> chronicle is 2004–5)*
+> chronicle is 2002)*
 
 **He is roughly their equal**, which is the point — this is the first fight in
 the chronicle that is not against mortals, and it should feel completely
@@ -546,12 +546,15 @@ manageable as a friend.*
 
 He decides the distinction the coterie is agonising over does not exist. Farmer,
 farmed, buyer, dealer — **"they are all this."** He stops being a man avenging a
-brother and becomes something the year 2004 has a name for.
-→ *The chronicle's timing is exact: **"when the NSA penetrated and flipped the
-Nosferatu SchreckNET after 2004, the mask came off for good"** (core p.360), and
-the Second Inquisition is being born right now, without approval, badly briefed
-(core p.364). **Duchesne is the Kettle's seed of it**, and the shark — who is a
-government asset — has just accidentally recruited his own opposite number.*
+brother and becomes something that does not have a name yet.
+→ *The chronicle's timing is exact, and 2002 is the sharp end of it: **"when the
+NSA penetrated and flipped the Nosferatu SchreckNET after 2004, the mask came off
+for good"** (core p.360). **That is two years in this chronicle's future.** The
+War on Terror is fourteen months old, there is no programme, no budget and no
+protocol, and core p.364 authorises exactly that: unapproved, badly briefed. **So
+Duchesne is the Kettle's seed of a thing that has not been founded**, and the
+shark — who is a government asset — has just accidentally recruited his own
+opposite number, two years early.*
 
 ### 4 · The Burner — *rung 4 or 5, and he is alone when he gets it*
 

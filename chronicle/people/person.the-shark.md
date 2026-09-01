@@ -6,7 +6,7 @@ species: Kindred
 clan: Lasombra
 sect: Sabbat
 sect_note: >
-  2004-2005. The Lasombra accession to the Camarilla is a decade in this
+  2002. The Lasombra accession to the Camarilla is a decade in this
   chronicle's future (Chicago Supplement - The Folios Follow-up p.142: "almost
   five years since Prince Kevin Jackson agreed to recognize the Lasombra",
   written in V5's late-2010s present). So in this era he is Sabbat by default.
@@ -112,7 +112,7 @@ went with the clan. This one replaces it and does not soften it.
 2016–17 — *"almost five years since **Prince Kevin Jackson** agreed to recognize
 the Lasombra as members of the Camarilla"* *(Chicago Supplement — The Folios
 Follow-up, p.142)*, written from V5's late-2010s present. **This chronicle is
-2004–2005.** The same source puts the clan's Sabbat crusade *"in the late-90s"*
+2002.** The same source puts the clan's Sabbat crusade *"in the late-90s"*
 and the Sabbat siege of Chicago, with Lupine allies, in '93.
 
 **So in the Kettle's present he is Sabbat, by default, without an antitribu
@@ -190,7 +190,7 @@ stated problem is **his image and his voice** — cameras and microphones. **A
 numeric pager carries neither.** It is a one-way stream of digits.
 
 > **He can be paged and he cannot ring back.** The ghoul carries the voice, walks
-> to a call box, and speaks. In 2004 this is not tradecraft; it is how everybody's
+> to a call box, and speaks. In 2002 this is not tradecraft; it is how everybody's
 > dealer worked.
 
 **So the operation's whole upward channel is: a pager number, a bound mortal, and
@@ -201,9 +201,9 @@ seven digits long.*
 
 *Invented 2026-08-25 at Matheus's instruction. **773** is Chicago's non-Loop area
 code, split off from 312 in 1996, so it is period-correct for a south-side
-industrial basin in 2004.*
+industrial basin in 2002.*
 
-**It looks exactly like a telephone number, because in 2004 it is one.** Nothing
+**It looks exactly like a telephone number, because in 2002 it is one.** Nothing
 about the digits marks it as a pager. **The tell is behavioural, and it is the
 discovery moment:** you call it, it rings twice, a carrier tone answers, and it
 waits for you to enter digits. *There is nobody on the other end and there never

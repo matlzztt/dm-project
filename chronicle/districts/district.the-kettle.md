@@ -4,7 +4,7 @@ kind: district
 name: The Kettle
 source: invented
 city: Chicago
-era: early 2000s, 2005 at the latest
+era: 2002
 sect_status: Anarch free zone, recently designated
 places: [place.the-foundry, place.the-squat, place.tattoo-parlor, place.church, place.loan-shark, place.nightclub]
 ---
@@ -95,21 +95,44 @@ That person now knows there is something in the Kettle that kills the way Kindre
 kill. Killing the file does not answer that question. It only stops mortals asking
 it.
 
-And the Prince is personally answerable for it *(Camarilla p.100)*:
+#### And in 2002 there is no Prince, which makes it worse rather than better
+
+**Corrected 2026-08-26.** This section used to argue that the Prince is
+personally answerable *(Camarilla p.100)*. **Chicago has no Prince in 2002**, and
+that is printed:
+
+| Printed | Source |
+|---|---|
+| Lodin held the throne over a century *"until Lupines destroyed him"*, in the Lupine War of **1993** | Chicago by Night pp.206-209; Folios Follow-up p.93, p.102 |
+| *"Though the Primogen Council ruled without a Prince's presence for a decade, the chaos of the Second Inquisition and the Beckoning allowed Lodin's childe Joseph Peterson to claim the throne"* | Chicago by Night pp.206-209 |
+| The Second Inquisition's decisive move is dated *"after 2004"* | core p.360 |
+
+So 2002 sits inside the interregnum. **The Primogen Council rules, and there is
+no Sheriff and no Scourge either** — both are the Prince's officers *(Camarilla
+pp.104-106)*.
+
+*Camarilla* p.100 still says what it says:
 
 > *"If the Masquerade flickers in a Camarilla city, the Justicars do not look to
 > those who broke the Traditions, but to the Prince who was supposed to enforce
 > them."*
 
-A free zone does not protect him from that. It is still his city.
+**There is no Prince to look at.** That does not make the problem go away. It
+removes the one person who could have handled it quietly.
 
-#### And the free zone makes it worse, not better
+- **With a Prince**, a Masquerade problem has an owner. He can be leaned on, and
+  he can order a Kindred into a free zone whether they want to go or not.
+- **With a council**, it has none. Every seat wants it to be another seat's
+  problem, nobody can give anybody an order, and **the free zone means there is
+  no local Kindred to blame either.**
 
-Normally the Prince would ask whoever holds the territory what happened there.
-**Nobody holds the Kettle. That is what a free zone means.** There is no one to
-ask, no one to blame, and no one to send a message to.
+**So someone has to physically come and look — and nobody can be sent.** Whoever
+comes, comes because it suits them personally. That is slower, less official, and
+much harder to predict than an officer with a warrant.
 
-**So someone has to physically come and look.**
+**The free zone itself was a council act**, not a Prince's. The mechanism is
+printed *(Camarilla p.114)*, and a council gives away worthless ground more
+readily than a ruler does, because no single seat pays for it.
 
 > **The Camarilla will send someone into the Kettle.** Not immediately. It is a
 > low-priority item in a place nobody cares about, right up until it isn't. But it

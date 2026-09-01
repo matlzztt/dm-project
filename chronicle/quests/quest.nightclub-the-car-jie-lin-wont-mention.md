@@ -34,7 +34,7 @@ and the *Storyteller's Toolkit* — if they disagree, those win.
 
 ## 1 · The pitch
 
-**Where we are.** Chicago, late autumn, 2004–2005. **The club is four hundred
+**Where we are.** Chicago, late autumn, 2002. **The club is four hundred
 metres from the Foundry gate and on the far side of the rail cut**, which in this
 city is a different world with a different postcode. Four hundred metres in a
 straight line and **twenty minutes on foot**, because the cut has one crossing:

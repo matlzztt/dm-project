@@ -780,6 +780,18 @@ done  07-30  me   Phase 1 extraction + Phase 2 retrieval, 5 books -> 19;
       08-13  you  PHASE 4 CANCELLED. "montar a mesa vem primeiro."
                   Brief deleted; the table is the priority from here
 
+      08-26  you  THE YEAR IS 2002, replacing "early 2000s, 2005 at the
+                  latest" above. Eighteen chronicle files updated; the copper
+                  economy had to change with it (2002 is near a fifteen-year
+                  price low, the spike starts end of 2003)
+             me   and it settles Chicago: Lodin destroyed 1993, "the Primogen
+                  Council ruled without a Prince's presence for a decade",
+                  Peterson claims the throne only in the Second Inquisition
+                  chaos, which core p.360 dates after 2004. SO THERE IS NO
+                  PRINCE IN 2002, no Sheriff and no Scourge. Three files had
+                  argued from Camarilla p.100 that the Prince is answerable;
+                  two corrected, one pending because it is still proposed
+
 next         you  a comprehensive session-0 report (owed, and it unblocks
                   chronicle/sessions/000)
              you  was one of the muggers Matt Hoffer? It breaks two links

@@ -38,7 +38,7 @@ and the *Storyteller's Toolkit* — if they disagree, those win.
 
 ## 1 · The pitch
 
-**Where we are.** Chicago, late autumn, 2004–2005. A condemned brick three-flat
+**Where we are.** Chicago, late autumn, 2002. A condemned brick three-flat
 where nobody has collected rent in two winters, the easiest feeding in the
 district, and **the only address in the Kettle where turning up at three in the
 morning requires no explanation.**

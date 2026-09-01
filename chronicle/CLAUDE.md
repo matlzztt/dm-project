@@ -16,8 +16,7 @@ to write the chronicle.
 
 ## 1. What this is, in five lines
 
-A **Vampire: The Masquerade 5e** chronicle. Six blocks of Chicago in the early
-2000s called **the Kettle**, a dead foundry, nineteen people, six places, a
+A **Vampire: The Masquerade 5e** chronicle. Six blocks of Chicago in 2002 called **the Kettle**, a dead foundry, nineteen people, six places, a
 fifteen-link chain of who-answers-to-whom, and an operation above it selling
 thin-blood vitae as a street drug. Matheus runs it, in Portuguese, for players
 who woke up in the foundry with no sire and no explanation.
@@ -234,7 +233,7 @@ In this order:
 
 ---
 
-## 5. Where the chronicle stands right now (2026-08-23)
+## 5. Where the chronicle stands right now (2026-08-26)
 
 **Session 1 has been played and recorded** —
 [`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md), written
@@ -271,12 +270,19 @@ were deleted — `001-folha-de-controle.md` on 2026-08-24, `002-control-sheet.md
 filled in at the table. **The session record carries the night, the entity files
 carry the sheets, `dossier.md` §1 carries the clocks.** See §4, *Record a session*.
 
-**Work in progress, 2026-08-25:**
-[`wip-daytime-networks.md`](wip-daytime-networks.md) — the next piece of chronicle
-work, carried across conversations. It holds what was decided on 2026-08-25, what
-is still open, and the brief for the daytime seen from the shark's network and the
-Camarilla's. **It is a working file with an end; delete it when that work lands.**
-It is not a handoff file and must not become one.
+**The daytime work landed on 2026-08-26**, and `wip-daytime-networks.md` was
+deleted the same day, which is what its own frontmatter told the next instance to
+do. What it was carrying now lives in three places: the new interlude below, the
+new person file below, and the open questions in `dossier.md` §1.
+
+**Proposed and not adopted:**
+[`sessions/001-interlude-the-networks-above.md`](sessions/001-interlude-the-networks-above.md)
+— the same day seen from the shark's network and the Camarilla's, hour by hour,
+plus the corrected menu of who eventually comes. Its §7 lists the edits adopting
+it would imply, and its §1 carries the no-Prince finding.
+[`people/person.hazel-mroz.md`](people/person.hazel-mroz.md) — the Nosferatu who
+reads the autopsy report, and Dennis Kubiak, her technician in the county morgue.
+**Everything about her is invented and reversible**, including the name.
 
 **Proposed and not adopted:**
 [`sessions/001-interlude-the-day-between.md`](sessions/001-interlude-the-day-between.md)
@@ -315,7 +321,7 @@ north.
 
 ### The 2026-08-13 state, still current except as above
 
-**Decided:** the year (early 2000s, ≤2005, pre-smoking-ban); the shipment is
+**Decided:** the year (**2002**, fixed by Matheus on 2026-08-26, replacing "early 2000s, ≤2005"); the shipment is
 thin-blood vitae; the shark is Kindred and a government asset; the district is a
 recently-designated Anarch free zone; Cal Bremer is the athanor, retconned from
 a printed mortal; Anton is Blood Bound to the shark; Nikodem knows everything
@@ -327,7 +333,7 @@ a full vampire; Cal's sire is a best guess — not the shark, kept as exploitati
 rather than creation, invented and reversible. **Resolved 2026-08-25: the shark is
 LASOMBRA**, reversing the previous night's Ventrue decision — the clan Bane makes
 his absence from the district a printed fact rather than an authorial one, and in
-2004 it makes him Sabbat with no antitribu argument needed. **Nobody in this
+2002 it makes him Sabbat with no antitribu argument needed. **Nobody in this
 chronicle knows what a Sabbat is except him, and the word never appears in a
 scene** (Matheus, 2026-08-25).
 
@@ -386,18 +392,29 @@ and is recorded in [`../docs/chronicle-model.md`](../docs/chronicle-model.md) §
   Chicago's police are rigged by them *(core pp.49-51)*, so a file describing a
   drained body with bite marks gets buried. **Burying it is what starts the problem,
   not what ends it** — somebody had to read it to know it needed burying, and that
-  person now has a question mortals can no longer ask. The Prince is personally
-  answerable for a Masquerade flicker *(Camarilla p.100)*, and because nobody holds
-  a free zone **there is no one local to ask**, so someone has to come and look.
-  **They will send someone.** Who and when is Matheus's — see
+  person now has a question mortals can no longer ask. Because nobody holds a free
+  zone **there is no one local to ask**, so someone has to come and look. Who and
+  when is Matheus's — see
   [`districts/district.the-kettle.md`](districts/district.the-kettle.md) and
   `dossier.md` §3.
+- **There is no Prince of Chicago in 2002, and this file said there was until
+  2026-08-26.** Printed: Lodin was destroyed by Lupines in the Lupine War of 1993
+  *(Chicago by Night pp.206-209; Folios Follow-up p.93, p.102)*, *"the Primogen
+  Council ruled without a Prince's presence for a decade"*, and Joseph Peterson
+  only claimed the throne in the chaos of the Second Inquisition *(pp.206-209)* —
+  which core p.360 dates *"after 2004"*. Kevin Jackson comes later still. **So
+  2002 is inside the interregnum: the council rules, and there is no Sheriff and
+  no Scourge, because both are the Prince's officers** *(Camarilla pp.104-106)*.
+  It matters because *Camarilla* p.100 makes the **Prince** answerable for a
+  Masquerade flicker, and three files leaned on that. **With a council instead,
+  nobody is answerable and nobody can be ordered anywhere** — so what eventually
+  comes to the Kettle is not sent, it is somebody's private decision.
 - **The shark cannot see a police file, and an earlier draft said he could.**
   Federal asset, city department — wrong network. He learns what Paul tells him and
   nothing else. When the case vanishes without his help, **that is the frightening
   part**, not the convenient one.
 - **Nobody knows what a Sabbat is except the shark.** He is Lasombra and, in
-  2004, therefore Sabbat — the Camarilla accession is a decade away *(Chicago
+  2002, therefore Sabbat — the Camarilla accession is fourteen years away *(Chicago
   Supplement — The Folios Follow-up p.142)*. **It is his biography, not a
   faction.** The word does not appear in a scene. **This rule still stands even
   though the no-sect-contact premise is ending** — what arrives in the Kettle is

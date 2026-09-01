@@ -34,7 +34,7 @@ Toolkit* — if they ever disagree, those win.
 
 ## 1 · The pitch
 
-**Where we are.** Chicago, late autumn, 2004–2005. Salt on the road, fog till
+**Where we are.** Chicago, late autumn, 2002. Salt on the road, fog till
 ten, the last bus at 00:40, and it is before the smoking ban — the parlour is
 smoky on the inside. The Kettle is a newly designated Anarch free zone: no
 Prince, no Sheriff, nobody with authority looking. Which is the whole reason a
@@ -59,7 +59,7 @@ let the table choose:
 | | What it is | Why it's worth a night |
 |---|---|---|
 | **Three answers** | Honest ones, tonight, about the neighbourhood | They woke up in a foundry six nights ago. This is the most valuable thing in the district and it costs him nothing |
-| **Papers** | A name that survives being asked for one. A week to deliver | It is 2004. A name is a place to live |
+| **Papers** | A name that survives being asked for one. A week to deliver | It is 2002. A name is a place to live |
 | **A marker** | One thing, later, no questions, no expiry | The only currency that grows |
 | **Cash** | Four hundred dollars, tonight, split how they like | **Obviously the worst of the four, and let them find that out** |
 

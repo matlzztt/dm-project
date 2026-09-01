@@ -737,9 +737,9 @@ the correction is that **the shark is not who receives it.** A federal asset doe
 not pull a homicide report out of a Chicago precinct: wrong jurisdiction, wrong
 plumbing, and asking is how an asset gets burned.
 
-*(One anchor: the chronicle is **2004–2005**, not the 90s — pre-smoking-ban, 2005
-at the latest *(`district.the-kettle.md`)*. Nothing here depends on the decade; the
-pagers and payphones are period-correct either way.)*
+*(One anchor: the chronicle is **2002** *(`district.the-kettle.md`)*, not the
+90s. Nothing here depends on the exact year; the pagers and payphones are
+period-correct either way.)*
 
 **What the file says**, every line of it already established in §3:
 

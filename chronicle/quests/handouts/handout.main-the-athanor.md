@@ -95,7 +95,7 @@ evidence there is a person down there and something is wrong with him.*
 |---|---|---|
 | **1 · THE EXECUTIONER** | 1–3, no 5, no 7 | kills Cal, quickly, no ceremony — **and it fixes nothing**, and he doesn't leave, because now he knows there are more |
 | **2 · THE CONVERT** | **7 before 5** | can't do it. Reclassifies: the people who did *this* are the target. **Best ally available — because he works by day** |
-| **3 · THE INQUISITOR** | **5 + 6, no 7** | decides there is no distinction. *"They are all this."* → *core p.360: SchreckNET flipped **after 2004**; core p.364: unapproved, badly briefed.* **He is the Kettle's seed of the Second Inquisition — and the shark, a government asset, just recruited his own opposite number** |
+| **3 · THE INQUISITOR** | **5 + 6, no 7** | decides there is no distinction. *"They are all this."* → *core p.360: SchreckNET flipped **after 2004** — two years after this chronicle; core p.364: unapproved, badly briefed.* **He is the Kettle's seed of the Second Inquisition — and the shark, a government asset, just recruited his own opposite number** |
 | **4 · THE BURNER** | 4 or 5, **and he's alone with it** | jerry can, salt, one wet exit and one dry. **Bailey, Justin, the band, Renee, Anton and Cal are all in that building.** The highest body count, and the most rational thing he does |
 | **5 · THE BROKEN MAN** | 1, 2, 5 — and nobody gives him 7 | can't act. Stops collecting, stops driving the district, keeps the file. **Paul notices a collector who stopped within a week** — which is how the shark first looks here |
 

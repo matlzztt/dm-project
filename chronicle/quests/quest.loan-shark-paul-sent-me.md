@@ -32,7 +32,7 @@ and the *Storyteller's Toolkit* — if they disagree, those win.
 
 ## 1 · The pitch
 
-**Where we are.** Chicago, late autumn, 2004–2005. The Kettle is a newly
+**Where we are.** Chicago, late autumn, 2002. The Kettle is a newly
 designated Anarch free zone — no Prince, no Sheriff, nobody with authority
 looking — and the practical consequence is that **the only real authority in six
 blocks is a paper notebook in a windowless room.**

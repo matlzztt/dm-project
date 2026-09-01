@@ -139,7 +139,7 @@ walking-distance table, six building floor plans, *onde está o quê*, *quem
 consegue te ver*, and its own provenance section — was written with the
 district and **deleted by commit `b4822eb`**, the one that broke three large
 documents into this folder structure. It has been restored verbatim from git,
-with one edit: the Squat's rent date, which the ≤2005 decision made relative.
+with one edit: the Squat's rent date, which the year decision made relative.
 
 **How it went missing is the part worth keeping.** The chapter existed **only
 in the pt-br document**. The English one never had floor plans — so the split
@@ -253,9 +253,13 @@ to do about it.
 
 ## The year, and two dates that contradicted it (2026-08-13)
 
-**The chronicle is early 2000s and no later than 2005** — Matheus's decision.
-`narration/chicago-period.md` had proposed "somewhere between 2000 and 2010"
-and it now states the cap.
+**Superseded 2026-08-26: the year is now 2002, exactly.** See *The year is 2002*
+below. The rest of this section is the 2026-08-13 record and is kept because the
+two date fixes it describes are still in force.
+
+**The chronicle is early 2000s and no later than 2005** — Matheus's decision of
+2026-08-13. `narration/chicago-period.md` had proposed "somewhere between 2000
+and 2010" and it now states the cap.
 
 Two invented dates predated that pass and were impossible under it, and both
 are fixed:
@@ -865,7 +869,7 @@ dependents is not.
 - **The Sabbat question answered itself on the calendar.** The accession is *"almost
   five years since Prince Kevin Jackson agreed to recognize the Lasombra"* *(Chicago
   Supplement — The Folios Follow-up p.142)*, from V5's late-2010s present, so
-  roughly 2016–17. **This chronicle is 2004–2005.** No antitribu argument was
+  roughly 2016–17. **This chronicle is 2002.** No antitribu argument was
   needed; the era supplies it.
 
 **What it cost, and it is recorded because it was real:** the Ventrue-Bane
@@ -981,7 +985,14 @@ smaller and less believable, which is the opposite of what the premise was for.*
 Burying the file is not the end of a process. **It is the first step of one.** You
 do not quietly kill a homicide file unless you already suspect what is behind it —
 so somebody read it, understood it, and now has a question that mortals can no
-longer be allowed to ask. *The cover-up is the alarm.* And the Prince is personally
+longer be allowed to ask. *The cover-up is the alarm.*
+
+> **Corrected 2026-08-26: there is no Prince of Chicago in 2002.** The paragraph
+> below is the reasoning as it stood on 2026-08-25 and is kept as the record. The
+> printed chain and the replacement argument are in *The year is 2002, and Chicago
+> has no Prince* further down this file.
+
+And the Prince is personally
 answerable for it *(Camarilla p.100: "the Justicars do not look to those who broke
 the Traditions, but to the Prince who was supposed to enforce them")*.
 
@@ -1012,7 +1023,7 @@ so as a standing rule** so that no future instance tries to defend it again.
 
 **The pager number was created the same day at Matheus's instruction:**
 **`(773) 604-2318`** — 773 being Chicago's non-Loop area code since the 1996 split,
-so period-correct for a 2004 south-side basin. Invented with it: the three-step
+so period-correct for a 2002 south-side basin. Invented with it: the three-step
 protocol (page, callback number, one status digit — `1` routine, `4` money, `7` a
 problem, `9` stop everything), and the fact that **nothing about the digits marks it
 as a pager; the tell is behavioural.** *It is the only portable piece of the
@@ -1025,6 +1036,102 @@ name**, left open on purpose.
 `people/person.the-shark.md` §§4-5 (§5 rewritten),
 `sessions/001-interlude-the-day-between.md` §1 and §§6.4-6.7 and §7,
 `chronicle/CLAUDE.md` §6 (two new standing rules).
+
+## The year is 2002, and Chicago has no Prince (2026-08-26)
+
+**Two changes on the same day, and the second one fell out of the first.**
+
+### The year
+
+**Matheus fixed the year at 2002**, replacing the 2026-08-13 decision of "early
+2000s, no later than 2005". Every file that stated a year was updated, from `dossier.md` and the five quests down to the pt-br narration.
+
+**Three passages were not substitutions and had to be rewritten**, because the
+argument was built on the date rather than decorated with it:
+
+| Where | What changed |
+|---|---|
+| `relations/the-operation.md`, `quests/quest.main-the-athanor.md`, its handout | Core p.360 dates the Masquerade's collapse *"after 2004"*. **That used to be "right now" and is now two years in the future.** The Second Inquisition is not being born in 2002; it is being thought of. The War on Terror is fourteen months old. Core p.364's *unapproved, badly briefed* tone fits better at this date, not worse |
+| `narration/chicago-period.md` | **The copper was wrong and this is a real world fact, not a detail.** That file said *"o cobre está no auge"* and cited the mid-2000s price spike as the reason people strip metal out of buildings. **In 2002 copper is near a fifteen-year low; the spike starts at the end of 2003.** So Beto's crew do not strip metal because it pays well. They do it because there is nothing else. **The district gets poorer with this correction, which suits a place that cannot pay its debts** |
+| same file | The foundry closed in 1994, so in 2002 it is empty eight years and stripped three, rather than eleven and six |
+
+*The Squat's rent date and the bank's closing date were already relative or
+early enough to survive; nothing else moved.*
+
+### Chicago has no Prince, and three files said otherwise
+
+**This was found by the check `wip-daytime-networks.md` demanded before naming
+any Camarilla character, and it returned more than the question asked for.**
+
+**Printed chain, all four links:**
+
+| Printed | Source |
+|---|---|
+| Lodin held the throne over a century *"until Lupines destroyed him"* | Chicago by Night pp.206-209 |
+| The Lupine War is **1993** | Folios Follow-up p.93, p.102 |
+| *"Though the Primogen Council ruled without a Prince's presence for a decade, the chaos of the Second Inquisition and the Beckoning allowed Lodin's childe Joseph Peterson to claim the throne"* | Chicago by Night pp.206-209 |
+| The Second Inquisition's decisive move is dated *"after 2004"* | core p.360 |
+
+**2002 is inside the interregnum with room to spare.** The council rules, and
+there is no Sheriff and no Scourge either, because both are the Prince's officers
+*(Camarilla pp.104-106)*.
+
+**What it broke.** Three files argued that the buried police file is a problem
+*because the Prince is personally answerable for a Masquerade flicker* *(Camarilla
+p.100)*. **The quotation is accurate and the application was wrong** — there is no
+Prince in this city in this year. Corrected in `districts/district.the-kettle.md`
+and `chronicle/CLAUDE.md` §6; the interlude's version is listed as an edit in
+`sessions/001-interlude-the-networks-above.md` §7 rather than applied, because
+that file is still proposed.
+
+**The conclusion survived and got better.** With a Prince, a Masquerade problem
+has an owner who can be leaned on and who can order somebody into a free zone.
+With a council it has none. **So somebody still has to come and look, and nobody
+can be sent** — whoever comes, comes for their own reasons.
+
+**One consequence was newly forced and is flagged rather than assumed:** the
+Kettle's free-zone designation must have been a **council** act, since there was
+no Prince to make it. The mechanism is printed *(Camarilla p.114)*; only the actor
+changed.
+
+**And one printed option died.** Interlude §6.5 offered *a Sheriff or a deputy* as
+one of three things the Camarilla might send. **There is no Sheriff in a city with
+no Prince.** An Archon became *more* plausible instead, because *Camarilla* p.100
+has the Justicars looking to a Prince who does not exist.
+
+### Hazel Mroz, and what is invented in her
+
+**Matheus chose the shape** — a Nosferatu with a ghoul in the morgue — from three
+options on 2026-08-26. **Everything else about her is invented and reversible**,
+including the name: `people/person.hazel-mroz.md`, and Dennis Kubiak, her
+technician, inside it.
+
+**Printed and load-bearing:** the Nosferatu Bane, which is why she needs a living
+person to stand in the building she used to work in *(core p.84)*; the Blood
+Bond's standing, conditional loyalty with nobody present *(core pp.233-234)*; the
+Chicago Nosferatu's decay after the Lupine attack, which is why she does not tell
+her own clan *(Folios Follow-up p.150)*; and the Ventrue spheres of the
+interregnum *(Folios Follow-up p.183)*.
+
+**That last one is why the chain can be invented at all.** The printed list of who
+held what during the interregnum names business, crime, press and the fire
+department. **Nobody printed holds the police.** The seat she sells to is empty in
+the source, so filling it contradicts nothing.
+
+**No printed Chicago Kindred was used.** Damien, Khalid, Capone and Kevin Jackson
+were all read and all left alone; naming any of them would have asserted a
+position in 2002 that the books do not state.
+
+### Files changed
+
+`dossier.md`, `districts/district.the-kettle.md`, `chronicle/CLAUDE.md` §§1, 5, 6,
+`chronicle/README.md`, `people/person.the-shark.md`, `people/appearance.md`,
+`places/floor-plans.md`, `narration/chicago-period.md`,
+`relations/the-operation.md`, all five quest files, the main quest's handout,
+`sessions/001-interlude-the-day-between.md`, and this file. **Added:**
+`sessions/001-interlude-the-networks-above.md`, `people/person.hazel-mroz.md`.
+**Deleted:** `wip-daytime-networks.md`, on its own terms — its frontmatter said to
+delete it when the daytime work landed, and the work landed.
 
 ## Reproduce the raw draw
 

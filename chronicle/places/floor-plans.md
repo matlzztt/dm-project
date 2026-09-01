@@ -16,7 +16,7 @@ district: district.the-kettle
 > *removed*. **The section below is the recovered chapter, translated from the
 > pt-br original that was restored verbatim from git**, with one factual
 > correction carried over from that recovery: the Squat's rent date, moved from
-> `2019` to relative once the chronicle was pinned at ≤2005. The pt-br original,
+> `2019` to relative once the chronicle was pinned at 2002. The pt-br original,
 > word for word as recovered, is in git history if anyone ever needs to check
 > this translation against it.
 >

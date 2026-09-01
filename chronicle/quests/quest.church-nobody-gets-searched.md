@@ -32,7 +32,7 @@ and the *Storyteller's Toolkit* — if they disagree, those win.
 
 ## 1 · The pitch
 
-**Where we are.** Chicago, late autumn, 2004–2005. It is the warmest room in six
+**Where we are.** Chicago, late autumn, 2002. It is the warmest room in six
 blocks and the door does not lock — not "is left unlocked", *has no lock fitted*.
 
 **What happened.** Tuesday's meal ran from six to nine. About a hundred and ten
