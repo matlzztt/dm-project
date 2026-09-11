@@ -455,8 +455,10 @@ def cross_check(records: list[dict]) -> list[str]:
 
     This is the same trick the errata layer plays: an independent part of the
     corpus names the same facts, so agreement is evidence and disagreement is a
-    lead. 143 extracted stat blocks carry a `clan` and a `disciplines` line, and
-    a published Brujah should overwhelmingly have Brujah Disciplines.
+    lead. The stat blocks that carry both a `clan` and a `disciplines` line are
+    the input -- how many there are depends on which books have been extracted,
+    so the count is reported rather than assumed -- and a published Brujah
+    should overwhelmingly have Brujah Disciplines.
 
     Reported, never enforced. Out-of-clan Disciplines are legal and common in
     V5 -- that is what Amalgams, diablerie and long unlives are for -- so a
@@ -467,7 +469,8 @@ def cross_check(records: list[dict]) -> list[str]:
                for r in records if r["clan"]}
     seen, agree, total = 0, 0, 0
     notes: list[str] = []
-    for f in glob.glob(os.path.join(OUT, "*.statblocks.json")):
+    files = sorted(glob.glob(os.path.join(OUT, "*.statblocks.json")))
+    for f in files:
         for npc in json.load(open(f, encoding="utf-8")):
             fields = npc.get("fields") or {}
             clan = str(fields.get("clan", "")).strip().lower()
@@ -486,6 +489,15 @@ def cross_check(records: list[dict]) -> list[str]:
         notes.append(f"{seen} published NPCs name both a clan and Disciplines; "
                      f"{agree}/{total} of their Discipline mentions are in-clan "
                      f"({agree / total:.0%})")
+    elif not files:
+        notes.append("published NPC cross-check SKIPPED: no *.statblocks.json in "
+                     "out/ -- extract_statblocks.py has not run yet. The "
+                     "documented pipeline order runs this script first, so a "
+                     "from-scratch build skips the check on its first pass; "
+                     "re-run parse_clans.py afterwards to populate it.")
+    else:
+        notes.append(f"published NPC cross-check SKIPPED: {len(files)} stat block "
+                     "file(s) present, but none name both a clan and Disciplines")
     return notes
 
 
