@@ -76,3 +76,4 @@ phase-1-extraction/out/tables_review.md
 # CLAUDE.md, roadmap.md and architecture.md from before the docs consolidation;
 # they are superseded by the tracked ones and must not be read as current.
 proj/
+.mcp.json

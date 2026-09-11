@@ -31,7 +31,7 @@
 
 ## Cross-checks
 
-- 125 published NPCs name both a clan and Disciplines; 258/373 of their Discipline mentions are in-clan (69%)
+- 177 published NPCs name both a clan and Disciplines; 386/531 of their Discipline mentions are in-clan (73%)
 - 16 clan names agree with their book's table of contents (3 differ in spelling only)
 - Vampire: The Masquerade 5th Edition (Core): 'Ventrue' vs TOC 'Venture' (similarity 0.86)
 - Vampire: The Masquerade 5th Edition (Core): 'Caitiff' vs TOC 'The Caitiff' (similarity 0.82)

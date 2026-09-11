@@ -23,6 +23,5 @@ Heading-bounded retrieval chunks for whole books.
 | Cults Supplement - Children of the Blood | 110 | 284 | 103 | 5 | {'prose': 271, 'flavour': 6, 'sidebar': 7} |
 | Cults Supplement - Forbidden Religions | 95 | 284 | 88 | 7 | {'prose': 232, 'flavour': 52} |
 | Cults Supplement - Trails of Ash and Bone | 196 | 625 | 188 | 7 | {'prose': 556, 'flavour': 63, 'sidebar': 6} |
-| Boston by Night | 90 | 64 | 62 | 0 | {'prose': 63, 'flavour': 1} |
 | Fall of London | 266 | 634 | 255 | 72 | {'prose': 581, 'sidebar': 32, 'flavour': 21} |
 | In Memoriam | 162 | 421 | 153 | 35 | {'prose': 355, 'sidebar': 23, 'flavour': 43} |
