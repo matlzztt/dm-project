@@ -61,6 +61,29 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 # should not have -- this is meant to work at the table.
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
+# One thread, which saves 714 MB of commit and costs nothing. Measured
+# 2026-09-11: commit after the first search is 1739 MB by default and 1025 MB
+# with these set, and the first search takes 5.4s either way. The difference is
+# OpenBLAS per-thread scratch buffers, sized off 12 logical cores and never
+# touched -- RSS was 957 MB against 1739 MB of commit. Windows charges
+# reservations against the commit limit, so those 780 MB are what kills this
+# process on a 7.8 GB machine while Task Manager still looks fine.
+#
+# This lives here rather than in the client's config because the client owns
+# that file and rewrites it from memory: the same four variables were set in
+# claude_desktop_config.json on 2026-09-11 and the app reverted them within
+# four minutes, while still running. Here they are version-controlled, and they
+# also cover `python mcp_server.py` from a shell. Like everything else in this
+# block, they must be set before the imports below -- OpenBLAS reads them once,
+# at load.
+#
+# One thread is right for this workload, not a compromise: only the query is
+# encoded live, one short string at a time, on a 33M-parameter model. Batch
+# re-encoding is `semantic.py`, a different process that should have the threads.
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+           "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
 logging.basicConfig(level=logging.WARNING, stream=sys.stderr, force=True)
 for noisy in ("httpx", "httpcore", "huggingface_hub", "sentence_transformers",
               "transformers", "urllib3", "filelock"):

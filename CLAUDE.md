@@ -500,8 +500,21 @@ and `torch.get_num_threads()` returns 8. Nothing touches those buffers. RSS was
 **Windows charges reservations against the commit limit, so that 780 MB was
 real.** It is why the server dies under memory pressure while Task Manager shows
 plenty of headroom. `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`,
-`MKL_NUM_THREADS` and `NUMEXPR_NUM_THREADS` are all set to `1` in the Desktop
-config's `env` block for this server. Set them for any batch job here too.
+`MKL_NUM_THREADS` and `NUMEXPR_NUM_THREADS` are all set to `1` **at the top of
+`mcp_server.py`**, in the same block as the HF settings and for the same reason:
+they must be in place before the imports. Verified with nothing set in the
+shell: 1042 MB, and `torch.get_num_threads()` returns 1. Set them for any batch
+job here too.
+
+**They are not in the client's config, and that was tried first.** The four
+variables were added to `claude_desktop_config.json` on 2026-09-11 and the app
+reverted them about four minutes later, while still running: it holds the whole
+config in memory and rewrites the file from that copy, so `mcpServers` went back
+to its pre-edit state while `preferences` advanced. Restarting the app does not
+help, because the pre-quit write happens first. **Do not put settings this
+server depends on in that file** — put them here, where they are version
+controlled and also apply to `python mcp_server.py` from a shell. They use
+`setdefault`, so an explicit value from the environment still wins.
 
 **What is left is about 1 GB in two halves**, and both are reducible if it ever
 matters. Roughly 560 MB is torch, to run a 33M-parameter model whose weights are
