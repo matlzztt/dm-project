@@ -586,10 +586,11 @@ Three things about it are non-negotiable:
 3. **It caches the index at startup and never reloads.** Rebuild the corpus and
    a running server keeps answering from the old one. Restart it.
 
-**Registration.** The repo's `.mcp.json` registers the server for *Claude Code*
-when the working directory is this project. The desktop app reads
-`%APPDATA%\Claude\claude_desktop_config.json` — a different file, needing
-absolute paths. It now has the entry.
+**Registration.** One place only: `%APPDATA%\Claude\claude_desktop_config.json`,
+with absolute paths. The repo also carried a `.mcp.json` for Claude Code, but it
+was deleted on 2026-09-11. Claude Code now runs inside the desktop app and reads
+the same config, so the two registrations started two servers in one session,
+each loading its own copy of the index.
 
 ---
 

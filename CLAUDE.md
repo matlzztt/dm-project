@@ -86,7 +86,7 @@ python3 v5index.py              # build the search index               (~3s)
 python3 semantic.py             # embed the corpus, once              (~16 min)
 python3 ask.py "how does hunger frenzy work"
 python3 evaluate.py --ablate    # measured retrieval quality, one pass at a time
-python3 mcp_server.py           # MCP endpoint (wired up by ../.mcp.json)
+python3 mcp_server.py           # MCP endpoint (registered in claude_desktop_config.json)
 
 cd ../phase-3-generators
 python3 v5data.py                     # load the records, check them against the corpus
@@ -110,21 +110,26 @@ vectors makes `v5index.load()` *raise* on the fingerprint check, so the server
 does not start at all and simply disappears from the client's tool list. Re-run
 `semantic.py` before restarting.
 
-**The server is registered twice, and they are different processes.**
+**The server is registered once, in
+`%APPDATA%\Claude\claude_desktop_config.json`** (absolute paths and `-u`, added
+2026-07-30 in `8269a5d`). So "restart the MCP server" means quitting and
+reopening Claude Desktop.
 
-| | |
-|---|---|
-| `.mcp.json` (this repo) | Claude Code, and **only** when the working directory is the repo root — its script path is relative |
-| `%APPDATA%\Claude\claude_desktop_config.json` | Claude Desktop, with absolute paths and `-u`; added 2026-07-30 in `8269a5d` |
+**`.mcp.json` was deleted on 2026-09-11, and it had been broken for a while.**
+It pointed at the base interpreter, `pythoncore-3.14-64\python.exe`, not
+`.venv`. Torch and sentence-transformers are only in the venv, so that copy
+raised on import and vanished from the client's tool list. That is the same
+symptom as the 60-second handshake timeout described above, which is a good way
+to waste an afternoon.
 
-So "restart the MCP server" means whichever one you are talking to. Quitting
-and reopening Claude Desktop restarts *its* copy and is sufficient for Desktop;
-it does nothing to the instance a running Claude Code session spawned from
-`.mcp.json`, which is a separate process with its own cached index. A stale
-document count in one surface says nothing about the other.
+It also stopped being a second surface. Claude Code now runs inside the Claude
+Desktop app and reads the Desktop config, so both registrations fired in one
+session and started two servers. Each one loads its own copy of the index, and
+on a 7.8 GB machine that cost about a gigabyte for nothing. See §Running long
+jobs on this machine.
 
 Until 2026-08-01 this section claimed the Desktop config "does not have
-`v5-rules` in it". It has had it since `8269a5d` — a commit whose own subject
+`v5-rules` in it". It has had it since `8269a5d`, a commit whose own subject
 line is "register the server with Claude Desktop". The note was written against
 the state before that commit and outlived it, which is the exact failure this
 file's last section is about.
@@ -475,6 +480,50 @@ DLLs.** With a game running, free commit dropped to 536 MB and both
 OpenBLAS allocation failure respectively. Neither is a code fault. Check free
 memory before starting a build, and treat the bge-base experiment as needing
 the machine to itself.
+
+**Pin the thread count. It saves 714 MB per server and costs no speed.**
+Measured 2026-09-11 on the running `mcp_server.py`, commit at each import:
+
+| Stage | Default | `*_NUM_THREADS=1` |
+|---|---|---|
+| `import numpy` | 371 MB | 18 MB |
+| `import torch` | 535 MB | 181 MB |
+| `import sentence_transformers` | 1077 MB | 369 MB |
+| `v5index.load()` | 1523 MB | 813 MB |
+| after first search | **1739 MB** | **1025 MB** |
+
+The first search took 5.4s in both runs. The saving is almost all OpenBLAS
+thread arenas: numpy sizes per-thread scratch buffers off the 12 logical cores,
+and `torch.get_num_threads()` returns 8. Nothing touches those buffers. RSS was
+957 MB while commit was 1739 MB, so about 780 MB was reserved and never used.
+
+**Windows charges reservations against the commit limit, so that 780 MB was
+real.** It is why the server dies under memory pressure while Task Manager shows
+plenty of headroom. `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`,
+`MKL_NUM_THREADS` and `NUMEXPR_NUM_THREADS` are all set to `1` in the Desktop
+config's `env` block for this server. Set them for any batch job here too.
+
+**What is left is about 1 GB in two halves**, and both are reducible if it ever
+matters. Roughly 560 MB is torch, to run a 33M-parameter model whose weights are
+130 MB; `fastembed` runs `bge-small-en-v1.5` on ONNX with no torch at all, and
+the GOTProject search already does this. The other 444 MB is `index.pkl`
+expanding from 44 MB on disk, which is the five posting dicts over 10,110
+documents. A Python int costs 28 bytes and a dict slot about 100. Packing the
+postings into numpy arrays would reclaim most of it without touching the
+ranking. Neither is done.
+
+**MCP servers are per-session, so each open client multiplies all of this.**
+Two Claude sessions means two full sets of servers. Before a build or a game,
+check with `Get-Process python | Select Id,CPU,WorkingSet64` and close a spare
+session.
+
+**The venv `python.exe` is a 255 KB redirector, not an interpreter.** Python
+here comes from the Python Install Manager, and its venv launcher re-execs the
+real interpreter as a child. So every server shows up as two processes: a 1 MB
+stub holding the PID, and the child holding the 1.7 GB. Killing the stub reaps
+the child. This misleads both Task Manager and any script that reads the stub's
+memory, and it makes a `Stop-Process` loop over both PIDs report a spurious
+"cannot find a process" for the child that already died.
 
 **Never pipe a long background job through `tail`.** It buffers until the
 process exits, so a *failed* build and a *running* build look identical — both

@@ -55,9 +55,12 @@ coincidence.
 
 ## MCP endpoint
 
-`mcp_server.py` exposes the corpus as MCP tools. `.mcp.json` in the repo root
-wires it up for Claude Code; the interpreter path there is absolute and
-machine-specific, so change it if the environment moves.
+`mcp_server.py` exposes the corpus as MCP tools. It is registered in
+`%APPDATA%\Claude\claude_desktop_config.json`. The interpreter and script paths
+there are absolute and machine-specific, so change them if the environment
+moves. The repo's own `.mcp.json` was deleted on 2026-09-11: it pointed at the
+base interpreter instead of `.venv`, so it could not import torch, and Claude
+Code reads the desktop config anyway.
 
 ```bash
 python3 mcp_server.py     # stdio transport
