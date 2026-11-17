@@ -284,12 +284,15 @@ it would imply, and its §1 carries the no-Prince finding.
 reads the autopsy report, and Dennis Kubiak, her technician in the county morgue.
 **Everything about her is invented and reversible**, including the name.
 
-**Proposed and not adopted:**
+**Adopted 2026-11-14:**
 [`sessions/001-interlude-the-day-between.md`](sessions/001-interlude-the-day-between.md)
-— the day between sessions 1 and 2, on Matheus's premise of 2026-08-25: the
-Foundry's printed teenagers find Matt Hoffer, the police come for a night, and
-Duchesne stops believing it is over. **Nothing in it has been written into any
-entity file.** Its §9 lists the edits adopting it would imply.
+— the Tuesday between sessions 1 and 2. The Foundry's printed teenagers find Matt
+Hoffer, the police stay three nights, Duchesne climbs to rung 3, and the
+Camarilla's people bury the file within the week. **It is canon and it was not
+played**: the coterie slept through it. Its §9 edits are made. **Session 2 opens
+at dusk on that Tuesday.** Its §8 questions are still open.
+**Session 2 prep:** [`sessions/002-prep-the-first-night-of-police.md`](sessions/002-prep-the-first-night-of-police.md),
+written 2026-11-14. **Prepared, not played** — never copy from it into entity files.
 
 **The shark is Lasombra as of 2026-08-25** — decided, applied across every file
 that named a clan, and the working file that argued it deleted on adoption. The

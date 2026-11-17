@@ -4,7 +4,8 @@ kind: interlude
 title: The day between
 between: [session.001, session.002]
 date_written: 2026-08-25
-status: proposed
+status: adopted
+adopted: 2026-11-14
 premise_from: Matheus, 2026-08-25
 entities:
   - place.the-foundry
@@ -31,12 +32,17 @@ entities:
 
 # Interlude — the day between sessions 1 and 2
 
-> **PROPOSED. Nothing here is canon and nothing else in the repo has been
-> touched.** No entity file, no `dossier.md` §1, no clock has been moved. This
-> is a sketch on Matheus's premise of 2026-08-25 — *kids playing in the Foundry
-> find the first body, the parents call the police, and Duchesne concludes there
-> are vampires in the Kettle.* Adopt it and the edits it implies are listed in
-> §9; ignore it and it disappears from here.
+> **ADOPTED 2026-11-14 (Matheus: "Yes, adopt it").** This day is now canon. It
+> happened while the coterie slept, so none of it was played. The edits in §9 were
+> made the same day. Two claims were corrected on adoption, because they were
+> already known to be wrong: §4's shark entry had him slowing the case, and §6.5
+> had a Prince of Chicago. See the provenance entry of 2026-11-14.
+>
+> The premise was Matheus's, 2026-08-25: *kids playing in the Foundry find the
+> first body, the parents call the police, and Duchesne concludes there are
+> vampires in the Kettle.*
+>
+> **The §8 questions are still open.** Adopting the day does not answer them.
 >
 > **It is written as prepared material and says so on every page**, because this
 > folder already has the scar: *"the Malkavian sensed three"* was a prepared
@@ -559,8 +565,12 @@ in the same six blocks.
 knowing about the coterie is not a face, and he answered the vision by cutting it
 off rather than by speaking.
 
-**What he does is administrative and invisible.** The case is slowed from above
-Ybarra within seventy-two hours. **That is the entire appearance.**
+**What he does is nothing visible.** He starts the slow work of reaching into a
+city department, and the case is gone before he gets there. Somebody else buried
+it (§6.6). **That is the entire appearance.** *(Corrected on adoption,
+2026-11-14. This line used to say he slowed the case himself. §6.4 had already
+moved the file to the Camarilla's network, so the line contradicted its own
+document.)*
 
 *The discovery order this operation assumed was: product on the street →
 Duchesne → the top. It inverted last night. Today it inverted a second time, from
@@ -777,19 +787,20 @@ Somebody had to read the file to know it needed burying. That person now knows
 there is something in the Kettle that kills the way Kindred kill. Burying the file
 does not answer that. It only stops mortals asking.
 
-And the Prince is personally answerable *(Camarilla p.100)*:
+> **Corrected on adoption, 2026-11-14.** This section used to say the Prince of
+> Chicago is personally answerable *(Camarilla p.100)*. **There is no Prince in
+> 2002.** The Primogen Council rules from 1993 until after 2004 *(Chicago by Night
+> pp.206-209; core p.360)*. The full finding is in
+> [`001-interlude-the-networks-above.md`](001-interlude-the-networks-above.md) §1.
+> The conclusion below still holds, for a better reason.
 
-> *"If the Masquerade flickers in a Camarilla city, the Justicars do not look to
-> those who broke the Traditions, but to the Prince who was supposed to enforce
-> them."*
-
-A free zone does not protect him from that. It is still his city.
+**With a council, nobody owns the problem.** Every seat wants it to be another
+seat's problem, and nobody can order anybody into a free zone.
 
 #### The free zone makes it worse, not better
 
-Normally the Prince would ask whoever holds that territory what happened. **Nobody
-holds the Kettle.** That is what a free zone is. There is no one to ask, no one to
-blame, and no one to send a message to.
+**Nobody holds the Kettle.** That is what a free zone is. There is no one to ask,
+no one to blame, and no one to send a message to.
 
 **So someone has to come and look.**
 
@@ -808,11 +819,11 @@ men on their first night, and left one where children found him.
 right up until it isn't. **Somewhere between two weeks and two months** feels
 right, and it should land when you want the chronicle to change shape.
 
-| Option | What it means | Cost |
-|---|---|---|
-| **Someone sent to look and report** | not an enforcer. Comes, asks, watches, leaves. The table's behaviour decides what comes next | least escalation, most playable. **Recommended for first contact** |
-| **A Sheriff or a deputy** *(Camarilla pp.105-106)* | enforcement. Comes to find who did it and deal with them | fast, dangerous, and hard to walk back |
-| **An Archon** *(core pp.49-51)* | a Justicar's agent. Means the problem went above the Prince | biggest, and probably too big for now |
+**The option table that stood here is replaced** by the corrected one in
+[`001-interlude-the-networks-above.md`](001-interlude-the-networks-above.md) §6
+(2026-11-14). In short: somebody who comes to look is still the recommendation
+for first contact; **a Sheriff is impossible**, because a Sheriff is the Prince's
+officer and there is no Prince; an Archon is more likely than before, not less.
 
 **What none of them is:** a scene where the table gets arrested. Whoever comes has
 no idea who did it. They are looking at a district, not at five people.
@@ -945,9 +956,9 @@ open, and none of them required the players to do anything.
 
 ## 9 · If this is adopted, these are the edits it implies
 
-**None of them has been made.** Listed so that adopting is one pass rather than a
-hunt, and so a stale table cannot outlive the decision — which is this repo's
-oldest failure mode.
+**All made on 2026-11-14, when the file was adopted.** Item 6 also covered Jon
+Bailey, Lee Pan and Justin Kucharski, because each of them now holds something
+durable: a notebook page, a set of photographs, a name in a police notebook.
 
 1. **Nothing needs a control sheet.** There is none and there will not be one
    (Matheus, 2026-08-25). The thirteen references pointing at the deleted
@@ -1026,5 +1037,4 @@ Elevate")*; the Kettle's *"no police presence between shifts"*
 **No new person, place or link.** The unnamed second mugger is left unnamed
 deliberately.
 
-*Written 2026-08-25. **Proposed, not adopted.** Nothing else in the repo was
-touched.*
+*Written 2026-08-25. **Adopted 2026-11-14.***

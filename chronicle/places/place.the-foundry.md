@@ -133,6 +133,24 @@ alley was.*
   thinks a tidy person does with two drained corpses on her hunting ground the
   night after five strangers moved into her building.*
 
-**Nobody has found them yet.** *When they are found and by whom is the open
-question, and it is a better clock than a date: the roof one may sit for weeks,
-and the one on the shop floor is at eye level for anyone who opens that door.*
+~~**Nobody has found them yet.**~~ **Answered by the day between (adopted
+2026-11-14): teenagers found the one on the floor.** The roof one is still there.
+
+## The day between — the site is a crime scene
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §§2-3 and §6.*
+
+- **About 09:30 on Tuesday, three teenagers found Matt Hoffer** on the shed floor,
+  under the broken window panel. They came in through a hole in the fence. They
+  are the site's printed *"curious teenage wanderers"* *(Toolkit p.28)*. One of them
+  took a picture on a phone.
+- **By 13:00 there is tape at the north-west gate and a tent in the shed.** The
+  body went to the county at about 15:40.
+- **After dark: portable lights, a generator, and two officers on the gate.** This
+  lasts **three nights**.
+- **Nobody has been up on the roof.** The second body is still there. Eleven acres
+  with one shed taped off is exactly where nobody climbs a ladder.
+- **Beto's crew cannot work the site** for at least a week. Their tools are still
+  in the galleries under the pour floor.
+- **Renee cannot hunt here** while the police are on the gate. She has one ground
+  left, and it is the Squat.

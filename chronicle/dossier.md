@@ -34,8 +34,29 @@ checkable. Mechanical vocabulary stays English because it is a search key.
 ## What is live right now
 
 **After session 1** *(played 2026-08-23, record revised 2026-08-24 —
-[`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md))*.
-**Sessions 0 and 1 are the same night.**
+[`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md))*,
+**and after the day between** *(adopted 2026-11-14 —
+[`sessions/001-interlude-the-day-between.md`](sessions/001-interlude-the-day-between.md))*. **Sessions 0 and 1 are the same night.** Then came a Tuesday the
+coterie slept through. **Session 2 opens at dusk, about 16:45, on that Tuesday.**
+**Prep for it:** [`sessions/002-prep-the-first-night-of-police.md`](sessions/002-prep-the-first-night-of-police.md) — prepared, not played.
+
+| Live since the day between | What it means tonight | Check |
+|---|---|---|
+| **Teenagers found Matt Hoffer on the Foundry floor**, about 09:30 | Tape, a tent, lights, a generator and **two officers on the north-west gate.** Autopsy: exsanguination, punctures at the neck | [`places/place.the-foundry.md`](places/place.the-foundry.md) |
+| **The second body is still on the warehouse roof** | Nobody has climbed up. It is a question, not an event | [`places/place.the-foundry.md`](places/place.the-foundry.md) |
+| **Police on the street for three nights** — the first in living memory | They stop being about the body and start arresting for everything else. **Nikodem cannot deal at the Tuesday meal; Jie Lin's queue is dark; Beto's crew have no site** | interlude §6 |
+| **Renee cannot hunt the Foundry** | One ground left, the Squat, shared with Anton and now five more. **She knocks at dusk: "Was I supposed to have been told?"** | [`people/person.renee-galvez.md`](people/person.renee-galvez.md) |
+| **Duchesne is on rung 3** | Rungs 1-3 all fired on Tuesday. He drives the Kettle tonight, engine off. **Rung 4 held: no photograph** | [`hooks/the-hunter.md`](hooks/the-hunter.md) |
+| **Nikodem went down to Cal in daylight**, then called Duchesne | Frightened, lying badly. **Trigger 6 into the cellar is easier to open** | [`people/person.nikodem-petrovsky.md`](people/person.nikodem-petrovsky.md) |
+| **Rick said it all at the tape and nobody heard** | He will say it again quietly, to one person he chooses | [`people/person.rick-aycoke.md`](people/person.rick-aycoke.md) |
+| **Bailey's notebook has a page on them** | Five new faces, third floor. Under a mattress, two floors up | [`people/person.jon-bailey.md`](people/person.jon-bailey.md) |
+| **Jie Lin is hiring for the 04:00 queue tonight** | The first time the machine tries to recruit the coterie | [`people/person.jie-lin.md`](people/person.jie-lin.md) |
+| **Braden has the word "drained"** and their faces from the club door | He starts reading the door list differently | [`people/person.braden-cortez.md`](people/person.braden-cortez.md) |
+| **The file will be buried within the week**, by the Camarilla's people, not by anyone in the Kettle | Everyone who watches it go draws a different wrong conclusion | interlude §6.6 |
+
+**Rows in the table below that the day between made stale:** the bodies row (one
+is found) and Rick's row (he spent it in a crowd). The rows stay as the record of
+session 1.
 
 | What is live | What it has already cost | Check |
 |---|---|---|
@@ -59,7 +80,8 @@ rebuilt from another file — and the one a Storyteller most easily loses track 
 
 | They know | They don't |
 |---|---|
-| They woke in the Foundry with no sire and no explanation | That there is an operation |
+| They woke in the Foundry with no sire and no explanation | That a body was found, and that there are police on the street. **They learn it on waking** |
+| | That there is an operation |
 | Rats feed you and grant nothing | That Cal exists |
 | The club is the best hunting | That Duchesne exists — though he already knows about them |
 | That there are **four** presences, and the fourth **switched Zwei off** | Who the fourth is, and that it has never set foot in the district |
@@ -209,13 +231,14 @@ top.
 
 | Clock | Where it stands | What happens when it lands |
 |---|---|---|
-| **Cal's Hunger** | rises every time Anton feeds — **and Anton spent a Rouse Check on Prowess in session 1** | at 5 production dies and what is locked up stops being a hostage |
+| **Cal's Hunger** | rises every time Anton feeds — **Anton pays back his session 1 Prowess out of Cal at dusk on Tuesday** | at 5 production dies and what is locked up stops being a hostage |
 | **The table's hunger** | **nobody fed in session 1**; five Rouse Checks at dusk | Hunger 5 is frenzy, and the easiest hunting is their own building |
 | **The shipment** | has not arrived | the arrangement ends. It comes when you want the chronicle to turn |
 | **The Camarilla** | **armed 2026-08-25.** A file describing a drained body with bite marks gets read and then buried — **and burying it is what tells them something is here.** The chain behind it is proposed, not adopted: a bound technician in the county morgue, a broker who needs a buyer, a Kindred who wants a favour owed | **somebody comes into the Kettle.** Not soon, and **nobody can be ordered to go** — there is no Prince in 2002, so whoever comes, comes because it suits them. Options and reasoning: [`districts/district.the-kettle.md`](districts/district.the-kettle.md) and [`sessions/001-interlude-the-networks-above.md`](sessions/001-interlude-the-networks-above.md) §6 |
-| **Rick finding a listener** | **he saw the five go in, and knows where they sleep** | if the listener is Duchesne, **skip straight to rung 4** |
-| **Duchesne's file** | **rung 1 happens this dawn, over an empty alley** | at 6 he knows where you sleep, and he works by day |
-| **Who finds the bodies first** | nobody yet — he walks the site, Beto's crew dig Tue/Sat, Renee hunts there | it is a question, not a rung: the crew make them vanish, he photographs them, or she draws a conclusion about the table |
+| **The police** | **three nights, starting Tuesday.** The case is buried within the week, from outside the Kettle | after three nights **the Kettle stops paying its debts**, and the ledger is the one signal that reaches the shark (interlude §6.3) |
+| **Rick finding a listener** | **he saw the five go in, and knows where they sleep.** He shouted it at the tape on Tuesday and nobody heard. **Next time he picks one person** | if the listener is Duchesne, **skip straight to rung 4** |
+| **Duchesne's file** | **rungs 1-3 all fired on Tuesday.** Rung 4 held: no photograph | at 6 he knows where you sleep, and he works by day |
+| **Who finds the bodies first** | ✔ **teenagers found the floor body on Tuesday.** The roof body is still up there | the roof one is still a question, not a rung |
 | **The third mouth** | **seven mouths in the Squat**, and Renee put five of them there herself | the arithmetic already failed with two Reapers in six blocks |
 | **The dry copper running out** | Beto's crew, digging downward | they pump the cellar and unlock the cell |
 | **Renee asking what they are** | ✔ **fired in session 1** — she asked on meeting them and they were not the authorities | **the clock is now what she does with that answer.** Two years auditioning for a watcher just confirmed absent: either the invented rules stop binding her, or she promotes herself to the authority and has five people who know less than she does asleep in her building. Still decides whether she stops, copies or reports Anton |
@@ -228,9 +251,10 @@ the minute it becomes a fight you have traded weeks of tension for three rounds.
 
 | # | He | The table notices |
 |---|---|---|
-| 1 | Photographs the alley in the morning and buys film. **Happens at this dawn — and the alley is empty** | only if they go back: something was dragged, and the direction is south |
-| 2 | Collects from Nikodem and, standing in the doorway, asks who is new in the neighbourhood | Nikodem goes strange around them, and lies badly |
-| 3 | Drives the Kettle in the same three hours, three nights a week | **the same car**, three times, always parked with the engine off |
+| 1 | ✔ Photographs the alley in the morning and buys film. **The alley was empty** | only if they go back: something was dragged, and the direction is south |
+| 2 | ✔ **Inverted on Tuesday:** Nikodem called *him* and asked who is new | Nikodem goes strange around them, and lies badly |
+| 3 | ✔ Drives the Kettle in the same three hours, three nights a week. **Started Tuesday night** |
+| 3½ | Watches the case get buried and concludes the neighbourhood is bought. **Within the week** | nothing directly | **the same car**, three times, always parked with the engine off |
 | 4 | Gets an image he cannot explain. **Stops investigating and starts preparing** | he greets one of them **by name**, once, and never speaks again |
 | 5 | By day, clipboard and lanyard: tries doors, notes padlocks, buys salt and petrol | **a new padlock on a door that is not yours** |
 | 6 | The day | you wake up or you don't. There is no confrontation scene, and there should not be |

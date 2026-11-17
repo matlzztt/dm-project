@@ -77,3 +77,19 @@ Three consequences, and none of them needs a scene to set up:
 shouting. He will look at them the way somebody looks at a thing they have been
 describing to strangers for twenty years and have finally seen — with relief, and
 with a completely inappropriate wish to talk.*
+
+## The day between — Tuesday
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §4 [16]. Adopted 2026-11-14. It happened while the coterie slept.*
+
+**He said it all at the tape, in public:** the board, the theory, and **five
+strangers going into the Squat at half past five yesterday morning with the two
+who live there.**
+
+**Nobody heard the one sentence that mattered.** Duchesne was fifty metres away
+photographing the shed and did not turn round. A crowd is the opposite of his
+want, *"one person to really listen."*
+
+**What it cost him is the shouting.** Next time he says it quietly, to one
+person, and **he chooses who.** The listener clock is still armed, and now he
+picks the listener.

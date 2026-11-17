@@ -58,3 +58,28 @@ ignore.*** Detail at
 months ago [15]. **Nikodem Petrovsky** pays him out of fear, and does not
 understand why he is afraid [14]. The second person to notice a pattern of careless feeding is him, and the six
 steps that follow are [`../hooks/the-hunter.md`](../hooks/the-hunter.md).
+
+## The day between — Tuesday
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §4 [2] and §7. Adopted 2026-11-14. It happened while the coterie slept.*
+
+**Dawn:** he photographs the alley, and it is empty. The ground shows that
+something was dragged, and **the direction is south.**
+
+**Mid-morning:** four hundred metres south, on his own site, there is a man with
+no blood in him. He stands at the tape with forty other people and photographs
+the police. Nobody finds that strange.
+
+**What changed in him:** he has known vampires exist for three years. What died
+today is the belief that **it was finished.** And he now believes **there is more
+than one**: two locations, a body carried, an alley cleaned. One creature does
+not have enough hands for that.
+
+**Ladder:** rung 1 happened. **Rungs 2 and 3 both fired the same day.** Nikodem
+called him (rung 2), and he starts driving the Kettle at night straight away
+(rung 3). **Rung 4 is held**, because he still has no photograph of any of the
+players. See [`../hooks/the-hunter.md`](../hooks/the-hunter.md).
+
+**Later in the week** he watches the case leave Ybarra's desk and concludes that
+**the neighbourhood is bought.** He is wrong, and it makes him more dangerous: he
+stops expecting help from anyone.

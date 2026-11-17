@@ -35,3 +35,15 @@ nobody is watching.*
 **In the machine:** answers to **Nikodem Petrovsky** — a fronted bag, unpaid
 [13]. He holds, without knowing, the only evidence of **Donte Mitchell**'s
 work [12].
+
+## The day between — Tuesday
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §4 [4]. Adopted 2026-11-14. It happened while the coterie slept.*
+
+**He photographed the tape**, of course. He shows the pictures to everyone all
+night. He is the cheapest way for the coterie to see the crime scene without
+going near it.
+
+**Image 04:12 changed value today.** It shows Donte's van at that same gate at
+night, and there is now an investigation that cares who was at that gate. Neither
+man knows the picture exists.

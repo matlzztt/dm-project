@@ -1133,6 +1133,44 @@ position in 2002 that the books do not state.
 **Deleted:** `wip-daytime-networks.md`, on its own terms — its frontmatter said to
 delete it when the daytime work landed, and the work landed.
 
+## The day between was adopted (2026-11-14)
+
+Matheus adopted
+[`sessions/001-interlude-the-day-between.md`](sessions/001-interlude-the-day-between.md)
+before sketching session 2. It is now canon. **It was never played**, because the
+coterie slept through it, so it stays marked as prepared material.
+
+**Printed in it:** the Foundry's *"curious teenage wanderers"* *(Toolkit p.28)*;
+the feeding table, where *"Includes licking wound closed"* is attached to a sip
+and is **not** attached to *"Human drained and killed"* *(core p.212)*; feeding
+from a vampire at one for one *(core p.213)*; the Squat's −1 Difficulty *(Toolkit
+p.34)*; El's +1 Dexterity and the badly made El that degrades it *(Blood Sigils
+p.74)*.
+
+**Invented in it (2026-08-25):** the find, the police response, the coroner's
+reading beyond the missing blood, three nights of policing, the buried case,
+Nikodem's trip down the tunnel, and every reaction in its §4 and §6.
+
+**Two claims were corrected on adoption**, because both were already known to be
+wrong:
+
+- **§4, the shark.** It said he slowed the case himself within seventy-two hours.
+  The same file's §6.4 had already moved the file to the Camarilla's network on
+  Matheus's fourth pass. Now he does nothing visible.
+- **§6.5, the Prince.** It argued from *Camarilla* p.100 that the Prince of
+  Chicago is answerable. There is no Prince in 2002 (see the 2026-08-26 entry
+  above). The option table was replaced with a pointer to the corrected one in
+  `001-interlude-the-networks-above.md` §6. **That file is still proposed.**
+
+**Files changed:** the interlude itself; `001-interlude-the-networks-above.md` §7
+(one row marked done); `places/place.the-foundry.md`; `hooks/the-hunter.md` (rungs
+1-3 marked fired, and a new **rung 3½, the buried case**); `dossier.md` §1 and §3;
+`chronicle/CLAUDE.md` §5; and a *day between* section in thirteen person files:
+Matt Hoffer (`found:` in frontmatter), Duchesne, Nikodem, Rick, Beto, Ybarra, Jie
+Lin, Braden, Renee, Cal, Jon Bailey, Lee Pan and Justin Kucharski. **No link in
+`relations/` changed.** Donte's link [11] fraying is described in the interlude
+only, because a fray is not a break.
+
 ## Reproduce the raw draw
 
 ```bash

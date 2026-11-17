@@ -398,7 +398,7 @@ repo's oldest failure mode.
 | `districts/district.the-kettle.md` | The "Prince is personally answerable" section is wrong for 2002. Replaced with the council reading in §1; the conclusion survives | **done 2026-08-26** |
 | `districts/district.the-kettle.md` | The free zone was designated by the **Primogen Council**, not by a Prince | **done 2026-08-26** |
 | `chronicle/CLAUDE.md` §6 | Same correction, plus the printed chain as a standing fact | **done 2026-08-26** |
-| `sessions/001-interlude-the-day-between.md` §6.5 | Replace the three-option table with §6 above, and the *Camarilla* p.100 argument with the no-Prince version | pending — that file is proposed too |
+| `sessions/001-interlude-the-day-between.md` §6.5 | Replace the three-option table with §6 above, and the *Camarilla* p.100 argument with the no-Prince version | **done 2026-11-14**, when that file was adopted. **This file is still proposed** |
 | `people/person.the-shark.md` §5 | He concludes *"the Camarilla is reading my free zone"*. **Still correct**, but the thing reading it is one Nosferatu with a technician, not a court. No edit needed to the scene; worth a line in the file | pending |
 | `people/person.hazel-mroz.md` | Move from `adoption: proposed` to adopted, and add her to `people/README.md` and `dossier.md` §4 | pending |
 | `relations/` | **Decide whether she gets a link.** She is not on the spine and probably should not be. If the buyer is named, that pair is a relation | pending |

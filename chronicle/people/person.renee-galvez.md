@@ -126,3 +126,21 @@ or report him — the file said to leave it to what the players do in front of h
 in the first three nights, and they are asleep in her building on night one.
 **She will ask them what they are.** Whatever they answer, she will believe it
 faster than she should and act on it harder than they meant.
+
+## The day between — Tuesday
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §4 and §6.2. Adopted 2026-11-14. It happened while the coterie slept.*
+
+**She slept through it and learns it at dusk.** In under a day: something reached
+for her in the dark and stopped; five strangers moved into her building; and her
+hunting ground has a corpse, a generator and two officers on it.
+
+**She concludes the five did it. She is right.**
+
+**She has one ground left, and it is the Squat**, which she just shared with five
+more mouths. Anton's ground is the same building.
+
+**What she does is knock**, politely, apologising for the hour, and ask: **"Was I
+supposed to have been told?"** She means it as procedure. Anton, beside her, will
+offer them help, and the only help he owns is the Squat's hunting. **This is the
+first time the two of them disagree in front of anybody.**

@@ -37,3 +37,14 @@ shark's book, and here.*
 he talks, Vic repeats it, and neither of them has noticed [4]. **Jie Lin** is
 on page two, with dates [3]. He is the notebook's only reader and would be
 astonished to hear it called dangerous.
+
+## The day between — Tuesday
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §4 [13]. Adopted 2026-11-14. It happened while the coterie slept.*
+
+**His best day in years.** He has a theory by afternoon: a developer, the city, or
+the police themselves, starting the clearance. He tells it to everyone at the tape.
+
+**And he writes it down.** The notebook now has a page with **five new faces,
+third floor, arrived the same night.** It is under a mattress in a building with
+no lock, two floors above where the coterie sleeps. He calls it an archive.

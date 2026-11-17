@@ -16,6 +16,11 @@ decided: >
   (sessions/001-the-fourth-presence.md §3). Links 1 and 2 broke on the first
   night — see relations/the-machine.md and people/README.md's roster. Jie Lin
   needs a replacement for the closing queue within a week.
+found: >
+  Tuesday, the day after session 1, about 09:30, by teenagers on the Foundry's
+  shed floor (sessions/001-interlude-the-day-between.md §§2-3, adopted
+  2026-11-14). Autopsy: exsanguination, punctures at the neck, fall injuries
+  that did not bleed. Manner undetermined.
 ---
 
 # Matt Hoffer
@@ -43,3 +48,14 @@ recruit.*
 **In the machine:** answers to **Jie Lin** — the queue is Jie Lin's to hand
 out, and a third of the take goes back in cash [2]. **Rick Aycoke** is his
 early-warning system and neither of them has ever framed it that way [1].
+
+## Found — the day between
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §3.*
+
+**He is the body that was found.** Teenagers found him on the Foundry's shed
+floor on Tuesday morning. The coroner records **exsanguination, puncture wounds
+at the neck, no blood at the scene, and fall injuries that did not bleed.** That
+last fact makes it a homicide with a second location. Manner: undetermined.
+
+**The other mugger is still on the warehouse roof, and still has no name.**

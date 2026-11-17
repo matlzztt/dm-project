@@ -41,3 +41,18 @@ being stonewalled is
 He is the fifth quest, at the club:
 [`../quests/quest.nightclub-the-car-jie-lin-wont-mention.md`](../quests/quest.nightclub-the-car-jie-lin-wont-mention.md)
 — which names, for the first time, what the case he will not close actually is.
+
+## The day between — Tuesday
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §4 [9] and §6.6. Adopted 2026-11-14. It happened while the coterie slept.*
+
+**He caught the case**, because he is the one who knows the Kettle. He works it
+properly for about three days.
+
+**Tuesday night he is in the parlour's back room**, because Frank Meyer shouted
+about police near his buildings.
+
+**Around the third or fourth day the file is reassigned upward**, to a name he
+does not recognise, on authority he cannot question. Nobody offers him anything.
+**He now has two cases he cannot close**, and does not yet see they have the
+same shape.

@@ -37,3 +37,14 @@ completely separate things break at once.*
 either of them [6]. **Vic Evans** owes him a debt with no ceiling [5]. He is
 **Renee Galvez**'s only restraint and does not know she exists as anything but
 a neighbour — see [`kindred.md`](README.md).
+
+## The day between — Tuesday
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §4 [11]. Adopted 2026-11-14. It happened while the coterie slept.*
+
+**The police took his name.** A man who walks dogs at odd hours, in a district
+where a body turned up, is the first person they interview. He loved it, and he
+performed it for Braden that night.
+
+**Open, and Matheus's:** whether he mentioned, as colour, that there are new
+people on the Squat's third floor. The interlude recommends holding this card.

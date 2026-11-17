@@ -47,3 +47,25 @@ Duchesne out of fear of being hurt, he is paying to keep a proven vampire-killer
 pointed elsewhere and on retainer. *"Has not slept properly since"* was written
 before there was a reason. Full account in
 [`../relationships/the-operation.md`](../relations/the-operation.md) §6.
+
+## The day between — Tuesday
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §4 [3]. Adopted 2026-11-14. It happened while the coterie slept.*
+
+**The worst day of anyone's, and he spends it looking calm.** A drained body in
+these six blocks means one of three things: something else is here, the shark
+sent somebody without telling him, or **Cal got out.**
+
+**At about 13:00 he took the key and walked up the dry tunnel in daylight.** Cal
+was exactly where Cal always is. That ruled out the only innocent explanation,
+and he came back up more frightened than he went down.
+
+**Then he called Duchesne** instead of waiting for the monthly collection, and
+asked who is new in the neighbourhood. He lied badly about why. It is the first
+time in eleven years he has started anything out of fear.
+
+**He cannot deal at the Tuesday meal tonight**, for the first time in eleven
+years, because there is a marked car outside the church.
+
+**This makes him easier to open.** He is trigger 6 on the ladder into the cellar,
+and *a professional who has begun to lie badly is a door.*

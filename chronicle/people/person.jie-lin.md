@@ -38,3 +38,19 @@ dates, and he does not know it exists [3]. **Matt Hoffer** paid him a third
 for the queue [2] — **broken, 2026-08-24: Hoffer died in session 0**, and Jie
 Lin is looking for a replacement within the week. Sideways: he withholds the
 car from **Bastiano Ybarra**, deliberately.
+
+## The day between — Tuesday
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §4 [14]. Adopted 2026-11-14. It happened while the coterie slept.*
+
+**He worked it out by lunchtime and says nothing.** Hoffer did not work the
+closing queue last night, and today there is a body. Saying so would connect him
+to the queue.
+
+**He is recruiting tonight, in the open.** The queue is worth a third of the take,
+and it is dark for every night of police. **This is a job offer standing in the
+street on the night of session 2.** It is the first time anyone in the machine
+tries to hire the coterie.
+
+**Open, and Matheus's:** whether he counts to two. The second mugger is missing,
+and nobody has noticed yet.

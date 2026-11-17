@@ -73,7 +73,12 @@ once, it worked, and he knows how long it takes.
 
 ## The ladder — six rungs, measured in weeks
 
-### Rung 1 · The photograph · *happens the morning after session 1*
+> **Where he stands, 2026-11-14:** the day between was adopted
+> ([`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md)). **Rungs 1, 2 and 3 all happened on that one Tuesday.**
+> The buried case (rung 3½, below) follows within the week. **Rung 4 is held**:
+> he still has no photograph of any of the players.
+
+### Rung 1 · The photograph · ✔ *happened Tuesday morning, over an empty alley*
 
 > **Corrected 2026-08-24.** This rung used to read *"already happened"*, because
 > it was written assuming a morning had passed since the alley. **Sessions 0 and 1
@@ -113,8 +118,16 @@ district.
 > find them first, the bodies vanish and Duchesne never learns of it. **Who gets
 > there first is the week's question**, and it is worth more as a question than as
 > a rung.
+>
+> **Answered on Tuesday:** teenagers found the floor body at about 09:30, and the
+> police came. The roof body is still there. Duchesne photographed the police at
+> his own site. He did not hear Rick at the tape.
 
-### Rung 2 · The question at the collection
+### Rung 2 · The question at the collection · ✔ *fired Tuesday, and inverted*
+
+> **What happened:** he did not have to ask. **Nikodem called him** after going
+> down to check on Cal, and asked *him* who is new in the neighbourhood, lying
+> badly about why.
 
 **He:** collects from Nikodem, as he does every month. This time he asks one
 extra question at the end, already standing in the doorway — *who is new in the
@@ -127,7 +140,11 @@ push, he lies badly — lying is not his trade.
 **It rises when:** anyone at the table is named twice by the same mouth.
 **It falls if:** they give Nikodem an answer he believes and can repeat.
 
-### Rung 3 · The routine · *weeks 2 to 4*
+### Rung 3 · The routine · ✔ *started Tuesday night, not in week 2*
+
+> **What happened:** the body on his own ground killed his belief that it was
+> finished. He starts driving the Kettle the same night, while the police are
+> still on it.
 
 **He:** drives the Kettle in the same three hours, three nights a week, and
 catalogues. Who walks at four in the morning. Which windows stay covered by day.
@@ -143,6 +160,18 @@ remembers.
 free and it is the easiest rung on the whole ladder to come down* — the
 neighbourhood is full of people who walk at night and sleep by day. As long as
 they are indistinguishable from that, he crosses them off the list himself.
+
+### Rung 3½ · The buried case · *not in the original ladder; within the week*
+
+**He:** watches the murder on his own ground leave the detective's desk around
+the third or fourth day. Nobody in the Kettle did it; the Camarilla's people did
+*([interlude §6.6](../sessions/001-interlude-the-day-between.md))*. He concludes **the neighbourhood is bought**, because
+money is the mechanism he can see.
+
+**What it does:** he stops expecting help from anyone and starts preparing alone.
+That is rung 4's psychology, early, **without the photograph rung 4 needs.**
+
+**The table may notice:** nothing directly. Ybarra may.
 
 ### Rung 4 · The image with no explanation
 

@@ -37,3 +37,16 @@ years and treats it as work.*
 through him, and both men would describe the arrangement identically [11].
 **Cal Bremer** is owed eleven weeks by him [10]. His crew is working the
 Foundry the night the players wake up in it.
+
+## The day between — Tuesday
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §4 [6]. Adopted 2026-11-14. It happened while the coterie slept.*
+
+**His first thought is his tools, not vampires.** There is a tent and a tape
+sixty metres from where his crew works. He has lost this week's pay for four
+households, and he is afraid of a proper search of the galleries.
+
+**At 22:00 his van reaches the north-west gate and stops.** He has to decide
+whether to go in and pull the gear out past two officers.
+
+**The paper list is in his jacket.** Cal Bremer, eleven weeks.

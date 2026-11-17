@@ -36,3 +36,16 @@ the district.*
 **In the machine:** answers to **Bastiano Ybarra** — cash in the car park,
 monthly, eleven months running [7]. **Justin Kucharski** feeds him the Squat
 as anecdote and neither calls it a transaction [6].
+
+## The day between — Tuesday
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §4 [10]. Adopted 2026-11-14. It happened while the coterie slept.*
+
+**He heard the word "drained"** from Justin at about nine, with improvements.
+
+**He was on the club's door last night** when five strangers walked in and drank
+nothing. He now has their faces and the word. He will not connect them tonight.
+He will start reading the door list differently.
+
+*His printed want is eternal youth, and the players are the answer to it. He may
+be the first mortal in this chronicle to want them rather than fear them.*

@@ -91,3 +91,17 @@ for him.
 sire, and whether he could name him. It arms or disarms the endgame in
 `quest.main-the-athanor.md`, so it belongs with Duchesne's five endings and not
 here.
+
+## The day between — Tuesday
+
+*See [`../sessions/001-interlude-the-day-between.md`](../sessions/001-interlude-the-day-between.md) §4 [7]. Adopted 2026-11-14. It happened while the coterie slept.*
+
+**Somebody came down the dry tunnel in daylight. Nobody has ever done that.** It
+was Nikodem, checking he was still there.
+
+What Cal knows by tonight, more than in a year: there were **people in the water**
+last night and they were not Anton; **the bar held**, and he is the one who put
+it there; and **the man with the key is frightened.**
+
+**His Hunger rises at dusk.** Anton spent a Rouse Check on Prowess in session 1
+and pays it back out of Cal, one for one *(core p.213)*.
