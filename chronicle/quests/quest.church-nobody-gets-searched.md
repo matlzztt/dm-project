@@ -32,6 +32,25 @@ and the *Storyteller's Toolkit* — if they disagree, those win.
 
 ## 1 · The pitch
 
+> ### After the day between — 2026-11-17
+> The day between sessions 1 and 2 is canon ([interlude](../sessions/001-interlude-the-day-between.md)): a body found at
+> the Foundry, **police on the street for three nights from Tuesday**, and the
+> case buried within the week. What that changes for this quest:
+>
+> - **It cannot run on the Tuesday of session 2.** A marked car is parked outside
+>   and Nikodem is not dealing. **Run it the following Tuesday**, after the police
+>   have gone.
+> - **That makes Nikodem's bag bigger.** He missed a week and is moving the
+>   backlog. A frightened man with more product in a cupboard is a better client
+>   and a worse enemy.
+> - **More people have a motive.** Beto's crew lost a week's pay for four
+>   households. Nothing in the quest changes, but the room has more hungry people
+>   in it, and the table may suspect them.
+> - **Rick is the witness again**, and he now talks quietly to one person.
+> - **Lee Pan is carrying the crime-scene photos** and image 04:12 on the same
+>   phone. If the table looks through it here, they find both.
+
+
 **Where we are.** Chicago, late autumn, 2002. It is the warmest room in six
 blocks and the door does not lock — not "is left unlocked", *has no lock fitted*.
 

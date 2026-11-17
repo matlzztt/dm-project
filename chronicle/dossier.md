@@ -153,23 +153,43 @@ exists, no invented people or links, and every fight uses a printed stat block
 with book and page. None of them touches the operation, the shark or the cellar —
 that is §3, deliberately.
 
-| Building | Quest | The shape | The fight | What is left behind |
-|---|---|---|---|---|
-| **Parlour** | [**Wet Ink**](quests/quest.parlour-wet-ink.md) | a crime scene with a deadline | two men come back through the door nobody is watching | a cup of ink with vitae in it, and Rick with his listener |
-| **Squat** | [**No One Keeps a List**](quests/quest.squat-no-one-keeps-a-list.md) | hunting an object in a building with no record | a handover in the alley, with dogs — and Anton if they go inside | ninety pages with everybody's name in them, **including theirs** |
-| **Loan shark** | [**Paul Sent Me**](quests/quest.loan-shark-paul-sent-me.md) | a manhunt on a clock | three men with a knife and a chain in a dead-end alley. **The hardest of the four** | the impostor named, and maybe a line in the book |
-| **Church** | [**Nobody Gets Searched**](quests/quest.church-nobody-gets-searched.md) | a theft in a closed room — with no lock | they break a boy's hand in front of thirty people, and **somebody there has True Faith** | a burn that will not close, and a room you can no longer walk into carelessly |
-| **Club** | [**The Car Jie Lin Won't Mention**](quests/quest.nightclub-the-car-jie-lin-wont-mention.md) | an eleven-month cold case, parked in the room where it happened | the car park at three, and **the only firearm in the five** | Ybarra pointed somewhere — and you decide where |
+**Updated for the day between (2026-11-17).** The police are on the street for
+three nights from Tuesday, so the quests now have a best night. Each quest file
+has a box at the top of §1 saying what changed for it.
 
-**Suggested order:** *Wet Ink* (they get paid well, and properly meet Rick) →
-*No One Keeps a List* (they find out they are already written down) → *Paul Sent
-Me* (they find out they are already being blamed, and it is the hardest fight) →
-*Nobody Gets Searched* (save it: it is the one that teaches them what they are).
+| Quest | The shape | The fight | What the day between changed | Best night |
+|---|---|---|---|---|
+| **Squat** · [**No One Keeps a List**](quests/quest.squat-no-one-keeps-a-list.md) | hunting an object in a building with no record | a handover in the alley, with dogs — and Anton if they go inside | Bailey's notebook now has a page on the five. The police took Justin's name. **The notebook is worth stealing now** | **during the police nights.** It stays indoors |
+| **Club** · [**The Car Jie Lin Won't Mention**](quests/quest.nightclub-the-car-jie-lin-wont-mention.md) | an eleven-month cold case, parked in the room where it happened | the car park at three, and **the only firearm in the five** | Ybarra loses the Foundry case to someone above him. Braden has the word "drained" and their faces | **any night they hunt there, except Tuesday.** Best after the case is taken from Ybarra |
+| **Parlour** · [**Wet Ink**](quests/quest.parlour-wet-ink.md) | a crime scene with a deadline | two men come back through the door nobody is watching | a second body during the police week would be a much bigger story. Nikodem is already frightened | **after the police leave** |
+| **Church** · [**Nobody Gets Searched**](quests/quest.church-nobody-gets-searched.md) | a theft in a closed room — with no lock | they break a boy's hand in front of thirty people, and **somebody there has True Faith** | there is a marked car outside this Tuesday and Nikodem is not dealing | **the next Tuesday**, a week after session 2 |
+| **Loan shark** · [**Paul Sent Me**](quests/quest.loan-shark-paul-sent-me.md) | a manhunt on a clock | three men with a knife and a chain in a dead-end alley. **The hardest of the five** | the police week stopped the debts being paid, so an impostor collector hurts Paul more. **The impostor is whoever takes Hoffer's queue**, and Jie Lin offers it in session 2 | **two or three weeks out** |
+
+**Suggested order, by calendar rather than by theme:**
+
+1. **Session 2 (Tuesday):** no quest. Use [`sessions/002-prep-the-first-night-of-police.md`](sessions/002-prep-the-first-night-of-police.md).
+2. **Police nights (Wednesday, Thursday):** *No One Keeps a List.* They find out
+   they are already written down, while the police are outside.
+3. **Any night at the club after day three or four:** *The Car Jie Lin Won't
+   Mention.* Ybarra has just had a case taken from him.
+4. **After the police leave:** *Wet Ink.* They get paid well, and Rick picks his
+   one person.
+5. **The next Tuesday:** *Nobody Gets Searched.* The one that teaches them what
+   they are.
+6. **Two or three weeks out:** *Paul Sent Me*, on top of an unpaid ledger.
+
+**Two things to decide before you run them:**
+
+- **Dawn.** *Wet Ink* and the Squat's place file say 06:12. The interludes and the
+  session 2 prep say 06:55. Pick one.
+- **Jie Lin's offer.** If a player takes Hoffer's queue in session 2, *Paul Sent
+  Me* needs a different impostor.
 
 **Every fight in these five is winnable.** The cost is never whether they win —
 it is who saw, what broke, who went to Hunger, and who is telling the story in
 exchange for the next round. **Three Turns and Out**, core p.130: end it after
-about three exchanges.
+about three exchanges. **And Duchesne is now on rung 3**, driving the Kettle at
+night, so "who saw" includes him.
 
 **The Club is the most lethal of the five** and the only one with a firearm. It
 is also the one that finally says **what the case is** that Ybarra will not close

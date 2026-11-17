@@ -34,6 +34,28 @@ Toolkit* — if they ever disagree, those win.
 
 ## 1 · The pitch
 
+> ### After the day between — 2026-11-17
+> The day between sessions 1 and 2 is canon ([interlude](../sessions/001-interlude-the-day-between.md)): a body found at
+> the Foundry, **police on the street for three nights from Tuesday**, and the
+> case buried within the week. What that changes for this quest:
+>
+> - **Do not run it during the three police nights.** A second body in a district
+>   with marked cars on the corner is a different, much bigger story. Run it
+>   after they leave.
+> - **Nikodem is already frightened.** He went down to check on Cal and then
+>   called Duchesne. Tonight he is more desperate and lies worse. His three
+>   refusals hold.
+> - **Ybarra used the back room on the Tuesday of the police week**, because Frank
+>   complained. The "due in three nights" clock still works on a later night.
+> - **Rick shouted at the police tape and nobody heard.** He now speaks quietly to
+>   one person he chooses. Step 3 is the natural place for that person to be a
+>   player.
+> - **Duchesne is on rung 3**, driving the Kettle at night. Anything the table
+>   carries out of the parlour before dawn can be seen from a parked car.
+> - **Open, Matheus's:** this file says dawn is 06:12. The interludes and the
+>   session 2 prep say 06:55. Pick one.
+
+
 **Where we are.** Chicago, late autumn, 2002. Salt on the road, fog till
 ten, the last bus at 00:40, and it is before the smoking ban — the parlour is
 smoky on the inside. The Kettle is a newly designated Anarch free zone: no

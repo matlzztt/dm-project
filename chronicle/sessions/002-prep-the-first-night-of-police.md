@@ -45,8 +45,8 @@ and **the easiest food is in the building their only two allies live in.**
 
 **What this session does not contain, on purpose:** the shark, a Camarilla
 visitor (weeks away), and Cal. Duchesne gets no photograph of them, so his ladder
-stays at rung 3. **The five one-night quests wait** until the police leave. They
-were written for a district with no police in it.
+stays at rung 3. **No one-night quest runs tonight.** *No One Keeps a List*
+fits the next two police nights; the other four wait. See `dossier.md` §2.
 
 ---
 

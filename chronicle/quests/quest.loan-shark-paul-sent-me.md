@@ -32,6 +32,26 @@ and the *Storyteller's Toolkit* — if they disagree, those win.
 
 ## 1 · The pitch
 
+> ### After the day between — 2026-11-17
+> The day between sessions 1 and 2 is canon ([interlude](../sessions/001-interlude-the-day-between.md)): a body found at
+> the Foundry, **police on the street for three nights from Tuesday**, and the
+> case buried within the week. What that changes for this quest:
+>
+> - **It needs time.** The impostor has been collecting "for about two weeks".
+>   Run it two or three weeks after session 2.
+> - **The police week makes it worse.** Three nights with no earning means the
+>   book stopped moving (interlude §6.3). An impostor walking into that gap is
+>   exactly what makes Paul stop smiling.
+> - **The impostor is the man Jie Lin gave Hoffer's queue to.** Jie Lin is
+>   offering that queue on the night of session 2, possibly to a player. **If a
+>   player takes it, this quest's villain changes.** Matheus's call; one option is
+>   the man Jie Lin turned down.
+> - **Duchesne is already on rung 3.** If Paul sends him, he starts from an open
+>   file, not an empty one.
+> - **Vic:** whether he saw them cross the district on the first night is still
+>   open. This quest assumes he has been describing them.
+
+
 **Where we are.** Chicago, late autumn, 2002. The Kettle is a newly
 designated Anarch free zone — no Prince, no Sheriff, nobody with authority
 looking — and the practical consequence is that **the only real authority in six

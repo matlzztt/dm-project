@@ -34,6 +34,26 @@ and the *Storyteller's Toolkit* — if they disagree, those win.
 
 ## 1 · The pitch
 
+> ### After the day between — 2026-11-17
+> The day between sessions 1 and 2 is canon ([interlude](../sessions/001-interlude-the-day-between.md)): a body found at
+> the Foundry, **police on the street for three nights from Tuesday**, and the
+> case buried within the week. What that changes for this quest:
+>
+> - **The club is outside the district, so the police are not there.** It is the
+>   likeliest place the table hunts in session 2, so the quest can start whenever
+>   they go.
+> - **Not on the Tuesday:** that night Ybarra is in the parlour back room, not in
+>   the car park.
+> - **Ybarra now has two cases he cannot close.** Around day three or four the
+>   Foundry file is taken off his desk by someone above him. **Run this after
+>   that**, and the man in the car park has just been shown that somebody can
+>   bury a case. That is when pointing him somewhere matters most.
+> - **Braden heard the word "drained"**, and he saw the five at his door the
+>   night before. Step 4's confession now has a second thing he could confess to.
+> - **Jie Lin is recruiting for the parlour queue.** He has two secrets now, the
+>   car and the queue.
+
+
 **Where we are.** Chicago, late autumn, 2002. **The club is four hundred
 metres from the Foundry gate and on the far side of the rail cut**, which in this
 city is a different world with a different postcode. Four hundred metres in a

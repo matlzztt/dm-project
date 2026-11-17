@@ -38,6 +38,25 @@ and the *Storyteller's Toolkit* — if they disagree, those win.
 
 ## 1 · The pitch
 
+> ### After the day between — 2026-11-17
+> The day between sessions 1 and 2 is canon ([interlude](../sessions/001-interlude-the-day-between.md)): a body found at
+> the Foundry, **police on the street for three nights from Tuesday**, and the
+> case buried within the week. What that changes for this quest:
+>
+> - **This is the one quest that fits the police nights.** It stays indoors and
+>   in the alley behind the building, away from the street.
+> - **The notebook is worth more now.** On the day between Bailey wrote a page:
+>   *five new faces, third floor, arrived the same night.* The police took
+>   Justin's name. In a week with police on the corner, a list of who informs on
+>   whom is something people would steal.
+> - **It is five strangers now, not four.** The quest is written for up to four
+>   players.
+> - **Renee is a stronger red herring.** After her knock in session 2 she has
+>   reasons to want a record of the newcomers.
+> - **Anton is the escalation.** If the table fed in the Squat in session 2, he
+>   is less patient with them.
+
+
 **Where we are.** Chicago, late autumn, 2002. A condemned brick three-flat
 where nobody has collected rent in two winters, the easiest feeding in the
 district, and **the only address in the Kettle where turning up at three in the

@@ -137,19 +137,21 @@ church and in the parlour doorway; Nikodem deals out of the church and works out
 of the parlour; Jie Lin holds the parlour's back-door key and parks cars at the
 club.
 
-1. **Wet Ink** — the shortest fuse, the clearest job, and it pays. Good first
-   night: they get money or answers, and they meet Rick properly.
-2. **No One Keeps a List** — they find out they are already written down.
-3. **Paul Sent Me** — they find out they are already blamed, and it is the
-   hardest mortal fight.
-4. **Nobody Gets Searched** — save it. It is the one that teaches them what they
-   are, and it works best once the table has started to feel comfortable.
+**Updated 2026-11-17 for the day between.** The police are on the street for
+three nights from the Tuesday of session 2, so the order is now set by the
+calendar. Each quest has a box at the top of its §1 with the details.
 
-**The Car Jie Lin Won't Mention goes wherever you want it.** It is outside the
-district, it is the only one with a firearm in it, and it is the natural way for
-the table to learn that a chain exists before they learn there is a cellar.
-
----
+1. **No One Keeps a List** — during the police nights. It stays indoors, and
+   Bailey's notebook now has a page on them.
+2. **The Car Jie Lin Won't Mention** — any night at the club except Tuesday. Best
+   after Ybarra loses the Foundry case, around day three or four.
+3. **Wet Ink** — after the police leave. A second body during the police week is
+   too big for a one-night quest.
+4. **Nobody Gets Searched** — the following Tuesday, when the meal runs without a
+   marked car outside. Still the one that teaches them what they are.
+5. **Paul Sent Me** — two or three weeks out. The impostor needs time, and the
+   unpaid police week makes him hurt more. **If a player takes Hoffer's queue in
+   session 2, the impostor changes.**
 
 ## After playing any of them
 
