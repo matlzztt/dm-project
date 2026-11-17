@@ -6,8 +6,8 @@ species: Kindred
 clan: Lasombra
 sect: Sabbat
 sect_note: >
-  2002. The Lasombra accession to the Camarilla is a decade in this
-  chronicle's future (Chicago Supplement - The Folios Follow-up p.142: "almost
+  2002. The Lasombra accession to the Camarilla is more than a decade in this
+  chronicle's future (the book gives no exact year) (Chicago Supplement - The Folios Follow-up p.142: "almost
   five years since Prince Kevin Jackson agreed to recognize the Lasombra",
   written in V5's late-2010s present). So in this era he is Sabbat by default.
   NOBODY IN THE CHRONICLE KNOWS WHAT A SABBAT IS EXCEPT HIM. It is his

@@ -56,10 +56,10 @@ detective who is only here after closing.* See
 | 3 | **Nikodem Petrovsky**, dealer | *Counts the room before he sits in it. Does business elsewhere, waits here* |
 | 5 | **Donte Mitchell**, biker | *The one place he can be seen doing nothing for an hour* |
 | 14 | **Jie Lin**, valet | *Holds the key, holds court, hands out the closing queue* |
-| 15 | **Matt Hoffer**, mugger | *Has the queue this month. Is here to see it come out* |
+| 15 | ~~**Matt Hoffer**, mugger~~ | **Dead since session 0.** *He had the queue this month. Jie Lin needs someone else* |
 | 16 | **Rick Aycoke**, ranter | *Sleeps in the doorway. Does not live here, is never asked to leave* |
 
-Full entries in [`../people/mortals.md`](../people/README.md).
+Full entries in [`../people/README.md`](../people/README.md).
 
 ## What is transacted on that couch
 

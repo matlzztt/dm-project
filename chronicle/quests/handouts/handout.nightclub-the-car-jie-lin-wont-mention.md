@@ -67,9 +67,9 @@ influencers, high-end escorts."* **High-class Scene Queen: +2 dice hunting.**
 
 | Who | Printed line | Wants | Tonight |
 |---|---|---|---|
-| **Jie Lin** [14] | *"Young and restless, pack of smokes and a red jacket."* p.21 | that Jaguar | talks about everything **except one car** |
-| **Braden** [10] | *"Good looking but not threateningly so…"* p.9 | **eternal youth** | **frightened of the wrong thing** |
-| **Ybarra** [9] | *"Drinking coffee and wincing, but not at the coffee."* p.17 | **to close this case** | alone in the car park. **Talks to whoever sits near him** |
+| **Jie Lin** · rung 14 | *"Young and restless, pack of smokes and a red jacket."* p.21 | that Jaguar | talks about everything **except one car** |
+| **Braden** · rung 10 | *"Good looking but not threateningly so…"* p.9 | **eternal youth** | **frightened of the wrong thing** |
+| **Ybarra** · rung 9 | *"Drinking coffee and wincing, but not at the coffee."* p.17 | **to close this case** | alone in the car park. **Talks to whoever sits near him** |
 | **The man in the booth** | — | — | fifties, good suit. **Staff move around his table.** Don't name him — let them earn it |
 
 > **The long clock:** Braden is **the only mortal in the district who knows what

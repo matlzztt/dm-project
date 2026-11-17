@@ -63,8 +63,8 @@ heroin dealer's side piece, random junkies."*
 
 | Who | Printed line | Wants | Tonight |
 |---|---|---|---|
-| **Bailey** [13] | *"Got a black bandana handy in case the protest breaks out."* p.9 | revolutionary change | falling apart. Won't name what's missing |
-| **Justin** [11] | *"Is it their dog or someone else's? It's a very good boy."* p.13 | to be an actor | **the building's only record, and doesn't know it** |
+| **Bailey** · rung 13 | *"Got a black bandana handy in case the protest breaks out."* p.9 | revolutionary change | falling apart. Won't name what's missing |
+| **Justin** · rung 11 | *"Is it their dog or someone else's? It's a very good boy."* p.13 | to be an actor | **the building's only record, and doesn't know it** |
 | **Renee** *(inv.)* | — | to do right by an authority she invented | **she was in the room. She read it. She put it back** |
 | **Anton** *(inv.)* | — | keep the boy fed and exactly as sick as he needs | helpful, carries things — **and ends any fight indoors** |
 

@@ -150,7 +150,7 @@ window, and the thing that would kill him.*
 
 ## CAL — and they will think he is a hostage
 
-**Thin-blood · BP 0 · `Thin-Blood Alchemist` · `Lifelike` · link [7]**
+**Thin-blood · BP 0 · `Thin-Blood Alchemist` · `Lifelike` · rung 7**
 
 *Leather jacket three sizes too big because nobody replaced it. Mohawk grown out
 sideways. Barefoot. Layered forearm cuts, none closed. **Not film-vampire

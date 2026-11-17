@@ -127,7 +127,7 @@ are in §6 if the night goes that way.*
 
 ## 3 · Who is here tonight
 
-### **Paul Carson** — salesman · link [1] · Melancholy · *the man who decides*
+### **Paul Carson** — salesman · rung 1 · Melancholy · *the man who decides*
 
 *Late fifties, soft in the middle, the same three shirts since the good years.
 Thin hair combed wet over the top, tie knotted small and tight, jacket with the
@@ -148,7 +148,7 @@ months ago for the simplest reason in the district: **Duchesne collects on the
 first visit, every time, and does not enjoy it.** Paul has never met the person
 he works for.*
 
-### **Vic Evans** — drunk · link [12] · Melancholy · *the eyewitness who sank the table*
+### **Vic Evans** — drunk · rung 12 · Melancholy · *the eyewitness who sank the table*
 
 *About sixty; could be forty-five, could be seventy. Coats layered over a shirt
 buttoned wrong, unstitched shoe, white stubble. **The watery eye focuses a beat
@@ -168,7 +168,7 @@ neighbourhood's theory**, and Vic has no idea he started it.
 *He is also the single best source in the quest, and getting him to focus costs a
 drink and twenty minutes of patience.*
 
-### **Frank Meyer** — landlord · link [8] · Choleric · *the wildcard, and he is loud*
+### **Frank Meyer** — landlord · rung 8 · Choleric · *the wildcard, and he is loud*
 
 *Fifties, big and going soft, red before he opens his mouth. Keys on a belt loop,
 ring he turns with his thumb. Looks halfway through an argument even alone.*
@@ -443,7 +443,7 @@ session in [`../sessions/`](../sessions/).
 ## 9 · Where this pushes
 
 - **Duchesne, any involvement at all →** [`../hooks/the-hunter.md`](../hooks/the-hunter.md).
-  He is link [2], he collects for the book, and **killing him is the worst play
+  He is rung 2, he collects for the book, and **killing him is the worst play
   available** for reasons of accounting rather than morality — that file explains
   why.
 - **Being in the book →** the table stops being invisible to the top of the

@@ -34,7 +34,8 @@ disagree, `appearance.md` wins.* Who a person is in a scene and what they owe
 whom stay in [`people/`](../people/README.md),
 [`appearance.md`](../people/appearance.md) and
 [`relations/`](../relations/the-machine.md), and **they outrank anything
-here**. Numbers in brackets are chain links.
+here**. "Rung N" is a person's place on the chain (1 top, 16 bottom).
+"Link [N]" is a link in [`relations/the-machine.md`](../relations/the-machine.md).
 
 ---
 
@@ -69,7 +70,7 @@ back-door key isn't the tattooist's. **Nobody feeds here.**
 
 ### Who is here
 
-**Nikodem Petrovsky** — dealer · link [3] · Phlegmatic
+**Nikodem Petrovsky** — dealer · rung 3 · Phlegmatic
 *Early forties, zip-up fleece, clean trainers swapped before they wear out, a
 face that counts the room before he sits in it. For two months the care has
 been fraying at the edges: badly shaved, dirty collar, a man who isn't
@@ -79,21 +80,21 @@ sleeping.*
 but it's above their pay grade."* *(p.13)* — **that's the shipment, and he
 doesn't know what it is.**
 
-**Donte Mitchell** — biker · link [5] · Choleric
+**Donte Mitchell** — biker · rung 5 · Choleric
 *Early thirties, heavy in the shoulders, denim vest over worn black leather,
 beard to the collar, grease worked into his knuckles. Watches the doors. Talks
 to each person once, same tone, doesn't repeat.*
 → **"Leathers and hair and fuck you."** *(p.9)*
 → **Wants:** *"To ride out of this shitburg."* *(p.9)*
 
-**Jie Lin** — valet · link [14] · Phlegmatic
+**Jie Lin** — valet · rung 14 · Phlegmatic
 *Nineteen or twenty. Red club jacket with the badge sewn on crooked, cheap
-shoes kept polished, a cigarette kept behind one ear, a keyring she's proud of.
-Walks at a half-jog. **The back-door key is hers.***
+shoes kept polished, a cigarette kept behind one ear, a keyring he's proud of.
+Walks at a half-jog. **The back-door key is his.***
 → **"Young and restless, with a pack of smokes and a red jacket."** *(p.21)*
 → **Wants:** *"That Jaguar they just parked."* *(p.21)*
 
-**Matt Hoffer** — mugger · link [15] · Choleric
+**Matt Hoffer** — mugger · rung 15 · Choleric · **dead since session 0, not here any more**
 *Early thirties, average in every way, hood up, grey sweatshirt under a dark
 jacket, gloves in any weather. Nervous around the eyes, jaw working. Looks
 over his shoulder more than the job requires.*
@@ -101,7 +102,7 @@ over his shoulder more than the job requires.*
 *(p.16)*
 → **Wants:** *"Your fucking phone and wallet are you fucking deaf?!"* *(p.16)*
 
-**Rick Aycoke**, in the doorway — ranter · link [16] · Choleric
+**Rick Aycoke**, in the doorway — ranter · rung 16 · Choleric
 *Sixty, tanned dark from years on the street. Three coats, a bundle of
 carrier bags, mismatched boots. The board is his whole silhouette, at waist
 height, patched with tape a dozen times over. Clear eyes, direct, completely
@@ -123,7 +124,7 @@ owing Jie Lin.
 
 ### d6 — what's happening tonight
 
-1. **Jie Lin** is closing up out back, and there's a car parked in the alley she won't mention.
+1. **Jie Lin** is closing up out back, and there's a car parked in the alley he won't mention.
 2. **Donte** counts money at the front table, in small bills, twice.
 3. **Rick** is in the doorway with his board. He stares at you and doesn't look away.
 4. **Hoffer** didn't show, and it's his week in the queue. *(Decided 2026-08-24: he died in the alley in session 0 — links [1] and [2] broke that night. Someone else has the queue now; see [`../quests/quest.loan-shark-paul-sent-me.md`](../quests/quest.loan-shark-paul-sent-me.md).)*
@@ -152,7 +153,7 @@ room in six blocks. **Somebody here has True Faith and you don't know who.**
 
 ### Who is here
 
-**Beto Tejada** — labourer · link [6] · Phlegmatic
+**Beto Tejada** — labourer · rung 6 · Phlegmatic
 *Early forties, thick, strong and tired. Canvas jacket, work boot with a
 replaced lace, wool cap he doesn't take off on shift. Sheet-metal scars on his
 forearm, hands that no longer close all the way. **A folded sheet in his
@@ -162,7 +163,7 @@ your gaze, and isn't afraid of you.*
 another."** *(p.15)*
 → **Wants:** *"A raise so their kids can get something nice for once."* *(p.15)*
 
-**Lee Pan** — clubber · link [4] · Sanguine
+**Lee Pan** — clubber · rung 4 · Sanguine
 *Twenty-three, small and quick, dressed for a night that started three nights
 ago. Bleached fringe with dark roots grown out, day-before-yesterday's
 eyeliner. **A flip phone always in one hand, the battery cover held with tape,
@@ -171,7 +172,7 @@ beautiful at four in the morning.*
 → **"Going out tonight, gonna dance, gonna pull, gonna score."** *(p.11)*
 → **Wants:** *"Either get laid or dance trying."* *(p.11)*
 
-**Rick Aycoke** — ranter · link [16] · Choleric
+**Rick Aycoke** — ranter · rung 16 · Choleric
 *Portrait above, in the Parlour: he keeps both doors.*
 → **Wants:** *"One person to really listen and believe in the danger."*
 *(p.17)*
@@ -211,7 +212,7 @@ neighbourhood who already knows the truth.**
 ### If they push
 
 Pushes toward the **Parlour** (Rick keeps that doorway too) or the **Squat**
-(Cal's name on the list, link [7]). The church holds nothing — it
+(Cal's name on the list, link [10]). The church holds nothing — it
 **transmits**.
 
 ---
@@ -228,7 +229,7 @@ bolted to the counter. **The notebook is here.**
 
 ### Who is here
 
-**Paul Carson** — salesman · link [1] · Melancholy
+**Paul Carson** — salesman · rung 1 · Melancholy
 *Late fifties, soft in the middle, the same three shirts since the good years.
 Thinning hair combed wet over the top, a small tight tie knot, a jacket with a
 loose lining at one cuff. Smiles first in any room, including ones that
@@ -238,7 +239,7 @@ great opportunity."** *(p.17)*
 → **Wants:** *"The commission."* *(p.17)* — **he's link 1, and he wants the
 commission. Nothing else.**
 
-**Vic Evans** — drunk · link [12] · Melancholy
+**Vic Evans** — drunk · rung 12 · Melancholy
 *About sixty; could be forty-five, could be seventy. Coats layered over a
 misbuttoned shirt, unstitched shoe, unshaven white beard. **The watery eye
 takes a beat too long to focus — and then it focuses exactly right, which
@@ -248,7 +249,7 @@ whiskey."** *(p.13)*
 → **Wants:** *"To find their way home, ideally without losing their phone
 again."* *(p.13)*
 
-**Frank Meyer** — owns the Parlour and the Squat · link [8] · Choleric
+**Frank Meyer** — owns the Parlour and the Squat · rung 8 · Choleric
 *Mid-fifties, big and going soft, red in the face before he opens his mouth.
 Polo shirt straining a button, leather jacket bought when it fit, keys on his
 belt loop, a wedding ring he spins with his thumb. Looks like he's mid-argument
@@ -306,7 +307,7 @@ other two live — and a third the Calafrios never counted.**
 
 ### Who is here
 
-**Jon Bailey** — anarchist · link [13] · Choleric
+**Jon Bailey** — anarchist · rung 13 · Choleric
 *Twenty-six, thin, nervous with his hands. Army jacket covered in patches,
 boots, hair shoved under a beanie, ink-stained finger, a bag that always has
 paper in it. Talks with his whole body, sits down uninvited, and has never
@@ -316,7 +317,7 @@ mattress.***
 → **Wants:** *"Revolutionary change; the system is rigged, and worse, it's
 lousy."* *(p.9)*
 
-**Justin Kucharski** — dog walker · link [11] · Sanguine
+**Justin Kucharski** — dog walker · rung 11 · Sanguine
 *Almost thirty, thin, pleasantly forgettable. Fleece zipped to the chin, a
 treat in one pocket and a fistful of leads in the other, a hood up in any
 weather. **An open, cheerful face, the kind people talk in front of.** Two or
@@ -345,7 +346,7 @@ moving is completely wrong for a living woman.*
 Has already worked out what Anton does and hasn't decided whether to stop him,
 copy him, or report him.
 
-**Cal Bremer** — **cellar** · link [7] · *thin-blood; was a printed punk*
+**Cal Bremer** — **cellar** · rung 7 · *thin-blood; was a printed punk*
 *The same leather jacket, three sizes too big, because nobody swapped it. The
 mohawk's grown out sideways. Barefoot. Layered forearm cuts, none fully
 closed. **Not movie-vampire pale:** `Lifelike` makes him a medically living

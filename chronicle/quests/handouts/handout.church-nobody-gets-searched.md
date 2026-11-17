@@ -52,9 +52,9 @@ them."* Resonance **Sanguine**.
 
 | Who | Printed line | Wants | Tonight |
 |---|---|---|---|
-| **Beto** [6] | *"Muscles in jeans and a work shirt…"* p.15 | a raise for his kids | carried the tables. **Writes everything down** |
-| **Lee Pan** [4] | *"Going out tonight, gonna dance, gonna pull, gonna score."* p.11 | get laid or dance trying | **he took it.** 90 seconds. Not a plan |
-| **Rick** [16] | *"THEY ARE ALL AROUND US AND USE US FOR FUEL."* p.17 | **one person to really listen** | **saw Lee go in.** Nobody has asked him |
+| **Beto** · rung 6 | *"Muscles in jeans and a work shirt…"* p.15 | a raise for his kids | carried the tables. **Writes everything down** |
+| **Lee Pan** · rung 4 | *"Going out tonight, gonna dance, gonna pull, gonna score."* p.11 | get laid or dance trying | **he took it.** 90 seconds. Not a plan |
+| **Rick** · rung 16 | *"THEY ARE ALL AROUND US AND USE US FOR FUEL."* p.17 | **one person to really listen** | **saw Lee go in.** Nobody has asked him |
 | **The ladies** | *"Church ladies keeping the neighborhood together."* p.26 | nothing from anyone | **two of them know. They won't say** |
 | **…one of them** | — | — | **TRUE FAITH 2.** Not announced. Ever |
 

@@ -55,7 +55,7 @@ is 16. For the table version, with clocks and what the players know, use
 | 12 | [Vic Evans](person.vic-evans.md) | drunk *(p.13)* | Loan shark | Melancholy | Remembers everything |
 | 13 | [Jon Bailey](person.jon-bailey.md) | anarchist *(p.9)* | Squat | Choleric | The notebook, under a mattress |
 | 14 | [Jie Lin](person.jie-lin.md) | valet *(p.21)* | Parlour + club | Phlegmatic | The key, the tin, and the car he won't mention |
-| 15 | [Matt Hoffer](person.matt-hoffer.md) | mugger *(p.16)* | Parlour | Choleric | Has the queue this month — **and may have died in the alley** |
+| 15 | [Matt Hoffer](person.matt-hoffer.md) | mugger *(p.16)* | Parlour | Choleric | **Dead.** Drained in the alley in session 0; found at the Foundry on Tuesday |
 | 16 | [Rick Aycoke](person.rick-aycoke.md) | ranter *(p.17)* | Church + parlour doorway | Choleric | Right about everything; believed by nobody |
 
 **Two people work in rooms where they aren't listed.** Jie Lin parks cars at

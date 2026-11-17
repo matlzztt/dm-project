@@ -131,7 +131,7 @@ empowers Blood Sorcery and Presence (core p.227).*
 
 ## 3 · Who is here tonight
 
-### **Jon Bailey** — activist · link [13] · Choleric · *the one it belongs to*
+### **Jon Bailey** — activist · rung 13 · Choleric · *the one it belongs to*
 
 *Twenty-six, thin, nervous in the hands. Army jacket covered in patches, boots,
 hair stuffed into a beanie, ink-stained finger, a bag that always has paper in
@@ -151,7 +151,7 @@ loud makes him sound exactly like what he is afraid of being.*
 **He will tell the truth to whoever treats him as serious for ten straight
 minutes.** Nobody in this building ever has.
 
-### **Justin Kucharski** — dog walker · link [11] · Sanguine · *the map*
+### **Justin Kucharski** — dog walker · rung 11 · Sanguine · *the map*
 
 *Nearly thirty, thin, pleasantly forgettable. Fleece zipped to the chin, treats
 in one pocket and a tangle of leads in the other, hood up whatever the weather.

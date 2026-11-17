@@ -87,7 +87,7 @@ further. It's the mechanical reason for the players to climb the ramp, and it
 needs no plot at all.
 
 **Who from the current cast already touches this:** Donte *(biker, saving up
-to leave)* and Jie Lin *(valet — "the key, the tin, the car she won't
+to leave)* and Jie Lin *(valet — "the key, the tin, the car he won't
 mention")*. The `Chop Shop` is the destination Jie Lin's car is missing.
 
 **What it costs:** the copper stops being background and becomes an economy

@@ -168,7 +168,7 @@ talking.
 **14 · Jie Lin — valet** *(`valet parking attendant`, Toolkit p.21)*
 Nineteen or twenty. **"Young and restless, with a pack of smokes and a red
 jacket."** The red jacket is the club's, polyester, badge sewn on crooked;
-black trousers, cheap shoes kept polished, a keyring she's proud of. Hair
+black trousers, cheap shoes kept polished, a keyring he's proud of. Hair
 gelled forward, a cigarette kept behind one ear. Walks at a half-jog between
 the lot and the door. Carries a coffee tin like it's a bank.
 

@@ -41,7 +41,7 @@ about it. **It is finished and frozen.** Do not propose work on it.
 3. **[`relations/the-machine.md`](relations/the-machine.md)** — the fifteen
    mortal links. This is the horizontal web and it is the district's spine.
 4. **[`relations/the-operation.md`](relations/the-operation.md)** — the vertical
-   one: the shark, the product, the athanor, the cell. In pt-br.
+   one: the shark, the product, the athanor, the cell.
 4b. **[`relations/the-first-two.md`](relations/the-first-two.md)** — the third
    web, two people wide and the oldest: **Anton sired Renee**, and the shark took
    Anton with two free Dominate powers on three nights, leaving three memory gaps
@@ -54,8 +54,7 @@ geography, [`people/README.md`](people/README.md) for the roster,
 [`quests/`](quests/README.md) for **the main quest**
 ([`quest.main-the-athanor.md`](quests/quest.main-the-athanor.md) — the operation,
 the cellar and the end of Duchesne's arc) plus five one-night quests, with
-one-page table sheets in [`quests/handouts/`](quests/handouts/README.md) — **English, and
-that is a deliberate 2026-08-21 exception to rule 3 below** — and
+one-page table sheets in [`quests/handouts/`](quests/handouts/README.md) — and
 [`hooks/`](hooks/the-blood-trade.md) for the two long ladders,
 [`sessions/`](sessions/) for what happened.
 
@@ -124,7 +123,7 @@ of this folder is Portuguese, and it is not a mistake to be cleaned up.
 Full reasoning in [`../docs/chronicle-model.md`](../docs/chronicle-model.md) §5.
 
 **4 · Never assume a `pt-br` file is a translation of an English one, in either
-direction.** Under rule 3, new material is born in pt-br, so the Portuguese copy
+direction.** Under the old rule (2026-08-12 to 2026-08-24), new material was born in pt-br, so the Portuguese copy
 is *usually* the superset — and "usually" is not "always". The English
 `narration/chicago-period.md` carried three sections the pt-br one never had, and
 nobody had checked that direction until 2026-08-18. **Diff the headings before
@@ -227,8 +226,8 @@ In this order:
 2. Check whether a printed rule already covers it — three times in one session
    the rulebook had a cleaner answer than the invention (`Athanor Corporis`,
    `Lifelike`, the Anarch free zone).
-3. Write it in pt-br, mark `[fonte]` / `[inventado]` per fragment if it is a
-   plan or a diagram, and add a provenance note.
+3. Write it in English (rule 3), mark `[printed]` / `[invented]` per fragment
+   if it is a plan or a diagram, and add a provenance note.
 4. Update the derived files.
 
 ---
@@ -246,7 +245,7 @@ source. Five things changed that a fresh instance will otherwise get wrong:
 - **They have met Anton and Renee.** Anton broke a player's elbow with Prowess and
   then taught him to mend it; Renee was disappointed they were not the authorities
   and gave them a floor anyway.
-- **The Malkavian is Zwei (Luana's character), she sensed four, and the fourth
+- **The Malkavian is Zwei, she sensed four, and the fourth
   shut her down.** See §6.
 - **Sessions 0 and 1 are one night.** Duchesne's step-1 photograph has *not*
   happened; it happens at the dawn after session 1, over an alley the coterie had
@@ -255,7 +254,7 @@ source. Five things changed that a fresh instance will otherwise get wrong:
 - **They waded the sub-basement water.** The cell's lock was a rule — the dead do
   not breathe — and it does not apply to them. What holds the door now is an iron
   bar, invented at the table, barred from Cal's side.
-- **Jonas (Jupiter's character) is the one who refused to kill**, and
+- **Jonas is the one who refused to kill**, and
   **nobody fed in session 1**.
 - **The nightclub is north and outside the district**, moved 2026-08-24. What lies
   south is deliberately open and is Matheus's.
@@ -331,8 +330,8 @@ a printed mortal; Anton is Blood Bound to the shark; Nikodem knows everything
 and holds the key to the dry door; Duchesne killed the wrong vampire; the cell
 is the Squat's flooded sub-basement, reached through water or through the coal
 tunnel from the corner. **Resolved 2026-08-24:** Matt Hoffer was one of session
-0's muggers and is dead (links 1 and 2 broken); the shark is a full vampire,
-a full vampire; Cal's sire is a best guess — not the shark, kept as exploitation
+0's muggers and is dead (links 1 and 2 broken); the shark is a full vampire;
+Cal's sire is a best guess — not the shark, kept as exploitation
 rather than creation, invented and reversible. **Resolved 2026-08-25: the shark is
 LASOMBRA**, reversing the previous night's Ventrue decision — the clan Bane makes
 his absence from the district a printed fact rather than an authorial one, and in
@@ -417,7 +416,7 @@ and is recorded in [`../docs/chronicle-model.md`](../docs/chronicle-model.md) §
   nothing else. When the case vanishes without his help, **that is the frightening
   part**, not the convenient one.
 - **Nobody knows what a Sabbat is except the shark.** He is Lasombra and, in
-  2002, therefore Sabbat — the Camarilla accession is fourteen years away *(Chicago
+  2002, therefore Sabbat — the Camarilla accession is more than a decade away; the book gives no exact year *(Chicago
   Supplement — The Folios Follow-up p.142)*. **It is his biography, not a
   faction.** The word does not appear in a scene. **This rule still stands even
   though the no-sect-contact premise is ending** — what arrives in the Kettle is

@@ -38,7 +38,7 @@ alley**, and ended up at the club.
 > corrected; the last two stand as they were.
 
 **1. The bodies left the alley before dawn, and Duchesne will photograph an empty
-one.** In session 1 Abel moved both into the Foundry. Rung 1 of the ladder —
+one.** In session 1 Andreas moved both into the Foundry. Rung 1 of the ladder —
 [`the-hunter.md`](the-hunter.md) — **did not happen earlier; it happens this
 morning**, and over nothing. *What he finds is a washed alley on a street that has
 never washed anything, which is different information and worse: the thing he
@@ -63,7 +63,7 @@ looking for a replacement **within a week** — the queue is a franchise, and
 already runs on his replacement having taken over. Rick loses the one human
 being who treats his talk as information, and loses the cigarettes.
 
-**4. Jonas (Jupiter's character) did not kill, and he is the engine.** *(Confirmed
+**4. Jonas did not kill, and he is the engine.** *(Confirmed
 in session 1.)* He
 is on a high Hunger with a problem the others do not have. The printed answer to
 his problem is **the Squat**: *"hunting tests at -1 Difficulty; fifty percent
@@ -73,7 +73,7 @@ easiest place in the district to feed without killing.
 **So the character who refused to kill is the one with his own reason to go into
 the building with the cellar in it.** Do not force it. Let the hunger do the work,
 and it will — **and he already sleeps in there**, which solved half of it with
-nobody pushing. Note also that he drank from Abel and not from a mortal: vampire
+nobody pushing. Note also that he drank from Andreas and not from a mortal: vampire
 from vampire is 1 for 1 *(core p.213)*, so **his hunger did not go down.**
 
 ---
@@ -216,7 +216,7 @@ in his file:
    **Adopting it as this vision's error is an open suggestion**, recorded in the
    [session record](../sessions/001-the-fourth-presence.md) — not a decision taken.
 
-*`leoan`, in the text, is **Leona** — Clara's character. It stays verbatim here
+*`leoan`, in the text, is **Leona**. It stays verbatim here
 because the transcription is verbatim.*
 
 **And the rule this replaces.** The old note said *the bowl only hears what is
@@ -492,7 +492,7 @@ scene.
 **Corrected 2026-08-24, after session 1:** the shark's absence from what she
 senses was **planning, not play** — the one vision that happened found him. Rung 1
 of the hunter's ladder had not happened. Rick's sighting is a group, not a bite.
-The one who refused to kill is Jonas (Jupiter's character).
+The one who refused to kill is Jonas.
 
 **Decided 2026-08-24:** one of session 0's muggers was Matt Hoffer. See §3
 above.

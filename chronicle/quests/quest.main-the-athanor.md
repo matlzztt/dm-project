@@ -444,7 +444,7 @@ has and it is the thing that would kill him.**
 ### Him
 
 **Cal Bremer** — thin-blood · Blood Potency 0 · `Thin-Blood Alchemist` ·
-`Lifelike` · link [7] · *printed victim, retconned — see
+`Lifelike` · rung 7 · *printed victim, retconned — see
 [`../provenance.md`](../provenance.md)*
 
 *The same leather jacket three sizes too big, because nobody replaced it. The

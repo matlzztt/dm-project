@@ -89,7 +89,7 @@ once, it worked, and he knows how long it takes.
 nobody. Buys film.
 
 **And what he photographs is an empty alley.** In the small hours of session 1
-Abel took both bodies out of the bin, obfuscated, and moved them to the Foundry
+Andreas took both bodies out of the bin, obfuscated, and moved them to the Foundry
 *([record](../sessions/001-the-fourth-presence.md))*. *That does not disarm the
 rung — it sharpens it.* A body is a crime and becomes a police report, and a
 police report is the one thing in the world that would stop Duchesne being the

@@ -62,10 +62,10 @@ a desperate looking client."* Resonance **Melancholy**.
 
 | Who | Printed line | Wants | Tonight |
 |---|---|---|---|
-| **Paul** [1] | *"Off the job right now, but sure if you want I could tell you about this great opportunity."* p.17 | **the commission. Nothing else** | has known 8 days. **Doing nothing, and smiling** |
-| **Vic** [12] | *"Sloppy staring, untucked clothes, distant affect, strong smell of whiskey."* p.13 | to get home without losing his phone again | **saw one. Remembers all of it.** Started the rumour |
-| **Frank** [8] | *"…fix it by yelling."* p.12 | a cab, right now | **collected from on Thursday.** Loud, 60% accurate |
-| **The impostor** | *"Just give me your phone and your wallet…"* p.16 | *"…are you fucking deaf?!"* | **Hoffer if alive** — else the man Jie Lin gave the week to |
+| **Paul** · rung 1 | *"Off the job right now, but sure if you want I could tell you about this great opportunity."* p.17 | **the commission. Nothing else** | has known 8 days. **Doing nothing, and smiling** |
+| **Vic** · rung 12 | *"Sloppy staring, untucked clothes, distant affect, strong smell of whiskey."* p.13 | to get home without losing his phone again | **saw one. Remembers all of it.** Started the rumour |
+| **Frank** · rung 8 | *"…fix it by yelling."* p.12 | a cab, right now | **collected from on Thursday.** Loud, 60% accurate |
+| **The impostor** | *"Just give me your phone and your wallet…"* p.16 | *"…are you fucking deaf?!"* | **the man Jie Lin gave the week to** — Hoffer is dead |
 
 ---
 
@@ -132,8 +132,7 @@ to whoever is holding it.** Make them decide in there.
 
 ## AFTER — write down
 
-☐ **was Hoffer alive — tonight settles it** → update his file + links [15][16] ☐
-**what Paul learned** ☐ are they in the book ☐ **did Duchesne get involved, and
+☐ **what Paul learned** ☐ are they in the book ☐ **did Duchesne get involved, and
 which rung** ☐ who kept the money ☐ did anyone feed ☐ does Jie Lin know he helped
 ☐ **what Vic saw tonight** — he's already telling it
 

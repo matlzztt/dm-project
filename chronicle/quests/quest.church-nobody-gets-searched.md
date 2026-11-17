@@ -145,7 +145,7 @@ a window.*
 
 ## 3 · Who is here tonight
 
-### **Beto Tejada** — labourer · link [6] · Phlegmatic · *the honest man*
+### **Beto Tejada** — labourer · rung 6 · Phlegmatic · *the honest man*
 
 *Forties, thick, strong and tired. Canvas jacket, work boots with replaced laces,
 a wool hat he doesn't take off indoors. Plate scars on the forearm, hands that
@@ -166,7 +166,7 @@ show the table his list if asked straight.
 been on it for eleven weeks.** That is not this quest. It is in his pocket all
 night.*
 
-### **Lee Pan** — nightlife · link [4] · Sanguine · *the answer, and the victim*
+### **Lee Pan** — nightlife · rung 4 · Sanguine · *the answer, and the victim*
 
 *Twenty-three, small and quick, dressed for a night that started three nights
 ago. Bleached fringe with black roots grown out, day-before-yesterday's eyeliner.
@@ -188,7 +188,7 @@ money *(link [13])*.
 > spent the four hours since trying not to think about it. *He is very bad at
 > this and he has already spent forty dollars of it.*
 
-### **Rick Aycoke** — preacher · link [16] · Choleric · *the witness, again*
+### **Rick Aycoke** — preacher · rung 16 · Choleric · *the witness, again*
 
 *Sixty, weathered dark. Three coats, a bundle of carrier bags, boots that don't
 match. **Clear, direct, entirely lucid eyes.***
@@ -226,7 +226,7 @@ Social 5, Mental 4 · Health 5, Willpower 7 · Academics 6, Insight 7, Occult 5,
 Leadership 6. **Willpower 7 is the number that matters** — that is what a vampire
 contests against her Faith with, and she does not fold.
 
-### **Nikodem Petrovsky** — dealer · link [3] · Phlegmatic · *offstage, then not*
+### **Nikodem Petrovsky** — dealer · rung 3 · Phlegmatic · *offstage, then not*
 
 → **"Of course I can hook you up, yeah I know a guy."** *(p.13)*
 

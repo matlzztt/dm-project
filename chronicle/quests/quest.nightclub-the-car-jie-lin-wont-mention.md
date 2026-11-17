@@ -155,7 +155,7 @@ that rewards instead of restricting.*
 
 ## 3 · Who is here tonight
 
-### **Jie Lin** — valet · link [14] · Phlegmatic · *the one who knows*
+### **Jie Lin** — valet · rung 14 · Phlegmatic · *the one who knows*
 
 *Nineteen or twenty. Red club jacket with the badge sewn on crooked, cheap shoes
 kept polished, cigarette behind the ear, **a keyring he is proud of**. Moves at
@@ -177,7 +177,7 @@ old and told nobody.
 queue in cash, in a coffee tin, and the tin is for a car. **The irony of him
 saving for a car is available and you should not point at it.***
 
-### **Braden Cortez** — actor · link [10] · Sanguine · *guilty of the wrong thing*
+### **Braden Cortez** — actor · rung 10 · Sanguine · *guilty of the wrong thing*
 
 *Thirty-eight and dresses thirty-one. Good coat, good boots, **and everything
 underneath is cheap**. Hair kept dark and cut every three weeks, gym shoulders,
@@ -201,7 +201,7 @@ between his confession and their question is the best scene in this quest.*
 > **and when he does, he will not report anyone. He will ask.**
 > *Start counting tonight.*
 
-### **Bastiano Ybarra** — plainclothes detective · link [9] · Phlegmatic · *the man in the car park*
+### **Bastiano Ybarra** — plainclothes detective · rung 9 · Phlegmatic · *the man in the car park*
 
 *Nearly fifty, tired, heavy around the eyes. Off-the-peg grey jacket, loose tie,
 overcoat rained on too many times. Grey at the sides, two days of stubble he

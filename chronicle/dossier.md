@@ -65,7 +65,7 @@ session 1.
 | **Matt Hoffer was one of session 0's muggers** | He is dead. Links [1] and [2] broke that night, and Jie Lin is looking for a replacement within the week | [`people/person.matt-hoffer.md`](people/person.matt-hoffer.md) · [`relations/the-machine.md`](relations/the-machine.md) |
 | **Renee felt the vision** | Something looked directly at the woman who has spent two years waiting to be summoned. She will not file that under coincidence | [`people/person.renee-galvez.md`](people/person.renee-galvez.md) |
 | **The bodies are at the Foundry and the alley is clean** | One on the warehouse roof, one inside through a window panel. It is Duchesne's ground, and Beto's crew dig there Tue/Sat. **Duchesne photographs an empty alley this morning** | [`places/place.the-foundry.md`](places/place.the-foundry.md) · [`hooks/the-hunter.md`](hooks/the-hunter.md) |
-| **Anton found out there are not two of them** | Broke one of their elbows with Prowess and spent the rest of the night making up for it: calmed them down and **taught Abel to heal** | [`people/person.anton-reyes.md`](people/person.anton-reyes.md) |
+| **Anton found out there are not two of them** | Broke one of their elbows with Prowess and spent the rest of the night making up for it: calmed them down and **taught Andreas to heal** | [`people/person.anton-reyes.md`](people/person.anton-reyes.md) |
 | **They waded the cellar water** | The cell's lock is a rule that does not apply to them, and they do not know it was a lock. What holds the door now is an iron bar on the dry side | [`places/floor-plans.md`](places/floor-plans.md) |
 | **Two mutual Blood Bonds forming inside the coterie** | Leona↔Zwei **2/3**, Andreas Maller↔Jonas **1/3**. One drink separates the first pair *(core pp.233-234, the Blood wedding)* | [`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md) §7 |
 | **Rick saw the five walk into the Squat with Anton and Renee** | Not a bite — a group, which keeps it private to him instead of turning it into a police report. **He knows where they sleep**, and he is the trigger that moves Duchesne | [`people/person.rick-aycoke.md`](people/person.rick-aycoke.md) |
@@ -327,8 +327,8 @@ like in [`people/appearance.md`](people/appearance.md).
 | 11 | **Justin Kucharski** | dog walker | Squat | San | Renee's only brake, and does not know it |
 | 12 | **Vic Evans** | drunk | Loan shark | Mel | remembers everything |
 | 13 | **Jon Bailey** | anarchist | Squat | Cho | the notebook, under a mattress |
-| 14 | **Jie Lin** | valet | Parlour | Phl | the key, the tin, the car she will not mention |
-| 15 | **Matt Hoffer** | mugger | Parlour | Cho | this month's turn — *died in the alley?* |
+| 14 | **Jie Lin** | valet | Parlour | Phl | the key, the tin, the car he will not mention |
+| 15 | **Matt Hoffer** | mugger | Parlour | Cho | **dead** — drained in session 0, found Tuesday |
 | 16 | **Rick Aycoke** | ranter | Church | Cho | right about everything; nobody believes him |
 | — | **Renee Galvez** | Caitiff BP1 | Squat, 3rd | — | over-polite; she is auditioning. **Anton's childe**, and neither says it |
 | — | **Anton Reyes** | Caitiff BP1 | Squat, ground | — | friendly, jailer, **Blood Bound** — by Dominate, not by a sire. **Three memory gaps, never pressed** |
@@ -345,7 +345,7 @@ cast, not by Resonance, so an individual's and the site's almost never match.
 |---|---|---|---|
 | [**Foundry**](places/place.the-foundry.md) | Animal | nobody | Duchesne · Beto's crew Tue/Sat · Renee hunts · **two bodies** |
 | [**Squat**](places/place.the-squat.md) | San | nobody, and that is the point | Bailey · Justin · Renee 3rd · Anton ground · **Cal in the cellar** · **the coterie, 3rd** |
-| [**Parlour**](places/place.tattoo-parlor.md) | Phl/Cho/San | Frank owns it; Jie Lin has the back-door key | Nikodem · Donte · Hoffer · Jie Lin · Rick in the doorway |
+| [**Parlour**](places/place.tattoo-parlor.md) | Phl/Cho/San | Frank owns it; Jie Lin has the back-door key | Nikodem · Donte · Jie Lin · Rick in the doorway |
 | [**Church**](places/place.church.md) | San | the ladies | Beto · Lee · Rick |
 | [**Loan shark**](places/place.loan-shark.md) | Mel | the shark, through Paul | Paul · Vic · Frank |
 | [**Club**](places/place.nightclub.md) | San | not the Kettle — **north, and outside the basin** | Braden on the door · Ybarra in the car park · Jie Lin on the cars |
@@ -365,9 +365,11 @@ Each **answers to** the next. Link by link in
 [`relations/the-machine.md`](relations/the-machine.md).
 
 ```
-Rick → Hoffer → Jie Lin → Bailey → Vic → Justin → Braden → Ybarra →
+Rick ✗ Hoffer ✗ Jie Lin → Bailey → Vic → Justin → Braden → Ybarra →
 Frank → Cal → Beto → Donte → Lee → Nikodem → Duchesne → Paul → [ the shark ]
 ```
+
+`✗` = broken. Hoffer is dead, so links [1] and [2] are gone.
 
 **Five of the fifteen links run through somebody who does not know they are in
 one** — Rick, Jie Lin, Bailey/Vic, Justin/Braden, Donte/Lee. That is the answer to
@@ -422,7 +424,7 @@ For anything else ask `search_rules` — and **check the book and page it return
 
 ---
 
-*Updated 2026-08-23; translated to English 2026-08-24. **`MESA.md` was merged in
+*Updated 2026-11-14 (the Tuesday interlude); translated to English 2026-08-24. **`MESA.md` was merged in
 here** on 2026-08-18 — two derived files carrying the same tables is how two
 versions of the district start to exist. If a clock moved or the players found
 something out, edit **§1** before you close the notebook.*

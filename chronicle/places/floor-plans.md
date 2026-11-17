@@ -100,14 +100,14 @@ invented to make its numbers close.
 > around the cut used to.
 >
 > *Worth noting what this does for free: the club becomes the only place in
-> reach that is **outside and above** the bowl. That is where Zwei (Luana's
-> character) became the bowl.*
+> reach that is **outside and above** the bowl. That is where Zwei
+> became the bowl.*
 >
 > **2 · The alley is a CROSS, not a line.** The drawing above shows only the
 > horizontal arm. There is also a **vertical arm**, dividing the west column —
 > **Squat** and **parlour** — from the east column — **church** and **cellphone
 > shop**. Session 0's bodies sat in a bin on the south stretch of that vertical
-> arm, **between the parlour and the cellphone shop**, and that is the way Abel
+> arm, **between the parlour and the cellphone shop**, and that is the way Andreas
 > went south, obfuscated, to the Foundry fence.
 >
 > ```
@@ -557,7 +557,7 @@ it's the one that has an owner.
 ### The iron bar on door 1 — `session 1`
 
 **Invented at the table on 2026-08-23, recorded here.** Door 1 is not just a
-lock: it has an **iron bar across it, on the dry side.** In session 1 Abel
+lock: it has an **iron bar across it, on the dry side.** In session 1 Andreas
 picked the lock, pushed, felt the play, and did not open the door.
 
 *This fixes a problem the plan had that nobody had noticed: the water stops

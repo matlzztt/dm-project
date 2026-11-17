@@ -112,11 +112,11 @@ true on the first night out, at about 05:00, with dawn at 06:12.
 
 They came in through the back door, crossed the dead kitchen, went down the
 cellar stairs, and **waded the water** — four submerged steps, then fifteen metres
-of it. At the far side Abel picked the lock on **steel door 1** and could not open
+of it. At the far side Andreas picked the lock on **steel door 1** and could not open
 it: an **iron bar across it on the dry side** held. He pushed it far enough to
 feel the play and not far enough to see anything. **Nobody saw the boiler house
 and nobody saw Cal.** Then Anton opened it from the other side and walked out.
-Abel attempted a chokehold from behind and lost an elbow to Prowess. **Renee then
+Andreas attempted a chokehold from behind and lost an elbow to Prowess. **Renee then
 gave them the northernmost room on the third floor**, and they went up **by the
 front door**, where Rick Aycoke was sleeping.
 

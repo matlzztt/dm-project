@@ -55,10 +55,10 @@ problem.*
 
 | Who | Printed line | Wants | Tonight |
 |---|---|---|---|
-| **Nikodem** [3] | *"Of course I can hook you up, yeah I know a guy."* p.13 | to move the shipment | pays first, is genuinely scared, didn't do it |
-| **Jie Lin** [14] | *"Young and restless, pack of smokes and a red jacket."* p.21 | that Jaguar | at the club till 04:00. **The back-door key is his** |
-| **Rick** [16] | *"THEY ARE ALL AROUND US AND USE US FOR FUEL."* p.17 | **one person to really listen** | **saw everything.** Never been asked |
-| **Frank** [8] | *"…fix it by yelling."* p.12 | a cab, right now | asleep upstairs. Comes down at noise |
+| **Nikodem** · rung 3 | *"Of course I can hook you up, yeah I know a guy."* p.13 | to move the shipment | pays first, is genuinely scared, didn't do it |
+| **Jie Lin** · rung 14 | *"Young and restless, pack of smokes and a red jacket."* p.21 | that Jaguar | at the club till 04:00. **The back-door key is his** |
+| **Rick** · rung 16 | *"THEY ARE ALL AROUND US AND USE US FOR FUEL."* p.17 | **one person to really listen** | **saw everything.** Never been asked |
+| **Frank** · rung 8 | *"…fix it by yelling."* p.12 | a cab, right now | asleep upstairs. Comes down at noise |
 | **The dead man** | — | — | good coat, no wallet, sat down for it |
 
 ---

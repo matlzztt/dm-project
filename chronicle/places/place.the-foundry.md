@@ -112,7 +112,7 @@ and [`narration/opening.md`](../narration/opening.md) for the suggested start.
 *See [`../sessions/001-the-fourth-presence.md`](../sessions/001-the-fourth-presence.md).*
 
 At about 05:30, rather than sleep beside an alley with two of session 0's bodies
-in a bin, **Abel moved them here.** He dragged both to the fence of the
+in a bin, **Andreas moved them here.** He dragged both to the fence of the
 industrial complex and put them on a warehouse roof. One stayed on the roof.
 **The other went through a window panel and landed inside**, noisily and
 messily. *That is the current state of this location and it is worse than the
@@ -121,8 +121,8 @@ alley was.*
 **Why it is worse, in three lines nobody at the table has worked out yet:**
 
 - **This is the slayer's building.** Ronald Duchesne walks this site — it is his
-  `place:` — and he is already on step 1 of his ladder with a photograph of the
-  alley. He now has a second scene, on ground he covers by routine, with the
+  `place:` — and he is on rung 3 of his ladder as of Tuesday, with a
+  photograph of the empty alley. He now has a second scene, on ground he covers by routine, with the
   same signature.
 - **Beto's crew come twice a week**, Tuesdays and Saturdays, four men and a van,
   and they are stripping the very galleries under the pour floor. They are not

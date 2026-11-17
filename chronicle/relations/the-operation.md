@@ -333,7 +333,7 @@ What that produces, without writing a single new line:
 They did not reach the operation, but they brushed it from three sides at once and
 you introduced none of them:
 
-- **They reached the door.** Abel picked the lock on steel door 1 and did not open
+- **They reached the door.** Andreas picked the lock on steel door 1 and did not open
   it — the iron bar held. **Fifteen metres of water and one bar separate the table
   from the furnace**, and they know the door exists.
 - **They crossed the water without noticing it was a lock.** §4's central claim —

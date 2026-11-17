@@ -150,7 +150,7 @@ with the lights on and the window facing the street.*
 
 ## 3 · Who is here tonight
 
-### **Nikodem Petrovsky** — dealer · link [3] · Phlegmatic · *the client*
+### **Nikodem Petrovsky** — dealer · rung 3 · Phlegmatic · *the client*
 
 *Early forties, zip fleece, clean trainers replaced before they wear out, a face
 that counts the room before it sits down in it. **For two months the care has
@@ -168,7 +168,7 @@ pretending he isn't frightened.** He names the fee first and he pays it.
 and he will say it out loud if pushed once: **that room is Ybarra's in three
 nights.***
 
-### **Jie Lin** — valet · link [14] · Phlegmatic · *the alibi that isn't one*
+### **Jie Lin** — valet · rung 14 · Phlegmatic · *the alibi that isn't one*
 
 *Nineteen or twenty. Red club jacket with the badge sewn on crooked, cheap shoes
 kept polished, cigarette behind the ear, a keyring he is proud of. Moves at
@@ -183,7 +183,7 @@ tattooist's brother owes him and that is how it is being repaid. So either
 somebody copied it, or he lent it, or he left it somewhere. *He will not
 volunteer which. He is nineteen and he has just realised how bad this looks.*
 
-### **Rick Aycoke** — preacher · link [16] · Choleric · *the only witness*
+### **Rick Aycoke** — preacher · rung 16 · Choleric · *the only witness*
 
 *Sixty, weathered dark from being outdoors. Three coats, a bundle of carrier
 bags, boots that don't match. The board is his whole silhouette, waist height,
@@ -203,7 +203,7 @@ in the district and nobody has ever asked him anything.
 > also the man who has probably already seen what the players are**, and he is
 > going to be delighted rather than afraid.
 
-### **Frank Meyer** — landlord · link [8] · Choleric · *the complication upstairs*
+### **Frank Meyer** — landlord · rung 8 · Choleric · *the complication upstairs*
 
 *Fifties, big and going soft, red in the face before he opens his mouth. Polo
 shirt straining a button, keys on a belt loop, wedding ring he turns with his
