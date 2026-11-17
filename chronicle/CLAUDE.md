@@ -50,7 +50,7 @@ about it. **It is finished and frozen.** Do not propose work on it.
    every correction made to date. **Read this before you write anything.**
 
 Then, when you need them: [`places/floor-plans.md`](places/floor-plans.md) for
-geography, [`people/README.md`](people/README.md) for the roster,
+geography, [`people/README.md`](people/README.md) for the list of people,
 [`quests/`](quests/README.md) for **the main quest**
 ([`quest.main-the-athanor.md`](quests/quest.main-the-athanor.md) — the operation,
 the cellar and the end of Duchesne's arc) plus five one-night quests, with
@@ -160,10 +160,11 @@ relations: [13, 14]              # link numbers in relations/the-machine.md
 status: alive                    # alive | captive | dead | gone | unknown
 ```
 
-Then **update the tables they appear in**: the roster in
-[`people/README.md`](people/README.md) and the cast in
-[`dossier.md`](dossier.md) §4. Both are derived, and a derived table that lies
-is worse than no table.
+Then **update the one cast table**, in [`dossier.md`](dossier.md) §4, and the
+*Who is standing in it* table of their place file if they stand somewhere.
+[`people/README.md`](people/README.md) is only a list of links since
+2026-11-17; add a link there for a new person. A derived table that lies is
+worse than no table, which is why there is now one.
 
 ### Record a session
 

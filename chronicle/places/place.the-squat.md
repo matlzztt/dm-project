@@ -96,7 +96,7 @@ were there.
 
 | Rung | Who | Why they are here |
 |---|---|---|
-| 7 | **Cal Bremer**, punk | *Lives here rent-free and does not know that is a repayment* |
+| 7 | **Cal Bremer**, thin-blood | **Captive in the sub-basement**, behind steel door 1. *Was a printed punk who lived here rent-free* |
 | 11 | **Justin Kucharski**, dog walker | *Hears everything, because nobody is careful around him* |
 | 13 | **Jon Bailey**, anarchist | *The notebook is under a mattress on this floor* |
 | — | **Renee Galvez**, Caitiff | *Third floor. Lives here. Hunts here and the Foundry* |

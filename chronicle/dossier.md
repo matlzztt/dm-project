@@ -307,32 +307,39 @@ operation, with citations:
 
 ## The cast — nineteen rows
 
-One file per person in [`people/`](people/README.md); what each of them looks
-like in [`people/appearance.md`](people/appearance.md).
+**This is the only cast table.** One file per person in
+[`people/`](people/README.md) — the frontmatter there is the source, and this
+table follows it. What each of them looks like is in
+[`people/appearance.md`](people/appearance.md). Trade pages are the
+*Storyteller's Toolkit*.
 
 | # | Who | Trade | Where | Res. | The single thing |
 |---|---|---|---|---|---|
-| 1 | **Paul Carson** | salesman | Loan shark | Mel | the shark's front; has never met him either |
-| 2 | **Ronald Duchesne** | **slayer** | Foundry | Mel | has killed one — **and it was the wrong one** |
-| 3 | **Nikodem Petrovsky** | dealer | Parlour | Phl | knows everything, holds the key to the dry door |
-| 4 | **Lee Pan** | clubber | Church | San | 11,000 photos, one of them is evidence |
-| 5 | **Donte Mitchell** | biker | Parlour | Cho | saving up to leave |
-| 6 | **Beto Tejada** | labourer | Church | Phl | the paper list, eleven weeks on it |
-| 7 | **Cal Bremer** | *thin-blood* | **cellar** | — | being bled. Killed Duchesne's brother |
-| 8 | **Frank Meyer** | cuckold | Loan shark | Cho | owns the parlour and the Squat |
-| 9 | **Bastiano Ybarra** | detective | Club | Phl | bought, and still working the case |
-| 10 | **Braden Cortez** | actor | Club | San | wants eternal youth, and will recognise it |
-| 11 | **Justin Kucharski** | dog walker | Squat | San | Renee's only brake, and does not know it |
-| 12 | **Vic Evans** | drunk | Loan shark | Mel | remembers everything |
-| 13 | **Jon Bailey** | anarchist | Squat | Cho | the notebook, under a mattress |
-| 14 | **Jie Lin** | valet | Parlour | Phl | the key, the tin, the car he will not mention |
-| 15 | **Matt Hoffer** | mugger | Parlour | Cho | **dead** — drained in session 0, found Tuesday |
-| 16 | **Rick Aycoke** | ranter | Church | Cho | right about everything; nobody believes him |
-| — | **Renee Galvez** | Caitiff BP1 | Squat, 3rd | — | over-polite; she is auditioning. **Anton's childe**, and neither says it |
-| — | **Anton Reyes** | Caitiff BP1 | Squat, ground | — | friendly, jailer, **Blood Bound** — by Dominate, not by a sire. **Three memory gaps, never pressed** |
-| — | **The shark** | Kindred, **Lasombra** | **off the map** | — | a government asset. **Cannot be recorded, so cannot come** |
+| 1 | [**Paul Carson**](people/person.paul-carson.md) | salesman *(p.17)* | Loan shark | Mel | the shark's front; has never met him either |
+| 2 | [**Ronald Duchesne**](people/person.ronald-duchesne.md) | **slayer** *(p.19)* | Foundry | Mel | has killed one, by day — **and it was the wrong one** |
+| 3 | [**Nikodem Petrovsky**](people/person.nikodem-petrovsky.md) | dealer *(p.13)* | Parlour | Phl | knows everything, holds the key to the dry door |
+| 4 | [**Lee Pan**](people/person.lee-pan.md) | clubber *(p.11)* | Church | San | 11,000 photos, one of them is evidence |
+| 5 | [**Donte Mitchell**](people/person.donte-mitchell.md) | biker *(p.9)* | Parlour | Cho | saving up to leave; the copper is the way |
+| 6 | [**Beto Tejada**](people/person.beto-tejada.md) | labourer *(p.15)* | Church | Phl | the paper list, eleven weeks on it |
+| 7 | [**Cal Bremer**](people/person.cal-bremer.md) | punk *(p.17)*, now *thin-blood* | **cellar** | — | being bled. Killed Duchesne's brother |
+| 8 | [**Frank Meyer**](people/person.frank-meyer.md) | cuckold *(p.12)* | Loan shark | Cho | owns the parlour and the Squat |
+| 9 | [**Bastiano Ybarra**](people/person.bastiano-ybarra.md) | detective *(p.17)* | Club | Phl | bought, and still working the case |
+| 10 | [**Braden Cortez**](people/person.braden-cortez.md) | actor *(p.9)* | Club | San | wants eternal youth, and will recognise it |
+| 11 | [**Justin Kucharski**](people/person.justin-kucharski.md) | dog walker *(p.13)* | Squat | San | Renee's only brake, and does not know it |
+| 12 | [**Vic Evans**](people/person.vic-evans.md) | drunk *(p.13)* | Loan shark | Mel | remembers everything |
+| 13 | [**Jon Bailey**](people/person.jon-bailey.md) | anarchist *(p.9)* | Squat | Cho | the notebook, under a mattress |
+| 14 | [**Jie Lin**](people/person.jie-lin.md) | valet *(p.21)* | Parlour + club | Phl | the key, the tin, the car he will not mention |
+| 15 | [**Matt Hoffer**](people/person.matt-hoffer.md) | mugger *(p.16)* | Parlour | Cho | **dead** — drained in session 0, found Tuesday |
+| 16 | [**Rick Aycoke**](people/person.rick-aycoke.md) | ranter *(p.17)* | Church + parlour doorway | Cho | right about everything; nobody believes him |
+| — | [**Renee Galvez**](people/person.renee-galvez.md) | Caitiff · 13th · BP 1 · Grim Reaper | Squat, 3rd | — | over-polite; she is auditioning. **Anton's childe**, and neither says it |
+| — | [**Anton Reyes**](people/person.anton-reyes.md) | Caitiff · 12th · BP 1 · Grim Reaper | Squat, ground | — | friendly, jailer, **Blood Bound** — by Dominate, not by a sire. **Three memory gaps, never pressed** |
+| — | [**The shark**](people/person.the-shark.md) | Kindred, **Lasombra** | **off the map** | — | a government asset. **Cannot be recorded, so cannot come** |
 
 `Mel` Melancholy · `Phl` Phlegmatic · `San` Sanguine · `Cho` Choleric
+
+**Two people work in more than one room.** Jie Lin parks cars at the club and
+clocks in at the parlour. Rick stands in front of the church and sleeps in the
+parlour doorway. Their files place them at the first.
 
 **Feed on the person, not the room** — they were placed by printed supporting
 cast, not by Resonance, so an individual's and the site's almost never match.
