@@ -229,7 +229,7 @@ Three things worth pinning in the prompt, because models slip on them:
   months from anyone explaining what they are. **Neither can Cal** — the
   Merit `Lifelike` makes him a medically living body, and he spent two years
   passing as an addict precisely because of it.
-- **The shark has no portrait, on purpose.** He's a voice on a telephone and
+- **The shark has no portrait, on purpose.** He's a pager number and
   a signature, has never set foot in the Kettle, and that absence is exactly
   his value. If he ever needs a face, that's a chronicle decision, not an
   entry on this sheet.

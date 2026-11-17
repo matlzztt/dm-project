@@ -40,7 +40,7 @@ all arrive at the same address.*
 
 **The shark, through Paul Carson, and neither of them has met the other's
 boss.** *Paul is the front and the voice and the man in the chair; the shark
-is a phone call and a signature and has never been to the Kettle; above the
+is a pager number and a signature and has never been to the Kettle; above the
 shark is something else that nobody in this document has ever seen.* The
 office is the exact point where the district's chain leaves the page — see
 [the machine](../relations/the-machine.md), which stops here on purpose.

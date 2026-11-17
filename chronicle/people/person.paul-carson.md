@@ -26,7 +26,7 @@ status: alive
 as though he might. The patter is not a cover any more, it is a reflex he
 cannot switch off, and it runs even when he is telling somebody that the
 interest has doubled. He is the top of this page and the bottom of somebody
-else's: the shark is a voice on a phone and Paul has never met him either.
+else's: the shark is a pager number and Paul has never met him either.
 The one thing he does that he cannot explain is move Rick Aycoke out of the
 shop doorway before the shark's people arrive — perhaps forty times now, and
 he has begun counting, which is what a man does just before he stops. Play him

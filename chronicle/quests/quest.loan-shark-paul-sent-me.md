@@ -45,7 +45,7 @@ breaking things.
 
 **Why Paul Carson cannot fix it the normal way.** Paul is the shark's front and
 the only thing he wants is the commission. Reporting a leak upward means telling
-a voice on a telephone that the Kettle is not under control, **and that is worse
+a pager number that the Kettle is not under control, **and that is worse
 than the loss.** So Paul is smiling, and counting, and doing nothing — *which is
 exactly what a man does just before he stops doing nothing.*
 
@@ -182,33 +182,21 @@ and fix it by yelling."** *(p.12)*
 and he has been shouting about it in the phone shop ever since. He is the loudest
 source in the quest and about sixty percent accurate.
 
-### **The man doing it** — *and who he is depends on a call you have already made*
+### **The man doing it** — *the one Jie Lin gave Hoffer's week to*
 
-**Decided 2026-08-24: Hoffer died in that alley in session 0.** Use the second
-branch below — the impostor, not Hoffer himself. The first branch stays for
-reference only.
+Hoffer died in that alley in session 0. So it is **the man Jie Lin gave the
+week to instead** — a face the table has never seen, from four blocks over, who
+inherited the parlour queue and found a better idea in it: **four words open a
+door that a knife does not.** He is not clever. He found one good idea and he is
+running it into the ground. *Give him a name at the table and write it down.*
 
-**If Matt Hoffer is alive:** it is him.
-
-*Early thirties, entirely average, hood up, grey sweatshirt under a dark jacket,
-gloves in any weather. Nervy around the eyes, jaw working. Looks over his shoulder
-more than the job requires.*
+He is the same printed archetype as Hoffer *(`mugger`, Toolkit p.16)*:
 
 → **"Just give me your phone and your wallet and nobody has to get hurt."** *(p.16)*
 → **Wants:** *"Your fucking phone and wallet are you fucking deaf?!"* *(p.16)*
 
-**And it explains where he has been.** He had the parlour queue this month —
-the best mugging in the Kettle — and he stopped showing up, because **he worked
-out that four words open a door that a knife does not.** He is not clever. He
-found one good idea and he is running it into the ground.
-
-**If Hoffer died in that alley in session zero:** it is **the man Jie Lin gave the
-week to instead** — a face the table has never seen, from four blocks over, who
-inherited the queue and inherited the idea with it. *Everything below plays
-identically. Give him a name at the table and write it down.*
-
-**Either way he is not alone.** He has picked up two others in two weeks, because
-the thing about a good idea is that it recruits.
+**He is not alone.** He has picked up two others in two weeks, because the thing
+about a good idea is that it recruits.
 
 ---
 
@@ -420,11 +408,8 @@ Turns and Out, and remember that the two hired men run and the third one doesn't
 
 ## 8 · Write this down before you close the notebook
 
-- [x] **Whether Matt Hoffer was alive** — decided 2026-08-24: no, he died in
-      session 0. `person.matt-hoffer.md` and links **[1]** and **[2]** in
-      [`../relations/the-machine.md`](../relations/the-machine.md) are already
-      updated. What tonight still settles is **the impostor's fate** — dead,
-      captured, or working for the table.
+- [ ] **The impostor's name and fate** — dead, captured, or working for the
+      table.
 - [ ] **What Paul learned**, which is the real outcome of the night.
 - [ ] **Whether the table is in the book now.**
 - [ ] **Whether Duchesne got involved**, and which rung he is on afterwards.
@@ -450,7 +435,6 @@ session in [`../sessions/`](../sessions/).
   chain: [`../relations/the-operation.md`](../relations/the-operation.md).
 - **The racket above the shark →** the printed hunting rule for this site, and
   the whole chronicle in one line. **Hold it.**
-- **Hoffer resolved →** unblocks a decision that has been open since session zero.
 
 ---
 
@@ -467,6 +451,6 @@ front who decides who collects, and Duchesne on the book for eight months
 parlour queue and Hoffer's month (links 1 and 2); Vic repeating what he hears
 (link 4). **Invented here, 2026-08-21:** the impostor's two weeks, the three
 victims and their contradicting counts, the four words, how he picks his targets,
-and the four endings. **No new person, place or link** — the impostor is either
-Hoffer or the man who took his week, and the two he recruited are nameless. See
+and the four endings. **No new person, place or link** — the impostor is the man
+who took Hoffer's week, and he and the two he recruited are nameless. See
 [`../provenance.md`](../provenance.md).*

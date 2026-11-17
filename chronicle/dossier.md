@@ -178,7 +178,7 @@ that is §3, deliberately.
 |---|---|---|---|---|
 | **Parlour** | [**Wet Ink**](quests/quest.parlour-wet-ink.md) | a crime scene with a deadline | two men come back through the door nobody is watching | a cup of ink with vitae in it, and Rick with his listener |
 | **Squat** | [**No One Keeps a List**](quests/quest.squat-no-one-keeps-a-list.md) | hunting an object in a building with no record | a handover in the alley, with dogs — and Anton if they go inside | ninety pages with everybody's name in them, **including theirs** |
-| **Loan shark** | [**Paul Sent Me**](quests/quest.loan-shark-paul-sent-me.md) | a manhunt on a clock | three men with a knife and a chain in a dead-end alley. **The hardest of the four** | Hoffer resolved, and maybe a line in the book |
+| **Loan shark** | [**Paul Sent Me**](quests/quest.loan-shark-paul-sent-me.md) | a manhunt on a clock | three men with a knife and a chain in a dead-end alley. **The hardest of the four** | the impostor named, and maybe a line in the book |
 | **Church** | [**Nobody Gets Searched**](quests/quest.church-nobody-gets-searched.md) | a theft in a closed room — with no lock | they break a boy's hand in front of thirty people, and **somebody there has True Faith** | a burn that will not close, and a room you can no longer walk into carelessly |
 | **Club** | [**The Car Jie Lin Won't Mention**](quests/quest.nightclub-the-car-jie-lin-wont-mention.md) | an eleven-month cold case, parked in the room where it happened | the car park at three, and **the only firearm in the five** | Ybarra pointed somewhere — and you decide where |
 

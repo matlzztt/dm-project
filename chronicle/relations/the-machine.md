@@ -137,7 +137,7 @@ book. He put Duchesne on it eight months ago for the simplest reason in this
 document: Duchesne collects on the first visit, every time, and does not
 enjoy it.
 
-**And above Paul Carson** is a voice on a phone who has never been to the
+**And above Paul Carson** is a pager number that has never been to the
 Kettle, and above him something else. That is the end of the page and not the
 end of the chain, and no one in this document has ever seen further up it than
 one rung.

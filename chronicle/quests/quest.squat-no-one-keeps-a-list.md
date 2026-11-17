@@ -373,8 +373,9 @@ things and one false thing, and do not say which is which.** Suggested:
   *(Which is real — link [11].)*
 - **True.** Vic Evans signed something in the back room of the phone shop
   eighteen months ago and Justin Kucharski kept the carbon copy. *(Link [5].)*
-- **True.** Rick Aycoke goes quiet when there are police, and Matt Hoffer buys
-  him cigarettes. *(Link [1] — and Bailey has written down the district's
+- **True, until session 0.** Rick Aycoke goes quiet when there are police, and
+  Matt Hoffer buys him cigarettes. *(Link [1], broken now that Hoffer is dead —
+  and Bailey has written down the district's
   early-warning system without understanding what he is looking at.)*
 - **False.** That Beto Tejada reports to somebody downtown. *(He does not. Bailey
   saw him talking to a foreman and drew a line.)*

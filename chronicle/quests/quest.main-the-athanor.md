@@ -486,9 +486,9 @@ athanor is, in his own words, about himself.
 - **The operation** wants the machine running — which means **Anton**, who
   cannot disobey, and **Nikodem**, who has a key and a reason to be there.
 
-**And the shark wants none of it to be visible.** He is a voice on a telephone,
-he has never set foot in the Kettle, and **the Malkavian never sensed him**
-because the bowl only hears what is inside it. *Do not give him a face. Not in
+**And the shark wants none of it to be visible.** He is a pager number and a
+call box, he has never set foot in the Kettle, and **when Zwei reached for him
+in session 1 he shut her out** on one roll, without a word. *Do not give him a face. Not in
 this act, not as a reward for winning.*
 
 ### If Duchesne comes down with them
