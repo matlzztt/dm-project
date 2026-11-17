@@ -50,13 +50,13 @@ is correct. Full reasoning in
 | Folder | What it holds |
 |---|---|
 | [`people/`](people/README.md) | **One file per person**, nineteen of them, typed frontmatter. Fifteen printed mortals, three Kindred and the shark. `appearance.md` says what everyone looks like |
-| [`places/`](places/) | The six printed sites, one file each, plus [`floor-plans.md`](places/floor-plans.md) — the district map, walking distances, and each building's floor plan, including the cellar |
+| [`places/`](places/README.md) | The six printed sites, one file each, each with a *Running a scene here* section (hunting rule, situation, d6), plus [`floor-plans.md`](places/floor-plans.md) — the district map, walking distances, and each building's floor plan, including the cellar |
 | [`districts/`](districts/district.the-kettle.md) | The district itself: history, economy, the thesis, and why it's a free zone |
 | [`relations/`](relations/the-machine.md) | Two webs. [`the-machine.md`](relations/the-machine.md) is the horizontal one — fifteen mortal links — with [`map.md`](relations/map.md) derived from it. [`the-operation.md`](relations/the-operation.md) is the vertical one: what the shark is, and what's in the cellar |
 | [`narration/`](narration/README.md) | Read-aloud text, **pt-br and only pt-br** — the English mirror was deleted 2026-08-18 |
 | [`sessions/`](sessions/) | What happened, by night. A session *refers* to entities; it never re-describes them |
 | [`quests/`](quests/README.md) | **Five quests, one file each plus the main arc**, rewritten from scratch 2026-08-21 on an **investigation and combat** brief. Each is self-sufficient: floor plan, cast with printed lines, clue table, printed combat stats, timed steps |
-| [`hooks/`](hooks/the-blood-trade.md) | **The two long threads**, which are ladders rather than closed nights: [`the-hunter.md`](hooks/the-hunter.md) (Duchesne's ladder) and [`the-blood-trade.md`](hooks/the-blood-trade.md) (the ladder into the cellar). Plus [`the-four-buildings.md`](hooks/the-four-buildings.md), who's where tonight |
+| [`hooks/`](hooks/the-blood-trade.md) | **The two long threads**, which are ladders rather than closed nights: [`the-hunter.md`](hooks/the-hunter.md) (Duchesne's ladder) and [`the-blood-trade.md`](hooks/the-blood-trade.md) (the ladder into the cellar). |
 | [`player-guide/`](player-guide/where-players-fit.md) | What the players get: character creation, the first night, where they fit |
 | [`reference/`](reference/rules-quickref.md) | Quick rules reference |
 

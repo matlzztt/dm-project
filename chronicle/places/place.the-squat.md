@@ -174,4 +174,42 @@ scream is not remarkable. Water is on the second floor, so everybody in the
 building passes one landing several times a night. And somebody is always
 awake, which is the reason it is safe and the reason nothing here is private.*
 
+## Running a scene here
+
+> **Printed hunting rule:** *"Hunting tests at -1 Difficulty; fifty percent
+> chance the victim has heroin or oxy in their blood."* — Toolkit p.34.
+
+**At the table:** three-storey three-flat, nobody's collected rent in two
+winters. It's the easiest hunting in the Kettle and the only address where
+arriving at three in the morning needs no explanation. **It's also where Anton
+and Renee live, where the coterie sleeps, and where a fourth sits in the cellar
+whom the Calafrios never counted.**
+
+**The situation this building produces: food is easy and you aren't alone.**
+*It's the only building where both are true at once, and that's what makes it
+a trap rather than a relief.* Feeding here is cheap — and half the blood
+carries heroin or oxy in it, printed.
+
+*And the third mouth is the coterie.* The arithmetic already failed with two
+Reapers in six blocks, and Anton solved half of it by keeping one person in the
+cellar — fed, housed, and exactly as sick as he needs to be. **Cal doesn't look
+like a vampire:** `Lifelike` leaves him clinically alive, with a pulse and
+warmth. *The table will think they've found a hostage.*
+
+### d6 — what's happening tonight
+
+1. **Anton** is on the ground floor, friendly, and asks after the elbow he broke.
+2. **Renee** watches from the third floor, down the stairwell, and doesn't come down.
+3. **Bailey** is handing out flyers, and there's a notebook under his mattress.
+4. **Justin** is back with the dog, and Renee changed the subject when he came in.
+5. There's water running in the basement, and there shouldn't be.
+6. Nobody's awake, and the door in the sub-basement is barred from the other side.
+
+### If they push
+
+It pushes **down**, and the full ladder of triggers is already written:
+[`../hooks/the-blood-trade.md`](../hooks/the-blood-trade.md). Two routes to the
+cell and they never cross — 15 m of water through the building (Anton's) or a
+40 m dry tunnel with Nikodem's key (his). *Compartmentation, on purpose.*
+
 **Read-aloud version:** [`narration/the-squat.md`](../narration/the-squat.md).

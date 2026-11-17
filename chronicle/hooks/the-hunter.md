@@ -273,7 +273,7 @@ been to the funeral, and already killed.
   rung 4.**
 - [`the-blood-trade.md`](the-blood-trade.md) §4 — the decision, and the version
   where they work alongside him. §5, forcer 2, is this file in one line.
-- [`the-four-buildings.md`](the-four-buildings.md) — he is in none of the four
+- [`../places/`](../places/README.md) — he is in none of the four town
   buildings. He is at the **Foundry**, which is where they woke up.
 - [`../dossier.md`](../dossier.md) §3 — the clock.
 

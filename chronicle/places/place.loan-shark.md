@@ -59,7 +59,7 @@ six blocks — more accurate than the electoral roll, per
 | 8 | **Frank Meyer**, cuckold | *Two buildings, one inheritance, and business he will not explain* |
 | 12 | **Vic Evans**, drunk | *Signed something in this room eighteen months ago* |
 
-Full entries in [`../people/mortals.md`](../people/README.md). *Ronald
+Full entries in [`../people/README.md`](../people/README.md). *Ronald
 Duchesne is not listed here and collects for this room anyway, which is
 exactly how Paul prefers it.*
 
@@ -83,5 +83,44 @@ is his job and he is thorough about jobs.*
 stop performing, and he has one crack in him: he has been moving a homeless
 ranter out of a doorway for years and has started counting. A player who
 notices the counting has found the one lever on the top rung of this page.*
+
+## Running a scene here
+
+> **Printed hunting rule:** *"only by muscling into the racket above the loan
+> shark can you hunt on this site."* — Toolkit p.31.
+
+**At the table:** front and back, nothing else. The back room **has no window
+onto anything** — it's the one room in the district you can't see out of and
+can't be seen into. Two chairs and a table: one sits, two stand. The safe is
+bolted to the counter. **The notebook is here.**
+
+**The situation this building produces: you walk in owing, even when you
+don't.** *The back room is blind both ways: nobody sees what happens to you and
+you don't see what's coming in. It's the only room in the Kettle that works
+that way, and that's why it's used for this.*
+
+**The printed rule is the whole chronicle.** The book says you can only hunt
+here by taking the operation **above** the shark. Above the shark is the top of
+the chain — and he **has never set foot in the Kettle**. So the Toolkit has
+already said, mechanically, that this building only opens once the table goes
+after a person who isn't on the map. *Don't hand that person over.* The reward
+for reaching the back of this room is the **notebook** — the complete map of
+who owns whom in six blocks, not the owner.
+
+### d6 — what's happening tonight
+
+1. **Vic** is out front of the shop, and he remembers everything. Including you, if he's seen you.
+2. **Paul** is smiling and selling something that isn't a phone.
+3. **Frank** is inside and shouldn't be. He owns two buildings and still owes.
+4. The back door is ajar. It doesn't stay ajar.
+5. There's an envelope on the counter with no name on it.
+6. Nobody. Shop open, light on, back room locked.
+
+### If they push
+
+It doesn't push toward another building — **it pushes off the map**, and it's
+the only one of the four that does. Hold that. The intermediate step is
+**Duchesne** (rung 2), who's been collecting for the book for eight months and
+is the one person in the neighbourhood who's already killed one of you.
 
 **Read-aloud version:** [`narration/loan-shark.md`](../narration/loan-shark.md).

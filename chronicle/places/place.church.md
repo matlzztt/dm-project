@@ -58,7 +58,7 @@ the easiest one to walk into at three in the morning.*
 | 6 | **Beto Tejada**, laborer | *Carrying something up the steps, as printed* |
 | 16 | **Rick Aycoke**, ranter | *Outside, with the board, until about two* |
 
-Full entries in [`../people/mortals.md`](../people/README.md). *Rick is at
+Full entries in [`../people/README.md`](../people/README.md). *Rick is at
 the door rather than in the pews, which is the position he occupies everywhere
 in this document.*
 
@@ -85,5 +85,51 @@ sincere in both, and not remotely stupid. If the players want an ally who is
 not for sale, this is the only address that has one — and if they want the one
 building whose destruction would turn the whole neighbourhood against them,
 it is the same address.*
+
+## Running a scene here
+
+> **Printed hunting rule:** *"Someone here has True Faith. Suborning the preacher
+> gives you a dot of Influence in the district as long as you keep them."* —
+> Toolkit p.26.
+
+**At the table:** never locks. The shopfront has nothing covering it, so the
+whole room and everybody in it is visible from the street. It's the warmest
+room in six blocks. **Somebody here has True Faith and you don't know who.**
+
+**The ladies** have no link in the chain, and that's the point. They are the
+women in their sixties and seventies who open the door, make the coffee and
+keep the neighbourhood standing — *"Church ladies keeping the neighborhood
+together"* (p.26). **One of them has True Faith** *(printed, p.26)*, and it isn't
+announced.
+
+**The situation this building produces: getting in is easy and acting is
+public.** Unlocked door, the whole room visible from the street, and always
+people around. There's no corner here. *Whatever you do in this room, somebody
+tells afterward — and the one who tells is Rick, who's already right about
+everything and whom nobody listens to.* Rick is the only one who already knows.
+Giving him what he wants is the most dangerous and most generous thing
+available in this room.
+
+**True Faith is the ruler.** Don't announce who has it. *Let it be the
+seventy-year-old offering coffee, and let the table discover it by the
+discomfort before they discover it by the rule.* And the printed prize is
+real: suborning the preacher is worth a dot of Influence in the district for
+as long as they hold it — **and this church's preacher is the one man in the
+neighbourhood who already knows the truth.**
+
+### d6 — what's happening tonight
+
+1. **Beto's** paper list is in his pocket, and **Cal's** name has been on it for eleven weeks.
+2. **Lee** is showing photos to anyone who'll look. There are eleven thousand, and one is proof.
+3. **Rick** comes in to warm up and stops talking when he sees you.
+4. Service in progress. Thirty people, and one of them isn't singing.
+5. One of the ladies offers coffee and won't take no for an answer.
+6. The door's open, the room's empty, and one chair is knocked over.
+
+### If they push
+
+Pushes toward the **Parlour** (Rick keeps that doorway too) or the **Squat**
+(Cal's name on the list, link [10]). The church holds nothing — it
+**transmits**.
 
 **Read-aloud version:** [`narration/church.md`](../narration/church.md).

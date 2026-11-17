@@ -211,10 +211,8 @@ The five above **do not touch it**, deliberately. Run them while §3's clocks mo
 **Table handouts, one page per quest, ending in the prop you hand the players:**
 [`quests/handouts/`](quests/handouts/README.md).
 
-*Who is in each building, with a line, a want and a d6:*
-[`hooks/the-four-buildings.md`](hooks/the-four-buildings.md) — **a snapshot dated
-after session 0, and session 1 aged three of its premises**; it says so at the
-top.
+*Who is in each building, with a d6 for tonight:* each file in
+[`places/`](places/README.md), section *Running a scene here*.
 
 ## Four one-line triggers, if you need a scene now
 
@@ -354,8 +352,8 @@ cast, not by Resonance, so an individual's and the site's almost never match.
 Melancholy → Fortitude, Obfuscate · Phlegmatic → Auspex, Dominate · Sanguine →
 Blood Sorcery, Presence · Animal → Animalism, Protean.
 
-**Each building's printed hunting rule** is in
-[`hooks/the-four-buildings.md`](hooks/the-four-buildings.md) — and the Loan shark's
+**Each building's printed hunting rule** is in its file in
+[`places/`](places/README.md) — and the Loan shark's
 is the whole chronicle: you can only hunt there by taking the operation **above**
 the shark, who is a person not on the map.
 
@@ -413,7 +411,7 @@ For anything else ask `search_rules` — and **check the book and page it return
 | what a person does to whom | [`relations/the-machine.md`](relations/the-machine.md) · [`map.md`](relations/map.md) |
 | the whole operation, with citations | [`relations/the-operation.md`](relations/the-operation.md) |
 | the map, walking distances, the cellar | [`places/floor-plans.md`](places/floor-plans.md) |
-| who is in each building tonight, with a line and a d6 | [`hooks/the-four-buildings.md`](hooks/the-four-buildings.md) |
+| who is in each building tonight, with a d6 | [`places/`](places/README.md) — each file, *Running a scene here* |
 | a building's full quest, step by step | [`quests/`](quests/README.md) |
 | text to read aloud | [`narration/`](narration/README.md) — **pt-br, and the only copy** |
 | whether something is printed or invented | [`provenance.md`](provenance.md) |

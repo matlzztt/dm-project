@@ -90,4 +90,41 @@ Third, this is where they meet the competition: it is the site the generator
 originally handed both Renee and Anton, and it is still where two Kindred
 working a six-block district would inevitably collide.*
 
+## Running a scene here
+
+> **Printed hunting rule:** *"It's very hard to hunt in the parlor unless you're the
+> tattooist."* — Storyteller's Toolkit p.35.
+
+**At the table:** open until four. The shopfront shows the whole waiting room
+to the street. The back room has no window at all. Three entrances, and the
+back-door key isn't the tattooist's. **Nobody feeds here.**
+
+**The situation this building produces: you need a thing, and it isn't blood.**
+A name, a document, a weapon, a car nobody mentions, an answer. Nikodem is the
+door to all of them and the price is never money — *it's a favour banked, and he
+banks them carefully.*
+
+*And the shopfront is half the cost.* The whole waiting room is visible from
+the street, and this is the only lit window for blocks. **Whoever sees you go
+in, saw you.** The back room solves that and its key belongs to the valet, not
+the owner — so using the back means asking Jie Lin, and asking Jie Lin means
+owing Jie Lin.
+
+### d6 — what's happening tonight
+
+1. **Jie Lin** is closing up out back, and there's a car parked in the alley he won't mention.
+2. **Donte** counts money at the front table, in small bills, twice.
+3. **Rick** is in the doorway with his board. He stares at you and doesn't look away.
+4. **It's Hoffer's week in the queue, and Hoffer is dead.** Jie Lin is asking around for someone to take it.
+5. **Nikodem** is in the back with the door shut and the waiting room full, and nobody's complaining.
+6. Somebody's getting tattooed at three in the morning, and it isn't a customer.
+
+### If they push
+
+The building's owner is **Frank Meyer** (rung 8), who also owns the Squat.
+Pushing here pushes toward the **Loan shark** — and Toolkit p.35 mentions,
+printed, alchemical ink that marks Kindred flesh and Ritual-effect glyphs
+tattooed in **vitae-laced ink**. *If the shipment arrives, this building stops
+being just the door and becomes its destination.*
+
 **Read-aloud version:** [`narration/tattoo-parlor.md`](../narration/tattoo-parlor.md).

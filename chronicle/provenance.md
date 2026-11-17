@@ -319,7 +319,9 @@ frontmatter by hand before writing anything.
 
 ## The four buildings, and four printed hunting rules (2026-08-13)
 
-[`hooks/the-four-buildings.md`](hooks/the-four-buildings.md) is a Storyteller
+`hooks/the-four-buildings.md` *(merged into `places/` on 2026-11-17; each
+building's part is now its file's "Running a scene here" section, and the
+index and diagram are in `places/README.md`)* was a Storyteller
 handout: one signature situation and a d6 per building, plus a five-second
 index from *what the scene needs* to *who*. Matheus's three decisions shape it
 — it **points rather than repeats** (only the printed `who` line is carried,

@@ -58,12 +58,12 @@ one-page table sheets in [`quests/handouts/`](quests/handouts/README.md) — and
 [`hooks/`](hooks/the-blood-trade.md) for the two long ladders,
 [`sessions/`](sessions/) for what happened.
 
-**Running a scene inside one of the four buildings**, rather than reading:
-[`hooks/the-four-buildings.md`](hooks/the-four-buildings.md). One printed hunting
-rule, one signature situation and a d6 per building, and an index from what the
-scene needs to who provides it. It is a **snapshot dated after session 0**, not
-a durable fact, and it points at `people/` and `relations/` rather than
-restating them.
+**Running a scene inside one of the buildings**, rather than reading: that
+building's file in [`places/`](places/README.md), section *Running a scene
+here* — the printed hunting rule, the situation, a d6 and where it pushes.
+[`places/README.md`](places/README.md) has the index from what a scene needs to
+who provides it. `hooks/the-four-buildings.md` held this until 2026-11-17 and
+was merged into those files.
 
 **`dossier.md` is derived and says so.** It re-renders; it is never the source.
 If it disagrees with `people/`, `places/` or `relations/`, those win and the

@@ -175,8 +175,8 @@ and they stay in [`../hooks/`](../hooks/the-blood-trade.md):
 | **O caçador** | [`../hooks/the-hunter.md`](../hooks/the-hunter.md) | Duchesne's ladder: six rungs measured in weeks. **He comes; he does not need to be led** |
 
 And for a scene in a building that is *not* one of these five:
-[`../hooks/the-four-buildings.md`](../hooks/the-four-buildings.md) — who is in each
-building tonight, with a d6 of what is going on.
+that building's file in [`../places/`](../places/README.md) — who is there
+tonight, with a d6 of what is going on.
 
 ---
 
