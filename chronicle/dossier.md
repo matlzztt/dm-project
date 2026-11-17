@@ -19,7 +19,7 @@ Kettle is a **newly designated Anarch free zone**: no Prince, no Sheriff, nobody
 with authority watching. That is what makes everything below possible
 *(Camarilla p.114 — [`districts/district.the-kettle.md`](districts/district.the-kettle.md))*.
 
-**That is now ending, as of 2026-08-25.** Session 1 left a drained body where
+**That is now ending.** Session 1 left a drained body where
 children found it. The Camarilla's people in the police department will bury the
 file, and **burying it is what tells them something is here.** The agreement not to
 come was an opening condition, not a law. See §3.
@@ -33,10 +33,10 @@ checkable. Mechanical vocabulary stays English because it is a search key.
 
 ## What is live right now
 
-**After session 1** *(played 2026-08-23, record revised 2026-08-24 —
-[`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md))*,
-**and after the day between** *(adopted 2026-11-14 —
-[`sessions/001-interlude-the-day-between.md`](sessions/001-interlude-the-day-between.md))*. **Sessions 0 and 1 are the same night.** Then came a Tuesday the
+**After session 1**
+([`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md))
+**and the day between**
+([`sessions/001-interlude-the-day-between.md`](sessions/001-interlude-the-day-between.md)). **Sessions 0 and 1 are the same night.** Then came a Tuesday the
 coterie slept through. **Session 2 opens at dusk, about 16:45, on that Tuesday.**
 **Prep for it:** [`sessions/002-prep-the-first-night-of-police.md`](sessions/002-prep-the-first-night-of-police.md) — prepared, not played.
 
@@ -54,21 +54,19 @@ coterie slept through. **Session 2 opens at dusk, about 16:45, on that Tuesday.*
 | **Braden has the word "drained"** and their faces from the club door | He starts reading the door list differently | [`people/person.braden-cortez.md`](people/person.braden-cortez.md) |
 | **The file will be buried within the week**, by the Camarilla's people, not by anyone in the Kettle | Everyone who watches it go draws a different wrong conclusion | interlude §6.6 |
 
-**Rows in the table below that the day between made stale:** the bodies row (one
-is found) and Rick's row (he spent it in a crowd). The rows stay as the record of
-session 1.
+**Still live from session 1:**
 
 | What is live | What it has already cost | Check |
 |---|---|---|
 | **The coterie sleeps on the Squat's third floor** | Renee offered. They are **two floors above Cal** and three metres above Anton, and know about neither | [`places/place.the-squat.md`](places/place.the-squat.md) |
-| **Zwei sensed four in her first and only vision, and the fourth answered** | She reached for the shark's node once — the roll came back with two dice failing — and was shut off. **He knows she exists** — the top found out before any product hit the street. **The fourth is a full vampire, Lasombra**, clan decided 2026-08-25 | [`people/person.the-shark.md`](people/person.the-shark.md) |
+| **Zwei sensed four in her first and only vision, and the fourth answered** | She reached for the shark's node once — the roll came back with two dice failing — and was shut off. **He knows she exists** — the top found out before any product hit the street. **The fourth is a full vampire, Lasombra** | [`people/person.the-shark.md`](people/person.the-shark.md) |
 | **Matt Hoffer was one of session 0's muggers** | He is dead. Links [1] and [2] broke that night, and Jie Lin is looking for a replacement within the week | [`people/person.matt-hoffer.md`](people/person.matt-hoffer.md) · [`relations/the-machine.md`](relations/the-machine.md) |
 | **Renee felt the vision** | Something looked directly at the woman who has spent two years waiting to be summoned. She will not file that under coincidence | [`people/person.renee-galvez.md`](people/person.renee-galvez.md) |
-| **The bodies are at the Foundry and the alley is clean** | One on the warehouse roof, one inside through a window panel. It is Duchesne's ground, and Beto's crew dig there Tue/Sat. **Duchesne photographs an empty alley this morning** | [`places/place.the-foundry.md`](places/place.the-foundry.md) · [`hooks/the-hunter.md`](hooks/the-hunter.md) |
+| **The bodies went to the Foundry and the alley is clean** | One was found inside on Tuesday (above); **one is still on the warehouse roof.** It is Duchesne's ground, and Beto's crew dig there Tue/Sat. Duchesne photographed the empty alley on Tuesday morning | [`places/place.the-foundry.md`](places/place.the-foundry.md) · [`hooks/the-hunter.md`](hooks/the-hunter.md) |
 | **Anton found out there are not two of them** | Broke one of their elbows with Prowess and spent the rest of the night making up for it: calmed them down and **taught Andreas to heal** | [`people/person.anton-reyes.md`](people/person.anton-reyes.md) |
 | **They waded the cellar water** | The cell's lock is a rule that does not apply to them, and they do not know it was a lock. What holds the door now is an iron bar on the dry side | [`places/floor-plans.md`](places/floor-plans.md) |
 | **Two mutual Blood Bonds forming inside the coterie** | Leona↔Zwei **2/3**, Andreas Maller↔Jonas **1/3**. One drink separates the first pair *(core pp.233-234, the Blood wedding)* | [`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md) §7 |
-| **Rick saw the five walk into the Squat with Anton and Renee** | Not a bite — a group, which keeps it private to him instead of turning it into a police report. **He knows where they sleep**, and he is the trigger that moves Duchesne | [`people/person.rick-aycoke.md`](people/person.rick-aycoke.md) |
+| **Rick saw the five walk into the Squat with Anton and Renee** | Not a bite — a group. **He knows where they sleep**, and he is the trigger that moves Duchesne. What he did with it on Tuesday is in the table above | [`people/person.rick-aycoke.md`](people/person.rick-aycoke.md) |
 | **Jonas refused to kill, and nobody fed in session 1** | Five Rouse Checks at dusk on yesterday's hunger. The easiest hunting in the district is the building they sleep in *(Toolkit p.34)* | [`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md) |
 | **Cal has been off the street for weeks** | His name has been on Beto's paper list for **eleven weeks**. The neighbourhood filed it as one more junkie who left | [`people/person.cal-bremer.md`](people/person.cal-bremer.md) |
 | **The shipment has not arrived** | Until it does, every arrangement on this page holds | [`relations/the-operation.md`](relations/the-operation.md) |
@@ -92,35 +90,22 @@ rebuilt from another file — and the one a Storyteller most easily loses track 
 | That Anton hits far harder than he looks | That it is **Potence 2**, and that it cost him blood |
 | That you can call the Blood and close your own body | The price in Hunger, and what happens past 5 |
 
-**The table**, names and clans settled 2026-08-24 — **refer to them by
-character name from here on**: **Zwei** *(Malkavian, Luana's character)*,
-**Leona** *(Toreador, Clara's character)*, **Andreas Maller** *(Nosferatu,
-Abel's character)*, **Jonas** *(Hecata, Jupiter's character)*, **Leonor
-Sinclair** *(Ventrue, Sofia's character)*. Files now exist per character in
-[`people/`](people/README.md). Predator type, Blood Potency, Hunger and
-Humanity are in each character's own file under [`people/`](people/README.md) —
-settled for all but **Leonor's predator type**. *Leonor's background
-sits in `sof.md` at the repo root and needs folding into her file.*
+**The table** — **refer to them by character name**: **Zwei** *(Malkavian,
+Luana's character)*, **Leona** *(Toreador, Clara's character)*, **Andreas
+Maller** *(Nosferatu, Abel's character)*, **Jonas** *(Hecata, Jupiter's
+character)*, **Leonor Sinclair** *(Ventrue, Sofia's character)*. Predator type,
+Blood Potency, Hunger and Humanity are in each character's own file under
+[`people/`](people/README.md) — settled for all but **Leonor's predator type**.
 
 ## Decisions that are yours
 
-*Four resolved on 2026-08-24; the rest are still open.*
+*Only open questions are listed. Settled ones live in the files they settled,
+and the history of each is in [`provenance.md`](provenance.md).*
 
-- ~~**Was one of the muggers Matt Hoffer?**~~ **Yes.** Dead; links [1] and [2]
-  broke the first night and Jie Lin is looking for a replacement within a week.
-- ~~**Who Embraced Cal?**~~ **Best guess: not the shark** — an unknown, now-gone
-  sire, kept as exploitation rather than creation. Invented and reversible; see
-  [`people/person.the-shark.md`](people/person.the-shark.md).
-- ~~**Is the shark a full vampire or a thin-blood with `Catenating Blood`?**~~
-  **Full vampire.** ~~Ventrue~~ → **Lasombra**, reversed 2026-08-25: the clan
-  Bane makes "he has never been in the Kettle" a fact about his Blood rather
-  than an authorial choice, and in 2002 it makes him Sabbat without an
-  antitribu argument. **Nobody in the chronicle knows what a Sabbat is except
-  him** — see [`people/person.the-shark.md`](people/person.the-shark.md) §2.
-- **What lies south, now that the club has moved north?** Deliberately open since
-  2026-08-24 — [`places/floor-plans.md`](places/floor-plans.md).
-- ~~**Leona's clan**~~ **Toreador.** ~~predator type / BP / Hunger / Humanity for
-  all five~~ **Settled, bar Leonor Sinclair's predator type.**
+- **Leonor Sinclair's predator type.** The only stat still open for the five.
+  Andreas's Trapdoor is a best-fit guess too — see his file.
+- **What lies south of the Foundry, now that the club has moved north?**
+  [`places/floor-plans.md`](places/floor-plans.md).
 - **The nature of Zwei's affliction.** The category is settled: **Physical**
   *(core p.79)*.
 - **Adopt the vision's `3 cameras` as its one deliberate error?** There are four.
@@ -129,13 +114,8 @@ sits in `sof.md` at the repo root and needs folding into her file.*
 - **Give Anton a second dot of Oblivion?** It makes the elbow retroactively
   printed — [`people/person.anton-reyes.md`](people/person.anton-reyes.md).
 
-*Carried here on 2026-08-26 from `wip-daytime-networks.md`, which was deleted the
-same day when its work landed. These were already open; only their address
-changed.*
-
-- **Who does the Camarilla send, and when?** The menu was corrected on 2026-08-26
-  for a city with no Prince — a Sheriff is now impossible and an Archon is more
-  likely, not less. Three options and the reasoning:
+- **Who does the Camarilla send, and when?** In a city with no Prince, a Sheriff
+  is impossible and an Archon is more likely, not less. Three options and the reasoning:
   [`sessions/001-interlude-the-networks-above.md`](sessions/001-interlude-the-networks-above.md)
   §6. **Recommendation is still a watcher rather than an enforcer, two weeks to
   two months.**
@@ -151,9 +131,8 @@ changed.*
   staircase that goes down.
 - **Is the Oblivion overlap a thread?** Anton has Oblivion 1, Renee 3, both
   Caitiff, Anton's sire unknown — and Oblivion is in-clan for Lasombra.
-- **What lies south of the Foundry?**
 
-*New on 2026-08-26, from the Camarilla layer:*
+*From the Camarilla layer:*
 
 - **Is Hazel Mroz adopted, and under that name?** The Nosferatu who reads the
   autopsy report — [`people/person.hazel-mroz.md`](people/person.hazel-mroz.md).
@@ -168,8 +147,8 @@ changed.*
 
 # 2 · Things that can happen now
 
-**Five quests, one per building plus the Club, rewritten from scratch on
-2026-08-21** on a new brief: **investigation and combat**. Cast that already
+**Five quests, one per building plus the Club**, written on an
+**investigation and combat** brief. Cast that already
 exists, no invented people or links, and every fight uses a printed stat block
 with book and page. None of them touches the operation, the shark or the cellar —
 that is §3, deliberately.
@@ -232,7 +211,7 @@ The five above **do not touch it**, deliberately. Run them while §3's clocks mo
 | **Cal's Hunger** | rises every time Anton feeds — **Anton pays back his session 1 Prowess out of Cal at dusk on Tuesday** | at 5 production dies and what is locked up stops being a hostage |
 | **The table's hunger** | **nobody fed in session 1**; five Rouse Checks at dusk | Hunger 5 is frenzy, and the easiest hunting is their own building |
 | **The shipment** | has not arrived | the arrangement ends. It comes when you want the chronicle to turn |
-| **The Camarilla** | **armed 2026-08-25.** A file describing a drained body with bite marks gets read and then buried — **and burying it is what tells them something is here.** The chain behind it is proposed, not adopted: a bound technician in the county morgue, a broker who needs a buyer, a Kindred who wants a favour owed | **somebody comes into the Kettle.** Not soon, and **nobody can be ordered to go** — there is no Prince in 2002, so whoever comes, comes because it suits them. Options and reasoning: [`districts/district.the-kettle.md`](districts/district.the-kettle.md) and [`sessions/001-interlude-the-networks-above.md`](sessions/001-interlude-the-networks-above.md) §6 |
+| **The Camarilla** | **armed.** A file describing a drained body with bite marks gets read and then buried — **and burying it is what tells them something is here.** The chain behind it is proposed, not adopted: a bound technician in the county morgue, a broker who needs a buyer, a Kindred who wants a favour owed | **somebody comes into the Kettle.** Not soon, and **nobody can be ordered to go** — there is no Prince in 2002, so whoever comes, comes because it suits them. Options and reasoning: [`districts/district.the-kettle.md`](districts/district.the-kettle.md) and [`sessions/001-interlude-the-networks-above.md`](sessions/001-interlude-the-networks-above.md) §6 |
 | **The police** | **three nights, starting Tuesday.** The case is buried within the week, from outside the Kettle | after three nights **the Kettle stops paying its debts**, and the ledger is the one signal that reaches the shark (interlude §6.3) |
 | **Rick finding a listener** | **he saw the five go in, and knows where they sleep.** He shouted it at the tape on Tuesday and nobody heard. **Next time he picks one person** | if the listener is Duchesne, **skip straight to rung 4** |
 | **Duchesne's file** | **rungs 1-3 all fired on Tuesday.** Rung 4 held: no photograph | at 6 he knows where you sleep, and he works by day |
@@ -429,14 +408,9 @@ For anything else ask `search_rules` — and **check the book and page it return
 
 ---
 
-*Updated 2026-11-14 (the Tuesday interlude); translated to English 2026-08-24. **`MESA.md` was merged in
-here** on 2026-08-18 — two derived files carrying the same tables is how two
-versions of the district start to exist. If a clock moved or the players found
-something out, edit **§1** before you close the notebook.*
+*Current to 2026-11-14, the day between sessions 1 and 2. If a clock moved or
+the players found something out, edit **§1** before you close the notebook.*
 
-***There is no control sheet.*** Both were deleted for never having been filled in
-at the table — `001-folha-de-controle.md` on 2026-08-24 and `002-control-sheet.md`
-on 2026-08-25, Matheus's call. **What a night changed goes in that night's session
+*There is no control sheet. **What a night changed goes in that night's session
 record; a character's durable sheet is their own file under
-[`people/`](people/README.md); the clocks are §1 above.** The direction is `session
-record → entity file → §1 here`, and it does not pass through a tracker.*
+[`people/`](people/README.md); the clocks are §1 above.***

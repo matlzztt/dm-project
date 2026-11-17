@@ -1173,6 +1173,40 @@ Lin, Braden, Renee, Cal, Jon Bailey, Lee Pan and Justin Kucharski. **No link in
 `relations/` changed.** Donte's link [11] fraying is described in the interlude
 only, because a fray is not a break.
 
+## The audit, and history moved out of the play files (2026-11-17)
+
+An audit of the whole folder (`../docs/audit-2026-11-17.md`) found nine places
+where copies of a fact disagreed, and that the files Matheus reads before play
+were carrying their own change history. Four commits followed: the nine
+conflicts fixed; `hooks/the-four-buildings.md` merged into the place files and
+`places/README.md`; one cast table, in `dossier.md` §4; and the decided Hoffer
+branch removed from the loan-shark quest.
+
+**What moved out of `dossier.md`,** so it is recorded here and nowhere else:
+
+- **Settled decisions, struck through in "Decisions that are yours".** Hoffer
+  was one of the muggers and is dead (2026-08-24). Cal's sire is a best guess,
+  not the shark, invented and reversible (2026-08-24). The shark is a full
+  vampire, Ventrue on 2026-08-24, reversed to Lasombra on 2026-08-25. Leona is
+  Toreador, and four of the five have full stats (2026-08-24). Each is in its
+  own entity file.
+- **Dates on live facts.** Session 1 was played 2026-08-23 and its record
+  revised 2026-08-24. The interlude was adopted 2026-11-14. The free-zone premise
+  started ending 2026-08-25. The Camarilla clock was armed 2026-08-25. The quests
+  were rewritten 2026-08-21.
+- **Where some open questions came from.** Several were carried in from
+  `wip-daytime-networks.md` on 2026-08-26 when that file was deleted, and the
+  Camarilla menu was corrected for a city with no Prince the same day.
+- **The footer's history.** `MESA.md` was merged into the dossier on
+  2026-08-18. Both control sheets were deleted (2026-08-24 and 2026-08-25).
+- **A stale note:** Leonor's background "sits in `sof.md`". That file is gone
+  and the background is in `people/person.leonor-sinclair.md`.
+
+Two rows in §1 were rewritten rather than flagged as stale: the bodies row (one
+was found Tuesday, one is on the roof) and Rick's row (he shouted at the tape on
+Tuesday). The dossier used to keep them unchanged "as the record of session 1";
+the session record already is that record.
+
 ## Reproduce the raw draw
 
 ```bash
