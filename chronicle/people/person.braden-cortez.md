@@ -11,7 +11,7 @@ rung: 10
 relations: [6, 7]
 status: alive
 ---
-
+![[Pasted image 20261120080436.png]]
 # Braden Cortez
 
 *Rung 10 on the spine. Printed victim, *Storyteller's Toolkit*.*

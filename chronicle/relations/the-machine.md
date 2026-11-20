@@ -36,9 +36,9 @@ holding the back-door key — the tattooist's brother owes him and this is how
 it is being repaid. Hoffer has it this month. Jie Lin takes a third in cash and
 puts it in a coffee tin, and the tin is for a car. *Hoffer stopped showing up
 the same week he died. Jie Lin has a queue with nobody working it and a cut he
-is no longer collecting — he needs a replacement within the week, and
-[`quest.loan-shark-paul-sent-me.md`](../quests/quest.loan-shark-paul-sent-me.md)
-already assumes one exists.*
+is no longer collecting — he needs a replacement within the week, and on the
+night of session 2 he offers it to the coterie
+([`quest.parlour-the-back-room.md`](../quests/quest.parlour-the-back-room.md)).*
 
 **3 · Jie Lin ← Jon Bailey.**
 Bailey keeps a notebook of everyone in the Kettle he considers a collaborator,

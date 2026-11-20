@@ -45,8 +45,19 @@ and **the easiest food is in the building their only two allies live in.**
 
 **What this session does not contain, on purpose:** the shark, a Camarilla
 visitor (weeks away), and Cal. Duchesne gets no photograph of them, so his ladder
-stays at rung 3. **No one-night quest runs tonight.** *No One Keeps a List*
-fits the next two police nights; the other four wait. See `dossier.md` §2.
+stays at rung 3.
+
+**The four quests are written for this night** (2026-11-17,
+[`../quests/README.md`](../quests/README.md)). This file runs the start of the
+night: waking, Renee, the street, the hunt. **The quests run the rest.** Whatever
+the table chases after §5, open the quest for it:
+
+| If they go to | Open | From |
+|---|---|---|
+| the church, the meal, Lee Pan | [The Tuesday Meal](../quests/quest.church-the-tuesday-meal.md) | 18:00 |
+| Beto's van, the Foundry, the roof | [Under the Pour Floor](../quests/quest.foundry-under-the-pour-floor.md) | 22:00 |
+| the parlour, Rick, Ybarra | [The Back Room](../quests/quest.parlour-the-back-room.md) | 20:00 |
+| the club, to hunt | [Make Me Like You](../quests/quest.nightclub-make-me-like-you.md) | ~22:00 |
 
 ---
 
@@ -57,17 +68,17 @@ fits the next two police nights; the other four wait. See `dossier.md` §2.
 | **Leonor's predator type** | still blank on her sheet. Scene 3 needs it |
 | **Andreas's Hunger** | his sheet says 0. In session 1 he made two Rouse Checks to mend his arm *(core pp.218-219)*. Decide whether 0 already counts them |
 | **Index card:** *Zwei — Physical. Andreas — Repulsive (−2)* | the two Banes, so they do not get lost mid-scene *(core pp.79, 84)* |
-| **Pick 2 or 3 pressure beats** from §5 | not all of them. Pick by what the players chase |
+| **Read the four quests once** | the table will follow one or two of them. Each is the only file you need for its part of the night |
 
 **Starting sheet** (from the session 1 record):
 
-| Character | Clan | Predator | Hunger at dawn | Note |
-|---|---|---|:---:|---|
-| **Zwei** | Malkavian | Scene Queen | 0 | Bond with Leona **2/3** |
-| **Leona** | Toreador | Scene Queen | 0 | Bond with Zwei **2/3**. One more drink is a Blood wedding *(core pp.233-234)* |
-| **Andreas Maller** | Nosferatu | Trapdoor | 0 *(check)* | Bond with Jonas **1/3**. Eats only men |
-| **Jonas** | Hecata | Grim Reaper | 1 | **Has never killed** |
-| **Leonor Sinclair** | Ventrue | *open* | 0 | |
+| Character           | Clan      | Predator    | Hunger at dawn | Note                                                                          |
+| ------------------- | --------- | ----------- | :------------: | ----------------------------------------------------------------------------- |
+| **Zwei**            | Malkavian | Scene Queen |       0        | Bond with Leona **2/3**                                                       |
+| **Leona**           | Toreador  | Scene Queen |       0        | Bond with Zwei **2/3**. One more drink is a Blood wedding *(core pp.233-234)* |
+| **Andreas Maller**  | Nosferatu | Trapdoor    |  0 *(check)*   | Bond with Jonas **1/3**. Eats only men                                        |
+| **Jonas**           | Hecata    | Grim Reaper |       1        | Bond with Andreas 1/3. **Has never killed**                                   |
+| **Leonor Sinclair** | Ventrue   | *open*      |       0        |                                                                               |
 
 ---
 
@@ -193,39 +204,20 @@ second body Duchesne's ladder is waiting for.**
 
 ---
 
-## 6 · Pressure beats — use two or three
+## 6 · The rest of the night — the four quests
 
-*Each one is a scene the players can walk into or past. None needs them.*
+*The pressure beats that were here are now inside the quests, written out in
+full. Where each one went:*
 
-### A · El in the street *(interlude §6.1)*
-A hooligan gets into it with two officers and is **quicker than a man should be**,
-from `Elevate`, +1 Dexterity *(Blood Sigils p.74)*. Four seconds, and it is over.
-On the same street, another man on the same drug is **badly clumsy**: badly made
-El *"actively degrades Dexterity"* *(same page)*. **Duchesne is parked nearby with
-the engine off, and he sees it.** The players may see him seeing it.
-
-### B · Beto's van, 22:00 *(Beto's file)*
-The van stops at the taped north-west gate with four men and tools in the back.
-Beto needs his gear out of the galleries under the pour floor before anyone
-searches them. **If the coterie is near, it is a job**: get the gear out past two
-officers. Pays in cash and in Beto's trust. **The second body is on the roof right
-above them.**
-
-### C · Jie Lin's offer *(Jie Lin's file)*
-The 04:00 closing queue at the parlour is free, because the man who worked it is
-dead. **Jie Lin offers it to one of them**, plainly, a third of the take back to
-him. He will not say why it is free. *They killed the last man who had this job.*
-
-### D · Ybarra in the parlour back room *(Ybarra's file)*
-A plainclothes detective, inside the district, at night, with a fresh case. He is
-working it honestly. He asks ordinary questions of anyone new. **He has no reason
-to suspect them**, unless they give him one.
-
-### E · Rick, quietly *(Rick's file)*
-He shouted it all at the tape today and nobody listened. Tonight, if one of them
-passes the parlour doorway alone, he says it again **quietly, to one person**: *I
-saw you go in.* Not frightened. Relieved. **Use this only if you want to start
-Rick properly.** It is the strongest beat here and it can carry a whole session.
+| Beat | Now in |
+|---|---|
+| **El in the street**, in front of Duchesne | [The Back Room](../quests/quest.parlour-the-back-room.md), step 4 — the man on El runs into the parlour |
+| **Beto's van, 22:00** | [Under the Pour Floor](../quests/quest.foundry-under-the-pour-floor.md) |
+| **Jie Lin's offer** of the closing queue | [The Back Room](../quests/quest.parlour-the-back-room.md), step 5 |
+| **Ybarra in the parlour back room** | [The Back Room](../quests/quest.parlour-the-back-room.md) |
+| **Rick, quietly** | [The Back Room](../quests/quest.parlour-the-back-room.md), steps 1 and 3. **Still the strongest scene of the night** |
+| **Nikodem watching the meal**, Lee's photos | [The Tuesday Meal](../quests/quest.church-the-tuesday-meal.md) |
+| **Braden at the door** | [Make Me Like You](../quests/quest.nightclub-make-me-like-you.md) |
 
 ---
 
@@ -236,7 +228,9 @@ the gate, and there are lights on the shed.
 
 **If the players remember it**, it becomes the night's plan: get onto the roof of
 a lit crime scene and move a body without being seen. Andreas has Obfuscate 2.
-It is doable and it is the kind of risk that makes a session.
+It is doable and it is the kind of risk that makes a session. *Under the Pour
+Floor* puts them on the site anyway, and its Noise count works for the roof too.
+**Lee's photos** in *The Tuesday Meal* show the shape on the roof, if they look.
 
 **If they don't**, say nothing. It stays a question.
 

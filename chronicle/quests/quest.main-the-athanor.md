@@ -32,9 +32,8 @@ status: unplayed
 > believes it is finished — has been paid every month since **with money made
 > from selling his brother's killer by the dose.**
 
-**This file is the arc.** The five one-night quests are in
-[`README.md`](README.md); this is the thing they were keeping the table busy
-instead of. Printed quotations are English and verbatim with page. The table
+**This file is the arc.** The four session 2 quests are in
+[`README.md`](README.md); they touch this arc's people and do not open it. Printed quotations are English and verbatim with page. The table
 sheet, the revelation ladder and the props are in
 [`handouts/handout.main-the-athanor.md`](handouts/handout.main-the-athanor.md).
 

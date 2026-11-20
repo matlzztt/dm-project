@@ -58,9 +58,10 @@ which is the information rung 5 of the other ladder costs weeks to buy.
 
 **3. Decided 2026-08-24: one of the muggers was Matt Hoffer.** Links 1 and 2
 broke on the first night. Jie Lin is left with a third of nothing and is
-looking for a replacement **within a week** — the queue is a franchise, and
-[`quest.loan-shark-paul-sent-me.md`](../quests/quest.loan-shark-paul-sent-me.md)
-already runs on his replacement having taken over. Rick loses the one human
+looking for a replacement **within a week** — the queue is a franchise, and on
+the night of session 2 he offers it to the coterie
+([`quest.parlour-the-back-room.md`](../quests/quest.parlour-the-back-room.md),
+step 5). Rick loses the one human
 being who treats his talk as information, and loses the cigarettes.
 
 **4. Jonas did not kill, and he is the engine.** *(Confirmed

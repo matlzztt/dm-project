@@ -917,7 +917,7 @@ meets whoever uses the tunnel.**
 - **The windowless middle room is the only private place in the building** — on
   any floor. Worth knowing before somebody asks to talk alone.
 - **Bailey's room is in everybody's path.** That's why the suspect list is the
-  whole building, and why *No One Keeps a List* doesn't resolve by asking.
+  whole building, and why nothing stolen from it is found by asking.
 - **Sound goes down.** The band rehearses above the ground-floor front room,
   which is above the boiler house. If the table wants to hear something coming
   from below, **the wrong night to try is the night the band rehearses** — and

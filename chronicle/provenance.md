@@ -1207,6 +1207,50 @@ was found Tuesday, one is on the roof) and Rick's row (he shouted at the tape on
 Tuesday). The dossier used to keep them unchanged "as the record of session 1";
 the session record already is that record.
 
+## The old quests were scratched, and four were written for session 2 (2026-11-17)
+
+Matheus: *"scratch all the quests except the athanor. make four new ones"*, and
+then *"the quests need to be useful for the upcoming session."*
+
+**Deleted**, and in git history: *Wet Ink*, *No One Keeps a List*, *Paul Sent Me*,
+*Nobody Gets Searched*, *The Car Jie Lin Won't Mention*, and their five handouts.
+They were written before the day between, for a district with no police.
+
+**What went with them, and is open again:** the nightclub quest had invented
+**what Ybarra's unclosed case is** (a missing woman, eleven months ago). That is
+gone. What stays is what was there before it: Jie Lin will not tell Ybarra about a
+car (`people/person.jie-lin.md`, `relations/`).
+
+**Written:** four quests, all set on the night of session 2 (Tuesday, the first
+night of police):
+
+| Quest | Printed in it | Invented in it |
+|---|---|---|
+| *The Tuesday Meal* (church) | True Faith (core p.222); the church's cast and hunting rule (Toolkit p.26); BRAWLER (Let the Streets Run Red p.76) | Nikodem sending two men for Lee tonight; the roof in Lee's photo; the lady's rating of 2 |
+| *Under the Pour Floor* (Foundry) | the galleries and the sound rule (Toolkit p.28, via `floor-plans.md`); GANG MEMBERS (LSRR p.99) | the hatch; the Noise count; three thieves from outside the Kettle |
+| *The Back Room* (parlour) | the parlour's hunting rule and hours (Toolkit p.35); Elevate (Blood Sigils p.74); BRAWLER | Ybarra's interview list and times; the thin wall; Frank's "full of squatters"; the man on El running in |
+| *Make Me Like You* (club) | Ghost in the Machine, Obfuscate 3 (core p.262); ghouls arrest ageing (core p.234); the club's hunting rule (Toolkit p.31); BOUNCER (LSRR p.76) | the tape rotation, the office and lockers; Braden taking the tape tonight |
+
+**Two rules were checked against the corpus text before use**, not taken from
+memory: *"arrests the aging process"* (core p.234) and Ghost in the Machine's
+effect on recordings (core p.262). **The second one is why Andreas is on the
+club's tape**: Obfuscate 2 does not reach recordings.
+
+**A first draft was set across two weeks and was wrong for the brief.** Matheus
+corrected it: the quests must be useful for the next session. One draft quest,
+*A Week Behind* (loan shark, days 5-10), was dropped before it was ever committed.
+
+**Files changed:** `quests/README.md`, `quests/handouts/README.md`,
+`quests/quest.main-the-athanor.md`, `sessions/002-prep-the-first-night-of-police.md`
+(§6's beats now point at the quests), `dossier.md` §2, `chronicle/README.md`,
+`chronicle/CLAUDE.md`, the root `CLAUDE.md`, `districts/district.the-kettle.md`,
+`hooks/the-blood-trade.md`, `relations/the-machine.md`,
+`people/person.bastiano-ybarra.md`, `places/floor-plans.md`,
+`sessions/001-interlude-the-day-between.md` (two pointer lines removed), and
+`docs/audit-2026-11-17.md` (two items now moot). **No link in `relations/`
+changed.** Two quests offer one (Jie Lin's queue, giving Braden Blood), and both say
+that needs Matheus's decision first.
+
 ## Reproduce the raw draw
 
 ```bash

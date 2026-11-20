@@ -26,7 +26,7 @@ role: jailer
 status: alive
 met_coterie: session.001
 ---
-
+![[Pasted image 20261120075130.png]]
 # Anton Reyes
 
 *Invented. Stat line and Ambition borrowed as cited below.* **Read [`../relations/the-operation.md`](../relations/the-operation.md) first — he is Blood Bound and does not know it in any way he could tell you.**

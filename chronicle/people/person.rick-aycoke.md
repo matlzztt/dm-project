@@ -11,7 +11,7 @@ rung: 16
 relations: [1]
 status: alive
 ---
-
+![[Pasted image 20261120081944.png]]
 # Rick Aycoke
 
 *Rung 16 on the spine. Printed victim, *Storyteller's Toolkit*.*

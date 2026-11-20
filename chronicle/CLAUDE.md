@@ -53,8 +53,9 @@ Then, when you need them: [`places/floor-plans.md`](places/floor-plans.md) for
 geography, [`people/README.md`](people/README.md) for the list of people,
 [`quests/`](quests/README.md) for **the main quest**
 ([`quest.main-the-athanor.md`](quests/quest.main-the-athanor.md) — the operation,
-the cellar and the end of Duchesne's arc) plus five one-night quests, with
-one-page table sheets in [`quests/handouts/`](quests/handouts/README.md) — and
+the cellar and the end of Duchesne's arc) plus **four quests written for the night
+of session 2** (2026-11-17, replacing the old five), the arc's table sheet in
+[`quests/handouts/`](quests/handouts/README.md) — and
 [`hooks/`](hooks/the-blood-trade.md) for the two long ladders,
 [`sessions/`](sessions/) for what happened.
 

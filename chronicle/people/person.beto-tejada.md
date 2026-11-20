@@ -11,7 +11,7 @@ rung: 6
 relations: [10, 11]
 status: alive
 ---
-
+![[Pasted image 20261120080358.png]]
 # Beto Tejada
 
 *Rung 6 on the spine. Printed victim, *Storyteller's Toolkit*.*

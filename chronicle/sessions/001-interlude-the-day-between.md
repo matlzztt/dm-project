@@ -388,7 +388,6 @@ a contradiction** — so he works this one properly for about three days.
 > **Two cases now. One he cannot close because a valet will not tell him about a
 > car; one he cannot close because somebody above him does not want it closed.**
 > He does not yet know they are the same shape.
-> `quest.nightclub-the-car-jie-lin-wont-mention.md` just acquired a second engine.
 
 ### [10] **Braden Cortez** — actor, club, Sanguine · **the live wire**
 
@@ -456,8 +455,7 @@ historians, and it is under a mattress in a building with no lock**, two floors
 above where the coterie sleeps.
 
 *That is the most concrete danger this day creates for the players, it is twenty
-metres from their bed, and they have no idea it exists.* It is also
-`quest.squat-no-one-keeps-a-list.md` arming itself without being introduced.
+metres from their bed, and they have no idea it exists.*
 
 ### [14] **Jie Lin** — valet, parlour, Phlegmatic
 

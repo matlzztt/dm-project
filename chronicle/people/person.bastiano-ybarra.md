@@ -11,7 +11,7 @@ rung: 9
 relations: [7, 8]
 status: alive
 ---
-
+![[Pasted image 20261120075718.png]]
 # Bastiano Ybarra
 
 *Rung 9 on the spine. Printed victim, *Storyteller's Toolkit*.*
@@ -36,11 +36,9 @@ not work and the failure will be almost impossible to read from outside.*
 **In the machine:** answers to **Frank Meyer**, for the back room [8].
 **Braden Cortez** pays him monthly [7]. Sideways: **Jie Lin** is withholding
 the one thing that would move his case — and whether Ybarra has noticed he is
-being stonewalled is
-[deliberately left open](../relations/map.md#where-direction-is-genuinely-ambiguous).
-He is the fifth quest, at the club:
-[`../quests/quest.nightclub-the-car-jie-lin-wont-mention.md`](../quests/quest.nightclub-the-car-jie-lin-wont-mention.md)
-— which names, for the first time, what the case he will not close actually is.
+being stonewalled is [deliberately left open](../relations/map.md#where-direction-is-genuinely-ambiguous).
+On the night of session 2 he interviews the district from the parlour's back
+room: [`../quests/quest.parlour-the-back-room.md`](../quests/quest.parlour-the-back-room.md).
 
 ## The day between — Tuesday
 

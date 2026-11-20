@@ -55,7 +55,7 @@ is correct. Full reasoning in
 | [`relations/`](relations/the-machine.md) | Two webs. [`the-machine.md`](relations/the-machine.md) is the horizontal one — fifteen mortal links — with [`map.md`](relations/map.md) derived from it. [`the-operation.md`](relations/the-operation.md) is the vertical one: what the shark is, and what's in the cellar |
 | [`narration/`](narration/README.md) | Read-aloud text, **pt-br and only pt-br** — the English mirror was deleted 2026-08-18 |
 | [`sessions/`](sessions/) | What happened, by night. A session *refers* to entities; it never re-describes them |
-| [`quests/`](quests/README.md) | **Five quests, one file each plus the main arc**, rewritten from scratch 2026-08-21 on an **investigation and combat** brief. Each is self-sufficient: floor plan, cast with printed lines, clue table, printed combat stats, timed steps |
+| [`quests/`](quests/README.md) | **The main arc, plus four quests for the night of session 2**, written 2026-11-17 to replace the old five. Each is self-sufficient: the place, cast with printed lines, clue table, printed combat stats, timed steps |
 | [`hooks/`](hooks/the-blood-trade.md) | **The two long threads**, which are ladders rather than closed nights: [`the-hunter.md`](hooks/the-hunter.md) (Duchesne's ladder) and [`the-blood-trade.md`](hooks/the-blood-trade.md) (the ladder into the cellar). |
 | [`player-guide/`](player-guide/where-players-fit.md) | What the players get: character creation, the first night, where they fit |
 | [`reference/`](reference/rules-quickref.md) | Quick rules reference |

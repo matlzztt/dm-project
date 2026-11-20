@@ -164,7 +164,7 @@ worse world than one that does.**
 - [The sixteen mortals and two Kindred](../people/)
 - [The machine](../relations/the-machine.md) — who answers to whom, and
   the play-aid map built from it
-- [The four quests, one per building](../quests/README.md) — investigation and
-  combat, English, printed stat blocks — plus a fifth at the club, and
-  [the ladder into the cellar](../hooks/the-blood-trade.md)
+- [The quests](../quests/README.md) — the main arc, and four quests for the
+  night of session 2 (church, Foundry, parlour, club), with printed stat
+  blocks — and [the ladder into the cellar](../hooks/the-blood-trade.md)
 - [Where the players fit](../player-guide/where-players-fit.md)

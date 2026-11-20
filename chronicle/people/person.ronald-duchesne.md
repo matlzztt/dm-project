@@ -11,7 +11,7 @@ rung: 2
 relations: [14, 15]
 status: alive
 ---
-
+![[Pasted image 20261120082030.png]]
 # Ronald Duchesne
 
 *Rung 2 on the spine. Printed victim, *Storyteller's Toolkit*.*

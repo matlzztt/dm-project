@@ -147,53 +147,23 @@ and the history of each is in [`provenance.md`](provenance.md).*
 
 # 2 · Things that can happen now
 
-**Five quests, one per building plus the Club**, written on an
-**investigation and combat** brief. Cast that already
-exists, no invented people or links, and every fight uses a printed stat block
-with book and page. None of them touches the operation, the shark or the cellar —
-that is §3, deliberately.
+**Four quests for session 2**, written 2026-11-17 to replace the old five. **All
+four happen on Tuesday night**, the first night of police. The table will follow
+one or two. Anything not played still works on Wednesday or Thursday. Start from
+[`sessions/002-prep-the-first-night-of-police.md`](sessions/002-prep-the-first-night-of-police.md);
+the quests run the rest of the night.
 
-**Updated for the day between (2026-11-17).** The police are on the street for
-three nights from Tuesday, so the quests now have a best night. Each quest file
-has a box at the top of §1 saying what changed for it.
-
-| Quest | The shape | The fight | What the day between changed | Best night |
+| When | Quest | Where | What it is | The fight |
 |---|---|---|---|---|
-| **Squat** · [**No One Keeps a List**](quests/quest.squat-no-one-keeps-a-list.md) | hunting an object in a building with no record | a handover in the alley, with dogs — and Anton if they go inside | Bailey's notebook now has a page on the five. The police took Justin's name. **The notebook is worth stealing now** | **during the police nights.** It stays indoors |
-| **Club** · [**The Car Jie Lin Won't Mention**](quests/quest.nightclub-the-car-jie-lin-wont-mention.md) | an eleven-month cold case, parked in the room where it happened | the car park at three, and **the only firearm in the five** | Ybarra loses the Foundry case to someone above him. Braden has the word "drained" and their faces | **any night they hunt there, except Tuesday.** Best after the case is taken from Ybarra |
-| **Parlour** · [**Wet Ink**](quests/quest.parlour-wet-ink.md) | a crime scene with a deadline | two men come back through the door nobody is watching | a second body during the police week would be a much bigger story. Nikodem is already frightened | **after the police leave** |
-| **Church** · [**Nobody Gets Searched**](quests/quest.church-nobody-gets-searched.md) | a theft in a closed room — with no lock | they break a boy's hand in front of thirty people, and **somebody there has True Faith** | there is a marked car outside this Tuesday and Nikodem is not dealing | **the next Tuesday**, a week after session 2 |
-| **Loan shark** · [**Paul Sent Me**](quests/quest.loan-shark-paul-sent-me.md) | a manhunt on a clock | three men with a knife and a chain in a dead-end alley. **The hardest of the five** | the police week stopped the debts being paid, so an impostor collector hurts Paul more. **The impostor is whoever takes Hoffer's queue**, and Jie Lin offers it in session 2 | **two or three weeks out** |
+| 18:00–21:30 | [**The Tuesday Meal**](quests/quest.church-the-tuesday-meal.md) | Church | a police car outside, Nikodem counting faces, Lee's crime-scene photos. Nikodem has sent two men for Lee | two Brawlers in the alley, and a lady with True Faith |
+| from 22:00 | [**Under the Pour Floor**](quests/quest.foundry-under-the-pour-floor.md) | Foundry | Beto's tools under a crime scene, and someone already stealing them | three Gang Members in a low tunnel. Every noise reaches the gate |
+| 20:00–04:00 | [**The Back Room**](quests/quest.parlour-the-back-room.md) | Parlour | Ybarra interviews the district. **At 00:30 he calls in Rick**, who saw the five go into the Squat | a man on El running through the parlour |
+| from ~22:00 | [**Make Me Like You**](quests/quest.nightclub-make-me-like-you.md) | Club | Braden has last night's tape and wants what they are | two bouncers, only by force |
 
-**Suggested order, by calendar rather than by theme:**
-
-1. **Session 2 (Tuesday):** no quest. Use [`sessions/002-prep-the-first-night-of-police.md`](sessions/002-prep-the-first-night-of-police.md).
-2. **Police nights (Wednesday, Thursday):** *No One Keeps a List.* They find out
-   they are already written down, while the police are outside.
-3. **Any night at the club after day three or four:** *The Car Jie Lin Won't
-   Mention.* Ybarra has just had a case taken from him.
-4. **After the police leave:** *Wet Ink.* They get paid well, and Rick picks his
-   one person.
-5. **The next Tuesday:** *Nobody Gets Searched.* The one that teaches them what
-   they are.
-6. **Two or three weeks out:** *Paul Sent Me*, on top of an unpaid ledger.
-
-**Two things to decide before you run them:**
-
-- **Dawn.** *Wet Ink* and the Squat's place file say 06:12. The interludes and the
-  session 2 prep say 06:55. Pick one.
-- **Jie Lin's offer.** If a player takes Hoffer's queue in session 2, *Paul Sent
-  Me* needs a different impostor.
-
-**Every fight in these five is winnable.** The cost is never whether they win —
-it is who saw, what broke, who went to Hunger, and who is telling the story in
-exchange for the next round. **Three Turns and Out**, core p.130: end it after
-about three exchanges. **And Duchesne is now on rung 3**, driving the Kettle at
-night, so "who saw" includes him.
-
-**The Club is the most lethal of the five** and the only one with a firearm. It
-is also the one that finally says **what the case is** that Ybarra will not close
-— and it goes wherever you want, because it is outside the district.
+**Every fight is winnable. The question is who saw.** Tonight that is police on
+the street, a detective in the parlour, and Duchesne in a parked car. Looking
+ordinary is the defence: rung 3 falls for people who look like ordinary night
+people. **Three Turns and Out**, core p.130.
 
 ### The main quest
 
@@ -205,10 +175,9 @@ diet.** El requires `sanguine mortal blood` *(Blood Sigils p.74)* and the Squat 
 a printed Sanguine site *(Toolkit p.34)*. **That is why the cell is under that
 building.**
 
-The five above **do not touch it**, deliberately. Run them while §3's clocks move.
+The four above **do not open it**. They touch its people (Nikodem, Beto, Rick), which is where it starts.
 
-**Table handouts, one page per quest, ending in the prop you hand the players:**
-[`quests/handouts/`](quests/handouts/README.md).
+**Arc handout for the main quest:** [`quests/handouts/`](quests/handouts/README.md). The four session 2 quests have no handouts yet.
 
 *Who is in each building, with a d6 for tonight:* each file in
 [`places/`](places/README.md), section *Running a scene here*.
