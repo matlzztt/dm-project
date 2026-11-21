@@ -58,6 +58,7 @@ the table chases after §5, open the quest for it:
 | Beto's van, the Foundry, the roof | [Under the Pour Floor](../quests/quest.foundry-under-the-pour-floor.md) | 22:00 |
 | the parlour, Rick, Ybarra | [The Back Room](../quests/quest.parlour-the-back-room.md) | 20:00 |
 | the club, to hunt | [Make Me Like You](../quests/quest.nightclub-make-me-like-you.md) | ~22:00 |
+| **the flooded basement, door 1** (Andreas) | [The Other Side of the Door](../quests/quest.squat-the-other-side-of-the-door.md) | any time before ~04:30 |
 
 ---
 

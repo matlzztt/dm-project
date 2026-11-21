@@ -21,8 +21,14 @@ Portuguese ([`../CLAUDE.md`](../CLAUDE.md) §3 rule 3).
 |---|---|---|
 | **[The Athanor](quest.main-the-athanor.md)** | four acts, 4–6 sessions | the operation, the cellar, and the end of Ronald Duchesne's three-year mistake. **The humane answer and the vengeance are the same act**, and there is a third way, and it is printed |
 
-The four below do not open it. They touch its people (Nikodem, Beto, Rick), and
-that is where it starts.
+The four session 2 quests below do not open it. They touch its people (Nikodem,
+Beto, Rick), and that is where it starts.
+
+### If they go down — the main quest's room, reached early
+
+| | | |
+|---|---|---|
+| **[The Other Side of the Door](quest.squat-the-other-side-of-the-door.md)** | one night, written for Andreas alone | the flooded basement, the barred door 1, four ways through, and **Cal** behind it. It is the main quest's Act IV route C as a single night, for a table that gets there before Acts I to III. **It opens the vice and does not close it** |
 
 ---
 

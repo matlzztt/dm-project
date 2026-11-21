@@ -113,8 +113,9 @@ grown out sideways and nobody shaved it. Barefoot. Bled once a night for
 weeks, mending too slowly, so the forearm cuts are layered and none has fully
 closed. Thin in a way that isn't from drugs. He is **not movie-vampire pale**
 — the Merit `Lifelike` makes him a medically living body, with a pulse, so
-what you see is a twenty-two-year-old in an unlit brick room, leaning against
-the wall, very still, with the face of someone listening to something you
+what you see is a twenty-two-year-old in an unlit brick room, **strapped to an
+old dentist's chair with an IV line in his arm** *(Matheus, 2026-11-21)*, very
+still, with the face of someone listening to something you
 can't hear. He is.
 
 **8 · Frank Meyer — cuckold** *(`cuckold`, Toolkit p.12)*

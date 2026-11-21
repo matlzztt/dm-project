@@ -57,7 +57,7 @@ evidence there is a person down there and something is wrong with him.*
 | **Fritae** | *"…alchemically counterfeit vampire Blood."* | what buyers think it is |
 
 **Street knows `El`. Nikodem knows `El` + `Dropper` and has never heard
-"athanor". Cal knows all of them.** *The vocabulary pays off in the cage.*
+"athanor". Cal knows all of them.** *The vocabulary pays off in the chair.*
 
 ---
 
@@ -155,7 +155,8 @@ window, and the thing that would kill him.*
 *Leather jacket three sizes too big because nobody replaced it. Mohawk grown out
 sideways. Barefoot. Layered forearm cuts, none closed. **Not film-vampire
 pale** — `Lifelike` (core pp.183-184) makes him medically alive: pulse, warmth,
-breath. Twenty-two, against a brick wall, very still, listening to something you
+breath. Twenty-two, **strapped to an old dentist's chair on a drip**, very still,
+listening to something you
 can't hear. He is.*
 
 → **"To get clean; the junk dulls the sound."** *(Toolkit p.17)* — **the noise is
@@ -170,8 +171,8 @@ right order.**
 
 ## CAL'S FOUR FATES
 
-**Dead** — operation over, street clean, *and they killed a starving boy in a
-cage* · **Free** — retakeable, worth retaking, can't be left alone with anyone ·
+**Dead** — operation over, street clean, *and they killed a starving boy strapped
+to a chair* · **Free** — retakeable, worth retaking, can't be left alone with anyone ·
 **Off Sanguine** — the printed lever; nobody dies; **reversible in a week** ·
 **Given to Duchesne** — cleanest on paper, and **Rick will find out.**
 

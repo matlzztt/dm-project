@@ -254,8 +254,10 @@ source. Five things changed that a fresh instance will otherwise get wrong:
   already emptied. **Rick saw them** — not feeding, but entering the Squat by the
   front door with Anton and Renee, so he knows where they sleep.
 - **They waded the sub-basement water.** The cell's lock was a rule — the dead do
-  not breathe — and it does not apply to them. What holds the door now is an iron
-  bar, invented at the table, barred from Cal's side.
+  not breathe — and it does not apply to them. The iron bar they felt on door 1
+  is **Anton's**: down only while he is inside (decided 2026-11-21). **Cal is
+  strapped to a dentist's chair on an IV, and if freed he stays** (Matheus,
+  2026-11-21).
 - **Jonas is the one who refused to kill**, and
   **nobody fed in session 1**.
 - **The nightclub is north and outside the district**, moved 2026-08-24. What lies

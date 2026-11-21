@@ -100,8 +100,33 @@ here.
 was Nikodem, checking he was still there.
 
 What Cal knows by tonight, more than in a year: there were **people in the water**
-last night and they were not Anton; **the bar held**, and he is the one who put
-it there; and **the man with the key is frightened.**
+last night and they were not Anton; **the bar held** (Anton had dropped it behind
+him, see below); and **the man with the key is frightened.**
 
 **His Hunger rises at dusk.** Anton spent a Rouse Check on Prowess in session 1
 and pays it back out of Cal, one for one *(core p.213)*.
+
+## The chair, the bags, and eleven weeks — decided 2026-11-21
+
+**Matheus, 2026-11-21:** Cal is **strapped to a crude medical set-up**: an old
+dentist's chair, straps at wrists, ankles and chest, a drip stand and IV bags.
+**And if he is freed, he wants to stay**, because the water leads up into a
+building full of sleeping people, and the last time he was hungry near people a
+child died. *The straps were never the real lock. His guilt is.*
+
+**Decided the same day, on Matheus's leave to settle the rest:**
+
+- **The bags are Sanguine blood**, drawn every night by Anton (a night care aide
+  before the Bond) from somebody asleep upstairs. Half the Squat has heroin or oxy
+  in their blood *(Toolkit p.34)*, so the bag that feeds Cal also keeps the sound
+  quiet. Stored blood keeps its Resonance for a thin-blood alchemist's formulae
+  *(core pp.212, 283)*; a bag slakes 1 Hunger at his Blood Potency *(core p.211)*;
+  Anton then drinks 1 back *(core p.213)*. **One bag in, one drink out, Hunger held
+  below 5.**
+- **The bar on door 1 is Anton's**, not Cal's. Anton drops it when he goes in and
+  lifts it when he leaves. On Monday night he was inside.
+- **He has been down there about eleven weeks**, since the week he stopped turning
+  up for Beto's crew.
+
+**Played out in:** [`../quests/quest.squat-the-other-side-of-the-door.md`](../quests/quest.squat-the-other-side-of-the-door.md).
+

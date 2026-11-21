@@ -23,8 +23,9 @@ status: unplayed
 > There is a drug on the street called **El**. It gives a mortal a vampire's
 > power for one night and takes nothing back. It is made in the body of a
 > twenty-two-year-old thin-blood locked in a flooded cellar under the building
-> where the coterie hunts. He is fed, sheltered and kept exactly as sick as he
-> needs to be, and he has been down there for over two years.
+> where the coterie hunts. He is strapped to a dentist's chair on a drip, fed,
+> sheltered and kept exactly as sick as he needs to be, and he has been down there
+> for about eleven weeks.
 >
 > **He is also the vampire that killed Ronald Duchesne's little brother.**
 >
@@ -125,7 +126,7 @@ Sigils* p.8:
 the words the people above him use, and he does not know what an athanor is.
 **Cal knows all of them**, because he is a Thin-Blood Alchemist and this is his
 craft — **so the vocabulary pays off in the cellar, in the mouth of the person
-in the cage.** That scene is the best one in the arc and it is entirely made of
+in the chair.** That scene is the best one in the arc and it is entirely made of
 printed glossary entries.
 
 *Matheus's word for Cal was **alembic**, and the image is exactly right — a
@@ -447,10 +448,11 @@ has and it is the thing that would kill him.**
 [`../provenance.md`](../provenance.md)*
 
 *The same leather jacket three sizes too big, because nobody replaced it. The
-mohawk has grown out sideways. Barefoot. Layered forearm cuts and not one of
+mohawk has grown out sideways. Barefoot. **Strapped to an old dentist's chair,
+an IV line in his arm** *(Matheus, 2026-11-21)*. Layered forearm cuts and not one of
 them has closed. **He is not film-vampire pale:** `Lifelike` (core pp.183-184)
 makes him a medically living body — pulse, warmth, breath. A twenty-two-year-old
-against a brick wall, very still, with the face of someone listening to
+strapped in a chair, very still, with the face of someone listening to
 something you cannot hear. He is.*
 
 → **Wants, and it is printed:** *"To get clean; the junk dulls the sound."*
@@ -472,7 +474,7 @@ athanor is, in his own words, about himself.
 |---|---|
 | **A · Through Nikodem, first** | *Hardest, best.* They come down the dry tunnel **knowing**, and the scene is not a rescue — **it is a judgement**, and it is theirs to hold |
 | **B · Through Rick, in part** | They assemble the date from what Rick knows and what Duchesne let slip. **The most satisfying, because the table deduces it** |
-| **C · Through Cal, afterwards** | *The default, and it should be.* They cross the water or the tunnel to pull out a starving barefoot boy — **and then he talks** |
+| **C · Through Cal, afterwards** | *The default, and it should be.* They cross the water or the tunnel to pull out a starving barefoot boy — **and then he talks**. Written out as one night, for a table that gets here early: [The Other Side of the Door](quest.squat-the-other-side-of-the-door.md) |
 
 ### The three-way
 
@@ -586,8 +588,8 @@ at the Kettle.*
 
 | | What it costs |
 |---|---|
-| **Dead** | The operation ends tonight and the street is clean. **The coterie killed a starving twenty-two-year-old in a cage**, or let a mortal do it for them. *And it is the outcome the printed rules make easiest.* |
-| **Free** | He is a thin-blood with no sire, no haven, three years of damage and a body count. **He can be retaken and he is worth retaking.** He also cannot be left alone with anyone |
+| **Dead** | The operation ends tonight and the street is clean. **The coterie killed a starving twenty-two-year-old strapped to a chair**, or let a mortal do it for them. *And it is the outcome the printed rules make easiest.* |
+| **Free** | **He does not want to be** *(Matheus, 2026-11-21)*: undo the straps and he stays in the chair. Taken out anyway, he is a thin-blood with no sire, no haven, three years of damage and a body count. **He can be retaken and he is worth retaking.** He also cannot be left alone with anyone |
 | **Still down there, but off Sanguine** | *The printed lever.* Production stops, nobody dies, **and it is reversible in a week** — so it buys a fortnight and a conversation, not a victory |
 | **Handed to Duchesne** | The cleanest ending on paper. **The table will not be able to hold it for long**, and Rick Aycoke — who knew Cal before, who is the only person who could say how far he had gone, and whom nobody believes — will find out |
 
@@ -609,7 +611,7 @@ end on it.*
 | **Act I fight** | **GANG MEMBERS** ×3, LSRR p.99, +1 weapons | Three Turns and Out, core p.130 |
 | **Act II fight** | **Anton** — BRICKS block, LSRR p.150, **our Potence 2 / Fortitude 1** | first non-mortal fight of the chronicle |
 | **Act III** | **SECURITY GUARDS**, CbN p.346, **our Mental 3** | **run it as a daylight waking, not a fight** |
-| Cal, if it ever comes to it | **thin-blood, BP 0, starving, in a cage** | *there are no numbers that make this a fight. Do not build any* |
+| Cal, if it ever comes to it | **thin-blood, BP 0, strapped to a chair** | *there are no numbers that make this a fight. Do not build any* |
 
 ---
 

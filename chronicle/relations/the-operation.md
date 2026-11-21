@@ -145,6 +145,16 @@ feeding on different Resonances**, and don't let yourself get to Hunger 5"*
 it is the main quest's non-violent lever, in
 [`../quests/quest.main-the-athanor.md`](../quests/quest.main-the-athanor.md).
 
+**How he is kept — Matheus, 2026-11-21.** He is **strapped to an old dentist's
+chair**, with an IV line in his arm. The bags are Sanguine blood that Anton draws
+every night from somebody asleep upstairs, often with heroin or oxy in it *(Toolkit
+p.34)*. Stored blood still works for a thin-blood alchemist's formulae *(core
+pp.212, 283)*, a bag slakes 1 Hunger at Blood Potency 0 *(core p.211)*, and Anton
+drinks 1 back *(core p.213)*: **one bag in, one drink out.** He has been down there
+**about eleven weeks**. **And if he were freed he would stay**, because the last
+time he was hungry near people a child died. *The straps were never the real lock.*
+Run in [`../{QUEST}`](../{QUEST}).
+
 **He has left the district's Resonance economy.** He was rung 7 with `Choleric`
 blood and he is no longer a source. The Kettle lost one of its few Choleric
 outside the tattoo parlour.
@@ -174,9 +184,10 @@ the residents repeat to each other, not something anybody went and checked.
 
 > **Session 1 tested that and it held exactly as written.** Five vampires waded
 > the fifteen metres without difficulty and **did not realise it was a barrier at
-> all.** What actually holds the room now is an **iron bar across door 1 on the dry
-> side**, invented at the table on 2026-08-23 — which means the cell is bolted from
-> Cal's side, not from the building's.
+> all.** The door had an **iron bar across it on the dry side**, invented at the
+> table on 2026-08-23. **Decided 2026-11-21: the bar is Anton's.** He drops it when
+> he goes in and lifts it when he leaves, and on Monday night he was inside. When he
+> is not there, door 1 is only locked, and Andreas has picked that lock once.
 
 **And there is a second door, and it is dry.** On the far side of the boiler house
 a steel door opens into a forty-metre brick tunnel under the pavement — period

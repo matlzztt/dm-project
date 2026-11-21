@@ -40,19 +40,19 @@ checkable. Mechanical vocabulary stays English because it is a search key.
 coterie slept through. **Session 2 opens at dusk, about 16:45, on that Tuesday.**
 **Prep for it:** [`sessions/002-prep-the-first-night-of-police.md`](sessions/002-prep-the-first-night-of-police.md) — prepared, not played.
 
-| Live since the day between | What it means tonight | Check |
-|---|---|---|
-| **Teenagers found Matt Hoffer on the Foundry floor**, about 09:30 | Tape, a tent, lights, a generator and **two officers on the north-west gate.** Autopsy: exsanguination, punctures at the neck | [`places/place.the-foundry.md`](places/place.the-foundry.md) |
-| **The second body is still on the warehouse roof** | Nobody has climbed up. It is a question, not an event | [`places/place.the-foundry.md`](places/place.the-foundry.md) |
-| **Police on the street for three nights** — the first in living memory | They stop being about the body and start arresting for everything else. **Nikodem cannot deal at the Tuesday meal; Jie Lin's queue is dark; Beto's crew have no site** | interlude §6 |
-| **Renee cannot hunt the Foundry** | One ground left, the Squat, shared with Anton and now five more. **She knocks at dusk: "Was I supposed to have been told?"** | [`people/person.renee-galvez.md`](people/person.renee-galvez.md) |
-| **Duchesne is on rung 3** | Rungs 1-3 all fired on Tuesday. He drives the Kettle tonight, engine off. **Rung 4 held: no photograph** | [`hooks/the-hunter.md`](hooks/the-hunter.md) |
-| **Nikodem went down to Cal in daylight**, then called Duchesne | Frightened, lying badly. **Trigger 6 into the cellar is easier to open** | [`people/person.nikodem-petrovsky.md`](people/person.nikodem-petrovsky.md) |
-| **Rick said it all at the tape and nobody heard** | He will say it again quietly, to one person he chooses | [`people/person.rick-aycoke.md`](people/person.rick-aycoke.md) |
-| **Bailey's notebook has a page on them** | Five new faces, third floor. Under a mattress, two floors up | [`people/person.jon-bailey.md`](people/person.jon-bailey.md) |
-| **Jie Lin is hiring for the 04:00 queue tonight** | The first time the machine tries to recruit the coterie | [`people/person.jie-lin.md`](people/person.jie-lin.md) |
-| **Braden has the word "drained"** and their faces from the club door | He starts reading the door list differently | [`people/person.braden-cortez.md`](people/person.braden-cortez.md) |
-| **The file will be buried within the week**, by the Camarilla's people, not by anyone in the Kettle | Everyone who watches it go draws a different wrong conclusion | interlude §6.6 |
+| Live since the day between                                                                          | What it means tonight                                                                                                                                                  | Check                                                                      |
+| --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **Teenagers found Matt Hoffer on the Foundry floor**, about 09:30                                   | Tape, a tent, lights, a generator and **two officers on the north-west gate.** Autopsy: exsanguination, punctures at the neck                                          | [`places/place.the-foundry.md`](places/place.the-foundry.md)               |
+| **The second body is still on the warehouse roof**                                                  | Nobody has climbed up. It is a question, not an event                                                                                                                  | [`places/place.the-foundry.md`](places/place.the-foundry.md)               |
+| **Police on the street for three nights** — the first in living memory                              | They stop being about the body and start arresting for everything else. **Nikodem cannot deal at the Tuesday meal; Jie Lin's queue is dark; Beto's crew have no site** | interlude §6                                                               |
+| **Renee cannot hunt the Foundry**                                                                   | One ground left, the Squat, shared with Anton and now five more. **She knocks at dusk: "Was I supposed to have been told?"**                                           | [`people/person.renee-galvez.md`](people/person.renee-galvez.md)           |
+| **Duchesne is on rung 3**                                                                           | Rungs 1-3 all fired on Tuesday. He drives the Kettle tonight, engine off. **Rung 4 held: no photograph**                                                               | [`hooks/the-hunter.md`](hooks/the-hunter.md)                               |
+| **Nikodem went down to Cal in daylight**, then called Duchesne                                      | Frightened, lying badly. **Trigger 6 into the cellar is easier to open**                                                                                               | [`people/person.nikodem-petrovsky.md`](people/person.nikodem-petrovsky.md) |
+| **Rick said it all at the tape and nobody heard**                                                   | He will say it again quietly, to one person he chooses                                                                                                                 | [`people/person.rick-aycoke.md`](people/person.rick-aycoke.md)             |
+| **Bailey's notebook has a page on them**                                                            | Five new faces, third floor. Under a mattress, two floors up                                                                                                           | [`people/person.jon-bailey.md`](people/person.jon-bailey.md)               |
+| **Jie Lin is hiring for the 04:00 queue tonight**                                                   | The first time the machine tries to recruit the coterie                                                                                                                | [`people/person.jie-lin.md`](people/person.jie-lin.md)                     |
+| **Braden has the word "drained"** and their faces from the club door                                | He starts reading the door list differently                                                                                                                            | [`people/person.braden-cortez.md`](people/person.braden-cortez.md)         |
+| **The file will be buried within the week**, by the Camarilla's people, not by anyone in the Kettle | Everyone who watches it go draws a different wrong conclusion                                                                                                          | interlude §6.6                                                             |
 
 **Still live from session 1:**
 
@@ -64,7 +64,7 @@ coterie slept through. **Session 2 opens at dusk, about 16:45, on that Tuesday.*
 | **Renee felt the vision** | Something looked directly at the woman who has spent two years waiting to be summoned. She will not file that under coincidence | [`people/person.renee-galvez.md`](people/person.renee-galvez.md) |
 | **The bodies went to the Foundry and the alley is clean** | One was found inside on Tuesday (above); **one is still on the warehouse roof.** It is Duchesne's ground, and Beto's crew dig there Tue/Sat. Duchesne photographed the empty alley on Tuesday morning | [`places/place.the-foundry.md`](places/place.the-foundry.md) · [`hooks/the-hunter.md`](hooks/the-hunter.md) |
 | **Anton found out there are not two of them** | Broke one of their elbows with Prowess and spent the rest of the night making up for it: calmed them down and **taught Andreas to heal** | [`people/person.anton-reyes.md`](people/person.anton-reyes.md) |
-| **They waded the cellar water** | The cell's lock is a rule that does not apply to them, and they do not know it was a lock. What holds the door now is an iron bar on the dry side | [`places/floor-plans.md`](places/floor-plans.md) |
+| **They waded the cellar water** | The cell's lock is a rule that does not apply to them, and they do not know it was a lock. The bar they felt is Anton's: down only while he is inside | [`places/floor-plans.md`](places/floor-plans.md) |
 | **Two mutual Blood Bonds forming inside the coterie** | Leona↔Zwei **2/3**, Andreas Maller↔Jonas **1/3**. One drink separates the first pair *(core pp.233-234, the Blood wedding)* | [`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md) §7 |
 | **Rick saw the five walk into the Squat with Anton and Renee** | Not a bite — a group. **He knows where they sleep**, and he is the trigger that moves Duchesne. What he did with it on Tuesday is in the table above | [`people/person.rick-aycoke.md`](people/person.rick-aycoke.md) |
 | **Jonas refused to kill, and nobody fed in session 1** | Five Rouse Checks at dusk on yesterday's hunger. The easiest hunting in the district is the building they sleep in *(Toolkit p.34)* | [`sessions/001-the-fourth-presence.md`](sessions/001-the-fourth-presence.md) |
@@ -159,6 +159,11 @@ the quests run the rest of the night.
 | from 22:00 | [**Under the Pour Floor**](quests/quest.foundry-under-the-pour-floor.md) | Foundry | Beto's tools under a crime scene, and someone already stealing them | three Gang Members in a low tunnel. Every noise reaches the gate |
 | 20:00–04:00 | [**The Back Room**](quests/quest.parlour-the-back-room.md) | Parlour | Ybarra interviews the district. **At 00:30 he calls in Rick**, who saw the five go into the Squat | a man on El running through the parlour |
 | from ~22:00 | [**Make Me Like You**](quests/quest.nightclub-make-me-like-you.md) | Club | Braden has last night's tape and wants what they are | two bouncers, only by force |
+
+**If they go down into the flooded basement** (Matheus's hunch: Andreas will):
+[**The Other Side of the Door**](quests/quest.squat-the-other-side-of-the-door.md).
+Any night, before Anton goes down at about 04:30. It reaches Cal, and the heart of
+the El operation, before the main quest's Acts I to III.
 
 **Every fight is winnable. The question is who saw.** Tonight that is police on
 the street, a detective in the parlour, and Duchesne in a parked car. Looking
@@ -354,7 +359,8 @@ it never noticed it was running.
 Full plan in [`places/floor-plans.md`](places/floor-plans.md).
 
 - **Door 1** — 15 m of waist-deep water, from inside the building. It is how **Anton** goes in.
-- **The bar** — an iron bar across door 1 **on the dry side**. It is the only thing holding that room now, and it can only be lifted from Cal's side.
+- **The bar** — an iron bar across door 1 **on the dry side**. **It is Anton's**: he drops it when he goes in and lifts it when he leaves. When he is out, door 1 is only locked.
+- **Cal** — strapped to an old dentist's chair on an IV of Sanguine bags, about eleven weeks. **If freed, he stays.**
 - **Door 2** — a 40 m brick tunnel under the pavement, dry, with a gate and an area stair at the corner. It is how **Nikodem** goes in, and the key is his.
 - **The two routes never meet.** Compartmentation, on purpose.
 - **The coal chute** on the front pavement: drops into the dry side, 2.40 m, no ladder. In but not out. It is how Cal went in.

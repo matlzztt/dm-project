@@ -1251,6 +1251,69 @@ corrected it: the quests must be useful for the next session. One draft quest,
 changed.** Two quests offer one (Jie Lin's queue, giving Braden Blood), and both say
 that needs Matheus's decision first.
 
+## A quest for the flooded basement (2026-11-20)
+
+Matheus: *"make a quest if they decide to further probe into the flooded basement.
+It is my hunch that Andreas is going to try to get down there and open the door or
+find another way through it."*
+
+**Written:** [`quests/quest.squat-the-other-side-of-the-door.md`](quests/quest.squat-the-other-side-of-the-door.md).
+It is the main quest's Act IV route C, written as one night for a table that
+reaches Cal before Acts I to III. The main quest's route C row now links to it.
+
+**Printed in it:** Cal's want (Toolkit p.17); `Lifelike` (core pp.183-184); the
+Athanor Corporis diet (Blood Sigils p.73); El, sanguine mortal blood and badly made
+El (p.74); the glossary (p.8); feeding off the alchemist (p.80); the Squat's heroin
+line (Toolkit p.34); BRICKS (LSRR p.150, with the main quest's Disciplines).
+
+**Invented in it:** Anton going down at about 04:30 (from session 1, where he came
+out of door 1 at about 05:30); Nikodem's d6 at 03:00; a finger-wide gap at door 1's
+latch, which is why Andreas felt the play; the vials, syringe and tally on the
+bench; Cal's four questions through the door.
+
+**Two gaps it found, both decided the next day (see the entry below):**
+
+- **Why Cal stays.** The bar is on his side, so he could leave through the water
+  any night. No file said why he does not. The quest proposes an answer (he stays
+  because the water leads into a building full of people, and the last time he was
+  hungry near people a child died) and marks it as a proposal.
+- **How long he has been down there.** The main quest says *"over two years"*;
+  Cal's file and the dossier say *"weeks"*, and Beto has owed him eleven weeks.
+
+**Left alone on purpose:** the bricked-up tunnel branches, which stay Matheus's
+open question. Who brings Cal his Sanguine, and how, is also unwritten; the quest
+has Cal say only *"Anton brings it."*
+
+## Cal in the chair, and the bar that was never his (2026-11-21)
+
+**Matheus, 2026-11-21:** *"He is actually strapped to something like a crude
+medical setup - a dentist chair, iv bags, the whole thing. but if freed, he will
+want to stay there for the reasons you described. otherwise you can use your
+proposal or reasons answers for yourself."*
+
+**Decided by Matheus:** the chair, the straps, the IV; and that Cal stays if
+freed, because the water leads up into a building of sleeping people and the
+last time he was hungry near people a child died.
+
+**Decided by me, on his leave, and each one checked against something:**
+
+| Decision | Why |
+|---|---|
+| **The bar on door 1 is Anton's**: down while he is inside, up when he leaves | **forced by the chair.** Three files said Cal put the bar there; a man strapped down cannot. Session 1 still fits: Anton was inside when Andreas felt the bar, and walked out of that door a minute later |
+| **The IV bags are Sanguine blood Anton draws nightly from sleeping Squat residents** | printed basis: bagged blood still works for thin-blood alchemy (core p.212, *"distillation awakens its latent Resonance"*); resonant blood *"can be stored in a blood bag"* (core p.283); a bag slakes 1 Hunger at BP 2 or less (core p.211). The Squat's heroin line (Toolkit p.34) is what keeps him dulled. Anton was a night care aide (`relations/the-operation.md` §5) |
+| **About eleven weeks**, not two years | Cal's file, the dossier and `people/appearance.md` all said weeks; Beto has owed him eleven weeks; Nikodem has not slept in two months. Only the main quest's opening said "over two years", and it was the outlier |
+
+**Checked, not assumed:** the three core-book rules above were read from the
+corpus text, not from memory. The `v5-rules` search tool is disabled in the
+connector settings, so the check was a direct search of the extracted text.
+
+**Files changed:** the cellar quest (rewritten around the chair), `people/person.cal-bremer.md`
+(new section, one corrected line), `relations/the-operation.md` §§3-4,
+`places/floor-plans.md` (the bar section), `dossier.md` (§1 row and the cellar
+lines), `chronicle/CLAUDE.md` §5, `quests/quest.main-the-athanor.md` (opening, Act
+IV description, fates), the arc handout, `people/appearance.md`, and one corrected
+line in the adopted interlude.
+
 ## Reproduce the raw draw
 
 ```bash

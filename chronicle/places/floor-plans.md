@@ -560,11 +560,15 @@ it's the one that has an owner.
 lock: it has an **iron bar across it, on the dry side.** In session 1 Andreas
 picked the lock, pushed, felt the play, and did not open the door.
 
-*This fixes a problem the plan had that nobody had noticed: the water stops
-mortals and not vampires, so until now nothing was holding the door against the
-one thing that can cross fifteen metres of water. Now something is — and it can
-only be lifted from inside, which means **the cell is locked by whoever is on
-Cal's side**, not by whoever is on the building's.*
+**Decided 2026-11-21: the bar is Anton's.** He drops it behind him when he goes
+in, and lifts it when he leaves. On Monday night he was inside, which is why
+Andreas felt it. **When Anton is not there, door 1 is only locked.** *(This
+replaces an earlier reading that Cal barred it himself. Cal is strapped to a
+chair, Matheus 2026-11-21, so he cannot have.)*
+
+**The boiler house now holds:** an old dentist's chair bolted to the raised floor,
+straps, a drip stand, a cool box of blood bags, and a bench of vials. See
+[`../{QUEST}`](../{QUEST}).
 
 ## The water
 

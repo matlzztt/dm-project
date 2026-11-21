@@ -343,7 +343,7 @@ Cal has no information and does not need any. He can read a face. What he knows 
 tonight, and it is more than he has known in a year:
 
 - There were **people in the water** last night, and they were not Anton.
-- **The bar held**, and he is the one who put it there.
+- **The bar held.** Anton had dropped it behind him when he went in. *(Corrected 2026-11-21: this line said Cal put it there. He is strapped to a chair and cannot have.)*
 - **The man with the key is frightened.**
 
 **He is nearer to acting than he has ever been**, and there is nothing he can do,
