@@ -33,6 +33,13 @@ he carries it as a low, permanent shame. A player who buys Vic a drink gets
 more of the Kettle in twenty minutes than a week of surveillance would
 produce.*
 
+**Where he drinks** *(Matheus, 2026-11-22)*: the
+[dive bar](../places/place.dive-bar.md) in block 6, most nights, until the
+bartender sends him home. His `place:` stays the loan shark's, because that is
+where his link begins. *At the bar he is a regular, so if he ever stopped
+coming, the room would notice: the bar's printed rule gives +2 dice to anyone
+investigating a regular's death (Toolkit p.24).*
+
 **In the machine:** answers to **Justin Kucharski**, who kept the carbon copy
 [5]. **Jon Bailey** talks to him precisely because he will not remember [4].
 He does.

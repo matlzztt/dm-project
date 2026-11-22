@@ -300,8 +300,8 @@ table follows it. What each of them looks like is in
 | 8 | [**Frank Meyer**](people/person.frank-meyer.md) | cuckold *(p.12)* | Loan shark | Cho | owns the parlour and the Squat |
 | 9 | [**Bastiano Ybarra**](people/person.bastiano-ybarra.md) | detective *(p.17)* | Club | Phl | bought, and still working the case |
 | 10 | [**Braden Cortez**](people/person.braden-cortez.md) | actor *(p.9)* | Club | San | wants eternal youth, and will recognise it |
-| 11 | [**Justin Kucharski**](people/person.justin-kucharski.md) | dog walker *(p.13)* | Squat | San | Renee's only brake, and does not know it |
-| 12 | [**Vic Evans**](people/person.vic-evans.md) | drunk *(p.13)* | Loan shark | Mel | remembers everything |
+| 11 | [**Justin Kucharski**](people/person.justin-kucharski.md) | dog walker *(p.13)* | Squat · walks the dogs in the park | San | Renee's only brake, and does not know it |
+| 12 | [**Vic Evans**](people/person.vic-evans.md) | drunk *(p.13)* | Loan shark · drinks at the dive bar | Mel | remembers everything |
 | 13 | [**Jon Bailey**](people/person.jon-bailey.md) | anarchist *(p.9)* | Squat | Cho | the notebook, under a mattress |
 | 14 | [**Jie Lin**](people/person.jie-lin.md) | valet *(p.21)* | Parlour + club | Phl | the key, the tin, the car he will not mention |
 | 15 | [**Matt Hoffer**](people/person.matt-hoffer.md) | mugger *(p.16)* | Parlour | Cho | **dead** — drained in session 0, found Tuesday |
@@ -330,9 +330,9 @@ cast, not by Resonance, so an individual's and the site's almost never match.
 | [**Loan shark**](places/place.loan-shark.md) | Mel | the shark, through Paul | Paul · Vic · Frank |
 | [**Club**](places/place.nightclub.md) | San | not the Kettle — **north, and outside the basin** | Braden on the door · Ybarra in the car park · Jie Lin on the cars |
 | [**Gas station**](places/place.gas-station.md) · block 4 | Phl/Cho | the night attendant, behind the glass | nobody from the cast yet |
-| [**Dive bar**](places/place.dive-bar.md) · block 6 | Phl | the bartender | nobody from the cast yet |
+| [**Dive bar**](places/place.dive-bar.md) · block 6 | Phl | the bartender | Vic, most nights |
 | [**Old folks' home**](places/place.old-folks-home.md) · block 1 | Mel | the night nurse, alone | nobody from the cast yet |
-| [**Park**](places/place.park.md) · block 2 | San | nobody | nobody from the cast yet |
+| [**Park**](places/place.park.md) · block 2 | San | nobody | Justin with the dogs, at odd hours |
 | [**Chemical plant**](places/place.chemical-plant.md) · block 3 | Cho | the shift foreman, then the guard | nobody from the cast yet |
 
 **Resonance → Discipline** *(core p.227)*: Choleric → Celerity, Potence ·

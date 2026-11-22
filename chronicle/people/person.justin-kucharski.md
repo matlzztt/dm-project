@@ -33,6 +33,12 @@ floor has not yet done something terrible — they have spoken four times and he
 would describe her as a slightly odd neighbour. Remove Justin and two
 completely separate things break at once.*
 
+**Where he walks the dogs** *(Matheus, 2026-11-22)*: the
+[park](../places/place.park.md) in block 2, behind the Squat, at odd hours.
+His `place:` stays the Squat, because that is where he hears things. *The park
+is the only grass in the Kettle, so anybody who wants to find Justin at night
+finds him there.*
+
 **In the machine:** answers to **Braden Cortez** — supply, unacknowledged by
 either of them [6]. **Vic Evans** owes him a debt with no ceiling [5]. He is
 **Renee Galvez**'s only restraint and does not know she exists as anything but

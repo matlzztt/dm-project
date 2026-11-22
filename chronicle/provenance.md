@@ -1580,6 +1580,20 @@ chemical plant's printed *"mobsters disposing of corpses"* is left unused.
 Renee are thin-bloods. They are Caitiff, 12th and 13th generation; Cal is the
 only thin-blood. Corrected the same day, before anything else copied it.
 
+## Vic at the dive bar, Justin in the park (2026-11-22)
+
+**Decided by Matheus:** Vic Evans drinks at the dive bar, and Justin Kucharski
+walks the dogs in the park. Written into both person files, both place files'
+*Who is standing in it* tables, the dossier's cast and places tables, and the
+places index.
+
+**Kept as it was:** each one's `place:` frontmatter. Vic's link [5] begins in
+the shark's back room, and Justin hears what he hears at the Squat, so those
+stay their main places. The bar and the park are where they are at night.
+**No link in the chain changed.**
+
+**Invented, in italics:** one line each in the two places' d6 tables.
+
 ## Reproduce the raw draw
 
 ```bash

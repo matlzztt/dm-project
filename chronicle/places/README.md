@@ -37,7 +37,7 @@ the walking distances and every floor plan.
 | what somebody owes, in writing | **Loan shark** | the notebook · Paul |
 | food tonight, fast and cheap | **Squat** | anyone. Printed −1 Difficulty |
 | someone leaving the district tonight | **Parlour** | Donte · Jie Lin |
-| someone who remembers everything | **Loan shark** | Vic |
+| someone who remembers everything | **Loan shark**, or the **dive bar** at night | Vic |
 | a Kindred who isn't you | **Squat** | Anton (ground floor) · Renee (3rd) |
 
 **Why this works:** of the chain's fifteen links, **thirteen cross buildings**.

@@ -99,9 +99,9 @@ None of them has been played, and nobody from the cast stands in them yet.
 Together the five cover all four Resonances. The Kettle has now spent **11 of
 the Toolkit's 100 sites**.
 
-**Two cast links were suggested and are not made**, because they would change
-people's files: Vic Evans drinking at the dive bar, and Justin Kucharski
-walking dogs in the park. Both are Matheus's call.
+**Two people were placed, 2026-11-22 (Matheus):** Vic Evans drinks at the
+dive bar, and Justin Kucharski walks the dogs in the park. Both keep their
+old `place:` (the loan shark, the Squat), because their links begin there.
 
 **The chemical plant's printed cast includes "mobsters disposing of
 corpses".** That line is left unused on purpose. Who they are, and whether they

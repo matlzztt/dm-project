@@ -32,9 +32,13 @@ around it, and the viaduct ramp climbs out of the basin along its north edge.*
 
 ## Who is standing in it
 
-**Nobody from the cast yet.** Only the printed cast above. *Justin Kucharski
-walks dogs for a living, and the only grass in the Kettle is here. That is not
-yet written into his file, and is Matheus's call.*
+| Rung | Who | Why they are here |
+|---|---|---|
+| 11 | **Justin Kucharski**, dog walker | *Walks the dogs here at odd hours; the only grass in the Kettle (Matheus, 2026-11-22)* |
+
+Full entry in [`../people/person.justin-kucharski.md`](../people/person.justin-kucharski.md).
+*The printed cast already has "dog owners drinking coffee and watching their
+pets". Justin is the one who is paid to be here.*
 
 ## Running a scene here
 
@@ -53,7 +57,7 @@ and the ramp out of the basin starts at its edge.*
 ### d6 — what's happening tonight *(invented)*
 
 1. Teenagers drinking on the bleachers, loud, and they go quiet when you come close.
-2. A dog off its lead, and its owner calling a name in the dark.
+2. A dog off its lead, and Justin calling a name in the dark. It is not his dog.
 3. Somebody sleeping in the dugout under newspaper.
 4. The two lights are out. The park is completely dark.
 5. A car parked on the ramp above, lights off, engine running.

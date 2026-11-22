@@ -34,9 +34,14 @@ whose tab is open, whose wife called, and who has not come in this week.*
 
 ## Who is standing in it
 
-**Nobody from the cast yet.** Only the printed cast above. *Vic Evans, the
-drunk, has to drink somewhere, and this is the obvious place. That is not yet
-written into his file, and is Matheus's call.*
+| Rung | Who | Why they are here |
+|---|---|---|
+| 12 | **Vic Evans**, drunk | *Drinks here most nights, until the bartender sends him home (Matheus, 2026-11-22)* |
+
+Full entry in [`../people/person.vic-evans.md`](../people/person.vic-evans.md).
+*He is a regular, which matters twice here: the printed rule says regulars are
+missed, and Vic is the man who repeats what he hears to whoever buys the next
+round. This is where a player buys it.*
 
 ## Running a scene here
 
@@ -54,7 +59,7 @@ hunter.
 ### d6 — what's happening tonight *(invented)*
 
 1. A wake. The man was sixty-one and worked the pour floor. The whole bar is drinking to him.
-2. Somebody's regular stool is empty, and the bartender keeps looking at it.
+2. Vic is at the bar, three drinks in, telling a story about the Squat to a man he has never met.
 3. A stranger in a good coat is buying rounds and asking about the Foundry.
 4. Two old men arguing about the airport plan that nearly flattened the East Side.
 5. The jukebox is stuck on one song and nobody will get up to kick it.
