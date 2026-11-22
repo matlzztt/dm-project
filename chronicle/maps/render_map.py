@@ -1,6 +1,7 @@
 """Render a floor-plan spec (YAML, metres) to SVG, and check it.
 
     python render_map.py squat-sub-basement.yaml
+    python render_map.py --all        every *.yaml next to this script, with a summary
 
 Writes two files next to the spec:
     <name>.gm.svg       everything
@@ -801,8 +802,8 @@ def render_levels(spec, levels, results, handout):
             + "\n".join(parts) + "\n</svg>\n")
 
 
-def main(path):
-    sys.stdout.reconfigure(encoding="utf-8")
+def build(path):
+    """Check one spec and write its two SVGs. Returns the check results."""
     p = Path(path)
     spec = yaml.safe_load(p.read_text(encoding="utf-8"))
     stem = p.with_suffix("")
@@ -826,6 +827,11 @@ def main(path):
         draw = lambda handout: render(spec, results, handout)
     (stem.parent / f"{stem.name}.gm.svg").write_text(draw(False), encoding="utf-8")
     (stem.parent / f"{stem.name}.handout.svg").write_text(draw(True), encoding="utf-8")
+    return results
+
+
+def main(path):
+    results = build(path)
     for ok, msg in results:
         print(("ok   " if ok else "FAIL ") + msg)
     failed = sum(not ok for ok, _ in results)
@@ -833,5 +839,39 @@ def main(path):
     return 1 if failed else 0
 
 
+def main_all():
+    """Render every spec in this folder and print one line each.
+
+    A spec that fails a check, or cannot be rendered at all, is listed in full
+    under the table, so nothing fails quietly.
+    """
+    specs = sorted(Path(__file__).parent.glob("*.yaml"))
+    width = max(len(sp.stem) for sp in specs)
+    problems = []
+    print(f"{'map'.ljust(width)}  checks  failed")
+    for sp in specs:
+        try:
+            results = build(sp)
+        except Exception as e:          # a broken spec is a failure, not a crash
+            first = str(e).splitlines()[0] if str(e) else ""
+            print(f"{sp.stem.ljust(width)}   ERROR  {type(e).__name__}: {first}")
+            problems.append((sp.stem, [f"cannot render: {type(e).__name__}: {e}"]))
+            continue
+        failed = [msg for ok, msg in results if not ok]
+        print(f"{sp.stem.ljust(width)}  {len(results):>6}  {len(failed):>6}")
+        if failed:
+            problems.append((sp.stem, failed))
+    total = len(specs)
+    print(f"\nmaps={total} with_problems={len(problems)}")
+    for name, msgs in problems:
+        print(f"\n{name}:")
+        for m in msgs:
+            print(f"  FAIL {m}")
+    return 1 if problems else 0
+
+
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    sys.stdout.reconfigure(encoding="utf-8")
+    if len(sys.argv) != 2:
+        sys.exit("usage: render_map.py <spec.yaml> | --all")
+    sys.exit(main_all() if sys.argv[1] == "--all" else main(sys.argv[1]))

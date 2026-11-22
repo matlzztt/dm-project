@@ -5,7 +5,13 @@ as SVG and checks it.
 
 ```
 python chronicle/maps/render_map.py chronicle/maps/<name>.yaml
+python chronicle/maps/render_map.py --all
 ```
+
+`--all` renders every `*.yaml` in this folder and prints one line per map: how
+many checks ran and how many failed. Any map that fails a check, or cannot be
+rendered at all, is listed in full under the table. It exits with 1 if any map
+has a problem.
 
 This writes two files next to the YAML:
 
