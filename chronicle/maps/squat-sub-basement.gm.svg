@@ -4,6 +4,10 @@
     <rect width="14" height="10" fill="#9fb9c9"/>
     <path d="M0 5 q3.5 -3 7 0 t7 0" fill="none" stroke="#7d9cb0" stroke-width="1"/>
   </pattern>
+  <pattern id="porch" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#d8c29a"/>
+    <line x1="0" y1="0" x2="10" y2="0" stroke="#a8916a" stroke-width="1"/>
+  </pattern>
   <pattern id="stair" width="8" height="8" patternUnits="userSpaceOnUse">
     <rect width="8" height="8" fill="#e6d8b8"/>
     <line x1="0" y1="0" x2="0" y2="8" stroke="#2b2520" stroke-width="1"/>
@@ -72,12 +76,12 @@
 <line x1="64.2" y1="15.0" x2="64.2" y2="90.0" stroke="#6b6254" stroke-width="1" stroke-dasharray="3 3"/>
 <text x="178.5" y="76.5" font-size="10" text-anchor="middle" fill="#6b6254" font-weight="normal" font-style="normal">3 along</text>
 <line x1="-164.4" y1="15.0" x2="-164.4" y2="90.0" stroke="#6b6254" stroke-width="1" stroke-dasharray="3 3"/>
-<rect x="804.0" y="90.0" width="120.0" height="60.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4"/>
-<rect x="759.0" y="150.0" width="210.0" height="120.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4"/>
-<rect x="759.0" y="270.0" width="210.0" height="450.0" fill="url(#water)" stroke="#2b2520" stroke-width="4"/>
-<rect x="114.0" y="97.5" width="690.0" height="45.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4"/>
-<rect x="69.0" y="82.5" width="45.0" height="75.0" fill="url(#stair)" stroke="#2b2520" stroke-width="4"/>
-<rect x="768.0" y="684.0" width="96.0" height="36.0" fill="url(#stair)" stroke="#2b2520" stroke-width="1.5"/>
+<rect x="804.0" y="90.0" width="120.0" height="60.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="759.0" y="150.0" width="210.0" height="120.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="759.0" y="270.0" width="210.0" height="450.0" fill="url(#water)" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="114.0" y="97.5" width="690.0" height="45.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="69.0" y="82.5" width="45.0" height="75.0" fill="url(#stair)" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="855.0" y="678.0" width="96.0" height="36.0" fill="url(#stair)" stroke="#2b2520" stroke-width="1.5"/>
 <rect x="856.5" y="352.5" width="15.0" height="15.0" fill="#2b2520"/>
 <rect x="856.5" y="442.5" width="15.0" height="15.0" fill="#2b2520"/>
 <rect x="856.5" y="532.5" width="15.0" height="15.0" fill="#2b2520"/>
@@ -163,14 +167,14 @@
 <line x1="90.0" y1="18.0" x2="90.0" y2="108.0" stroke="#6b6254" stroke-width="1" stroke-dasharray="3 3"/>
 <text x="227.2" y="91.8" font-size="10" text-anchor="middle" fill="#6b6254" font-weight="normal" font-style="normal">this lot</text>
 <line x1="-184.3" y1="18.0" x2="-184.3" y2="108.0" stroke="#6b6254" stroke-width="1" stroke-dasharray="3 3"/>
-<rect x="154.8" y="108.0" width="144.0" height="72.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4"/>
-<rect x="100.8" y="180.0" width="252.0" height="144.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4"/>
-<rect x="100.8" y="324.0" width="252.0" height="540.0" fill="url(#water)" stroke="#2b2520" stroke-width="4"/>
-<rect x="-673.2" y="117.0" width="828.0" height="54.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4"/>
-<rect x="-727.2" y="99.0" width="54.0" height="90.0" fill="url(#stair)" stroke="#2b2520" stroke-width="4"/>
-<rect x="111.6" y="820.8" width="115.2" height="43.2" fill="url(#stair)" stroke="#2b2520" stroke-width="1.5"/>
-<text x="169.2" y="811.8" font-size="10" text-anchor="middle" fill="#8a6d1f" font-weight="bold" font-style="normal">INTERIOR STAIR</text>
-<text x="169.2" y="882.0" font-size="9" text-anchor="middle" fill="#8a6d1f" font-weight="normal" font-style="italic">from the dead kitchen · bottom 4 steps under water</text>
+<rect x="154.8" y="108.0" width="144.0" height="72.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="100.8" y="180.0" width="252.0" height="144.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="100.8" y="324.0" width="252.0" height="540.0" fill="url(#water)" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="-673.2" y="117.0" width="828.0" height="54.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="-727.2" y="99.0" width="54.0" height="90.0" fill="url(#stair)" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="216.0" y="813.6" width="115.2" height="43.2" fill="url(#stair)" stroke="#2b2520" stroke-width="1.5"/>
+<text x="273.6" y="804.6" font-size="10" text-anchor="middle" fill="#8a6d1f" font-weight="bold" font-style="normal">INTERIOR STAIR</text>
+<text x="273.6" y="874.8" font-size="9" text-anchor="middle" fill="#8a6d1f" font-weight="normal" font-style="italic">from the dead kitchen · bottom 4 steps under water</text>
 <rect x="217.8" y="423.0" width="18.0" height="18.0" fill="#2b2520"/>
 <rect x="217.8" y="531.0" width="18.0" height="18.0" fill="#2b2520"/>
 <rect x="217.8" y="639.0" width="18.0" height="18.0" fill="#2b2520"/>
@@ -198,8 +202,8 @@
 <text x="226.8" y="145.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">under the front landing</text>
 <text x="226.8" y="201.6" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">BOILER HOUSE</text>
 <text x="226.8" y="217.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">floor 40 cm higher</text>
-<text x="226.8" y="594.0" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">STANDING WATER ~1.10 m</text>
-<text x="226.8" y="610.2" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">you cannot see the bottom</text>
+<text x="198.0" y="489.6" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">STANDING WATER ~1.10 m</text>
+<text x="198.0" y="505.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">you cannot see the bottom</text>
 <rect x="279.0" y="117.0" width="10.8" height="10.8" fill="#2b2520"/>
 <line x1="284.4" y1="122.4" x2="367.2" y2="82.1" stroke="#2b2520" stroke-width="0.8" stroke-dasharray="2 2"/>
 <text x="370.8" y="86.4" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">iron plate above · 2.40 m drop, in not out</text>
@@ -217,11 +221,11 @@
 <text x="370.8" y="194.4" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">dead boiler</text>
 <rect x="142.2" y="696.6" width="10.8" height="10.8" fill="#2b2520"/>
 <text x="158.4" y="706.0" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">washing tubs (submerged)</text>
-<rect x="284.4" y="615.6" width="64.8" height="68.4" fill="none" stroke="#2b2520" stroke-width="1" stroke-dasharray="3 2"/>
-<rect x="284.4" y="687.6" width="64.8" height="68.4" fill="none" stroke="#2b2520" stroke-width="1" stroke-dasharray="3 2"/>
-<rect x="284.4" y="759.6" width="64.8" height="68.4" fill="none" stroke="#2b2520" stroke-width="1" stroke-dasharray="3 2"/>
-<line x1="316.8" y1="723.6" x2="367.2" y2="719.3" stroke="#2b2520" stroke-width="0.8" stroke-dasharray="2 2"/>
-<text x="370.8" y="723.6" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">slatted cages, one per flat (rotten)</text>
+<rect x="284.4" y="504.0" width="64.8" height="68.4" fill="none" stroke="#2b2520" stroke-width="1" stroke-dasharray="3 2"/>
+<rect x="284.4" y="576.0" width="64.8" height="68.4" fill="none" stroke="#2b2520" stroke-width="1" stroke-dasharray="3 2"/>
+<rect x="284.4" y="648.0" width="64.8" height="68.4" fill="none" stroke="#2b2520" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="316.8" y1="612.0" x2="367.2" y2="607.7" stroke="#2b2520" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="370.8" y="612.0" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">slatted cages, one per flat (rotten)</text>
 </svg>
 <rect x="20" y="406" width="576" height="990" fill="none" stroke="#2b2520" stroke-opacity="0.4"/>
 <line x1="28" y1="1412.0" x2="208" y2="1412.0" stroke="#2b2520" stroke-width="3"/>
@@ -240,7 +244,7 @@
 <text x="624.0" y="546.0" font-size="12" text-anchor="start" fill="#2b2520" font-weight="bold" font-style="normal">Checks, measured on this drawing</text>
 <text x="624.0" y="563.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">✓ geometry: 5 rooms, 5 doors, no overlaps, every </text>
 <text x="624.0" y="580.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">    door on its wall </text>
-<text x="624.0" y="602.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;~15 m from the stair to door 1&quot;: drawn 14.5 m </text>
+<text x="624.0" y="602.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;~15 m from the stair to door 1&quot;: drawn 15.0 m </text>
 <text x="624.0" y="624.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;coal bay ~2 x 4 m&quot;: drawn 4.0 x 2.0 m </text>
 <text x="624.0" y="646.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;brick pillars every ~3 m&quot;: drawn 3.0-3.0 m </text>
 <text x="624.0" y="668.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;tunnel about twenty-three metres&quot;: drawn 23.0 m </text>

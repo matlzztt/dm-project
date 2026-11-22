@@ -1,0 +1,215 @@
+# The Squat's three floors above the sub-basement, as data.
+#
+# Source: places/floor-plans.md, "NEW — The Squat's floor plans" §§1-4.
+# Render:  python chronicle/maps/render_map.py chronicle/maps/squat-floors.yaml
+#
+# Same coordinates as squat-sub-basement.yaml, in metres: x along the street,
+# y from the front wall (0) to the back wall (19). The two files line up, so
+# a claim can ask what is directly below a room.
+#
+# The walls are under `common:` because they are load-bearing and the same on
+# every floor: one flat per floor, stacked. Each level only says what is in
+# its rooms, and can override a common item by giving its id again.
+#
+# src values:  chronicle = in the chronicle before these plans existed
+#                          (floor-plans.md marks these [printed])
+#              derived   = follows from the sub-basement plan by geometry
+#              invented  = invented in floor-plans.md
+#              decided   = Matheus's call
+#              placed    = chosen for this drawing; the prose does not say
+#
+# One room is new: the HALL beside the back room. The ASCII plans draw the
+# back room full width, with the kitchen door opening into it. But §2 says
+# Bailey's room is ~4 x 4 m and that people coming in the back *pass his
+# door*. Both are true only if a hall runs beside a 4 m room. It is marked
+# `placed`, and it is the first thing to check.
+
+title: The Squat — three floors
+subtitle: GM plan · one flat per floor, the same walls on each
+scale_m: 5
+footprint: [0.3, 0, 7, 19]
+
+reference: { file: squat-sub-basement.yaml, as: basement }
+
+view:
+  bounds: [-1.2, -4.8, 11.8, 23.2]
+  scale: 28
+
+zones:
+  - id: street
+    label: S T R E E T
+    rect: [-1.2, -4.8, 13, 2.6]
+    style: street
+  - id: alley
+    label: A L L E Y
+    rect: [-1.2, 21.6, 13, 1.6]
+    style: street
+
+common:
+  rooms:
+    - { id: front,       label: FRONT ROOM,  rect: [0.3, 0, 7, 5],       floor: dry, src: invented }
+    - { id: middle,      label: MIDDLE ROOM, rect: [0.3, 5, 4.5, 3.5],   floor: dry, src: invented }
+    - { id: front-stair, label: FRONT STAIR, rect: [4.8, 5, 2.5, 3.5],   floor: stair, src: chronicle,
+        notes: [no bulb] }
+    - { id: side,        label: SIDE ROOM,   rect: [0.3, 8.5, 2.25, 2.5], floor: dry, src: invented,
+        notes: [no window] }
+    - { id: corridor,    label: CORRIDOR,    rect: [2.55, 8.5, 2, 2.5],  floor: dry, src: derived,
+        notes: [the pillar line] }
+    - { id: bathroom,    label: BATHROOM,    rect: [4.55, 8.5, 2.75, 2.5], floor: dry, src: invented }
+    - { id: hall,        label: HALL,        rect: [0.3, 11, 3.25, 4],   floor: dry, src: placed,
+        notes: [drawing's choice] }
+    - { id: back,        label: BACK ROOM,   rect: [3.55, 11, 3.75, 4],  floor: dry, src: derived }
+    - { id: kitchen,     label: KITCHEN,     rect: [0.3, 15, 7, 4],      floor: dry, src: invented }
+    - { id: porch,       label: PORCH,       rect: [0.3, 19, 7, 2],      floor: porch, src: derived,
+        label_at: [4.6, 20.75], notes: [] }
+  doors:
+    - { id: front-middle,   between: [front, middle],       at: [[1.0, 5], [3.6, 5]],      kind: opening }
+    - { id: stair-front,    between: [front-stair, front],  at: [[5.4, 5], [6.6, 5]],      kind: opening }
+    - { id: middle-corr,    between: [middle, corridor],    at: [[2.8, 8.5], [4.3, 8.5]],  kind: opening }
+    - { id: side-corr,      between: [side, corridor],      at: [[2.55, 9.2], [2.55, 10.3]], kind: door }
+    - { id: bath-corr,      between: [bathroom, corridor],  at: [[4.55, 9.2], [4.55, 10.3]], kind: door }
+    - { id: corr-hall,      between: [corridor, hall],      at: [[2.65, 11], [3.45, 11]],  kind: opening }
+    - { id: back-hall,      between: [back, hall],          at: [[3.55, 12.4], [3.55, 13.6]], kind: door }
+    - { id: hall-kitchen,   between: [hall, kitchen],       at: [[1.0, 15], [2.2, 15]],    kind: door }
+    - { id: back-door,      between: [kitchen, porch],      at: [[3.2, 19], [4.2, 19]],    kind: door,
+        label: back door, label_at: [3.2, 19.75], src: chronicle }
+  stairs:
+    - id: porch-stair
+      label: ""
+      rect: [0.6, 19.3, 2.3, 1.4]
+      src: chronicle
+
+levels:
+  - id: ground
+    title: Ground floor — Anton's floor
+    rooms:
+      - { id: front, floor: dark, src: chronicle,
+          notes: [rubble to the waist, windows boarded with plywood,
+                  { text: "the boiler house is exactly below here", layer: gm, src: derived }] }
+      - { id: middle, floor: dark, notes: [empty] }
+      - { id: side, label: ROOM, floor: dark, notes: [empty] }
+      - { id: corridor, floor: dark }
+      - { id: bathroom, floor: dark, notes: [dry] }
+      - { id: hall, floor: dark }
+      - { id: back, label: ANTON REYES, floor: dark, src: derived,
+          notes: [mattress, one bag, nothing on the walls] }
+      - { id: kitchen, label: DEAD KITCHEN, floor: dark,
+          notes: [dry sink, stove ripped out, "the stair down: 4 steps, then water"] }
+      - id: landing
+        label: FRONT LANDING
+        rect: [1.5, -2, 4.5, 2]
+        floor: outside
+        src: derived
+        notes: [the coal plate is here]
+    doors:
+      - { id: street-door, between: [landing, front], at: [[2.6, 0], [3.6, 0]], kind: door,
+          label: STREET DOOR, src: chronicle, label_at: [6.4, -0.4] }
+    stairs:
+      - id: interior-stair
+        label: STAIR DOWN
+        rect: [3.5, 17.6, 3.2, 1.2]
+        src: placed
+    markers:
+      - { id: anton-bed, label: "3 m from the stair down", at: [5.4, 14.45],
+          symbol: bed, src: chronicle, label_at: [7.8, 14.0] }
+      - { id: trapdoor, label: "TRAPDOOR to the water", at: [5.8, 19.6], symbol: hatch,
+          src: invented, label_at: [7.8, 20.2] }
+
+  - id: second
+    title: Second floor — the whole building's
+    rooms:
+      - { id: front, label: THE BAND, src: chronicle,
+          notes: [amplifiers · balcony window, mattresses nailed to the walls,
+                  { text: "two floors below: the boiler house, and Cal", layer: gm, src: derived }] }
+      - { id: middle, notes: ["sofas, a large table"] }
+      - { id: side, notes: [no window, the only private room] }
+      - { id: bathroom, src: chronicle, notes: [the only tap] }
+      - { id: back, label: BAILEY, src: chronicle,
+          notes: [cardboard boxes,
+                  { text: "the notebook lived under his mattress", layer: gm, src: chronicle }] }
+      - { id: kitchen, src: chronicle,
+          notes: [the only water out in the building, sink · stove, everybody passes through here] }
+      - { id: balcony, label: "BALCONY · condemned", rect: [0.6, -1.2, 6.4, 1.2],
+          floor: outside, src: invented }
+    doors:
+      - { id: front-middle, label: "double doorway, no doors", label_at: [1.1, 4.7] }
+      - { id: back-hall, label: "his door", label_at: [3.75, 14.6], src: placed }
+    markers:
+      - { id: bailey-bed, label: "", at: [5.6, 13.6], symbol: bed, src: chronicle }
+      - { id: schedule, label: "THE SCHEDULE", at: [0.5, 17.7],
+          symbol: square, src: chronicle, label_at: [7.8, 17.6] }
+
+  - id: third
+    title: Third floor — rooms, and Renee
+    rooms:
+      - { id: front, src: chronicle, notes: ["three, four mattresses", people coming and going] }
+      - { id: middle, notes: [washing dries here in winter] }
+      - { id: bathroom, notes: [dry] }
+      - { id: back, notes: [not decided] }
+      - { id: kitchen, label: RENEE GALVEZ, src: decided,
+          notes: [the old kitchen · nobody cooked up here,
+                  "window over the alley: she sees the whole wooden stair",
+                  { text: "the attic hatch is in her room", layer: gm, src: derived }] }
+      - { id: porch, label: "PORCH · top of the stair", label_at: [5.0, 20.75] }
+      - { id: balcony, label: "BALCONY · nobody steps on it", rect: [0.6, -1.2, 6.4, 1.2],
+          floor: outside, src: invented }
+    doors:
+      - { id: hall-kitchen, label: "her door, locked", label_at: [0.5, 14.6], src: chronicle }
+    markers:
+      - { id: attic-hatch, label: "attic hatch, and the roof", at: [6.4, 18.2], symbol: hatch,
+          src: invented, label_at: [7.8, 17.6] }
+
+claims:
+  - text: "2nd floor front room ~5 x 6.5 m"
+    measure: size
+    of: second:front
+    expect: [6.5, 5]
+    any_order: true
+    tolerance: 0.1
+
+  - text: "kitchen ~4 x 6.5 m"
+    measure: size
+    of: second:kitchen
+    expect: [6.5, 4]
+    any_order: true
+    tolerance: 0.1
+
+  - text: "Bailey's room ~4 x 4 m"
+    measure: size
+    of: second:back
+    expect: [4, 4]
+    tolerance: 0.1
+
+  - text: "porch ~2 m deep"
+    measure: size
+    of: second:porch
+    expect: [7, 2]
+    tolerance: 0.1
+
+  - text: "the building is ~19 m deep, ~7 m wide"
+    measure: size
+    of: [second:front, second:kitchen]
+    expect: [7, 19]
+    tolerance: 0.1
+
+  - text: "the band's room is the room directly above Cal"
+    measure: covers
+    over: second:front
+    under: basement:boiler-house
+
+  - text: "the stair down lands where the sub-basement plan has it"
+    measure: same_rect
+    a: ground:interior-stair
+    b: basement:interior-stair
+
+  - text: "Anton sleeps three metres from the way down"
+    measure: distance
+    from: ground:anton-bed
+    to: ground:interior-stair
+    expect: 3
+    tolerance: 0.15
+
+  - text: "Renee's window is over the alley"
+    measure: on_wall
+    of: third:kitchen
+    wall: back

@@ -75,6 +75,7 @@ rooms:
 
   - id: wet
     label: STANDING WATER ~1.10 m
+    label_at: [3.0, 8.6]
     notes: [you cannot see the bottom]
     rect: [0.3, 4, 7, 15]        # 15 m of water, back wall at y = 19
     floor: water
@@ -146,9 +147,9 @@ stairs:
   - id: interior-stair
     label: INTERIOR STAIR
     note: from the dead kitchen · bottom 4 steps under water
-    rect: [0.6, 17.8, 3.2, 1.2]
-    up: west                     # the run climbs toward x = 0.6
-    foot: [3.8, 18.4]            # where you step into the water
+    rect: [3.5, 17.6, 3.2, 1.2]  # placed to fit the ground floor's kitchen too
+    up: west                     # the run climbs toward x = 3.5
+    foot: [6.7, 18.2]            # where you step into the water
     src: placed
 
 pillars:
@@ -209,8 +210,8 @@ markers:
 
   - id: cages
     label: slatted cages, one per flat (rotten)
-    at: [6.3, 15.1]
-    label_at: [7.8, 15.1]
+    at: [6.3, 12.0]
+    label_at: [7.8, 12.0]
     symbol: cages
     src: invented
 

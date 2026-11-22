@@ -1392,6 +1392,26 @@ the number changed: `hooks/the-blood-trade.md` and `narration/the-basement.md`.
 says ~40 m. Logs are not corrected. The entry above from 2026-08-13 also still
 says "forty-metre", because it records what was invented that day.
 
+## The Squat's floors drawn to scale, and Renee moved into the kitchen (2026-11-22)
+
+The three floors above the cellar are now drawn from
+[`maps/squat-floors.yaml`](maps/squat-floors.yaml), on the same grid as the
+sub-basement. The checks confirmed that the band's room covers the whole
+boiler house, so it is directly above Cal. They also confirmed that the stair
+down lands where the sub-basement plan has it, and that Anton sleeps about
+3 m from it.
+
+**Added by the drawing:** a hall beside the back room on every floor. The text
+said Bailey's room was ~4 × 4 m and that people coming in the back *pass his
+door*, while the ASCII drew the back room full width. The hall makes both
+true. It is marked `placed`, as the drawing's choice.
+
+**Decided by Matheus:** Renee's room is the third-floor kitchen. Her window was
+meant to face the alley, but the old plan put the kitchen between her back
+room and the back wall. Two consequences follow from the walls: the attic
+hatch is in her room, and the third floor's back door opens into it. The old
+back room is empty, and who sleeps there stays undecided.
+
 ## Reproduce the raw draw
 
 ```bash

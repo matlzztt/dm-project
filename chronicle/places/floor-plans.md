@@ -705,6 +705,29 @@ Markers: **[printed]** was already written before this section existed ·
 **[derived]** comes out of the sub-basement plan by geometry, not by my choice
 · **[invented]** is mine.
 
+**The three floors, drawn to scale (2026-11-22).** Generated from
+[`../maps/squat-floors.yaml`](../maps/squat-floors.yaml), on the same grid as
+the sub-basement, so the script can check what stands above what. The walls
+are the same on every floor, because they are load-bearing. The ASCII plans
+below are unchanged. Player version:
+[`squat-floors.handout.svg`](../maps/squat-floors.handout.svg).
+
+![The Squat's three floors, GM plan](../maps/squat-floors.gm.svg)
+
+Two things the drawing had to decide, and they are Matheus's to confirm:
+
+- **A hall beside the back room.** §2 says Bailey's room is ~4 × 4 m, and that
+  people coming in the back *pass his door*. The ASCII draws the back room full
+  width, with the kitchen door opening straight into it. Both can only be true
+  if a hall runs beside a 4 m room, so the drawing adds one. It is marked as the
+  drawing's choice.
+- **Renee's room is the third-floor kitchen. Decided by Matheus, 2026-11-22.**
+  §4 used to put her in the back room with a window over the alley. But the
+  dead kitchen sat between that room and the back wall, so the window was 4 m
+  from the alley, and the check failed. Nobody cooked on the third floor, so
+  she took the kitchen. Now the window is on the back wall and the check
+  passes. The old back room is empty, and who sleeps in it is not decided.
+
 ---
 
 ## 1 · What the sub-basement already forces
@@ -867,15 +890,18 @@ water, no live kitchen, no reason to go up there unless you sleep there.
    |  no window     |              |  dry          |
    +---------------+--------------+---------------+
    |                                              |
-   |   R E N E E   G A L V E Z                     |
-   |   back room · **door locks from inside,       |
-   |   the only one in the building**               |
-   |   window over the alley: from here she sees   |
-   |   the whole wooden stair, all three floors,    |
-   |   and whoever comes down it [derived]          |
+   |   B A C K   R O O M                           |
+   |   not decided                                 |
+   |                                              |
    +----------------------------------------------+
-   |   D E A D   K I T C H E N                      |
-   |   the attic hatch · and the roof               |
+   |   R E N E E   G A L V E Z                     |
+   |   the old kitchen · nobody cooked up here     |
+   |   **door locks from inside, the only one in   |
+   |   the building**                              |
+   |   window over the alley: from here she sees   |
+   |   the whole wooden stair, all three floors,   |
+   |   and whoever comes down it [derived]         |
+   |   the attic hatch · and the roof              |
    +==========[ back door ]========================+
    |   PORCH (the top of the wooden stair)          |
    +----------------------------------------------+
@@ -889,6 +915,19 @@ the one thing she knows, and it's exactly what you'd see from a window over
 that stair. From the front she'd see none of it. *In the Malkavian's vision she
 is "at roof height, awake, quiet, like someone who wants to be called" — and
 she's watching the one thing that moves in that building at night.*
+
+**Why the kitchen (decided 2026-11-22).** This plan first put her in the back
+room, with the dead kitchen behind it. The drawing in
+[`../maps/`](../maps/squat-floors.yaml) measured it, and a back room with a
+kitchen behind it has no window over the alley. Matheus moved her into the
+kitchen. Two things follow from the walls, and neither is a new choice:
+
+- **The attic hatch is in her room.** The only way onto the roof goes through
+  the one locked door in the building. *"At roof height,"* the vision said.
+- **The back door of the third floor opens into her room.** Anyone who climbs
+  the wooden stair to the top and comes in the back comes in through Renee.
+  The coterie sleeps in the front room, so they reach it by the front stair,
+  or they ask her.
 
 ---
 
@@ -959,11 +998,12 @@ the load-bearing wall and corridor; **the front of the building sitting over
 the boiler house**, and therefore the band's room sitting over Cal; the way
 down being at the back on every floor; the porch and stair fixed over the
 trapdoor; the front landing over the coal bay; Anton's room next to the way
-down; Renee's room with its window over the open stair.
+down; Renee's room with its window over the open stair, which is why she
+moved into the third-floor kitchen (2026-11-22).
 
 **[invented] here:** the room subdivisions in each flat; the windowless middle
 room; the condemned front balcony; the inside lock on Renee's door, the only
-one in the building; the dead kitchens on the ground and third floors; the
+one in the building; the dead kitchen on the ground floor; the
 attic hatch; the contents of each room, and each one's measurements.
 
 **Not decided, deliberately:** who else sleeps on the third floor, and how

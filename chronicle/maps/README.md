@@ -37,6 +37,7 @@ Every element has a `src`, and its label colour shows it:
 | `src` | meaning |
 |---|---|
 | `printed` | printed in a V5 book |
+| `chronicle` | already in the chronicle's text before the plan was drawn (`floor-plans.md` marks these `[printed]`) |
 | `decided` | Matheus's call, recorded in the chronicle |
 | `invented` | invented in `places/floor-plans.md` |
 | `derived` | follows from the plan by geometry |
@@ -50,3 +51,22 @@ made, so nobody later reads it as a fact.
 | Map | Source text |
 |---|---|
 | [`squat-sub-basement`](squat-sub-basement.yaml) | `places/floor-plans.md`, "The Squat's sub-basement" |
+| [`squat-floors`](squat-floors.yaml) | `places/floor-plans.md`, "The Squat's floor plans" §§1-4 |
+
+## A building with several floors
+
+A spec can have `levels:` instead of one plan. Walls listed under `common:`
+appear on every level, because load-bearing walls stack. A level gives only
+what differs: room names, notes, markers, and any extra rooms or doors. An
+item with the same id as a common one overrides just the fields it names.
+
+`reference:` loads another spec, so claims can compare floors with it. Items
+are then named `level:id`, for example `second:front` or
+`basement:boiler-house`. Cross-floor measures:
+
+- `covers`: how much of one room lies under another, in plan.
+- `same_rect`: a stair (or room) is in the same place on two plans.
+- `on_wall`: a room touches the front, back, left or right wall.
+
+A note can be `{text: ..., layer: gm}`, so a single line is hidden in the
+handout while the room stays.
