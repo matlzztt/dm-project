@@ -1619,6 +1619,19 @@ size, 60 ft between bases.
 **Renderer:** `distance` takes `at_least`; light `areas` can be measured; and a
 `reference:` now brings in the other plan's zones and areas too.
 
+## The district map's notes name the new places (2026-11-22)
+
+The district map's side panel, which the handout prints, now has a short
+player-facing line for each of the five new blocks. The GM-only lines (that
+they are not yet played, who stands in them, the hunting rules) are tagged
+`layer: gm`.
+
+**Corrected on the map:** the panel said that from the Foundry gate the
+parlour is *"the only light"*. The gas station, adopted the same day, is lit
+all night directly across from the gate, so the panel now names its canopy
+first. **The same claim in `places/floor-plans.md`'s distances table was
+fixed too** (Matheus), and the table gained a row for the gas station.
+
 ## Reproduce the raw draw
 
 ```bash

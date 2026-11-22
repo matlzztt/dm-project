@@ -68,9 +68,19 @@ views:
 
 panel:
   - { text: "The Kettle", bold: true }
-  - { text: "One block of four buildings around a cross-shaped alley, and across the bus-stop street the Foundry's eleven acres. The other five blocks hold one printed site each, adopted 2026-11-22 and not yet played: the old folks' home (1), the park (2), the chemical plant (3), the gas station (4) and the dive bar (6)." }
+  - { text: "Six blocks in a basin. The middle of the south row is four buildings around a cross-shaped alley, and across the bus-stop street lie the Foundry's eleven acres." }
+  - { text: "The other five blocks each hold one printed site, adopted 2026-11-22 and not yet played. Their files are in places/.", layer: gm }
   - { text: "The Squat and the church face the north street. The parlour and the cellphone shop face the south street, where the bus stops." }
-  - { text: "From the gate you see the parlour, the only light, and the shop's window. You do not see the church or the Squat: they face the other way." }
+  - { text: "From the gate you see the gas station's lit canopy across the street, and east along it the parlour's window and the shop's. You do not see the church or the Squat: they face the other way." }
+  - " "
+  - { text: "The other blocks", bold: true }
+  - { text: "1 · north-west: an old folks' home in a brick building that was a convent school. A ramp on the front steps, and one nurse at the night desk." }
+  - { text: "2 · north: a small park at the foot of the viaduct ramp. A softball diamond, a boarded field house, and two lights that work." }
+  - { text: "3 · north-east: a chemical plant behind chain-link. Tanks, a loading dock, a guard hut at the front gate. One shift most nights, and the air tastes of metal." }
+  - { text: "4 · south-west: a gas station facing the Foundry gate, open all night. Two pumps under a lit canopy. At night you pay through a slot." }
+  - { text: "6 · south-east: a dive bar on the bus street. A long dark room, and the same faces every night." }
+  - { text: "Vic Evans drinks at the dive bar most nights. Justin Kucharski walks the dogs in the park at odd hours.", layer: gm }
+  - { text: "Each place's printed hunting rule is in its file in places/. The old folks' home: hunting automatically succeeds.", layer: gm }
   - " "
   - { text: "The ways out", bold: true }
   - { text: "North: the viaduct ramp, up and out of the basin. The copper leaves this way in vans, at night. The club is up there too." }

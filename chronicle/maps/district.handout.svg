@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1330 1935" width="1330" height="1935" font-family="Georgia, 'Times New Roman', serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1330 1963" width="1330" height="1963" font-family="Georgia, 'Times New Roman', serif">
 <defs>
   <pattern id="water" width="14" height="10" patternUnits="userSpaceOnUse">
     <rect width="14" height="10" fill="#9fb9c9"/>
@@ -33,7 +33,7 @@
     <line x1="0" y1="0" x2="0" y2="8" stroke="#2b2520" stroke-width="1"/>
   </pattern>
 </defs>
-<rect width="1330" height="1935" fill="#f4ecd8"/>
+<rect width="1330" height="1963" fill="#f4ecd8"/>
 <text x="20.0" y="40.0" font-size="22" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">The Kettle — the block, the Foundry and the ways out</text>
 <text x="20.0" y="60.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">the Kettle, as you would learn it on foot</text>
 <text x="20.0" y="92.0" font-size="13" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">The district · the club is off the map, 400 m north of where they woke</text>
@@ -410,27 +410,43 @@
 <line x1="378.0" y1="1881.0" x2="378.0" y2="1889.0" stroke="#2b2520" stroke-width="1.5"/>
 <text x="28.0" y="1901.0" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">50 m  ·  grid 5 m</text>
 <text x="930.0" y="1231.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">The Kettle </text>
-<text x="930.0" y="1251.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">One block of four buildings around a cross-shaped </text>
-<text x="930.0" y="1267.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">alley, and across the bus-stop street the Foundry&#x27;s </text>
-<text x="930.0" y="1283.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">eleven acres. The other five blocks hold one printed </text>
-<text x="930.0" y="1299.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">site each, adopted 2026-11-22 and not yet played: </text>
-<text x="930.0" y="1315.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">the old folks&#x27; home (1), the park (2), the chemical </text>
-<text x="930.0" y="1331.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">plant (3), the gas station (4) and the dive bar (6). </text>
-<text x="930.0" y="1351.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">The Squat and the church face the north street. The </text>
-<text x="930.0" y="1367.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">parlour and the cellphone shop face the south </text>
-<text x="930.0" y="1383.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">street, where the bus stops. </text>
-<text x="930.0" y="1403.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">From the gate you see the parlour, the only light, </text>
-<text x="930.0" y="1419.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">and the shop&#x27;s window. You do not see the church or </text>
-<text x="930.0" y="1435.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">the Squat: they face the other way. </text>
-<text x="930.0" y="1455.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal"></text>
-<text x="930.0" y="1475.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">The ways out </text>
-<text x="930.0" y="1495.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">North: the viaduct ramp, up and out of the basin. </text>
-<text x="930.0" y="1511.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">The copper leaves this way in vans, at night. The </text>
-<text x="930.0" y="1527.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">club is up there too. </text>
-<text x="930.0" y="1547.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">East: the bus route, along the south street. The </text>
-<text x="930.0" y="1563.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">last bus is at 00:40. </text>
-<text x="930.0" y="1583.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">South: the rail embankment and the cut. What lies </text>
-<text x="930.0" y="1599.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">beyond is not decided. </text>
-<text x="930.0" y="1619.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Beside the Foundry, east and west: not decided. </text>
-<text x="930.0" y="1659.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">Handout: GM-only layers removed.</text>
+<text x="930.0" y="1251.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Six blocks in a basin. The middle of the south row </text>
+<text x="930.0" y="1267.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">is four buildings around a cross-shaped alley, and </text>
+<text x="930.0" y="1283.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">across the bus-stop street lie the Foundry&#x27;s eleven </text>
+<text x="930.0" y="1299.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">acres. </text>
+<text x="930.0" y="1319.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">The Squat and the church face the north street. The </text>
+<text x="930.0" y="1335.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">parlour and the cellphone shop face the south </text>
+<text x="930.0" y="1351.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">street, where the bus stops. </text>
+<text x="930.0" y="1371.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">From the gate you see the gas station&#x27;s lit canopy </text>
+<text x="930.0" y="1387.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">across the street, and east along it the parlour&#x27;s </text>
+<text x="930.0" y="1403.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">window and the shop&#x27;s. You do not see the church or </text>
+<text x="930.0" y="1419.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">the Squat: they face the other way. </text>
+<text x="930.0" y="1439.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal"></text>
+<text x="930.0" y="1459.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">The other blocks </text>
+<text x="930.0" y="1479.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">1 · north-west: an old folks&#x27; home in a brick </text>
+<text x="930.0" y="1495.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">building that was a convent school. A ramp on the </text>
+<text x="930.0" y="1511.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">front steps, and one nurse at the night desk. </text>
+<text x="930.0" y="1531.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">2 · north: a small park at the foot of the viaduct </text>
+<text x="930.0" y="1547.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">ramp. A softball diamond, a boarded field house, and </text>
+<text x="930.0" y="1563.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">two lights that work. </text>
+<text x="930.0" y="1583.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">3 · north-east: a chemical plant behind chain-link. </text>
+<text x="930.0" y="1599.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Tanks, a loading dock, a guard hut at the front </text>
+<text x="930.0" y="1615.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">gate. One shift most nights, and the air tastes of </text>
+<text x="930.0" y="1631.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">metal. </text>
+<text x="930.0" y="1651.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">4 · south-west: a gas station facing the Foundry </text>
+<text x="930.0" y="1667.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">gate, open all night. Two pumps under a lit canopy. </text>
+<text x="930.0" y="1683.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">At night you pay through a slot. </text>
+<text x="930.0" y="1703.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">6 · south-east: a dive bar on the bus street. A long </text>
+<text x="930.0" y="1719.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">dark room, and the same faces every night. </text>
+<text x="930.0" y="1739.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal"></text>
+<text x="930.0" y="1759.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">The ways out </text>
+<text x="930.0" y="1779.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">North: the viaduct ramp, up and out of the basin. </text>
+<text x="930.0" y="1795.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">The copper leaves this way in vans, at night. The </text>
+<text x="930.0" y="1811.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">club is up there too. </text>
+<text x="930.0" y="1831.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">East: the bus route, along the south street. The </text>
+<text x="930.0" y="1847.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">last bus is at 00:40. </text>
+<text x="930.0" y="1867.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">South: the rail embankment and the cut. What lies </text>
+<text x="930.0" y="1883.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">beyond is not decided. </text>
+<text x="930.0" y="1903.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Beside the Foundry, east and west: not decided. </text>
+<text x="930.0" y="1943.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">Handout: GM-only layers removed.</text>
 </svg>

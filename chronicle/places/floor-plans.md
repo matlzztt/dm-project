@@ -170,7 +170,8 @@ invented to make its numbers close.
 | Destination | Direction | Distance | On foot | Visible from the gate? |
 |---|---|---|---|---|
 | **The Foundry gate** | north | ~150 m across the yard *(was ~300 m; corrected 2026-11-22)* | **8–10 min** in the dark and fog | — |
-| **Tattoo parlour** | east, across the bus-stop street | ~95 m from the gate in a straight line, ~110 m along the street | **~10–13 min** total | yes, it's the only light |
+| **Gas station** *(block 4, added 2026-11-22)* | across the street from the gate | ~20 m from the gate | **~9–11 min** total | yes: its lit canopy is the first thing you see |
+| **Tattoo parlour** | east, across the bus-stop street | ~95 m from the gate in a straight line, ~110 m along the street | **~10–13 min** total | yes, a lit window east along the street *(was "the only light"; the gas station is lit too, 2026-11-22)* |
 | **Cellphone shop / loan shark** | same block as the parlour, across the alley's arm | ~105 m straight, ~120 m along the street | **~10–13 min** total | the shopfront, yes |
 | **Church** | same block, facing the north street | ~120 m straight, ~175 m round to its front door | **~12–14 min** total | no, it faces the other way |
 | **Squat** | same block, facing the north street | ~110 m straight; ~130 m to the back stair by the alley, ~165 m round to the street door | **~12–14 min** total | no, it faces the other way |
