@@ -58,6 +58,7 @@ panel:
   - { text: "Sound carries: a footstep at the north end of the pour floor is heard at the south end.", layer: gm }
   - { text: "Nobody has been up on the warehouse roof. The second man is still there.", layer: gm }
   - { text: "The dogs live in one of the secondary buildings. Which one is not decided.", layer: gm }
+  - { text: "What lies outside the east and west fences is not decided. The only street is north, so Beto's van waits there, and the copper goes out the long way round.", layer: gm }
 
 zones:
   - id: street
@@ -67,6 +68,10 @@ zones:
   - id: rail
     label: R A I L   E M B A N K M E N T   ·   then the cut
     rect: [-26, 214, 262, 22]
+    style: street
+  - id: east-side
+    label: ""
+    rect: [213, -5, 23, 219]
     style: street
 
 rooms:
@@ -138,10 +143,10 @@ doors:
       kind: breach, label_at: [214, 61], src: placed }
   - { id: hole-east-2, label: hole, between: [yard, outside], at: [[211, 160], [211, 167]],
       kind: breach, label_at: [214, 165], src: placed }
-  - { id: breach-south-1, label: breach, between: [yard, outside], at: [[56, 211], [63, 211]],
-      kind: breach, label_at: [53, 225], src: placed }
-  - { id: breach-south-2, label: breach, between: [yard, outside], at: [[152, 211], [159, 211]],
-      kind: breach, label_at: [149, 225], src: placed }
+  - { id: breach-south-1, label: "breach · the thieves'", between: [yard, outside], at: [[56, 211], [63, 211]],
+      kind: breach, label_at: [30, 207], src: placed }
+  - { id: breach-south-2, label: "breach · Beto's", between: [yard, outside], at: [[152, 211], [159, 211]],
+      kind: breach, label_at: [163, 207], src: placed }
 
 markers:
   - { id: andreas, label: "Andreas threw them from the fence here", at: [106, 0.5],
@@ -172,8 +177,8 @@ markers:
       police: true, layer: police, outside: true }
   - { id: duchesne, label: "Duchesne's car, engine off", at: [62, -14], symbol: car,
       src: invented, layer: gm, outside: true }
-  - { id: beto-van, label: "Beto's van, 22:00", at: [6, -24], symbol: van,
-      src: chronicle, outside: true }
+  - { id: beto-van, label: "Beto's van: at the gate at 22:00, then two streets east", at: [196, -24],
+      symbol: van, src: chronicle, outside: true, label_at: [96, -28] }
 
 areas:
   - { id: gate-light, style: light, at: [14, 6], r: 30, src: placed, layer: police }
@@ -185,7 +190,7 @@ paths:
       points: [[84, 28], [128, 28], [128, 92], [84, 92], [84, 28]], label_at: [70, 26] }
   - { id: patrol, style: patrol, src: chronicle, layer: police,
       label: "marked car, every ~20 minutes",
-      points: [[230, -14], [190, -14]], label_at: [150, -20] }
+      points: [[230, -14], [190, -14]], label_at: [150, -8] }
   - { id: officer-walk, style: police, src: invented, layer: gm,
       label: "Noise 3: one walks over with a flashlight",
       points: [[16, 12], [82, 34]], label_at: [26, 62] }
@@ -196,7 +201,12 @@ paths:
       label: "cable galleries, ~1.5 m high",
       points: [[92, 35], [92, 145], [120, 145], [120, 35]], label_at: [8, 148] }
   - { id: thieves-out, style: route, src: invented, layer: gm,
-      points: [[100, 150], [130, 190], [155, 205], [155, 222]] }
+      label: "the thieves: in and out by the west breach",
+      points: [[100, 150], [70, 195], [60, 213], [40, 222], [-20, 222]], label_at: [-22, 231] }
+  - { id: coterie-in, style: coterie, src: invented, layer: gm,
+      label: "Beto's way in, and the copper's way out",
+      points: [[196, -19], [218, -3], [218, 213], [157, 213], [155, 208], [122, 149]],
+      label_at: [128, 196] }
 
 claims:
   - text: "eleven acres"
@@ -235,6 +245,13 @@ claims:
     from: tent
     to: stash
     expect: 60
+    tolerance: 0.15
+
+  - text: "about seventy metres of dark yard from the breach to the hatch"
+    measure: distance
+    from: breach-south-2.mid
+    to: hatch
+    expect: 70
     tolerance: 0.15
 
   - text: "the gate is ~150 m across the yard from where they woke"

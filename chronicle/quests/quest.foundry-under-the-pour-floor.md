@@ -77,32 +77,43 @@ the five new people are the ones everyone has seen out at night.
 ## 2 · The site tonight
 
 *Full plan in [`../places/floor-plans.md`](../places/floor-plans.md), "The
-Foundry". What matters tonight:*
+Foundry", drawn to scale with tonight's police and routes in
+[`../maps/foundry-site.gm.svg`](../maps/foundry-site.gm.svg). The sketch below
+matches it. What matters tonight:*
 
 ```
-   STREET  (Duchesne's car, engine off, somewhere along here)
-   ==============[ NW GATE: tape · 2 officers · generator · lights ]=====
+   STREET  (Duchesne's car, engine off · Beto's van, two streets east)
+   ==============[ NW GATE: tape · 2 officers · generator · lights ]====
    |                                                                   |
-   |   office block      ~30 m from the fence                          |
-   |          +---------------- POUR FLOOR (120 x 40 m) -----------+   |
-   |          |  north half = THE WAREHOUSE: roofed, taped, lit    |   |
-   |          |  tent inside · the second body on the roof         |   |
-   |          |                     60 m                           |   |
-   |          |  south half: no roof, sand beds, saplings          |   |
-   |          |      [ HATCH ] -> cable galleries, ~1.5 m high     |   |
-   |          +----------------------------------------------------+   |
+   |  office block                                                     |
+   |              +------ POUR FLOOR (120 x 40 m) -------+   boiler    |
+   |              |  north half = THE WAREHOUSE          |   house     |
+   |              |  roofed, taped, lit · tent inside    |             |
+   |              |  the second body on the roof         |             |
+   |              |- - - - - - - - - - - - - - - - - - - |             |
+   |    crane bay |  south half: no roof, sand beds      |  pattern    |
+   |              |  [ junction: the copper ]  60 m to   |  shop       |
+   |              |                            the tent  |             |
+   |              |  [ GRATING ]          [ HATCH ]      |             |
+   |              +--------------------------------------+             |
    |                                                                   |
-   ====[ breach ]=======[ breach ]===== rail embankment ================
-                                                 (and 2 holes in the east fence)
+   =====[ breach: the thieves' ]=========[ breach: Beto's ]=== rail ====
+   (two holes in the east fence too · galleries under the whole floor, ~1.5 m high)
 ```
 
 - **The officers stay at the gate.** It is cold, they have a generator and a
   thermos, and eleven acres is too big to walk. They look inward when they hear
   something.
-- **The holes in the fence** are on the south and east sides. Everybody uses them
-  and nobody repairs them *(floor plans)*.
-- **The hatch** into the galleries is at the south end of the pour floor, under
-  open sky, as far from the taped warehouse as the floor allows. *(Invented
+- **The ways in** are two breaches in the south wall and two holes in the east
+  fence. Everybody uses them and nobody repairs them *(floor plans; the south
+  side is brick, so its holes are breaches)*. **The thieves use the west breach.
+  Beto takes the coterie to the east one.** Their routes never cross.
+- **The only street is north.** What lies outside the east and west fences is
+  not decided. So Beto's van waits on the north street, two streets east of the
+  gate, and anything carried out goes the long way round, outside the fence.
+- **The hatch** into the galleries is at the south-east corner of the pour
+  floor, under open sky, as far from the taped warehouse as the floor allows.
+  **The grating** the thieves use is at the south-west corner. *(Invented
   2026-11-17. The galleries are printed; the hatch is ours. Moved from "the
   south, roofed end" on 2026-11-22, when the roofed half became the north one.)*
 - **The galleries** run under the whole floor. Brick, about 1.5 metres high, wet
@@ -145,7 +156,7 @@ asked what else is down there, he says: copper, tools, rats, water. He is right.
 
 A crew from four blocks over. One of them stood at the tape this afternoon with
 forty other people, and saw what everyone saw: the police are watching the gate
-and nothing else. They came in through the south fence after dark tonight and
+and nothing else. They came in through the west breach in the south wall after dark tonight and
 have been carrying copper out since about eight. *(If this is played on a later
 night, they have had a night or two longer, and less is left.)* **They are not here for a fight. They are here for money, and they have
 knives.**
@@ -184,13 +195,14 @@ sees.
 
 ### STEP 1 · Beto · *~15 min*
 
-The ask, the offer, the way in. He walks them to the south fence and points at
-the hole and the pour floor beyond it. **He will wait at the fence with his van
-two streets away.**
+The ask, the offer, the way in. He walks them out of sight of the gate, round
+the outside of the east fence, to the eastern breach in the south wall, and points
+at the pour floor beyond it. **He will wait with his van on the north street, two
+streets east of the gate.**
 
 ### STEP 2 · Crossing the site · *~20 min*
 
-About seventy metres of dark yard from the south fence to the hatch, with the
+About seventy metres of dark yard from the breach to the hatch, with the
 lit gate and the taped warehouse to the north. Let them plan the route. A **Stealth** roll is fair for anyone who walks in the open. Failure
 is Noise +1, not discovery.
 
@@ -200,23 +212,26 @@ the roof that might be a bag of something.
 
 ### STEP 3 · Under the floor · *~30 min · the investigation*
 
-They go down the hatch. The duct junction is twenty minutes of crawling south.
+They go down the hatch. The duct junction is about thirty-five metres of
+crawling: west along the south gallery, then north up the west one. Ten minutes,
+bent double, in the dark.
 **Half of the copper is gone.** Then they read the signs:
 
 | Clue | What it tells them | How |
 |---|---|---|
 | **Fresh cuts** on the cable ends, bright metal | someone pulled cable since Monday | look |
-| **A trail of copper dust** going south, not toward the hatch | the thieves use another way out | look, or Awareness |
+| **A trail of copper dust** going back south, to the grating, not toward the hatch | the thieves use another way out | look, or Awareness |
 | **A cigarette, still warm** | they are down here **now** | touch it |
-| **Voices**, low, further south, and the scrape of metal | three men, working | listen. Sound carries both ways down here |
-| **Beto's tools** in a heap, one bag already moved to the south end | the thieves are taking the tools too | look |
+| **Voices**, low, back toward the grating, and the scrape of metal | three men, working | listen. Sound carries both ways down here |
+| **Beto's tools** in a heap, one bag already moved to the grating | the thieves are taking the tools too | look |
 
 **The question for the table:** go quietly, or go fast? Either is fine. Make them
 choose.
 
 ### STEP 4 · The thieves · *~40 min · the fight*
 
-The three men are at a side duct near the south end, filling bags. **They do not
+The three men are at a side duct near the grating, at the south-west corner,
+filling bags. **They do not
 want a fight**, and they have knives. How it starts is the table's choice:
 
 - **Talk.** They will leave with what they carry if the coterie lets them. Phys 5
@@ -242,11 +257,14 @@ gate. The table should feel both halves of that.
 
 ### STEP 5 · Getting it out · *~25 min*
 
-The tools and whatever copper is left go out through the thieves' route: a
-broken grating at the south end, then the south fence. **Heavy, slow, and noisy.**
+The tools and whatever copper is left go out the nearest way: the hatch, the
+eastern breach, then the long way round the outside of the east fence to Beto's
+van on the north street. **Heavy, slow, and noisy.** *(The thieves' grating is
+nearer the copper, but it leads to the west breach and away from the van.)*
 
-**Duchesne sees them.** He is parked on the street. He sees four or five shapes
-carrying coils of copper out of the Foundry at night, to a van.
+**Duchesne sees them.** He is parked on the north street, and the van is on the
+same street. He sees four or five shapes carrying coils of copper out of the dark
+along the fence, to a van.
 
 > **Read his ladder carefully here, because this is good news for the table.**
 > Rung 3 **falls** if the coterie *"look like addicts"*, ordinary night people

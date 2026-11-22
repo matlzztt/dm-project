@@ -429,6 +429,8 @@ def draw_view(spec, view, handout):
                 "tunnel": dict(stroke="#5a4a32", stroke_width="5", stroke_opacity="0.45"),
                 "sound": dict(stroke=POLICE, stroke_width="1.5", stroke_dasharray="2 3",
                               marker_start="url(#arrow)", marker_end="url(#arrow)"),
+                "coterie": dict(stroke="#3d6b35", stroke_width="2.5", stroke_dasharray="6 3",
+                                marker_end="url(#arrow)"),
                 "upper": dict(stroke=INK, stroke_width="2", stroke_dasharray="10 4 2 4"),
                 "queue": dict(stroke="#6b6254", stroke_width="5", stroke_dasharray="1 7",
                               stroke_linecap="round")}[st]

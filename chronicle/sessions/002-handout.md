@@ -439,8 +439,9 @@ Noise +1**. At Noise 3 they hear footsteps on the floor above.
 **Hunger:** three men, alone, who won't go to the police. **Andreas eats only men.**
 A drained body here is a second body on a guarded site.
 
-**Getting out:** through the thieves' broken grating at the south end, then the
-fence. Heavy, slow, noisy. **Duchesne sees shapes carrying copper to a van.**
+**Getting out:** back through the hatch, the eastern breach, and round the outside
+of the east fence to Beto's van on the north street. Heavy, slow, noisy.
+**Duchesne, on the same street, sees shapes carrying copper to a van.**
 > **Good news for them:** copper thieves are ordinary. If they do nothing inhuman,
 > he files them as Beto's crew. **If they do something inhuman, it is rung 4.**
 
