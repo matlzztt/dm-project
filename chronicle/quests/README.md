@@ -57,7 +57,7 @@ other two police nights, and each file says what changes if it waits.
 
 | When | Quest | Where | What it is | The fight |
 |---|---|---|---|---|
-| **18:00–21:30** | [**The Tuesday Meal**](quest.church-the-tuesday-meal.md) | Church | a full room, a police car outside, Nikodem counting faces, and Lee Pan's photos of the crime scene. **Nikodem has sent two men for Lee** | two Brawlers in the alley, thirty metres from the police car — and a church lady with True Faith |
+| **18:00–21:30** | [**The Tuesday Meal**](quest.church-the-tuesday-meal.md) | Church | a full room, a police car outside, Nikodem counting faces, and Lee Pan's photos of the crime scene. **Nikodem has sent two men for Lee** | two Brawlers in the alley, about twenty-five metres from the police car — and a church lady with True Faith |
 | **from 22:00** | [**Under the Pour Floor**](quest.foundry-under-the-pour-floor.md) | Foundry | Beto's tools and a week of copper are under the floor of a crime scene. **Someone else is already stealing them** | three Gang Members in a low tunnel, where every noise reaches the officers on the gate |
 | **20:00–04:00** | [**The Back Room**](quest.parlour-the-back-room.md) | Parlour | Ybarra is interviewing the district in the back room. **At 00:30 he calls in Rick**, who saw the five walk into the Squat | a man on El running from the police, straight through the parlour, past Ybarra's door |
 | **from ~22:00** | [**Make Me Like You**](quest.nightclub-make-me-like-you.md) | Club | Braden heard "drained" at nine and has last night's tape. **He wants what they are**, and he knows where the detective is tonight | two bouncers, only if they go for the tape by force |

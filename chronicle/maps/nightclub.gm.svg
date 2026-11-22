@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1227 1021" width="1227" height="1021" font-family="Georgia, 'Times New Roman', serif">
+<defs>
+  <pattern id="water" width="14" height="10" patternUnits="userSpaceOnUse">
+    <rect width="14" height="10" fill="#9fb9c9"/>
+    <path d="M0 5 q3.5 -3 7 0 t7 0" fill="none" stroke="#7d9cb0" stroke-width="1"/>
+  </pattern>
+  <pattern id="porch" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#d8c29a"/>
+    <line x1="0" y1="0" x2="10" y2="0" stroke="#a8916a" stroke-width="1"/>
+  </pattern>
+  <pattern id="sand" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#e9dcb6"/>
+    <circle cx="3" cy="4" r="0.8" fill="#b8a77d"/><circle cx="9" cy="9" r="0.8" fill="#b8a77d"/>
+  </pattern>
+  <pattern id="roofed" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#cbbd9c"/>
+    <line x1="0" y1="10" x2="10" y2="0" stroke="#b1a27f" stroke-width="1"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+          orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/>
+  </marker>
+  <pattern id="stair" width="8" height="8" patternUnits="userSpaceOnUse">
+    <rect width="8" height="8" fill="#e6d8b8"/>
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#2b2520" stroke-width="1"/>
+  </pattern>
+</defs>
+<rect width="1227" height="1021" fill="#f4ecd8"/>
+<text x="20.0" y="40.0" font-size="22" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">The Nightclub — the first police night</text>
+<text x="20.0" y="60.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">GM plan · session 2, Tuesday · outside the Kettle, so no police here</text>
+<text x="20.0" y="92.0" font-size="13" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">Ground floor · north up · the main street is north, the Kettle is south</text>
+<svg x="20" y="100" width="779" height="855" viewBox="0 0 779 855" overflow="hidden">
+<rect x="0.0" y="0.0" width="779.0" height="855.0" fill="#f4ecd8"/>
+<line x1="0.0" y1="0.0" x2="0.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="19.0" y1="0.0" x2="19.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="38.0" y1="0.0" x2="38.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="57.0" y1="0.0" x2="57.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="76.0" y1="0.0" x2="76.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="95.0" y1="0.0" x2="95.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="114.0" y1="0.0" x2="114.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="133.0" y1="0.0" x2="133.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="152.0" y1="0.0" x2="152.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="171.0" y1="0.0" x2="171.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="190.0" y1="0.0" x2="190.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="209.0" y1="0.0" x2="209.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="228.0" y1="0.0" x2="228.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="247.0" y1="0.0" x2="247.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="266.0" y1="0.0" x2="266.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="285.0" y1="0.0" x2="285.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="304.0" y1="0.0" x2="304.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="323.0" y1="0.0" x2="323.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="342.0" y1="0.0" x2="342.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="361.0" y1="0.0" x2="361.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="380.0" y1="0.0" x2="380.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="399.0" y1="0.0" x2="399.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="418.0" y1="0.0" x2="418.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="437.0" y1="0.0" x2="437.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="456.0" y1="0.0" x2="456.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="475.0" y1="0.0" x2="475.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="494.0" y1="0.0" x2="494.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="513.0" y1="0.0" x2="513.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="532.0" y1="0.0" x2="532.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="551.0" y1="0.0" x2="551.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="570.0" y1="0.0" x2="570.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="589.0" y1="0.0" x2="589.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="608.0" y1="0.0" x2="608.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="627.0" y1="0.0" x2="627.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="646.0" y1="0.0" x2="646.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="665.0" y1="0.0" x2="665.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="684.0" y1="0.0" x2="684.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="703.0" y1="0.0" x2="703.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="722.0" y1="0.0" x2="722.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="741.0" y1="0.0" x2="741.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="760.0" y1="0.0" x2="760.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="779.0" y1="0.0" x2="779.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="0.0" x2="779.0" y2="0.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="19.0" x2="779.0" y2="19.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="38.0" x2="779.0" y2="38.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="57.0" x2="779.0" y2="57.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="76.0" x2="779.0" y2="76.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="95.0" x2="779.0" y2="95.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="114.0" x2="779.0" y2="114.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="133.0" x2="779.0" y2="133.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="152.0" x2="779.0" y2="152.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="171.0" x2="779.0" y2="171.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="190.0" x2="779.0" y2="190.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="209.0" x2="779.0" y2="209.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="228.0" x2="779.0" y2="228.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="247.0" x2="779.0" y2="247.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="266.0" x2="779.0" y2="266.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="285.0" x2="779.0" y2="285.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="304.0" x2="779.0" y2="304.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="323.0" x2="779.0" y2="323.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="342.0" x2="779.0" y2="342.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="361.0" x2="779.0" y2="361.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="380.0" x2="779.0" y2="380.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="399.0" x2="779.0" y2="399.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="418.0" x2="779.0" y2="418.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="437.0" x2="779.0" y2="437.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="456.0" x2="779.0" y2="456.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="475.0" x2="779.0" y2="475.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="494.0" x2="779.0" y2="494.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="513.0" x2="779.0" y2="513.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="532.0" x2="779.0" y2="532.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="551.0" x2="779.0" y2="551.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="570.0" x2="779.0" y2="570.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="589.0" x2="779.0" y2="589.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="608.0" x2="779.0" y2="608.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="627.0" x2="779.0" y2="627.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="646.0" x2="779.0" y2="646.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="665.0" x2="779.0" y2="665.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="684.0" x2="779.0" y2="684.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="703.0" x2="779.0" y2="703.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="722.0" x2="779.0" y2="722.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="741.0" x2="779.0" y2="741.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="760.0" x2="779.0" y2="760.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="779.0" x2="779.0" y2="779.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="798.0" x2="779.0" y2="798.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="817.0" x2="779.0" y2="817.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="836.0" x2="779.0" y2="836.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="855.0" x2="779.0" y2="855.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<rect x="0.0" y="0.0" width="779.0" height="142.5" fill="#d9d2c3" opacity="0.7"/>
+<text x="389.5" y="17.0" font-size="12" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="bold" font-style="normal">M A I N   S T R E E T   ·   north · the queue is seen from here</text>
+<rect x="171.0" y="703.0" width="608.0" height="152.0" fill="#d9d2c3" opacity="0.7"/>
+<text x="475.0" y="720.0" font-size="12" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="bold" font-style="normal">C A R   P A R K   ·   not seen from the main road</text>
+<rect x="57.0" y="171.0" width="114.0" height="342.0" fill="#b9ad97" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="171.0" y="171.0" width="228.0" height="342.0" fill="#b9ad97" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="399.0" y="171.0" width="114.0" height="342.0" fill="#b9ad97" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="57.0" y="513.0" width="456.0" height="47.5" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="57.0" y="560.5" width="171.0" height="104.5" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="228.0" y="560.5" width="133.0" height="104.5" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="361.0" y="560.5" width="152.0" height="104.5" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<polyline points="133.0,144.4 627.0,144.4" fill="none" stroke="#6b6254" stroke-width="5" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="399.0" y="106.2" font-size="10" text-anchor="start" xml:space="preserve" fill="#6a2c6e" font-weight="normal" font-style="italic">the queue: advertising, not a queue</text>
+<polyline points="176.7,304.0 393.3,304.0 393.3,507.3 176.7,507.3 176.7,304.0" fill="none" stroke="#2b2520" stroke-width="2" stroke-dasharray="10 4 2 4"/>
+<text x="190.0" y="322.8" font-size="10" text-anchor="start" xml:space="preserve" fill="#6a2c6e" font-weight="normal" font-style="italic">MEZZANINE · 5 m up · VIP booths</text>
+<line x1="85.5" y1="171.0" x2="123.5" y2="171.0" stroke="#f4ecd8" stroke-width="6"/>
+<text x="11.4" y="125.4" font-size="10" text-anchor="start" xml:space="preserve" fill="#6a2c6e" font-weight="bold" font-style="normal">UNMARKED DOOR · Braden and the list</text>
+<line x1="171.0" y1="342.0" x2="171.0" y2="418.0" stroke="#e6d8b8" stroke-width="6"/>
+<line x1="399.0" y1="209.0" x2="399.0" y2="475.0" stroke="#e6d8b8" stroke-width="6"/>
+<line x1="437.0" y1="513.0" x2="465.5" y2="513.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="114.0" y1="560.5" x2="142.5" y2="560.5" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="266.0" y1="560.5" x2="323.0" y2="560.5" stroke="#e6d8b8" stroke-width="6"/>
+<line x1="399.0" y1="560.5" x2="427.5" y2="560.5" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="275.5" y1="665.0" x2="313.5" y2="665.0" stroke="#f4ecd8" stroke-width="6"/>
+<text x="326.8" y="691.6" font-size="10" text-anchor="start" xml:space="preserve" fill="#6a2c6e" font-weight="bold" font-style="normal">SERVICE DOOR · how the Kettle comes in</text>
+<text x="114.0" y="188.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#6a2c6e" font-weight="bold" font-style="normal">ENTRY</text>
+<text x="114.0" y="201.0" font-size="9" text-anchor="middle" xml:space="preserve" fill="#6a2c6e" font-weight="normal" font-style="italic">coat check</text>
+<text x="285.0" y="188.0" font-size="12.9" text-anchor="middle" xml:space="preserve" fill="#6a2c6e" font-weight="bold" font-style="normal">MAIN FLOOR · the lounge</text>
+<text x="285.0" y="201.0" font-size="9" text-anchor="middle" xml:space="preserve" fill="#6a2c6e" font-weight="normal" font-style="italic">four cameras</text>
+<text x="456.0" y="188.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#6a2c6e" font-weight="bold" font-style="normal">BAR</text>
+<text x="285.0" y="530.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#6a2c6e" font-weight="bold" font-style="normal">SERVICE CORRIDOR · staff lockers</text>
+<text x="142.5" y="577.5" font-size="13" text-anchor="middle" xml:space="preserve" fill="#6a2c6e" font-weight="bold" font-style="normal">KITCHEN</text>
+<text x="294.5" y="577.5" font-size="13" text-anchor="middle" xml:space="preserve" fill="#6a2c6e" font-weight="bold" font-style="normal">DELIVERIES</text>
+<text x="437.0" y="577.5" font-size="12.2" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">MANAGER&#x27;S OFFICE</text>
+<text x="437.0" y="590.5" font-size="9" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">the tape rack · a VCR</text>
+<path d="M180.2 182.2 h9 v8 h-9 z M189.2 186.2 l5 -4 v8 z" fill="#2b2520"/>
+<text x="194.2" y="190.2" font-size="10" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="italic"></text>
+<path d="M377.8 182.2 h9 v8 h-9 z M386.8 186.2 l5 -4 v8 z" fill="#2b2520"/>
+<text x="391.8" y="190.2" font-size="10" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="italic"></text>
+<path d="M180.2 493.8 h9 v8 h-9 z M189.2 497.8 l5 -4 v8 z" fill="#2b2520"/>
+<text x="194.2" y="501.8" font-size="10" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="italic"></text>
+<path d="M377.8 493.8 h9 v8 h-9 z M386.8 497.8 l5 -4 v8 z" fill="#2b2520"/>
+<text x="391.8" y="501.8" font-size="10" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="italic"></text>
+<rect x="84.4" y="532.8" width="6.0" height="6.0" fill="#2b2520"/>
+<line x1="87.4" y1="535.8" x2="539.6" y2="501.2" stroke="#2b2520" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="541.5" y="503.5" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">Braden&#x27;s locker, third from the end</text>
+<rect x="481.5" y="633.5" width="6.0" height="6.0" fill="#2b2520"/>
+<line x1="484.5" y1="636.5" x2="539.6" y2="605.7" stroke="#2b2520" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="541.5" y="608.0" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">tape rack · one slot empty</text>
+<circle cx="285.0" cy="380.0" r="5" fill="#7a1f1f" stroke="#f4ecd8" stroke-width="1.5"/>
+<line x1="285.0" y1="380.0" x2="539.6" y2="349.2" stroke="#a33a00" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="541.5" y="351.5" font-size="10" text-anchor="start" xml:space="preserve" fill="#a33a00" font-weight="normal" font-style="italic">Andreas, under Obfuscate (session 1)</text>
+<rect x="291.5" y="688.6" width="6.0" height="6.0" fill="#2b2520"/>
+<line x1="294.5" y1="691.6" x2="324.9" y2="727.3" stroke="#6a2c6e" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="326.8" y="729.6" font-size="10" text-anchor="start" xml:space="preserve" fill="#6a2c6e" font-weight="normal" font-style="italic">Jie Lin and the valets</text>
+</svg>
+<rect x="20" y="100" width="779" height="855" fill="none" stroke="#2b2520" stroke-opacity="0.4"/>
+<line x1="28" y1="971" x2="123" y2="971" stroke="#2b2520" stroke-width="3"/>
+<line x1="28" y1="967" x2="28" y2="975" stroke="#2b2520" stroke-width="1.5"/>
+<line x1="47" y1="967" x2="47" y2="975" stroke="#2b2520" stroke-width="1.5"/>
+<line x1="66" y1="967" x2="66" y2="975" stroke="#2b2520" stroke-width="1.5"/>
+<line x1="85" y1="967" x2="85" y2="975" stroke="#2b2520" stroke-width="1.5"/>
+<line x1="104" y1="967" x2="104" y2="975" stroke="#2b2520" stroke-width="1.5"/>
+<line x1="123" y1="967" x2="123" y2="975" stroke="#2b2520" stroke-width="1.5"/>
+<text x="28.0" y="987.0" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">5 m  ·  grid 1 m</text>
+<text x="827.0" y="120.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">No police here </text>
+<text x="827.0" y="140.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">The Kettle has police on every corner tonight. The </text>
+<text x="827.0" y="156.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">club is outside it, north and above the basin, 400 m </text>
+<text x="827.0" y="172.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">in a straight line from the Foundry gate. </text>
+<text x="827.0" y="192.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#1f4a9a" font-weight="normal" font-style="normal">Ybarra is not in the car park tonight. He is three </text>
+<text x="827.0" y="208.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#1f4a9a" font-weight="normal" font-style="normal">streets south, in the parlour&#x27;s back room (quest </text>
+<text x="827.0" y="224.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#1f4a9a" font-weight="normal" font-style="normal">§1). </text>
+<text x="827.0" y="244.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal"></text>
+<text x="827.0" y="264.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">What the building remembers </text>
+<text x="827.0" y="284.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Four cameras over the lounge, on VHS: one cassette </text>
+<text x="827.0" y="300.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">per camera per night, a rack of seven in the </text>
+<text x="827.0" y="316.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">manager&#x27;s office. One slot is empty. </text>
+<text x="827.0" y="336.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Braden took Monday&#x27;s tape at about ten and watched </text>
+<text x="827.0" y="352.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">it on the office VCR. It is in his locker, third </text>
+<text x="827.0" y="368.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">from the end, padlocked. </text>
+<text x="827.0" y="388.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">On the mezzanine camera: Andreas, clearly. The room </text>
+<text x="827.0" y="404.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">did not see him. The tape did. </text>
+<text x="827.0" y="424.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Step 3: &quot;Not here. Car park, after one.&quot; </text>
+<text x="827.0" y="464.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">Label colour = where it comes from</text>
+<text x="827.0" y="484.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#6a2c6e" font-weight="normal" font-style="normal">■ in the chronicle&#x27;s text before this drawing</text>
+<text x="827.0" y="504.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">■ invented in floor-plans.md or a quest</text>
+<text x="827.0" y="524.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#a33a00" font-weight="normal" font-style="normal">■ happened at the table</text>
+<text x="827.0" y="544.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="normal">■ position chosen for this drawing; the prose does not say</text>
+<text x="827.0" y="584.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">Checks, measured on this drawing</text>
+<text x="827.0" y="601.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ geometry: 7 rooms, 8 doors, no overlaps, every </text>
+<text x="827.0" y="618.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    door on its wall </text>
+<text x="827.0" y="640.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the service door is how the Kettle comes in, and </text>
+<text x="827.0" y="657.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    the Kettle is south&quot;: deliveries is on the </text>
+<text x="827.0" y="674.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    south wall </text>
+<text x="827.0" y="696.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the service corridor runs behind the bar&quot;: </text>
+<text x="827.0" y="713.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    corridor and bar share a wall </text>
+<text x="827.0" y="735.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;... past the kitchen&quot;: corridor and kitchen share </text>
+<text x="827.0" y="752.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    a wall </text>
+<text x="827.0" y="774.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;... to the manager&#x27;s office&quot;: door </text>
+<text x="827.0" y="791.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    office-corridor </text>
+<text x="827.0" y="813.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;four cameras, covering the lounge&quot;: 4 drawn in </text>
+<text x="827.0" y="830.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    lounge </text>
+<text x="827.0" y="852.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the unmarked door is on the main street, at the </text>
+<text x="827.0" y="869.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    front&quot;: door unmarked-door </text>
+</svg>

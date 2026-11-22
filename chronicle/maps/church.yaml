@@ -1,0 +1,161 @@
+# The storefront church, on the Tuesday meal of the first police night.
+#
+# Sources:
+#   places/floor-plans.md, "The Storefront Church", and the 2026-08-24 note
+#     that the alley is a cross (the church is north-east of it)
+#   places/place.church.md
+#   quests/quest.church-the-tuesday-meal.md (session 2: the car, Nikodem, Lee,
+#     the two men in the alley)
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/church.yaml
+#
+# SAME COORDINATES AS parlour.yaml and cellphone-shop.yaml. North up. The
+# church is on the north side of the horizontal alley, east of the vertical
+# arm, so its front is on the NORTH street and its back door on the alley.
+# The alley runs from y = -5 to y = -0.6; the parlour and the shop are south
+# of it.
+#
+# The size is not in the text. The church is on the same row as the Squat, so
+# it gets the Squat's depth (~19 m) and a period lot's width (~7.6 m).
+#
+# One position is the drawing's choice: the stair to the flats is at the
+# back, with its own door on the alley. The text says somebody lives above
+# and gives no stair.
+#
+# src values:  chronicle = in the chronicle's text before this drawing
+#              invented  = invented in floor-plans.md or a quest
+#              placed    = position chosen for this drawing; the prose is silent
+
+title: The Storefront Church — the Tuesday meal
+subtitle: GM plan · session 2, Tuesday, 18:00 to 21:30 · a marked car at the kerb
+handout_subtitle: the church, as anyone who walks in sees it
+scale_m: 5
+auto_legend: true
+footprint: [11.8, -24, 7.6, 19]
+
+reference: { file: parlour.yaml, as: parlour }
+
+views:
+  - id: ground
+    title: Ground floor · north up · one room, all of it seen from the street
+    bounds: [5, -34, 30, 1]
+    scale: 30
+    labels: all
+
+panel:
+  - { text: "Tuesday, 18:00 to about 21:30", bold: true }
+  - { text: "The meal runs six to nine and the chairs go up by half past. A hundred people over three hours, thirty at a time (quest §1)." }
+  - { text: "Printed: \"Someone here has True Faith\" (Toolkit p.26). One of the ladies, rated 2. Do not say who.", layer: gm }
+  - { text: "A marked car at the kerb, two officers, engine running. People keep looking at it.", police: true }
+  - { text: "Nikodem sits where he can see the door. He cannot deal tonight, so he counts faces.", layer: gm }
+  - { text: "From about 20:45, two men wait in the alley for Lee Pan. They do not know there is a police car at the front.", layer: gm }
+  - { text: "Beto carries chairs and leaves for his van at about 21:30.", layer: gm }
+
+zones:
+  - id: street
+    label: S T R E E T   ·   north
+    rect: [5, -34, 25, 7.4]
+    style: street
+  - id: arm
+    label: ""
+    rect: [7.8, -34, 4, 35]
+    style: street
+  - id: alley
+    label: A L L E Y
+    rect: [5, -5, 25, 4.4]
+    style: street
+
+rooms:
+  - id: hall
+    label: HALL
+    notes: [~4 rows of plastic chairs, a PA held together with gaffer tape,
+            the long table, the warmest room in six blocks]
+    rect: [11.8, -24, 7.6, 13]
+    floor: dry
+    src: chronicle
+
+  - id: kitchen
+    label: KITCHEN
+    notes: [Tuesday's meal]
+    rect: [11.8, -11, 3.2, 6]
+    floor: dry
+    src: chronicle
+
+  - id: bathroom
+    label: BATH
+    rect: [15.0, -11, 1.6, 6]
+    floor: dry
+    src: chronicle
+
+  - id: storage
+    label: STORE
+    rect: [16.6, -11, 1.6, 6]
+    floor: dry
+    src: chronicle
+
+  - id: flats-stair
+    label: STAIR
+    notes: [flats]
+    rect: [18.2, -11, 1.2, 6]
+    floor: stair
+    src: placed
+
+doors:
+  - { id: shopfront, label: "BIG SHOPFRONT · nothing covers it", between: [hall, outside],
+      at: [[12.1, -24], [16.7, -24]], kind: window, label_at: [12.1, -24.6], src: chronicle }
+  - { id: front-door, label: "DOOR · NO LOCK", between: [hall, outside],
+      at: [[17.1, -24], [18.9, -24]], kind: door, label_at: [19.8, -24.6], src: chronicle }
+  - { id: kitchen-door, between: [kitchen, hall], at: [[12.6, -11], [13.8, -11]], kind: opening,
+      src: chronicle }
+  - { id: bath-door, between: [bathroom, hall], at: [[15.3, -11], [16.3, -11]], kind: door,
+      src: placed }
+  - { id: store-door, between: [storage, hall], at: [[16.9, -11], [17.9, -11]], kind: door,
+      src: placed }
+  - { id: back-door, label: "back door · open all evening", between: [kitchen, outside],
+      at: [[12.4, -5], [13.6, -5]], kind: door, label_at: [14.0, -3.8], src: invented }
+  - { id: flats-door, between: [flats-stair, outside], at: [[18.4, -5], [19.2, -5]], kind: door,
+      src: placed }
+
+markers:
+  - { id: car, label: "marked car · two officers · engine running", at: [15.0, -28.0],
+      symbol: car, police: true, src: invented, outside: true, label_at: [20.5, -30.0] }
+  - { id: nikodem, label: "Nikodem, where he can see the door", at: [18.4, -22.4],
+      symbol: body, src: invented, layer: gm, label_at: [20.5, -21.0] }
+  - { id: pa, label: "PA", at: [15.6, -12.4], symbol: square, src: chronicle }
+  - { id: men, label: "two men, waiting for Lee from 20:45", at: [14.0, -2.6], symbol: body,
+      src: invented, layer: gm, outside: true, label_at: [20.5, -2.2] }
+
+paths:
+  - { id: seen, style: police, src: chronicle,
+      label: "from the street you see the whole room",
+      points: [[14.4, -27.2], [14.4, -24.6]], label_at: [5.4, -26.2] }
+
+claims:
+  - text: "one room, all of it visible from the street: the hall is on the street"
+    measure: on_wall
+    of: hall
+    wall: north
+
+  - text: "the whole room is seen through the shopfront"
+    measure: door_between
+    a: hall
+    b: outside
+
+  - text: "the food comes in through the back door"
+    measure: door_between
+    a: kitchen
+    b: outside
+
+  - text: "the church sits across the alley from the cellphone shop's block"
+    measure: distance
+    from: back-door.mid
+    to: parlour:back-door.mid
+    expect: 12
+    at_most: true
+
+  - text: "two men in the alley, about twenty-five metres from the police car (was thirty; corrected to the drawing)"
+    measure: distance
+    from: men
+    to: car
+    expect: 25
+    tolerance: 0.15

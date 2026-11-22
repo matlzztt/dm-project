@@ -117,8 +117,9 @@ it: an **iron bar across it on the dry side** held. He pushed it far enough to
 feel the play and not far enough to see anything. **Nobody saw the boiler house
 and nobody saw Cal.** Then Anton opened it from the other side and walked out.
 Andreas attempted a chokehold from behind and lost an elbow to Prowess. **Renee then
-gave them the northernmost room on the third floor**, and they went up **by the
-front door**, where Rick Aycoke was sleeping.
+gave them the northernmost room on the third floor**, and they went up **the
+wooden back stair**, in full view of the parlour's back doorway across the alley,
+where Rick Aycoke was sleeping.
 
 **Three facts about this building are now load-bearing rather than atmospheric:**
 

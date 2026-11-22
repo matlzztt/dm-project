@@ -1441,6 +1441,34 @@ records still say "the warehouse", and that is still right.
 **Placed by the drawing:** the positions of every building except the pour
 floor, the four holes and breaches, the lights, and the cars.
 
+## The parlour, the shop, the church and the club drawn to scale (2026-11-22)
+
+All four now have a YAML spec in [`maps/`](maps/README.md), with GM and handout
+drawings, each on the first police night. The parlour, the shop and the church
+share one set of coordinates around the alley cross, so they are checked
+against each other.
+
+**Decided by Matheus:** Rick sleeps in the parlour's **back** doorway, at the
+corner where the alley arms cross. On Monday at 05:30 he saw the coterie climb
+the Squat's **wooden back stair**. Every file said "the front door" before, but
+the Squat's front faces the north street and the parlour faces the south one,
+so no parlour doorway can see it. The raw log never names the door. Changed in
+the session 1 record (with a dated note), Rick's file, the Squat's file, both
+hooks, the chronicle `CLAUDE.md`, and *The Back Room*'s map.
+
+**Corrected to the drawing, because the figure was ours:** the two men in the
+church alley are ~25 m from the police car, not thirty. Changed in *The Tuesday
+Meal*, the session 2 handout and the quests index.
+
+**Placed by the drawing**, and marked so on each map: every building's size;
+the parlour's and the shop's back doors facing each other across the vertical
+arm (this is what makes Rick "in the parlour doorway" and Paul moving him "out
+of the shop doorway" both true); the parlour's back room opening onto the work
+stations (El's runner "runs past the back room"); the church's stair to the
+flats at the back; every room in the club except the order of the service
+corridor, the bar, the kitchen and the office; and the club's four cameras'
+positions.
+
 ## Reproduce the raw draw
 
 ```bash

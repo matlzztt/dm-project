@@ -53,6 +53,10 @@ made, so nobody later reads it as a fact.
 |---|---|
 | [`squat-sub-basement`](squat-sub-basement.yaml) | `places/floor-plans.md`, "The Squat's sub-basement" |
 | [`squat-floors`](squat-floors.yaml) | `places/floor-plans.md`, "The Squat's floor plans" §§1-4 |
+| [`parlour`](parlour.yaml) | `places/floor-plans.md`, "The Tattoo Parlour", and *The Back Room* for session 2 |
+| [`cellphone-shop`](cellphone-shop.yaml) | "The Cellphone Shop / the Shark's 'Office'". Same coordinates as the parlour, and checked against it |
+| [`church`](church.yaml) | "The Storefront Church", and *The Tuesday Meal*. Same coordinates as the parlour |
+| [`nightclub`](nightclub.yaml) | "The Nightclub", `place.nightclub.md`, and *Make Me Like You* |
 | [`foundry-site`](foundry-site.yaml) | `places/floor-plans.md`, "The Foundry", plus the session 1 record, the day between and session 2 prep for the police |
 
 ## Site plans
@@ -70,6 +74,18 @@ A site is drawn the same way at a smaller scale, set by the view's `scale`
 - Markers outside every room (a car on the street) need `outside: true`.
 - Claims `area` and `inside` check a size in m² and that a point lies in a room.
 - `auto_legend: true` lists only the provenance colours the map uses.
+
+## The block around the alley cross
+
+`parlour`, `cellphone-shop` and `church` share one set of coordinates, north
+up, with the vertical arm of the alley at x = 7.8 to 11.8 and the horizontal arm
+at y = -5 to -0.6. A single-plan spec can name another as `reference:`, and
+then its claims can measure against that plan's items as `parlour:rick`. That
+is how the shop checks that Rick is in the same place on both plans.
+
+More checks: `adjacent` (two rooms share a wall), `door_between` (a door
+joins two rooms, or a room and `outside`), `count` (how many markers of one
+symbol stand in a room), and `on_wall` with `negate: true`.
 
 ## A building with several floors
 

@@ -178,7 +178,7 @@ things he knows and they do not. It is not kindness and it is not calculation �
 it is a man desperate to be needed, in the first hour of his existence in which
 there is anyone to need him.*
 
-### 6 · Renee, the third floor, and the front door
+### 6 · Renee, the third floor, and the back stair
 
 Anton offers to introduce them to Renee. She comes down, looks at them, and is
 **disappointed that they are not the authorities** — *which is the entire
@@ -186,7 +186,7 @@ character in one reaction, and the table almost certainly heard it as a strange
 thing to be sad about.* She is cordial anyway, and offers them the **northernmost
 room on the third floor**, the one with the mattresses.
 
-And they go up **through the front door.**
+And they go up **the wooden back stair**, the way everybody goes in. *(Recorded as "the front door" until 2026-11-22. The raw log does not say which door, and from the parlour's back doorway Rick can only see the back stair. Matheus's decision.)*
 
 **Rick Aycoke saw them.** Five new faces, plus the two residents he has known by
 sight for two years, walking into a squat together at half past five in the

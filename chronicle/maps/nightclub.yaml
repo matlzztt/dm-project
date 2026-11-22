@@ -1,0 +1,179 @@
+# The nightclub, on the first police night (which does not reach it).
+#
+# Sources:
+#   places/floor-plans.md, "The Nightclub", and the 2026-08-24 note that the
+#     club moved NORTH, outside the Kettle, above the basin
+#   places/place.nightclub.md, "The room itself" (the mezzanine, four cameras)
+#   quests/quest.nightclub-make-me-like-you.md (session 2: Braden, the tape, the
+#     service corridor, the lockers, the manager's office)
+#   sessions/001-the-fourth-presence.md (Andreas on the mezzanine)
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/nightclub.yaml
+#
+# Metres, north up. The front, with the queue and the unmarked door, is on the
+# main street to the north. The back, with the service door and the car park,
+# faces south, toward the Kettle: walking from the club to the alley is a walk
+# south (floor-plans.md, 2026-08-24).
+#
+# The text gives no size and no room layout beyond the ASCII plan. The size
+# (~24 x 26 m) and every room's position are the drawing's choice, except the
+# order the quest gives: the service corridor runs behind the bar, past the
+# kitchen, to the manager's office.
+#
+# src values:  chronicle = in the chronicle's text before this drawing
+#              played    = happened at the table
+#              invented  = invented in floor-plans.md or a quest
+#              placed    = position chosen for this drawing; the prose is silent
+
+title: The Nightclub — the first police night
+subtitle: GM plan · session 2, Tuesday · outside the Kettle, so no police here
+handout_subtitle: the club, as a guest sees it
+scale_m: 5
+auto_legend: true
+footprint: [0, 0, 24, 26]
+
+views:
+  - id: ground
+    title: Ground floor · north up · the main street is north, the Kettle is south
+    bounds: [-3, -9, 38, 36]
+    scale: 19
+    labels: all
+
+panel:
+  - { text: "No police here", bold: true }
+  - { text: "The Kettle has police on every corner tonight. The club is outside it, north and above the basin, 400 m in a straight line from the Foundry gate." }
+  - { text: "Ybarra is not in the car park tonight. He is three streets south, in the parlour's back room (quest §1).", police: true }
+  - " "
+  - { text: "What the building remembers", bold: true }
+  - { text: "Four cameras over the lounge, on VHS: one cassette per camera per night, a rack of seven in the manager's office. One slot is empty.", layer: gm }
+  - { text: "Braden took Monday's tape at about ten and watched it on the office VCR. It is in his locker, third from the end, padlocked.", layer: gm }
+  - { text: "On the mezzanine camera: Andreas, clearly. The room did not see him. The tape did.", layer: gm }
+  - { text: "Step 3: \"Not here. Car park, after one.\"", layer: gm }
+
+zones:
+  - id: main-street
+    label: M A I N   S T R E E T   ·   north · the queue is seen from here
+    rect: [-3, -9, 41, 7.5]
+    style: street
+  - id: car-park
+    label: C A R   P A R K   ·   not seen from the main road
+    rect: [6, 28, 32, 8]
+    style: street
+
+rooms:
+  - id: entry
+    label: ENTRY
+    notes: [coat check]
+    rect: [0, 0, 6, 18]
+    floor: dark
+    src: chronicle
+
+  - id: lounge
+    label: MAIN FLOOR · the lounge
+    notes: [four cameras]
+    rect: [6, 0, 12, 18]
+    floor: dark
+    src: chronicle
+
+  - id: bar
+    label: BAR
+    rect: [18, 0, 6, 18]
+    floor: dark
+    src: chronicle
+
+  - id: corridor
+    label: SERVICE CORRIDOR · staff lockers
+    rect: [0, 18, 24, 2.5]
+    floor: dry
+    src: chronicle
+
+  - id: kitchen
+    label: KITCHEN
+    rect: [0, 20.5, 9, 5.5]
+    floor: dry
+    src: chronicle
+
+  - id: deliveries
+    label: DELIVERIES
+    rect: [9, 20.5, 7, 5.5]
+    floor: dry
+    src: chronicle
+
+  - id: office
+    label: MANAGER'S OFFICE
+    notes: [{ text: "the tape rack · a VCR", layer: gm }]
+    rect: [16, 20.5, 8, 5.5]
+    floor: dry
+    src: invented
+
+doors:
+  - { id: unmarked-door, label: "UNMARKED DOOR · Braden and the list", between: [entry, outside],
+      at: [[1.5, 0], [3.5, 0]], kind: door, label_at: [-2.4, -2.4], src: chronicle }
+  - { id: entry-lounge, between: [entry, lounge], at: [[6, 9], [6, 13]], kind: opening,
+      src: placed }
+  - { id: lounge-bar, between: [lounge, bar], at: [[18, 2], [18, 16]], kind: opening,
+      src: placed }
+  - { id: bar-corridor, between: [bar, corridor], at: [[20, 18], [21.5, 18]], kind: door,
+      src: placed }
+  - { id: kitchen-corridor, between: [kitchen, corridor], at: [[3, 20.5], [4.5, 20.5]],
+      kind: door, src: placed }
+  - { id: deliveries-corridor, between: [deliveries, corridor], at: [[11, 20.5], [14, 20.5]],
+      kind: opening, src: placed }
+  - { id: office-corridor, between: [office, corridor], at: [[18, 20.5], [19.5, 20.5]],
+      kind: door, src: placed }
+  - { id: service-door, label: "SERVICE DOOR · how the Kettle comes in", between: [deliveries, outside],
+      at: [[11.5, 26], [13.5, 26]], kind: door, label_at: [14.2, 27.4], src: chronicle }
+
+markers:
+  - { id: cam-1, label: "", at: [6.8, 0.8], symbol: camera, src: placed, layer: gm }
+  - { id: cam-2, label: "", at: [17.2, 0.8], symbol: camera, src: placed, layer: gm }
+  - { id: cam-3, label: "", at: [6.8, 17.2], symbol: camera, src: placed, layer: gm }
+  - { id: cam-4, label: "", at: [17.2, 17.2], symbol: camera, src: placed, layer: gm }
+  - { id: lockers, label: "Braden's locker, third from the end", at: [1.6, 19.2],
+      symbol: square, src: invented, layer: gm, label_at: [25.5, 17.5] }
+  - { id: rack, label: "tape rack · one slot empty", at: [22.5, 24.5], symbol: square,
+      src: invented, layer: gm, label_at: [25.5, 23.0] }
+  - { id: andreas, label: "Andreas, under Obfuscate (session 1)", at: [12, 11],
+      symbol: body, src: played, layer: gm, label_at: [25.5, 9.5] }
+  - { id: jie-lin, label: "Jie Lin and the valets", at: [12.5, 27.4], symbol: square,
+      src: chronicle, outside: true, label_at: [14.2, 29.4] }
+
+paths:
+  - { id: queue, style: queue, src: chronicle,
+      label: "the queue: advertising, not a queue",
+      points: [[4.0, -1.4], [30, -1.4]], label_at: [18.0, -3.2] }
+  - { id: mezzanine, style: upper, src: chronicle,
+      label: "MEZZANINE · 5 m up · VIP booths",
+      points: [[6.3, 7], [17.7, 7], [17.7, 17.7], [6.3, 17.7], [6.3, 7]], label_at: [7.0, 8.2] }
+
+claims:
+  - text: "the service door is how the Kettle comes in, and the Kettle is south"
+    measure: on_wall
+    of: deliveries
+    wall: south
+
+  - text: "the service corridor runs behind the bar"
+    measure: adjacent
+    a: corridor
+    b: bar
+
+  - text: "... past the kitchen"
+    measure: adjacent
+    a: corridor
+    b: kitchen
+
+  - text: "... to the manager's office"
+    measure: door_between
+    a: office
+    b: corridor
+
+  - text: "four cameras, covering the lounge"
+    measure: count
+    symbol: camera
+    within: lounge
+    expect: 4
+
+  - text: "the unmarked door is on the main street, at the front"
+    measure: door_between
+    a: entry
+    b: outside

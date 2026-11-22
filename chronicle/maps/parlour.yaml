@@ -1,0 +1,192 @@
+# The tattoo parlour, ground floor, on the first police night.
+#
+# Sources:
+#   places/floor-plans.md, "The Tattoo Parlour", and the 2026-08-24 note that
+#     the alley is a cross (the parlour is on its south-west corner)
+#   places/place.tattoo-parlor.md
+#   quests/quest.parlour-the-back-room.md (session 2: Ybarra, Rick, El's runner)
+#   people/person.rick-aycoke.md
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/parlour.yaml
+#
+# Metres, NORTH UP, like the other maps. x runs east, y runs south.
+# y = 0 is the back wall on the alley (north); y = 16 is the shopfront on the
+# street (south, the bus-stop street). The vertical arm of the alley runs
+# down the parlour's east side.
+#
+# The building's size is not in the text. It is drawn on a period Chicago lot,
+# like the Squat: ~7 m wide. The depth (16 m) is the drawing's choice.
+#
+# Two positions are the drawing's choice, and each one is forced by a line
+# in the quest or the files:
+# - The BACK DOOR opens east, onto the vertical arm, at the corner where the
+#   alley arms cross. That is where Rick sleeps, and from there he sees the
+#   Squat's back stair (Matheus, 2026-11-22).
+# - The BACK ROOM's door opens onto the work stations, because El's runner
+#   "runs past the back room" on his way to the back door.
+#
+# src values:  chronicle = in the chronicle's text before this drawing
+#              decided   = Matheus's call
+#              invented  = invented in floor-plans.md or a quest
+#              placed    = position chosen for this drawing; the prose is silent
+
+title: The Tattoo Parlour — the first police night
+subtitle: GM plan · session 2, Tuesday, 20:00 to 04:00 · a detective in the back room
+handout_subtitle: the parlour, as anyone who walks in sees it
+scale_m: 5
+auto_legend: true
+footprint: [0.3, 0, 7, 16]
+
+views:
+  - id: ground
+    title: Ground floor · north up · the flats above have their own stair
+    bounds: [-4, -6, 17, 22]
+    scale: 34
+    labels: all
+
+panel:
+  - { text: "Tuesday night", bold: true }
+  - { text: "Open until four, and after 00:40 the only lit door in the Kettle (quest §1)." }
+  - { text: "Ybarra in the back room from about 20:00 to 02:00, calling people in one at a time: Jie Lin ~21:00, Donte ~22:30, Rick ~00:30, anyone new ~01:30.", layer: gm }
+  - { text: "A marked car on the corner.", police: true }
+  - { text: "Duchesne is parked across the street.", layer: gm }
+  - { text: "El's runner comes off the corner, through the front door, past the back room, and out the back. Ybarra opens his door.", layer: gm }
+  - { text: "Jie Lin, by the back door at ~03:30, offers the closing queue.", layer: gm }
+  - { text: "Printed: \"It's very hard to hunt in the parlor unless you're the tattooist\" (Toolkit p.35). Do not feed here tonight." }
+
+zones:
+  - id: alley
+    label: A L L E Y   ·   north
+    rect: [-4, -6, 11.8, 5.4]
+    style: street
+  - id: arm
+    label: ""
+    rect: [7.8, -6, 4, 22.2]
+    style: street
+  - id: street
+    label: S T R E E T   ·   south · the bus stop
+    rect: [-4, 16.6, 21, 5.4]
+    style: street
+
+rooms:
+  - id: back-room
+    label: BACK ROOM
+    notes: [no window, a table · Ybarra all night]
+    rect: [0.3, 0, 3.2, 5]
+    floor: dry
+    src: chronicle
+
+  - id: storage
+    label: STORAGE
+    notes: [thin wall]
+    rect: [3.5, 0, 1.6, 5]
+    floor: dry
+    src: chronicle
+
+  - id: bathroom
+    label: BATHROOM
+    notes: [nobody watches]
+    rect: [5.1, 0, 2.2, 2.6]
+    floor: dry
+    src: chronicle
+
+  - id: passage
+    label: PASSAGE
+    rect: [5.1, 2.6, 2.2, 2.4]
+    floor: dry
+    src: placed
+
+  - id: stations
+    label: WORK STATIONS
+    notes: [2 or 3, behind a half-partition]
+    rect: [0.3, 5, 7, 5]
+    floor: dry
+    src: chronicle
+
+  - id: waiting
+    label: WAITING AREA
+    notes: [sofa · chairs · free coffee]
+    rect: [0.3, 10, 5.7, 6]
+    floor: dry
+    src: chronicle
+
+  - id: flats-stair
+    label: STAIR
+    notes: [to the flats]
+    rect: [6.0, 10, 1.3, 6]
+    floor: stair
+    src: chronicle
+
+doors:
+  - { id: shopfront, label: SHOPFRONT, between: [waiting, outside], at: [[0.6, 16], [3.9, 16]],
+      kind: window, label_at: [0.6, 17.4], src: chronicle }
+  - { id: front-door, label: "door + bell", between: [waiting, outside], at: [[4.3, 16], [5.6, 16]],
+      kind: door, label_at: [4.0, 18.3], src: chronicle }
+  - { id: flats-door, label: "flats door", between: [flats-stair, outside], at: [[6.2, 16], [7.1, 16]],
+      kind: door, label_at: [5.9, 19.2], src: chronicle }
+  - { id: partition, between: [waiting, stations], at: [[0.8, 10], [5.6, 10]], kind: opening,
+      src: chronicle }
+  - { id: back-room-door, label: "his door", between: [back-room, stations], at: [[1.4, 5], [2.4, 5]],
+      kind: door, label_at: [0.5, 6.0], src: placed }
+  - { id: storage-door, between: [storage, stations], at: [[3.9, 5], [4.7, 5]], kind: door,
+      src: placed }
+  - { id: passage-open, between: [passage, stations], at: [[5.4, 5], [7.0, 5]], kind: opening,
+      src: placed }
+  - { id: bath-door, between: [bathroom, passage], at: [[5.4, 2.6], [6.4, 2.6]], kind: door,
+      src: placed }
+  - { id: back-door, label: "BACK DOOR", between: [passage, outside], at: [[7.3, 3.1], [7.3, 4.3]],
+      kind: door, label_at: [8.0, 5.6], src: placed }
+
+markers:
+  - { id: counter, label: counter, at: [3.0, 11.0], symbol: square, src: chronicle }
+  - { id: rick, label: "Rick sleeps here", at: [8.6, 2.6],
+      symbol: body, src: decided, outside: true, label_at: [12.2, 1.0] }
+  - { id: ybarra, label: "Ybarra", at: [1.9, 3.6], symbol: officer, police: true,
+      src: invented, layer: gm }
+  - { id: duchesne, label: "Duchesne's car, across the street", at: [1.5, 20.5], symbol: car,
+      src: invented, layer: gm, outside: true }
+  - { id: marked-car, label: "marked car, on the corner", at: [9.8, 19.0], symbol: car,
+      src: invented, police: true, outside: true, label_at: [12.2, 18.0] }
+
+paths:
+  - { id: rick-view, style: police, src: decided,
+      label: "he sees the Squat's back stair",
+      points: [[8.6, 2.0], [8.6, -4.6], [2.0, -4.6]], label_at: [-3.6, -3.4] }
+  - { id: runner, style: route, src: invented, layer: gm,
+      label: "El's runner",
+      points: [[9.6, 17.8], [5.0, 17.0], [5.0, 12.5], [4.0, 7.5], [6.2, 4.6], [7.1, 3.7], [10.5, 3.7]],
+      label_at: [5.4, 14.6] }
+
+claims:
+  - text: "the back room is not visible from the street"
+    measure: on_wall
+    of: back-room
+    wall: south
+    negate: true
+
+  - text: "from the storage room next to it you can hear most of what is said"
+    measure: adjacent
+    a: storage
+    b: back-room
+
+  - text: "the runner goes past the back room: its door opens where he runs"
+    measure: door_between
+    a: back-room
+    b: stations
+
+  - text: "Rick's doorway is the back door, at the corner of the cross"
+    measure: distance
+    from: rick
+    to: back-door.mid
+    expect: 2
+    at_most: true
+
+  - text: "the flats have a separate stair, with its own street door"
+    measure: door_between
+    a: flats-stair
+    b: outside
+
+  - text: "the waiting area is seen from the street through the shopfront"
+    measure: door_between
+    a: waiting
+    b: outside

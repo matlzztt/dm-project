@@ -251,8 +251,10 @@ source. Five things changed that a fresh instance will otherwise get wrong:
   shut her down.** See §6.
 - **Sessions 0 and 1 are one night.** Duchesne's step-1 photograph has *not*
   happened; it happens at the dawn after session 1, over an alley the coterie had
-  already emptied. **Rick saw them** — not feeding, but entering the Squat by the
-  front door with Anton and Renee, so he knows where they sleep.
+  already emptied. **Rick saw them** — not feeding, but climbing the Squat's
+  back stair with Anton and Renee, from the parlour's back doorway across the
+  alley, so he knows where they sleep. *(It said "front door" until 2026-11-22;
+  the parlour cannot see the Squat's front.)*
 - **They waded the sub-basement water.** The cell's lock was a rule — the dead do
   not breathe — and it does not apply to them. The iron bar they felt on door 1
   is **Anton's**: down only while he is inside (decided 2026-11-21). **Cal is

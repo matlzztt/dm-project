@@ -66,10 +66,12 @@ one wall away from where they are standing.
 ## 2 · The building
 
 *Full plan in [`../places/floor-plans.md`](../places/floor-plans.md), "The
-Tattoo Parlour".*
+Tattoo Parlour", drawn to scale with this night's layer in
+[`../maps/parlour.gm.svg`](../maps/parlour.gm.svg). Rick sleeps in the **back**
+doorway, at the corner of the alley cross (Matheus, 2026-11-22).*
 
 ```
-   STREET  (marked car on the corner; Rick in the doorway)
+   STREET  (marked car on the corner)
    =====[ shopfront ]=====[ door + bell ]=====
    |  waiting area: sofa, chairs, coffee     |
    |  counter / reception                    |
@@ -79,7 +81,7 @@ Tattoo Parlour".*
    |  bathroom   |  storage  |  BACK ROOM    |   <- Ybarra, all night
    |             |           |  (no window)  |
    =========[ back door ]======================
-   ALLEY
+   ALLEY  (Rick in the back doorway, where the alley arms cross)
 ```
 
 - **Three ways in:** the front (with a bell), the back door from the alley (the

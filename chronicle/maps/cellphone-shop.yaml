@@ -1,0 +1,150 @@
+# The cellphone shop, and the shark's "office" in its back room.
+#
+# Sources:
+#   places/floor-plans.md, "The Cellphone Shop / the Shark's 'Office'", and the
+#     2026-08-24 note that the alley is a cross (the shop is south-east of it)
+#   places/place.loan-shark.md
+#   people/person.paul-carson.md (he moves Rick out of the shop doorway)
+#   sessions/001-interlude-the-day-between.md §6 (the book goes unserviced)
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/cellphone-shop.yaml
+#
+# SAME COORDINATES AS parlour.yaml, so the two can be checked against each
+# other. North up. The vertical arm of the alley runs between them, from
+# x = 7.8 to x = 11.8. The shop starts at x = 11.8.
+#
+# The shop's size is not in the text, only "narrow". ~5.5 m wide is the
+# drawing's choice; the depth matches the parlour, on the same street.
+#
+# One position is the drawing's choice and reconciles two files: the BACK DOOR
+# opens west, onto the vertical arm, facing the parlour's back door. Rick
+# sleeps in "the parlour doorway" (his file), and Paul moves him "out of the
+# shop doorway before the shark's people arrive" (Paul's file). With the two
+# back doors facing each other across the arm, both are true.
+#
+# src values:  chronicle = in the chronicle's text before this drawing
+#              decided   = Matheus's call
+#              invented  = invented in floor-plans.md or a quest
+#              placed    = position chosen for this drawing; the prose is silent
+
+title: The Cellphone Shop — and the shark's office
+subtitle: GM plan · front and back, nothing else · the back room is blind both ways
+handout_subtitle: the shop, as a customer sees it
+scale_m: 5
+auto_legend: true
+footprint: [11.8, 0, 5.5, 16]
+
+reference: { file: parlour.yaml, as: parlour }
+
+views:
+  - id: ground
+    title: Ground floor · north up · the parlour is across the arm, to the west
+    bounds: [6.5, -6, 26, 22]
+    scale: 34
+    labels: all
+
+panel:
+  - { text: "Front and back", bold: true }
+  - { text: "The front is the whitest light on the street, and totally exposed. The back room has no window at all, onto the street or the alley. It is the one room in the district you can't see out of and can't be seen into." }
+  - { text: "Two chairs and a table: one sits, two stand." }
+  - { text: "The notebook is in the safe. It is the complete map of who owes whom.", layer: gm }
+  - " "
+  - { text: "The police nights", bold: true }
+  - { text: "A marked car passes every ~20 minutes. Nobody can earn, so nobody can pay: the book goes unserviced, and the ledger is the one thing in the Kettle that reaches Paul, and through him the shark (interlude §6).", police: true }
+
+zones:
+  - id: alley
+    label: A L L E Y   ·   north
+    rect: [6.5, -6, 19.5, 5.4]
+    style: street
+  - id: arm
+    label: ""
+    rect: [7.8, -6, 4, 22.2]
+    style: street
+  - id: street
+    label: S T R E E T   ·   south
+    rect: [6.5, 16.6, 19.5, 5.4]
+    style: street
+
+rooms:
+  - id: back-room
+    label: BACK ROOM
+    notes: [no window, "2 chairs · 1 table", countertop safe]
+    rect: [11.8, 0, 5.5, 5]
+    floor: dark
+    src: chronicle
+
+  - id: shop
+    label: SHOP
+    notes: [the whitest light on the street]
+    rect: [11.8, 5, 5.5, 11]
+    floor: dry
+    src: chronicle
+
+doors:
+  - { id: shopfront, label: SHOPFRONT, between: [shop, outside], at: [[12.1, 16], [14.4, 16]],
+      kind: window, label_at: [12.1, 17.4], src: chronicle }
+  - { id: front-door, label: door, between: [shop, outside], at: [[14.8, 16], [16.0, 16]],
+      kind: door, label_at: [14.8, 18.3], src: chronicle }
+  - { id: back-room-door, between: [back-room, shop], at: [[13.2, 5], [14.2, 5]],
+      kind: door, src: chronicle }
+  - { id: back-door, label: "BACK DOOR", between: [back-room, outside], at: [[11.8, 3.1], [11.8, 4.3]],
+      kind: door, label_at: [8.1, 5.4], src: placed }
+
+markers:
+  - { id: display, label: phone display case, at: [12.5, 14.6], symbol: square, src: chronicle,
+      label_at: [18.2, 14.4] }
+  - { id: rack, label: charger rack, at: [16.7, 12.0], symbol: square, src: chronicle,
+      label_at: [18.2, 12.0] }
+  - { id: counter, label: "COUNTER · Paul", at: [14.5, 8.0], symbol: square, src: chronicle,
+      label_at: [18.2, 8.2] }
+  - { id: workbench, label: "workbench · heat gun", at: [16.6, 7.0], symbol: square,
+      src: chronicle, label_at: [18.2, 6.8] }
+  - { id: table, label: "", at: [14.5, 2.4], symbol: square, src: chronicle }
+  - { id: safe, label: "safe · THE NOTEBOOK", at: [16.7, 1.0], symbol: square, src: chronicle,
+      layer: gm, label_at: [18.2, 1.0] }
+  - { id: rick, label: "Rick (from the parlour plan)", at: [8.6, 2.6], symbol: body,
+      src: decided, outside: true, label_at: [6.8, -1.2] }
+
+paths:
+  - { id: paul-moves-rick, style: police, src: chronicle, layer: gm,
+      label: "Paul moves him, ~40 times",
+      points: [[11.0, 3.7], [9.2, 3.0]], label_at: [8.0, 7.4] }
+
+claims:
+  - text: "the back room has no window onto the street"
+    measure: on_wall
+    of: back-room
+    wall: south
+    negate: true
+
+  - text: "front and back, nothing else: the shop opens on the street"
+    measure: door_between
+    a: shop
+    b: outside
+
+  - text: "front and back, nothing else: the back room opens on the alley"
+    measure: door_between
+    a: back-room
+    b: outside
+
+  - text: "Rick here is the same Rick as on the parlour plan"
+    measure: distance
+    from: rick
+    to: parlour:rick
+    expect: 0.1
+    at_most: true
+
+  - text: "the shop doorway Paul moves him out of is the one he sleeps by"
+    measure: distance
+    from: parlour:rick
+    to: back-door.mid
+    expect: 4
+    at_most: true
+
+  - text: "the two back doors face each other across the arm"
+    measure: distance
+    from: back-door.mid
+    to: parlour:back-door.mid
+    expect: 5
+    at_most: true

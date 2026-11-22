@@ -252,6 +252,25 @@ What the drawing found, for Matheus:
   shopfront. The work stations, partly. The back, nothing.
 - **Open until four** **[printed]**.
 
+**Drawn to scale, on the first police night (2026-11-22).** Generated from
+[`../maps/parlour.yaml`](../maps/parlour.yaml), north up, with session 2's
+layer: Ybarra in the back room, the marked car, Duchesne across the street, and
+El's runner. Player version:
+[`parlour.handout.svg`](../maps/parlour.handout.svg).
+
+![The tattoo parlour on the first police night, GM plan](../maps/parlour.gm.svg)
+
+- **Rick sleeps in the back doorway**, on the parlour's east side, at the
+  corner where the alley arms cross. From there he sees the Squat's wooden back
+  stair, and that is how he saw the coterie go in. Decided by Matheus,
+  2026-11-22. The records said "the front door" before, which no parlour
+  doorway can see.
+- **Two positions are the drawing's choice.** The back door opens east onto
+  the vertical arm. The back room's door opens onto the work stations, because
+  El's runner "runs past the back room" on his way out. To fit that, a short
+  passage sits beside the bathroom.
+- The size (~7 × 16 m) is the drawing's choice. The text gives none.
+
 ---
 
 ### The Cellphone Shop / the Shark's "Office"
@@ -281,6 +300,19 @@ What the drawing found, for Matheus:
 - The **countertop safe** is bolted down **[printed, "countertop safe"]**.
 - **Sightlines:** the front is the whitest light on the street and totally
   exposed. The back is blind both ways.
+
+**Drawn to scale (2026-11-22).** Generated from
+[`../maps/cellphone-shop.yaml`](../maps/cellphone-shop.yaml), on the same
+coordinates as the parlour, so the two plans are checked against each other.
+Player version: [`cellphone-shop.handout.svg`](../maps/cellphone-shop.handout.svg).
+
+![The cellphone shop and the shark's office, GM plan](../maps/cellphone-shop.gm.svg)
+
+- **The back door opens west, facing the parlour's back door across the
+  vertical arm.** That is the drawing's choice, and it makes two files agree:
+  Rick sleeps in "the parlour doorway", and Paul moves him "out of the shop
+  doorway". With the two doors facing each other, Rick sleeps between them.
+- The size (~5.5 × 16 m, "narrow") is the drawing's choice.
 
 ---
 
@@ -314,6 +346,23 @@ one room that is never locked.**
 - **Nobody is searched and nobody is asked their name** **[printed]** — and the
   layout is why: there is nowhere to search someone without the whole street
   seeing.
+
+**Drawn to scale, on the Tuesday meal (2026-11-22).** Generated from
+[`../maps/church.yaml`](../maps/church.yaml), on the same coordinates as the
+parlour and the shop, across the alley from them. It shows session 2's layer:
+the marked car at the kerb, Nikodem by the door, and the two men in the alley.
+Player version: [`church.handout.svg`](../maps/church.handout.svg).
+
+![The storefront church on the Tuesday meal, GM plan](../maps/church.gm.svg)
+
+- The size (~7.6 × 19 m) is the drawing's choice: a period lot, and the same
+  depth as the Squat on the same row.
+- **The stair to the flats is at the back, with its own door on the alley.**
+  The text says somebody lives above and gives no stair. That is the drawing's
+  choice.
+- **The two men in the alley are ~25 m from the police car, not thirty.** The
+  thirty was invented with the quest. It was corrected in the quest, the session
+  2 handout and the quests index to match the drawing.
 
 ---
 
@@ -385,6 +434,23 @@ when they do.
   advertising, not a queue.
 - **Sightlines:** the queue is the most visible object on the block. The car
   park and the service door aren't visible from anywhere useful.
+
+**Drawn to scale, on the first police night (2026-11-22).** Generated from
+[`../maps/nightclub.yaml`](../maps/nightclub.yaml), north up: the main street
+and the queue are north, and the service door and the car park face south,
+toward the Kettle. It has no police layer, on purpose: the club is outside the
+Kettle, and tonight Ybarra is in the parlour's back room. The GM layer shows
+the four cameras, the mezzanine with Andreas on it (session 1), Braden's locker
+and the tape rack. Player version:
+[`nightclub.handout.svg`](../maps/nightclub.handout.svg).
+
+![The nightclub on the first police night, GM plan](../maps/nightclub.gm.svg)
+
+- The size (~24 × 26 m) and the rooms' positions are the drawing's choice. Only
+  their order is from the quest: the service corridor runs behind the bar, past
+  the kitchen, to the manager's office.
+- The four cameras' positions are the drawing's choice. That there are four,
+  over the lounge, is from session 1.
 
 ---
 

@@ -10,7 +10,7 @@ duration: one session, or the first half of one
 best_night: session 2, Tuesday, 18:00 to about 21:30
 shape: a full room with a police car outside, a frightened dealer counting faces, and a boy who owes him
 investigation: medium
-combat: two men waiting for Lee Pan in the alley, thirty metres from the police car
+combat: two men waiting for Lee Pan in the alley, about twenty-five metres from the police car
 lethal: no — but a vampire can get badly hurt here
 status: unplayed
 written: 2026-11-17
@@ -227,7 +227,7 @@ He watches them. If they go to him, or he comes to them, play the scene in §3.
 The meal ends. Lee carries a bin bag out the back door, as he does every week to
 help. **The two men step out.** They want his money, his phone and a hand.
 
-**Thirty metres away, through the building, is a police car.** Keep it simple:
+**About twenty-five metres away, through the building, is a police car.** Keep it simple:
 **anything loud brings one officer round the side of the building in two turns.**
 A shout, a body against the bins, a scream from Lee.
 
@@ -266,7 +266,7 @@ within the hour.
 | **save Lee like vampires** | someone saw. Maybe the lady, maybe the officer, maybe Lee. And one of the ladies now knows, without words, what they are |
 | **let it happen** | Lee's hand is broken. The phone is gone, with 04:12 on it, to Nikodem. **Nikodem now holds evidence of Donte's work** and does not know it either |
 | **take the phone** | they hold the crime-scene photos and 04:12. 04:12 is the only evidence of the Foundry copper trade *(link [12])*. **Write down who has it** |
-| **feed on one of the two men** in the alley | they are men, alone, and will not go to the police. **Andreas eats only men.** It is thirty metres from a police car |
+| **feed on one of the two men** in the alley | they are men, alone, and will not go to the police. **Andreas eats only men.** It is about twenty-five metres from a police car |
 | **pay Lee's debt** | Nikodem takes the money and asks where five new people got it. The answer goes to Duchesne |
 | **talk Nikodem out of it** before 21:10 | possible, if they make him believe they matter. Then he owes them, and he is more frightened of them than before |
 

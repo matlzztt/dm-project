@@ -49,7 +49,7 @@ has a good camera, and he is patient.
 **2. Rick Aycoke saw, and it was not a bite.** He sleeps in the parlour doorway,
 which closes at four, and the parlour's alley is that block's real circulation.
 What he saw at half past five in the morning was **five new faces walking into the
-Squat by the front door with Anton and Renee** — the two residents he has known by
+Squat by the wooden back stair with Anton and Renee** — the two residents he has known by
 sight for two years. He spent years shouting `THEY ARE ALL AROUND US AND USE US
 FOR FUEL` without a single piece of evidence, and what he finally has is not a
 body: **it is a group.** *He will not be frightened. He will be right*, which is a

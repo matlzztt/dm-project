@@ -26,9 +26,9 @@
   </pattern>
 </defs>
 <rect width="1060" height="1462" fill="#f4ecd8"/>
-<text x="20.0" y="40.0" font-size="22" text-anchor="start" fill="#2b2520" font-weight="bold" font-style="normal">The Squat — sub-basement</text>
-<text x="20.0" y="60.0" font-size="12" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">GM plan · the cell</text>
-<text x="20.0" y="92.0" font-size="13" text-anchor="start" fill="#2b2520" font-weight="bold" font-style="normal">The block — the tunnel under the pavement</text>
+<text x="20.0" y="40.0" font-size="22" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">The Squat — sub-basement</text>
+<text x="20.0" y="60.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">GM plan · the cell</text>
+<text x="20.0" y="92.0" font-size="13" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">The block — the tunnel under the pavement</text>
 <svg x="20" y="100" width="1020" height="240" viewBox="0 0 1020 240" overflow="hidden">
 <rect x="0.0" y="0.0" width="1020.0" height="240.0" fill="#f4ecd8"/>
 <line x1="0.0" y1="0.0" x2="0.0" y2="240.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
@@ -76,17 +76,17 @@
 <line x1="0.0" y1="210.0" x2="1020.0" y2="210.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
 <line x1="0.0" y1="240.0" x2="1020.0" y2="240.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
 <rect x="0.0" y="15.0" width="1020.0" height="75.0" fill="#d9d2c3" opacity="0.7"/>
-<text x="510.0" y="32.0" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T   ·   pavement above</text>
+<text x="510.0" y="32.0" font-size="12" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T   ·   pavement above</text>
 <rect x="690.0" y="765.0" width="330.0" height="60.0" fill="#d9d2c3" opacity="0.7"/>
-<text x="855.0" y="782.0" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
+<text x="855.0" y="782.0" font-size="12" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
 <line x1="750.0" y1="15.0" x2="750.0" y2="90.0" stroke="#6b6254" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="864.3" y="76.5" font-size="10" text-anchor="middle" fill="#6b6254" font-weight="normal" font-style="normal">this lot</text>
+<text x="864.3" y="76.5" font-size="10" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="normal" font-style="normal">this lot</text>
 <line x1="521.4" y1="15.0" x2="521.4" y2="90.0" stroke="#6b6254" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="635.7" y="76.5" font-size="10" text-anchor="middle" fill="#6b6254" font-weight="normal" font-style="normal">1 along</text>
+<text x="635.7" y="76.5" font-size="10" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="normal" font-style="normal">1 along</text>
 <line x1="292.8" y1="15.0" x2="292.8" y2="90.0" stroke="#6b6254" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="407.1" y="76.5" font-size="10" text-anchor="middle" fill="#6b6254" font-weight="normal" font-style="normal">2 along</text>
+<text x="407.1" y="76.5" font-size="10" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="normal" font-style="normal">2 along</text>
 <line x1="64.2" y1="15.0" x2="64.2" y2="90.0" stroke="#6b6254" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="178.5" y="76.5" font-size="10" text-anchor="middle" fill="#6b6254" font-weight="normal" font-style="normal">3 along</text>
+<text x="178.5" y="76.5" font-size="10" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="normal" font-style="normal">3 along</text>
 <line x1="-164.4" y1="15.0" x2="-164.4" y2="90.0" stroke="#6b6254" stroke-width="1" stroke-dasharray="3 3"/>
 <rect x="804.0" y="90.0" width="120.0" height="60.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
 <rect x="759.0" y="150.0" width="210.0" height="120.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
@@ -106,15 +106,15 @@
 <line x1="804.0" y1="102.0" x2="804.0" y2="138.0" stroke="#7a1f1f" stroke-width="5"/>
 <line x1="114.0" y1="102.0" x2="114.0" y2="138.0" stroke="#f4ecd8" stroke-width="6"/>
 <line x1="114.0" y1="102.0" x2="114.0" y2="138.0" stroke="#2b2520" stroke-width="3" stroke-dasharray="2 3"/>
-<text x="132.0" y="129.0" font-size="10" text-anchor="start" fill="#2b2520" font-weight="bold" font-style="normal">GATE (bars)</text>
+<text x="132.0" y="129.0" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">GATE (bars)</text>
 <line x1="906.0" y1="720.0" x2="942.0" y2="720.0" stroke="#f4ecd8" stroke-width="6"/>
 <line x1="906.0" y1="720.0" x2="942.0" y2="720.0" stroke="#2b2520" stroke-width="2" stroke-dasharray="6 2"/>
-<text x="864.0" y="107.0" font-size="10" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">COAL BAY</text>
-<text x="459.0" y="163.5" font-size="12" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">BRICK TUNNEL · ~23 m · vaulted · dry</text>
-<text x="459.0" y="181.5" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">under the pavement · branches bricked up or collapsed</text>
-<text x="69.0" y="178.5" font-size="10" text-anchor="start" fill="#2b2520" font-weight="bold" font-style="normal">AREA STAIR</text>
-<text x="69.0" y="195.0" font-size="9" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">up to the pavement</text>
-<text x="69.0" y="210.0" font-size="9" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">behind a low iron railing</text>
+<text x="864.0" y="107.0" font-size="10" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">COAL BAY</text>
+<text x="459.0" y="163.5" font-size="12" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">BRICK TUNNEL · ~23 m · vaulted · dry</text>
+<text x="459.0" y="181.5" font-size="9" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">under the pavement · branches bricked up or collapsed</text>
+<text x="69.0" y="178.5" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">AREA STAIR</text>
+<text x="69.0" y="195.0" font-size="9" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">up to the pavement</text>
+<text x="69.0" y="210.0" font-size="9" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">behind a low iron railing</text>
 </svg>
 <rect x="20" y="100" width="1020" height="240" fill="none" stroke="#2b2520" stroke-opacity="0.4"/>
 <line x1="28" y1="356" x2="178" y2="356" stroke="#2b2520" stroke-width="3"/>
@@ -124,8 +124,8 @@
 <line x1="118" y1="352" x2="118" y2="360" stroke="#2b2520" stroke-width="1.5"/>
 <line x1="148" y1="352" x2="148" y2="360" stroke="#2b2520" stroke-width="1.5"/>
 <line x1="178" y1="352" x2="178" y2="360" stroke="#2b2520" stroke-width="1.5"/>
-<text x="28.0" y="372.0" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="normal">5 m  ·  grid 1 m</text>
-<text x="20.0" y="398.0" font-size="13" text-anchor="start" fill="#2b2520" font-weight="bold" font-style="normal">The building</text>
+<text x="28.0" y="372.0" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">5 m  ·  grid 1 m</text>
+<text x="20.0" y="398.0" font-size="13" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">The building</text>
 <svg x="20" y="406" width="576" height="990" viewBox="0 0 576 990" overflow="hidden">
 <rect x="0.0" y="0.0" width="576.0" height="990.0" fill="#f4ecd8"/>
 <line x1="18.0" y1="0.0" x2="18.0" y2="990.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
@@ -173,11 +173,11 @@
 <line x1="0.0" y1="936.0" x2="576.0" y2="936.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
 <line x1="0.0" y1="972.0" x2="576.0" y2="972.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
 <rect x="-810.0" y="18.0" width="1224.0" height="90.0" fill="#d9d2c3" opacity="0.7"/>
-<text x="207.0" y="35.0" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T   ·   pavement above</text>
+<text x="207.0" y="35.0" font-size="12" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T   ·   pavement above</text>
 <rect x="18.0" y="918.0" width="396.0" height="72.0" fill="#d9d2c3" opacity="0.7"/>
-<text x="216.0" y="935.0" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
+<text x="216.0" y="935.0" font-size="12" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
 <line x1="90.0" y1="18.0" x2="90.0" y2="108.0" stroke="#6b6254" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="227.2" y="91.8" font-size="10" text-anchor="middle" fill="#6b6254" font-weight="normal" font-style="normal">this lot</text>
+<text x="227.2" y="91.8" font-size="10" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="normal" font-style="normal">this lot</text>
 <line x1="-184.3" y1="18.0" x2="-184.3" y2="108.0" stroke="#6b6254" stroke-width="1" stroke-dasharray="3 3"/>
 <rect x="154.8" y="108.0" width="144.0" height="72.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
 <rect x="100.8" y="180.0" width="252.0" height="144.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
@@ -185,8 +185,8 @@
 <rect x="-673.2" y="117.0" width="828.0" height="54.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
 <rect x="-727.2" y="99.0" width="54.0" height="90.0" fill="url(#stair)" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
 <rect x="216.0" y="813.6" width="115.2" height="43.2" fill="url(#stair)" stroke="#2b2520" stroke-width="1.5"/>
-<text x="273.6" y="804.6" font-size="10" text-anchor="middle" fill="#8a6d1f" font-weight="bold" font-style="normal">INTERIOR STAIR</text>
-<text x="273.6" y="874.8" font-size="9" text-anchor="middle" fill="#8a6d1f" font-weight="normal" font-style="italic">from the dead kitchen · bottom 4 steps under water</text>
+<text x="273.6" y="804.6" font-size="10" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">INTERIOR STAIR</text>
+<text x="273.6" y="874.8" font-size="9" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="italic">from the dead kitchen · bottom 4 steps under water</text>
 <rect x="217.8" y="423.0" width="18.0" height="18.0" fill="#2b2520"/>
 <rect x="217.8" y="531.0" width="18.0" height="18.0" fill="#2b2520"/>
 <rect x="217.8" y="639.0" width="18.0" height="18.0" fill="#2b2520"/>
@@ -194,50 +194,50 @@
 <line x1="140.4" y1="324.0" x2="183.6" y2="324.0" stroke="#f4ecd8" stroke-width="6"/>
 <line x1="140.4" y1="324.0" x2="183.6" y2="324.0" stroke="#7a1f1f" stroke-width="5"/>
 <line x1="131.4" y1="316.1" x2="192.6" y2="316.1" stroke="#2b2520" stroke-width="3"/>
-<text x="198.0" y="343.8" font-size="10" text-anchor="start" fill="#2b2520" font-weight="bold" font-style="normal">STEEL DOOR 1</text>
-<text x="198.0" y="355.8" font-size="9" text-anchor="start" fill="#1f4a7a" font-weight="normal" font-style="italic">iron bar on the dry side · Anton&#x27;s</text>
+<text x="198.0" y="343.8" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">STEEL DOOR 1</text>
+<text x="198.0" y="355.8" font-size="9" text-anchor="start" xml:space="preserve" fill="#1f4a7a" font-weight="normal" font-style="italic">iron bar on the dry side · Anton&#x27;s</text>
 <line x1="205.2" y1="180.0" x2="248.4" y2="180.0" stroke="#e6d8b8" stroke-width="6"/>
-<text x="252.0" y="172.8" font-size="10" text-anchor="start" fill="#2b2520" font-weight="bold" font-style="normal">low gap</text>
+<text x="252.0" y="172.8" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">low gap</text>
 <line x1="154.8" y1="122.4" x2="154.8" y2="165.6" stroke="#f4ecd8" stroke-width="6"/>
 <line x1="154.8" y1="122.4" x2="154.8" y2="165.6" stroke="#7a1f1f" stroke-width="5"/>
-<text x="7.2" y="212.4" font-size="10" text-anchor="start" fill="#2b2520" font-weight="bold" font-style="normal">STEEL DOOR 2</text>
-<text x="7.2" y="224.4" font-size="9" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">Nikodem&#x27;s key</text>
+<text x="7.2" y="212.4" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">STEEL DOOR 2</text>
+<text x="7.2" y="224.4" font-size="9" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">Nikodem&#x27;s key</text>
 <line x1="-673.2" y1="122.4" x2="-673.2" y2="165.6" stroke="#f4ecd8" stroke-width="6"/>
 <line x1="-673.2" y1="122.4" x2="-673.2" y2="165.6" stroke="#2b2520" stroke-width="3" stroke-dasharray="2 3"/>
-<text x="-651.6" y="154.8" font-size="10" text-anchor="start" fill="#2b2520" font-weight="bold" font-style="normal">GATE (bars)</text>
-<text x="-651.6" y="166.8" font-size="9" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">Nikodem&#x27;s key · lets in the sun</text>
+<text x="-651.6" y="154.8" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">GATE (bars)</text>
+<text x="-651.6" y="166.8" font-size="9" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">Nikodem&#x27;s key · lets in the sun</text>
 <line x1="277.2" y1="864.0" x2="320.4" y2="864.0" stroke="#f4ecd8" stroke-width="6"/>
 <line x1="277.2" y1="864.0" x2="320.4" y2="864.0" stroke="#2b2520" stroke-width="2" stroke-dasharray="6 2"/>
-<text x="298.8" y="892.8" font-size="10" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">TRAPDOOR</text>
-<text x="298.8" y="904.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">under the back porch</text>
-<text x="226.8" y="125.0" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">COAL BAY</text>
-<text x="226.8" y="138.0" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">under the front landing</text>
-<text x="226.8" y="197.0" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">BOILER HOUSE</text>
-<text x="226.8" y="210.0" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">floor 40 cm higher</text>
-<text x="198.0" y="489.6" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">STANDING WATER ~1.10 m</text>
-<text x="198.0" y="502.6" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">you cannot see the bottom</text>
+<text x="298.8" y="892.8" font-size="10" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">TRAPDOOR</text>
+<text x="298.8" y="904.8" font-size="9" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">under the back porch</text>
+<text x="226.8" y="125.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">COAL BAY</text>
+<text x="226.8" y="138.0" font-size="9" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">under the front landing</text>
+<text x="226.8" y="197.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">BOILER HOUSE</text>
+<text x="226.8" y="210.0" font-size="9" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">floor 40 cm higher</text>
+<text x="198.0" y="489.6" font-size="13" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">STANDING WATER ~1.10 m</text>
+<text x="198.0" y="502.6" font-size="9" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">you cannot see the bottom</text>
 <rect x="279.0" y="117.0" width="10.8" height="10.8" fill="#2b2520"/>
 <line x1="284.4" y1="122.4" x2="367.2" y2="82.1" stroke="#2b2520" stroke-width="0.8" stroke-dasharray="2 2"/>
-<text x="370.8" y="86.4" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">iron plate above · 2.40 m drop, in not out</text>
+<text x="370.8" y="86.4" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">iron plate above · 2.40 m drop, in not out</text>
 <rect x="266.4" y="217.8" width="21.6" height="36.0" fill="#b9a27a" stroke="#2b2520" stroke-width="1.5"/>
 <line x1="277.2" y1="237.6" x2="367.2" y2="218.9" stroke="#1f4a7a" stroke-width="0.8" stroke-dasharray="2 2"/>
-<text x="370.8" y="223.2" font-size="10" text-anchor="start" fill="#1f4a7a" font-weight="normal" font-style="italic">dentist&#x27;s chair · straps · IV</text>
+<text x="370.8" y="223.2" font-size="10" text-anchor="start" xml:space="preserve" fill="#1f4a7a" font-weight="normal" font-style="italic">dentist&#x27;s chair · straps · IV</text>
 <circle cx="291.6" cy="273.6" r="7" fill="#7a1f1f"/>
-<text x="304.2" y="278.6" font-size="13" text-anchor="start" fill="#7a1f1f" font-weight="bold" font-style="normal">CAL</text>
+<text x="304.2" y="278.6" font-size="13" text-anchor="start" xml:space="preserve" fill="#7a1f1f" font-weight="bold" font-style="normal">CAL</text>
 <rect x="117.0" y="257.4" width="10.8" height="10.8" fill="#2b2520"/>
-<text x="130.4" y="266.8" font-size="10" text-anchor="start" fill="#1f4a7a" font-weight="normal" font-style="italic">cool box · blood bags</text>
+<text x="130.4" y="266.8" font-size="10" text-anchor="start" xml:space="preserve" fill="#1f4a7a" font-weight="normal" font-style="italic">cool box · blood bags</text>
 <rect x="117.0" y="289.8" width="10.8" height="10.8" fill="#2b2520"/>
-<text x="130.4" y="299.2" font-size="10" text-anchor="start" fill="#1f4a7a" font-weight="normal" font-style="italic">bench of vials</text>
+<text x="130.4" y="299.2" font-size="10" text-anchor="start" xml:space="preserve" fill="#1f4a7a" font-weight="normal" font-style="italic">bench of vials</text>
 <circle cx="324.0" cy="208.8" r="11" fill="none" stroke="#2b2520" stroke-width="2"/>
 <line x1="324.0" y1="208.8" x2="367.2" y2="190.1" stroke="#2b2520" stroke-width="0.8" stroke-dasharray="2 2"/>
-<text x="370.8" y="194.4" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">dead boiler</text>
+<text x="370.8" y="194.4" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">dead boiler</text>
 <rect x="142.2" y="696.6" width="10.8" height="10.8" fill="#2b2520"/>
-<text x="155.6" y="706.0" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">washing tubs (submerged)</text>
+<text x="155.6" y="706.0" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">washing tubs (submerged)</text>
 <rect x="284.4" y="504.0" width="64.8" height="68.4" fill="none" stroke="#2b2520" stroke-width="1" stroke-dasharray="3 2"/>
 <rect x="284.4" y="576.0" width="64.8" height="68.4" fill="none" stroke="#2b2520" stroke-width="1" stroke-dasharray="3 2"/>
 <rect x="284.4" y="648.0" width="64.8" height="68.4" fill="none" stroke="#2b2520" stroke-width="1" stroke-dasharray="3 2"/>
 <line x1="316.8" y1="612.0" x2="367.2" y2="607.7" stroke="#2b2520" stroke-width="0.8" stroke-dasharray="2 2"/>
-<text x="370.8" y="612.0" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">slatted cages, one per flat (rotten)</text>
+<text x="370.8" y="612.0" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">slatted cages, one per flat (rotten)</text>
 </svg>
 <rect x="20" y="406" width="576" height="990" fill="none" stroke="#2b2520" stroke-opacity="0.4"/>
 <line x1="28" y1="1412.0" x2="208" y2="1412.0" stroke="#2b2520" stroke-width="3"/>
@@ -247,22 +247,22 @@
 <line x1="136" y1="1408.0" x2="136" y2="1416.0" stroke="#2b2520" stroke-width="1.5"/>
 <line x1="172" y1="1408.0" x2="172" y2="1416.0" stroke="#2b2520" stroke-width="1.5"/>
 <line x1="208" y1="1408.0" x2="208" y2="1416.0" stroke="#2b2520" stroke-width="1.5"/>
-<text x="28.0" y="1428.0" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="normal">5 m  ·  grid 1 m</text>
-<text x="624.0" y="426.0" font-size="12" text-anchor="start" fill="#2b2520" font-weight="bold" font-style="normal">Label colour = where it comes from</text>
-<text x="624.0" y="446.0" font-size="11" text-anchor="start" fill="#1f4a7a" font-weight="normal" font-style="normal">■ decided by Matheus</text>
-<text x="624.0" y="466.0" font-size="11" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="normal">■ invented in floor-plans.md</text>
-<text x="624.0" y="486.0" font-size="11" text-anchor="start" fill="#8a6d1f" font-weight="normal" font-style="normal">■ position chosen for this drawing;</text>
-<text x="624.0" y="506.0" font-size="11" text-anchor="start" fill="#8a6d1f" font-weight="normal" font-style="normal">■    the prose does not say</text>
-<text x="624.0" y="546.0" font-size="12" text-anchor="start" fill="#2b2520" font-weight="bold" font-style="normal">Checks, measured on this drawing</text>
-<text x="624.0" y="563.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">✓ geometry: 5 rooms, 5 doors, no overlaps, every </text>
-<text x="624.0" y="580.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">    door on its wall </text>
-<text x="624.0" y="602.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;~15 m from the stair to door 1&quot;: drawn 15.0 m </text>
-<text x="624.0" y="624.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;coal bay ~2 x 4 m&quot;: drawn 4.0 x 2.0 m </text>
-<text x="624.0" y="646.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;brick pillars every ~3 m&quot;: drawn 3.0-3.0 m </text>
-<text x="624.0" y="668.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;tunnel about twenty-three metres&quot;: drawn 23.0 m </text>
-<text x="624.0" y="690.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the building is ~19 m deep, ~7 m wide (§1)&quot;: </text>
-<text x="624.0" y="707.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">    drawn 7.0 x 19.0 m </text>
-<text x="624.0" y="729.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the corner area stair is three doors along&quot;: </text>
-<text x="624.0" y="746.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">    drawn 3 lots along (3 lots of 7.62 m reach ~23 </text>
-<text x="624.0" y="763.0" font-size="11" text-anchor="start" fill="#3d6b35" font-weight="normal" font-style="normal">    m) </text>
+<text x="28.0" y="1428.0" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">5 m  ·  grid 1 m</text>
+<text x="624.0" y="426.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">Label colour = where it comes from</text>
+<text x="624.0" y="446.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#1f4a7a" font-weight="normal" font-style="normal">■ decided by Matheus</text>
+<text x="624.0" y="466.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">■ invented in floor-plans.md</text>
+<text x="624.0" y="486.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="normal">■ position chosen for this drawing;</text>
+<text x="624.0" y="506.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="normal">■    the prose does not say</text>
+<text x="624.0" y="546.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">Checks, measured on this drawing</text>
+<text x="624.0" y="563.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ geometry: 5 rooms, 5 doors, no overlaps, every </text>
+<text x="624.0" y="580.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    door on its wall </text>
+<text x="624.0" y="602.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;~15 m from the stair to door 1&quot;: drawn 15.0 m </text>
+<text x="624.0" y="624.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;coal bay ~2 x 4 m&quot;: drawn 4.0 x 2.0 m </text>
+<text x="624.0" y="646.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;brick pillars every ~3 m&quot;: drawn 3.0-3.0 m </text>
+<text x="624.0" y="668.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;tunnel about twenty-three metres&quot;: drawn 23.0 m </text>
+<text x="624.0" y="690.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the building is ~19 m deep, ~7 m wide (§1)&quot;: </text>
+<text x="624.0" y="707.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    drawn 7.0 x 19.0 m </text>
+<text x="624.0" y="729.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the corner area stair is three doors along&quot;: </text>
+<text x="624.0" y="746.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    drawn 3 lots along (3 lots of 7.62 m reach ~23 </text>
+<text x="624.0" y="763.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    m) </text>
 </svg>

@@ -50,7 +50,7 @@ the hunter's file starts moving ([`../hooks/the-hunter.md`](../hooks/the-hunter.
 
 The parlour closes at four; he sleeps in its doorway; the alley beside it is the
 block's real circulation. At about **05:30 he watched five strangers walk into
-the Squat by the front door, with Anton Reyes and Renee Galvez** — the two
+the Squat by the wooden back stair, with Anton Reyes and Renee Galvez** — the two
 residents he has seen coming and going for two years without ever putting
 together.
 

@@ -104,7 +104,7 @@ dragged, and the direction is south.**
 
 **It rises when:** a new body appears, **or Rick finds a listener — and Rick
 already has something to say.** That same night he watched **five strangers walk
-into the Squat by the front door with Anton and Renee**. He needs nothing more; he
+into the Squat by the wooden back stair with Anton and Renee**. He needs nothing more; he
 needs someone who listens, and Duchesne is the likeliest listener in the
 district.
 

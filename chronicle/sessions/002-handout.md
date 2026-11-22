@@ -382,7 +382,7 @@ men smoking in the alley from 20:45** · a lady: *"he owes that man something,
 everybody knows, nobody says."*
 
 **The fight, ~21:10.** Lee carries a bin bag out the back. Two **Brawlers** step
-out for his money, his phone and a hand. **Thirty metres away is the police car:
+out for his money, his phone and a hand. **About twenty-five metres away is the police car:
 anything loud brings one officer round in two turns.**
 1. If nobody at the table moves, **a church lady does**: she steps between them.
 2. **If a player does anything inhuman in front of her**, she raises her cross and prays. **Her Resolve + True Faith (2) vs the vampire's Willpower** (§11).
@@ -393,7 +393,7 @@ anything loud brings one officer round in two turns.**
 (printed: suborning him is a dot of Influence) · like vampires → someone saw · let
 it happen → Lee's hand broken, **the phone goes to Nikodem** · take the phone →
 they hold the crime scene, the roof and Donte · feed on one of the men → men,
-alone, won't go to police, **thirty metres from a police car**.
+alone, won't go to police, **about twenty-five metres from a police car**.
 
 ---
 

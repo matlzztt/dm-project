@@ -191,6 +191,25 @@ def check_claims(spec):
             got = (x1 - x0) * (y1 - y0)
             ok = abs(got - c["expect"]) <= c["expect"] * tol
             out.append((ok, f'"{c["text"]}": drawn {got:,.0f} m²'))
+        elif m == "adjacent":
+            a, b = rect_of(find(spec, c["a"])), rect_of(find(spec, c["b"]))
+            share_x = min(a[2], b[2]) - max(a[0], b[0])
+            share_y = min(a[3], b[3]) - max(a[1], b[1])
+            ok = (abs(share_x) < EPS and share_y > EPS) or (abs(share_y) < EPS and share_x > EPS)
+            out.append((ok, f'"{c["text"]}": {c["a"]} and {c["b"]} ' +
+                        ("share a wall" if ok else "do not share a wall")))
+        elif m == "door_between":
+            want = {c["a"], c["b"]}
+            hit = [d["id"] for d in spec.get("doors", []) if set(d["between"]) == want]
+            ok = bool(hit)
+            out.append((ok, f'"{c["text"]}": ' + (f"door {hit[0]}" if ok
+                                                  else f"no door between {c['a']} and {c['b']}")))
+        elif m == "count":
+            r = rect_of(find(spec, c["within"]))
+            n = sum(1 for mk in spec.get("markers", [])
+                    if mk.get("symbol") == c["symbol"] and inside(mk["at"], r))
+            ok = n == c["expect"]
+            out.append((ok, f'"{c["text"]}": {n} drawn in {c["within"]}'))
         elif m == "inside":
             kind, pt = locate(spec, c["what"])
             r = rect_of(find(spec, c["within"]))
@@ -208,9 +227,10 @@ def check_claims(spec):
                     "left": abs(r[0] - fx0), "right": abs(r[2] - fx1),
                     "north": abs(r[1] - fy0), "south": abs(r[3] - fy1),
                     "west": abs(r[0] - fx0), "east": abs(r[2] - fx1)}[c["wall"]]
-            ok = side < EPS
+            on = side < EPS
+            ok = (not on) if c.get("negate") else on
             out.append((ok, f'"{c["text"]}": {c["of"]} ' +
-                        (f"is on the {c['wall']} wall" if ok
+                        (f"is on the {c['wall']} wall" if on
                          else f"is {side:.1f} m from the {c['wall']} wall")))
         elif m == "size":
             ids = c["of"] if isinstance(c["of"], list) else [c["of"]]
@@ -408,7 +428,10 @@ def draw_view(spec, view, handout):
                               marker_end="url(#arrow)"),
                 "tunnel": dict(stroke="#5a4a32", stroke_width="5", stroke_opacity="0.45"),
                 "sound": dict(stroke=POLICE, stroke_width="1.5", stroke_dasharray="2 3",
-                              marker_start="url(#arrow)", marker_end="url(#arrow)")}[st]
+                              marker_start="url(#arrow)", marker_end="url(#arrow)"),
+                "upper": dict(stroke=INK, stroke_width="2", stroke_dasharray="10 4 2 4"),
+                "queue": dict(stroke="#6b6254", stroke_width="5", stroke_dasharray="1 7",
+                              stroke_linecap="round")}[st]
         c.add(f'<polyline points="{pts}" fill="none" {attrs(look)}/>')
         if pth.get("label"):
             la = pth.get("label_at") or pth["points"][len(pth["points"]) // 2]
@@ -447,6 +470,9 @@ def draw_view(spec, view, handout):
             c.line(p, q, stroke=INK, stroke_width="3", stroke_dasharray="2 3")
         elif kind == "hatch":
             c.line(p, q, stroke=INK, stroke_width="2", stroke_dasharray="6 2")
+        elif kind == "window":
+            c.line(p, q, stroke="#7fa6c0", stroke_width="4")
+            c.line(p, q, stroke=PAPER, stroke_width="1.5")
         if d.get("bar") and not handout:
             side = rect_of(find(spec, d["bar"]))
             off = -0.22 if side[3] <= p[1] + EPS else 0.22
@@ -546,6 +572,9 @@ def draw_view(spec, view, handout):
             c.add(f'<path d="M{c.X(p[0]) - 9:.1f} {c.Y(p[1]) + 6:.1f} L{c.X(p[0]):.1f} '
                   f'{c.Y(p[1]) - 7:.1f} L{c.X(p[0]) + 9:.1f} {c.Y(p[1]) + 6:.1f} z" '
                   f'fill="#f4f4f0" stroke="{INK}" stroke-width="1.2"/>')
+        elif sym == "camera":
+            c.add(f'<path d="M{c.X(p[0]) - 6:.1f} {c.Y(p[1]) - 4:.1f} h9 v8 h-9 z '
+                  f'M{c.X(p[0]) + 3:.1f} {c.Y(p[1]):.1f} l5 -4 v8 z" fill="{INK}"/>')
         elif sym == "star":
             c.text(p, "✶", size=16, colour=STEEL, dy=6)
         elif sym == "circle":
@@ -783,7 +812,15 @@ def main(path):
         results += check_claims(merged_for_claims(spec, levels, p.parent))
         draw = lambda handout: render_levels(spec, levels, results, handout)
     else:
-        results = check_geometry(spec) + check_claims(spec)
+        cs = spec
+        ref = spec.get("reference")
+        if ref:  # claims may name items in another spec, as `name:id`
+            other = yaml.safe_load((p.parent / ref["file"]).read_text(encoding="utf-8"))
+            cs = dict(spec)
+            for coll in ("rooms", "doors", "stairs", "markers"):
+                cs[coll] = spec.get(coll, []) + [dict(it, id=f'{ref["as"]}:{it["id"]}')
+                                                 for it in other.get(coll, [])]
+        results = check_geometry(spec) + check_claims(cs)
         draw = lambda handout: render(spec, results, handout)
     (stem.parent / f"{stem.name}.gm.svg").write_text(draw(False), encoding="utf-8")
     (stem.parent / f"{stem.name}.handout.svg").write_text(draw(True), encoding="utf-8")
