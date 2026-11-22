@@ -1412,6 +1412,35 @@ room and the back wall. Two consequences follow from the walls: the attic
 hatch is in her room, and the third floor's back door opens into it. The old
 back room is empty, and who sleeps there stays undecided.
 
+## The Foundry drawn as a site, on the police nights (2026-11-22)
+
+The Foundry is now drawn from [`maps/foundry-site.yaml`](maps/foundry-site.yaml),
+showing Tuesday to Thursday of the police week. The police layer comes from the
+day between (§§2-3, §6), session 2 prep (§§1b, 7) and *Under the Pour Floor*:
+two officers, a generator and lights at the north-west gate, tape on the gate
+and the warehouse, a marked car every ~20 minutes, and the Noise count.
+
+**Played, and it outranks a prepared map:** both bodies went onto the roof of
+one warehouse at the fence, and Hoffer went through its window panels
+(Matheus's raw log). So the tent and the second man are on the same building.
+
+**Decided by Matheus the same day:** the warehouse is the pour floor's north
+half, and that half is the roofed one. It used to be the south half. For
+Andreas's throw from the fence to be believable, each body lands no more than
+~100 m away; the drawing measures ~76 m and ~78 m. The open half with the sand
+beds is now the south one, where they woke. That also settled the walk to the
+gate: ~150 m, not ~300 m, which could not fit in a ~210 m site.
+
+**Files changed:** `places/floor-plans.md` (the Foundry table, the district
+map's one-line roof note, the distances table, the cover row),
+`quests/quest.foundry-under-the-pour-floor.md` (its site map, the hatch, now
+at the open south end, and the crossing, now ~70 m), and one line of
+`sessions/001-interlude-the-day-between.md` (where the kids were). Played
+records still say "the warehouse", and that is still right.
+
+**Placed by the drawing:** the positions of every building except the pour
+floor, the four holes and breaches, the lights, and the cars.
+
 ## Reproduce the raw draw
 
 ```bash

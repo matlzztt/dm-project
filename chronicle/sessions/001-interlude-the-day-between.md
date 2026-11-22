@@ -211,7 +211,8 @@ link number here and none of them is new.*
 The Foundry's printed supporting cast is *"Rats, ragged stray dog, unwholesome
 vagrant, **curious teenage wanderers**"* *(Toolkit p.28)*. **They were already on
 the page.** Three of them, the youngest about eleven and somebody's little
-brother, in the south half where the roof still stands *(`floor-plans.md`)*.
+brother, in the north half where the roof still stands *(`floor-plans.md`;
+the roofed half was the south one until 2026-11-22)*.
 
 *They do not run. That is the detail worth playing — they stand there a good while
 first, and one of them takes a picture on a phone, and that picture will outlive

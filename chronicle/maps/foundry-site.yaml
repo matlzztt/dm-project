@@ -1,0 +1,245 @@
+# The Foundry, as a site plan, on the police nights.
+#
+# Sources:
+#   places/floor-plans.md, "The Foundry" and "Distances from the pour floor"
+#   places/place.the-foundry.md
+#   sessions/001-the-fourth-presence.md and the raw log 001-dossie.md (the bodies)
+#   sessions/001-interlude-the-day-between.md §§2-3, §6 (the police)
+#   sessions/002-prep-the-first-night-of-police.md §§1b, 7
+#   quests/quest.foundry-under-the-pour-floor.md (hatch, galleries, Noise count)
+#   quests/quest.foundry-the-second-man.md (the roof)
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/foundry-site.yaml
+#
+# Metres. x runs east, y runs south. The site's north-west corner is (0, 0).
+# North is the street and the Kettle's blocks; south is the rail embankment.
+#
+# This drawing shows the site from Tuesday to Thursday of the police week. On
+# Friday the officers leave: drop everything tagged `layer: police`, except
+# the tape, which nobody comes back to take down.
+#
+# THE WAREHOUSE IS THE POUR FLOOR'S ROOFED NORTH HALF. Decided by Matheus,
+# 2026-11-22. Session 1 was played with Andreas dragging both bodies "towards
+# the fence of the industrial complex" and throwing them onto "the rooftop of
+# the warehouse"; one went "through one of the huge window panels" (raw log).
+# So the roof is north, near the fence, and each body lands no more than
+# ~100 m from where Andreas stood. The open half, with the sand beds and the
+# birches, is now the south half, and that is where they woke. This also
+# settles the walk to the gate: ~150 m, not ~300 m.
+#
+# src values:  chronicle = in the chronicle's text before this drawing
+#              played    = happened at the table
+#              decided   = Matheus's call
+#              invented  = invented in floor-plans.md or a quest
+#              placed    = position chosen for this drawing; the prose is silent
+
+title: The Foundry — the police nights
+subtitle: GM plan · Tuesday to Thursday · two officers on the gate, and a body still on the roof
+handout_subtitle: the site from the street, Tuesday to Thursday
+scale_m: 50
+auto_legend: true
+footprint: [0, 0, 211, 211]
+
+views:
+  - id: site
+    title: The site — eleven acres
+    bounds: [-26, -38, 236, 236]
+    scale: 3.5
+    grid: 10
+    labels: all
+
+panel:
+  - { text: "The police nights", bold: true }
+  - { text: "Tuesday to Thursday. On Friday the officers leave, and the galleries get searched or forgotten (interlude §6, Under the Pour Floor §1).", police: true }
+  - { text: "Two officers at the north-west gate, with a generator, portable lights and a thermos. They stay at the gate: eleven acres is too big to walk. They look inward when they hear something.", police: true }
+  - { text: "A marked car cruises the six blocks every twenty minutes or so (session 2 prep §1b).", police: true }
+  - { text: "Noise count (Under the Pour Floor §2): 1 an officer stands up · 2 they argue · 3 one walks to the north end of the pour floor with a flashlight · 4 both come, one radios · 5 a car comes.", police: true, layer: gm }
+  - { text: "The north end of the pour floor is the taped, lit end now. An officer who walks over at Noise 3 is standing in the warehouse, under the second man.", layer: gm }
+  - { text: "Sound carries: a footstep at the north end of the pour floor is heard at the south end.", layer: gm }
+  - { text: "Nobody has been up on the warehouse roof. The second man is still there.", layer: gm }
+  - { text: "The dogs live in one of the secondary buildings. Which one is not decided.", layer: gm }
+
+zones:
+  - id: street
+    label: S T R E E T   ·   the Kettle's blocks are north
+    rect: [-26, -38, 262, 33]
+    style: street
+  - id: rail
+    label: R A I L   E M B A N K M E N T   ·   then the cut
+    rect: [-26, 214, 262, 22]
+    style: street
+
+rooms:
+  - id: yard
+    label: ""
+    no_label: true
+    rect: [0, 0, 211, 211]          # 44,521 m², eleven acres
+    floor: yard
+    container: true
+    sides: { north: fence, east: fence, west: fence, south: wall }
+    src: chronicle
+
+  - id: pour-north
+    label: THE WAREHOUSE
+    notes: [the pour floor's north half · roofed, huge window panels in the roof]
+    rect: [86, 30, 40, 60]
+    floor: roofed
+    stroke: 3
+    src: decided
+
+  - id: pour-south
+    label: POUR FLOOR · south half
+    notes: [no roof · sand beds · birch saplings]
+    rect: [86, 90, 40, 60]
+    floor: open
+    stroke: 3
+    src: decided
+
+  - id: office
+    label: OFFICE BLOCK
+    notes: [two storeys, stripped]
+    rect: [8, 20, 26, 14]
+    floor: dry
+    stroke: 2
+    src: invented
+
+  - id: boiler
+    label: BOILER HOUSE
+    rect: [150, 36, 22, 18]
+    floor: dry
+    stroke: 2
+    src: invented
+
+  - id: pattern-shop
+    label: PATTERN SHOP
+    rect: [150, 92, 36, 24]
+    floor: dry
+    stroke: 2
+    src: invented
+
+  - id: crane-bay
+    label: CRANE BAY
+    rect: [64, 96, 22, 44]
+    floor: dry
+    stroke: 2
+    src: invented
+
+doors:
+  - id: gate
+    label: VEHICLE GATE · chained
+    note: tape across it
+    between: [yard, outside]
+    at: [[4, 0], [16, 0]]
+    kind: gate
+    label_at: [-22, -7]
+    src: chronicle
+
+  - { id: hole-east-1, label: hole, between: [yard, outside], at: [[211, 56], [211, 63]],
+      kind: breach, label_at: [214, 61], src: placed }
+  - { id: hole-east-2, label: hole, between: [yard, outside], at: [[211, 160], [211, 167]],
+      kind: breach, label_at: [214, 165], src: placed }
+  - { id: breach-south-1, label: breach, between: [yard, outside], at: [[56, 211], [63, 211]],
+      kind: breach, label_at: [53, 225], src: placed }
+  - { id: breach-south-2, label: breach, between: [yard, outside], at: [[152, 211], [159, 211]],
+      kind: breach, label_at: [149, 225], src: placed }
+
+markers:
+  - { id: andreas, label: "Andreas threw them from the fence here", at: [106, 0.5],
+      symbol: square, src: played, label_at: [134, 8] }
+  - { id: roof-body, label: "the second man, still on the roof", at: [94, 76], symbol: body,
+      src: played, layer: gm, label_at: [134, 22] }
+  - { id: tent, label: "tent · Hoffer came through a roof panel here", at: [116, 78],
+      symbol: tent, src: chronicle, label_at: [134, 36] }
+
+  - { id: woke, label: "they woke here (session 0)", at: [106, 118], symbol: star,
+      src: played, label_at: [136, 170] }
+
+  - { id: officer-1, label: "2 officers", at: [9, 8], symbol: officer, src: chronicle,
+      police: true, layer: police, label_at: [38, 43] }
+  - { id: officer-2, label: "", at: [14, 10], symbol: officer, src: chronicle,
+      police: true, layer: police }
+  - { id: generator, label: "generator · lights", at: [20, 5], symbol: square, src: chronicle,
+      police: true, layer: police, label_at: [38, 50] }
+
+  - { id: hatch, label: "HATCH to the galleries", at: [120, 146], symbol: hatch,
+      src: invented, label_at: [8, 158] }
+  - { id: stash, label: "Beto's copper and tools · duct junction", at: [97, 135],
+      symbol: square, src: invented, layer: gm, label_at: [8, 168] }
+  - { id: grating, label: "grating · 3 thieves working, and their way out", at: [100, 147],
+      symbol: square, src: invented, layer: gm, label_at: [8, 178] }
+
+  - { id: marked-car, label: "", at: [178, -14], symbol: car, src: chronicle,
+      police: true, layer: police, outside: true }
+  - { id: duchesne, label: "Duchesne's car, engine off", at: [62, -14], symbol: car,
+      src: invented, layer: gm, outside: true }
+  - { id: beto-van, label: "Beto's van, 22:00", at: [6, -24], symbol: van,
+      src: chronicle, outside: true }
+
+areas:
+  - { id: gate-light, style: light, at: [14, 6], r: 30, src: placed, layer: police }
+  - { id: shed-light, style: light, at: [106, 72], r: 22, src: placed, layer: police }
+
+paths:
+  - { id: tape-gate, style: tape, points: [[1, -2.5], [19, -2.5]], src: chronicle }
+  - { id: tape-shed, style: tape, src: chronicle, label: tape,
+      points: [[84, 28], [128, 28], [128, 92], [84, 92], [84, 28]], label_at: [70, 26] }
+  - { id: patrol, style: patrol, src: chronicle, layer: police,
+      label: "marked car, every ~20 minutes",
+      points: [[230, -14], [190, -14]], label_at: [150, -20] }
+  - { id: officer-walk, style: police, src: invented, layer: gm,
+      label: "Noise 3: one walks over with a flashlight",
+      points: [[16, 12], [82, 34]], label_at: [26, 62] }
+  - { id: sound, style: sound, src: chronicle, layer: gm,
+      label: "one end hears the other",
+      points: [[132, 96], [132, 146]], label_at: [135, 142] }
+  - { id: galleries, style: tunnel, src: chronicle,
+      label: "cable galleries, ~1.5 m high",
+      points: [[92, 35], [92, 145], [120, 145], [120, 35]], label_at: [8, 148] }
+  - { id: thieves-out, style: route, src: invented, layer: gm,
+      points: [[100, 150], [130, 190], [155, 205], [155, 222]] }
+
+claims:
+  - text: "eleven acres"
+    measure: area
+    of: yard
+    expect: 44515
+    tolerance: 0.05
+
+  - text: "the pour floor is ~120 x 40 m, on a north-south axis"
+    measure: size
+    of: [pour-north, pour-south]
+    expect: [40, 120]
+    tolerance: 0.1
+
+  - text: "Andreas threw the second man onto the roof: no more than 100 m"
+    measure: distance
+    from: andreas
+    to: roof-body
+    expect: 100
+    at_most: true
+
+  - text: "Hoffer went through a roof panel: no more than 100 m from the fence"
+    measure: distance
+    from: andreas
+    to: tent
+    expect: 100
+    at_most: true
+
+  - text: "the kids found Hoffer in the roofed half"
+    measure: inside
+    what: tent
+    within: pour-north
+
+  - text: "a tent and a tape sixty metres from where they were working"
+    measure: distance
+    from: tent
+    to: stash
+    expect: 60
+    tolerance: 0.15
+
+  - text: "the gate is ~150 m across the yard from where they woke"
+    measure: distance
+    from: woke
+    to: gate.mid
+    expect: 150
+    tolerance: 0.15

@@ -39,10 +39,14 @@ WATER = "#9fb9c9"
 STREET = "#d9d2c3"
 STEEL = "#7a1f1f"
 DARK = "#b9ad97"     # unlit floor
+YARD = "#dcd3bd"     # open ground
+POLICE = "#1f4a9a"
+TAPE = "#c8a400"
 SRC_COLOUR = {     # label colour by provenance
     "printed": "#7a1f1f",
     "decided": "#1f4a7a",
     "chronicle": "#6a2c6e",
+    "played": "#a33a00",
     "invented": INK,
     "derived": "#3d6b35",
     "placed": "#8a6d1f",
@@ -90,7 +94,8 @@ def mid(seg):
 def check_geometry(spec):
     out = []
     rooms = {r["id"]: rect_of(r) for r in spec.get("rooms", [])}
-    ids = list(rooms)
+    # a container (a site, a yard) holds other rooms, so it is not an overlap
+    ids = [r["id"] for r in spec.get("rooms", []) if not r.get("container")]
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
             if overlap(rooms[a], rooms[b]):
@@ -104,6 +109,8 @@ def check_geometry(spec):
             elif not on_edge(d["at"], rooms[rid]):
                 out.append((False, f"door {d['id']} is not on a wall of {rid}"))
     for m in spec.get("markers", []):
+        if m.get("outside"):
+            continue
         if not any(inside(m["at"], r) for r in rooms.values()):
             out.append((False, f"marker {m['id']} is outside every room"))
     for p in spec.get("pillars", {}).get("points", []):
@@ -161,7 +168,10 @@ def check_claims(spec):
             if kb == "rect":
                 b = nearest(a, b)
             got = math.dist(a, b)
-            ok = abs(got - c["expect"]) <= c["expect"] * tol
+            if c.get("at_most"):
+                ok = got <= c["expect"]
+            else:
+                ok = abs(got - c["expect"]) <= c["expect"] * tol
             out.append((ok, f'"{c["text"]}": drawn {got:.1f} m'))
         elif m == "covers":
             # how much of `under` lies beneath `over`, in plan
@@ -176,11 +186,28 @@ def check_claims(spec):
             ok = all(abs(u - v) < EPS for u, v in zip(a, b))
             out.append((ok, f'"{c["text"]}": ' + ("same position on both plans" if ok
                                                   else f"{c['a']} {a} vs {c['b']} {b}")))
+        elif m == "area":
+            x0, y0, x1, y1 = rect_of(find(spec, c["of"]))
+            got = (x1 - x0) * (y1 - y0)
+            ok = abs(got - c["expect"]) <= c["expect"] * tol
+            out.append((ok, f'"{c["text"]}": drawn {got:,.0f} m²'))
+        elif m == "inside":
+            kind, pt = locate(spec, c["what"])
+            r = rect_of(find(spec, c["within"]))
+            ok = inside(pt, r)
+            out.append((ok, f'"{c["text"]}": {c["what"]} is ' +
+                        ("inside " if ok else "not inside ") + c["within"]))
         elif m == "on_wall":
             r = rect_of(find(spec, c["of"]))
-            fx0, fy0, fx1, fy1 = spec["footprint_rect"]
+            if "footprint_rect" in spec:
+                fx0, fy0, fx1, fy1 = spec["footprint_rect"]
+            else:
+                fx, fy, fw, fh = spec["footprint"]
+                fx0, fy0, fx1, fy1 = fx, fy, fx + fw, fy + fh
             side = {"front": abs(r[1] - fy0), "back": abs(r[3] - fy1),
-                    "left": abs(r[0] - fx0), "right": abs(r[2] - fx1)}[c["wall"]]
+                    "left": abs(r[0] - fx0), "right": abs(r[2] - fx1),
+                    "north": abs(r[1] - fy0), "south": abs(r[3] - fy1),
+                    "west": abs(r[0] - fx0), "east": abs(r[2] - fx1)}[c["wall"]]
             ok = side < EPS
             out.append((ok, f'"{c["text"]}": {c["of"]} ' +
                         (f"is on the {c['wall']} wall" if ok
@@ -257,6 +284,7 @@ class Canvas:
 
 def text_px(x, y, s, size=11, anchor="start", colour=INK, weight="normal", style=""):
     return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" '
+            f'xml:space="preserve" '
             f'fill="{colour}" font-weight="{weight}" font-style="{style or "normal"}">'
             f'{escape(s)}</text>')
 
@@ -274,6 +302,18 @@ DEFS = f"""<defs>
     <rect width="10" height="10" fill="#d8c29a"/>
     <line x1="0" y1="0" x2="10" y2="0" stroke="#a8916a" stroke-width="1"/>
   </pattern>
+  <pattern id="sand" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#e9dcb6"/>
+    <circle cx="3" cy="4" r="0.8" fill="#b8a77d"/><circle cx="9" cy="9" r="0.8" fill="#b8a77d"/>
+  </pattern>
+  <pattern id="roofed" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#cbbd9c"/>
+    <line x1="0" y1="10" x2="10" y2="0" stroke="#b1a27f" stroke-width="1"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+          orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/>
+  </marker>
   <pattern id="stair" width="8" height="8" patternUnits="userSpaceOnUse">
     <rect width="8" height="8" fill="{DRY}"/>
     <line x1="0" y1="0" x2="0" y2="8" stroke="{INK}" stroke-width="1"/>
@@ -296,16 +336,17 @@ def draw_view(spec, view, handout):
     x0, y0, x1, y1 = view["bounds"]
     c.rect((x0, y0, x1, y1), fill=PAPER)
 
-    for gx in range(math.ceil(x0), math.floor(x1) + 1):
-        c.line((gx, y0), (gx, y1), stroke="#000", stroke_opacity="0.06", stroke_width="1")
-    for gy in range(math.ceil(y0), math.floor(y1) + 1):
-        c.line((x0, gy), (x1, gy), stroke="#000", stroke_opacity="0.06", stroke_width="1")
+    g = view.get("grid", 1)
+    for gx in range(math.ceil(x0 / g), math.floor(x1 / g) + 1):
+        c.line((gx * g, y0), (gx * g, y1), stroke="#000", stroke_opacity="0.06", stroke_width="1")
+    for gy in range(math.ceil(y0 / g), math.floor(y1 / g) + 1):
+        c.line((x0, gy * g), (x1, gy * g), stroke="#000", stroke_opacity="0.06", stroke_width="1")
 
     for z in spec.get("zones", []):
         r = rect_of(z)
         c.rect(r, fill=STREET, opacity="0.7")
         lx = (max(r[0], x0) + min(r[2], x1)) / 2
-        c.text((lx, r[1] + 0.8), z["label"], size=12, colour="#6b6254", weight="bold")
+        c.text((lx, r[1]), z["label"], size=12, colour="#6b6254", weight="bold", dy=17)
 
     # lot lines along the street, so "three doors along" can be read off the page
     lot = spec.get("lot")
@@ -322,12 +363,60 @@ def draw_view(spec, view, handout):
 
     rooms = [r for r in spec.get("rooms", []) if visible(r, handout)]
     fill = {"dry": DRY, "water": "url(#water)", "stair": "url(#stair)", "porch": "url(#porch)",
-            "dark": DARK, "outside": "url(#porch)"}
+            "dark": DARK, "outside": "url(#porch)", "yard": YARD, "open": "url(#sand)",
+            "roofed": "url(#roofed)"}
     for r in rooms:
         thin = r.get("floor") in ("porch", "outside")
+        if r.get("sides"):
+            # a perimeter: each side drawn in its own style (fence, wall)
+            c.rect(rect_of(r), fill=fill.get(r.get("floor"), DRY))
+            rx0, ry0, rx1, ry1 = rect_of(r)
+            seg = {"north": ((rx0, ry0), (rx1, ry0)), "south": ((rx0, ry1), (rx1, ry1)),
+                   "west": ((rx0, ry0), (rx0, ry1)), "east": ((rx1, ry0), (rx1, ry1))}
+            for side, style in r["sides"].items():
+                a, b = seg[side]
+                if style == "wall":
+                    c.line(a, b, stroke="#7a3b25", stroke_width="6")
+                else:
+                    c.line(a, b, stroke=INK, stroke_width="2", stroke_dasharray="6 4")
+            continue
         c.rect(rect_of(r), fill=fill.get(r.get("floor"), DRY), stroke=INK,
-               stroke_width="1.5" if thin else "4",
+               stroke_width="1.5" if thin else str(r.get("stroke", 4)),
                stroke_dasharray="5 3" if r.get("floor") == "outside" else "none")
+
+    for a in spec.get("areas", []):
+        if not visible(a, handout):
+            continue
+        if a["style"] == "light":
+            c.circle(a["at"], a["r"] * c.s, fill="#ffd84a", fill_opacity="0.28",
+                     stroke="#d8a800", stroke_width="1", stroke_dasharray="3 3")
+        elif a["style"] == "sound":
+            c.circle(a["at"], a["r"] * c.s, fill="none", stroke=POLICE, stroke_width="1",
+                     stroke_dasharray="2 4")
+
+    for pth in spec.get("paths", []):
+        if not visible(pth, handout):
+            continue
+        pts = " ".join(f"{c.X(x):.1f},{c.Y(y):.1f}" for x, y in pth["points"])
+        st = pth["style"]
+        look = {"tape": dict(stroke=TAPE, stroke_width="3", stroke_dasharray="8 4"),
+                "police": dict(stroke=POLICE, stroke_width="2", stroke_dasharray="6 4",
+                               marker_end="url(#arrow)"),
+                "patrol": dict(stroke=POLICE, stroke_width="2", stroke_dasharray="10 5",
+                               marker_end="url(#arrow)"),
+                "route": dict(stroke=STEEL, stroke_width="2", stroke_dasharray="4 3",
+                              marker_end="url(#arrow)"),
+                "tunnel": dict(stroke="#5a4a32", stroke_width="5", stroke_opacity="0.45"),
+                "sound": dict(stroke=POLICE, stroke_width="1.5", stroke_dasharray="2 3",
+                              marker_start="url(#arrow)", marker_end="url(#arrow)")}[st]
+        c.add(f'<polyline points="{pts}" fill="none" {attrs(look)}/>')
+        if pth.get("label"):
+            la = pth.get("label_at") or pth["points"][len(pth["points"]) // 2]
+            col = POLICE if st in ("police", "patrol", "sound") else SRC_COLOUR[pth["src"]]
+            if st == "tape":
+                col = "#8a6d00"
+            c.text(la, pth["label"], size=10, colour=col, anchor=pth.get("anchor", "start"),
+                   style="italic", dy=-4)
 
     for s in spec.get("stairs", []):
         if visible(s, handout):
@@ -408,9 +497,11 @@ def draw_view(spec, view, handout):
                        style="italic")
             continue
         cx = (rx0 + rx1) / 2
-        cy = (ry0 + ry1) / 2 if r["floor"] == "water" else ry0 + 0.6
+        cy = (ry0 + ry1) / 2 if r["floor"] == "water" else ry0 + 17 / c.s
         if r.get("label_at"):
             cx, cy = r["label_at"]
+        if r.get("no_label"):
+            continue
         wpx = (rx1 - rx0) * c.s - 6
         size = 13 if detail else 10
         size = max(7, min(size, wpx / (0.75 * len(r["label"]))))
@@ -425,8 +516,8 @@ def draw_view(spec, view, handout):
             else:
                 ncol = col
             for part in wrap(n, max(8, int(wpx / 4.6))):
-                c.text((cx, cy + 0.45 + 0.38 * line), part.strip(), size=9, colour=ncol,
-                       style="italic")
+                c.text((cx, cy), part.strip(), size=9, colour=ncol, style="italic",
+                       dy=13 + 11 * line)
                 line += 1
 
     if not detail:
@@ -443,7 +534,21 @@ def draw_view(spec, view, handout):
             c.text((p[0] + 0.35, p[1]), mk["label"], size=13, colour=STEEL, weight="bold",
                    anchor="start", dy=5)
             continue
-        if sym == "circle":
+        px = 1 / c.s          # one pixel, in metres
+        if sym in ("officer", "body"):
+            colr = POLICE if sym == "officer" else STEEL
+            c.circle(p, 5, fill=colr, stroke=PAPER, stroke_width="1.5")
+        elif sym in ("car", "van"):
+            w, h = (14, 7) if sym == "car" else (16, 8)
+            c.rect((p[0] - w / 2 * px, p[1] - h / 2 * px, p[0] + w / 2 * px, p[1] + h / 2 * px),
+                   fill=POLICE if mk.get("police") else "#6b6254", stroke=INK, stroke_width="1")
+        elif sym == "tent":
+            c.add(f'<path d="M{c.X(p[0]) - 9:.1f} {c.Y(p[1]) + 6:.1f} L{c.X(p[0]):.1f} '
+                  f'{c.Y(p[1]) - 7:.1f} L{c.X(p[0]) + 9:.1f} {c.Y(p[1]) + 6:.1f} z" '
+                  f'fill="#f4f4f0" stroke="{INK}" stroke-width="1.2"/>')
+        elif sym == "star":
+            c.text(p, "✶", size=16, colour=STEEL, dy=6)
+        elif sym == "circle":
             c.circle(p, 11, fill="none", stroke=INK, stroke_width="2")
         elif sym == "chair":
             c.rect((p[0] - 0.3, p[1] - 0.55, p[0] + 0.3, p[1] + 0.45), fill="#b9a27a", stroke=INK,
@@ -452,32 +557,38 @@ def draw_view(spec, view, handout):
             c.rect((p[0] - 0.95, p[1] - 0.45, p[0] + 0.95, p[1] + 0.45), fill="#cfc3a8",
                    stroke=INK, stroke_width="1")
         elif sym == "hatch":
-            c.rect((p[0] - 0.4, p[1] - 0.4, p[0] + 0.4, p[1] + 0.4), fill="none", stroke=INK,
+            h = max(0.4, 5 * px)
+            c.rect((p[0] - h, p[1] - h, p[0] + h, p[1] + h), fill="none", stroke=INK,
                    stroke_width="1.5", stroke_dasharray="4 2")
         elif sym == "cages":
             for i in range(3):
                 c.rect((p[0] - 0.9, p[1] - 3 + 2 * i, p[0] + 0.9, p[1] - 1.1 + 2 * i),
                        fill="none", stroke=INK, stroke_width="1", stroke_dasharray="3 2")
         else:
-            c.rect((p[0] - 0.15, p[1] - 0.15, p[0] + 0.15, p[1] + 0.15), fill=INK)
+            h = max(0.15, 3 * px)
+            c.rect((p[0] - h, p[1] - h, p[0] + h, p[1] + h), fill=INK)
+        if mk.get("police"):
+            col = POLICE
         la = mk.get("label_at")
         if la:
             c.line(p, (la[0] - 0.1, la[1] - 0.12), stroke=col, stroke_width="0.8",
                    stroke_dasharray="2 2")
             c.text(la, mk["label"], size=10, colour=col, anchor="start", style="italic")
         else:
-            c.text((p[0] + 0.3, p[1]), mk["label"], size=10, colour=col, anchor="start", dy=4,
-                   style="italic")
+            c.text((p[0] + 8 / c.s, p[1]), mk["label"], size=10, colour=col, anchor="start",
+                   dy=4, style="italic")
     return c
 
 
-def scale_bar(x, y, metres, scale):
+def scale_bar(x, y, metres, scale, grid=1):
     out = [f'<line x1="{x}" y1="{y}" x2="{x + metres * scale}" y2="{y}" '
            f'stroke="{INK}" stroke-width="3"/>']
-    for t in range(metres + 1):
+    step = 1 if metres <= 10 else metres / 5
+    for i in range(int(metres / step) + 1):
+        t = i * step
         out.append(f'<line x1="{x + t * scale}" y1="{y - 4}" x2="{x + t * scale}" y2="{y + 4}" '
                    f'stroke="{INK}" stroke-width="1.5"/>')
-    out.append(text_px(x, y + 16, f"{metres} m  ·  grid 1 m", 10))
+    out.append(text_px(x, y + 16, f"{metres} m  ·  grid {grid} m", 10))
     return out
 
 
@@ -498,7 +609,8 @@ def render(spec, results, handout):
     last = views[-1][1]       # the side panel sits to the right of the last view
     W = max([c.w for _, c in views[:-1]] + [last.w + GAP + SIDE]) + 2 * M
     parts = [text_px(M, M + 20, spec["title"], 22, weight="bold"),
-             text_px(M, M + 40, spec["subtitle"] if not handout else "what the players have seen",
+             text_px(M, M + 40, spec["subtitle"] if not handout
+                     else spec.get("handout_subtitle", "what the players have seen"),
                      12, style="italic")]
 
     def place(v, c, y):
@@ -508,7 +620,8 @@ def render(spec, results, handout):
                      + "\n".join(c.parts) + "\n</svg>")
         parts.append(f'<rect x="{M}" y="{y + 20}" width="{c.w:.0f}" height="{c.h:.0f}" '
                      f'fill="none" stroke="{INK}" stroke-opacity="0.4"/>')
-        parts.extend(scale_bar(M + 8, y + 20 + c.h + 16, spec.get("scale_m", 5), c.s))
+        parts.extend(scale_bar(M + 8, y + 20 + c.h + 16, spec.get("scale_m", 5), c.s,
+                               v.get("grid", 1)))
         return y + 20 + c.h + 46
 
     y = M + 60
@@ -517,14 +630,38 @@ def render(spec, results, handout):
     y_end = y
 
     sx, sy = M + last.w + GAP, y_last + 40
+    for ln in spec.get("panel", []):           # free text: what the night is
+        if handout and isinstance(ln, dict) and ln.get("layer") == "gm":
+            continue
+        t = ln["text"] if isinstance(ln, dict) else ln
+        colr = POLICE if isinstance(ln, dict) and ln.get("police") else INK
+        bold = isinstance(ln, dict) and ln.get("bold")
+        for part in wrap(t, 52, ""):
+            parts.append(text_px(sx, sy, part, 12 if bold else 11, colour=colr,
+                                 weight="bold" if bold else "normal"))
+            sy += 16
+        sy += 4
+    if spec.get("panel"):
+        sy += 20
     if handout:
         parts.append(text_px(sx, sy, "Handout: GM-only layers removed.", 11, style="italic"))
     else:
         parts.append(text_px(sx, sy, "Label colour = where it comes from", 12, weight="bold"))
-        legend = [("decided", "decided by Matheus"),
-                  ("invented", "invented in floor-plans.md"),
-                  ("placed", "position chosen for this drawing;"),
-                  ("placed", "   the prose does not say")]
+        used = set()
+        for coll in ("rooms", "doors", "stairs", "markers", "paths"):
+            used |= {it.get("src") for it in spec.get(coll, [])}
+        names = {"printed": "printed in a V5 book",
+                 "chronicle": "in the chronicle's text before this drawing",
+                 "decided": "decided by Matheus",
+                 "derived": "follows from the plan by geometry",
+                 "invented": "invented in floor-plans.md or a quest",
+                 "played": "happened at the table",
+                 "placed": "position chosen for this drawing; the prose does not say"}
+        legend = [(k, names[k]) for k in names if k in used] if spec.get("auto_legend") else [
+            ("decided", "decided by Matheus"),
+            ("invented", "invented in floor-plans.md"),
+            ("placed", "position chosen for this drawing;"),
+            ("placed", "   the prose does not say")]
         for k, t in legend:
             sy += 20
             parts.append(text_px(sx, sy, "■ " + t, 11, colour=SRC_COLOUR[k]))

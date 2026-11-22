@@ -8,6 +8,18 @@
     <rect width="10" height="10" fill="#d8c29a"/>
     <line x1="0" y1="0" x2="10" y2="0" stroke="#a8916a" stroke-width="1"/>
   </pattern>
+  <pattern id="sand" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#e9dcb6"/>
+    <circle cx="3" cy="4" r="0.8" fill="#b8a77d"/><circle cx="9" cy="9" r="0.8" fill="#b8a77d"/>
+  </pattern>
+  <pattern id="roofed" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#cbbd9c"/>
+    <line x1="0" y1="10" x2="10" y2="0" stroke="#b1a27f" stroke-width="1"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+          orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/>
+  </marker>
   <pattern id="stair" width="8" height="8" patternUnits="userSpaceOnUse">
     <rect width="8" height="8" fill="#e6d8b8"/>
     <line x1="0" y1="0" x2="0" y2="8" stroke="#2b2520" stroke-width="1"/>
@@ -64,9 +76,9 @@
 <line x1="0.0" y1="936.0" x2="576.0" y2="936.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
 <line x1="0.0" y1="972.0" x2="576.0" y2="972.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
 <rect x="-810.0" y="18.0" width="1224.0" height="90.0" fill="#d9d2c3" opacity="0.7"/>
-<text x="207.0" y="46.8" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T   ·   pavement above</text>
+<text x="207.0" y="35.0" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T   ·   pavement above</text>
 <rect x="18.0" y="918.0" width="396.0" height="72.0" fill="#d9d2c3" opacity="0.7"/>
-<text x="216.0" y="946.8" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
+<text x="216.0" y="935.0" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
 <line x1="90.0" y1="18.0" x2="90.0" y2="108.0" stroke="#6b6254" stroke-width="1" stroke-dasharray="3 3"/>
 <text x="227.2" y="91.8" font-size="10" text-anchor="middle" fill="#6b6254" font-weight="normal" font-style="normal">this lot</text>
 <line x1="-184.3" y1="18.0" x2="-184.3" y2="108.0" stroke="#6b6254" stroke-width="1" stroke-dasharray="3 3"/>
@@ -86,9 +98,9 @@
 <text x="298.8" y="892.8" font-size="10" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">TRAPDOOR</text>
 <text x="298.8" y="904.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">under the back porch</text>
 <text x="198.0" y="489.6" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">STANDING WATER ~1.10 m</text>
-<text x="198.0" y="505.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">you cannot see the bottom</text>
+<text x="198.0" y="502.6" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">you cannot see the bottom</text>
 <rect x="142.2" y="696.6" width="10.8" height="10.8" fill="#2b2520"/>
-<text x="158.4" y="706.0" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">washing tubs (submerged)</text>
+<text x="155.6" y="706.0" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">washing tubs (submerged)</text>
 <rect x="284.4" y="504.0" width="64.8" height="68.4" fill="none" stroke="#2b2520" stroke-width="1" stroke-dasharray="3 2"/>
 <rect x="284.4" y="576.0" width="64.8" height="68.4" fill="none" stroke="#2b2520" stroke-width="1" stroke-dasharray="3 2"/>
 <rect x="284.4" y="648.0" width="64.8" height="68.4" fill="none" stroke="#2b2520" stroke-width="1" stroke-dasharray="3 2"/>

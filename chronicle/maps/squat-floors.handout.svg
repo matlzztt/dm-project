@@ -8,6 +8,18 @@
     <rect width="10" height="10" fill="#d8c29a"/>
     <line x1="0" y1="0" x2="10" y2="0" stroke="#a8916a" stroke-width="1"/>
   </pattern>
+  <pattern id="sand" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#e9dcb6"/>
+    <circle cx="3" cy="4" r="0.8" fill="#b8a77d"/><circle cx="9" cy="9" r="0.8" fill="#b8a77d"/>
+  </pattern>
+  <pattern id="roofed" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#cbbd9c"/>
+    <line x1="0" y1="10" x2="10" y2="0" stroke="#b1a27f" stroke-width="1"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+          orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/>
+  </marker>
   <pattern id="stair" width="8" height="8" patternUnits="userSpaceOnUse">
     <rect width="8" height="8" fill="#e6d8b8"/>
     <line x1="0" y1="0" x2="0" y2="8" stroke="#2b2520" stroke-width="1"/>
@@ -61,9 +73,9 @@
 <line x1="0.0" y1="750.4" x2="364.0" y2="750.4" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
 <line x1="0.0" y1="778.4" x2="364.0" y2="778.4" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
 <rect x="0.0" y="0.0" width="364.0" height="72.8" fill="#d9d2c3" opacity="0.7"/>
-<text x="182.0" y="22.4" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T</text>
+<text x="182.0" y="17.0" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T</text>
 <rect x="0.0" y="739.2" width="364.0" height="44.8" fill="#d9d2c3" opacity="0.7"/>
-<text x="182.0" y="761.6" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
+<text x="182.0" y="756.2" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
 <rect x="42.0" y="134.4" width="196.0" height="140.0" fill="#b9ad97" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
 <rect x="42.0" y="274.4" width="126.0" height="98.0" fill="#b9ad97" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
 <rect x="168.0" y="274.4" width="70.0" height="98.0" fill="url(#stair)" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
@@ -90,33 +102,33 @@
 <text x="123.2" y="687.4" font-size="10" text-anchor="start" fill="#6a2c6e" font-weight="bold" font-style="normal">back door</text>
 <line x1="106.4" y1="134.4" x2="134.4" y2="134.4" stroke="#f4ecd8" stroke-width="6"/>
 <text x="212.8" y="123.2" font-size="10" text-anchor="start" fill="#6a2c6e" font-weight="bold" font-style="normal">STREET DOOR</text>
-<text x="140.0" y="151.2" font-size="13" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">FRONT ROOM</text>
-<text x="140.0" y="163.8" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">rubble to the waist</text>
-<text x="140.0" y="174.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">windows boarded with plywood</text>
-<text x="105.0" y="291.2" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">MIDDLE ROOM</text>
-<text x="105.0" y="303.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">empty</text>
-<text x="203.0" y="291.2" font-size="7.8" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">FRONT STAIR</text>
-<text x="203.0" y="303.8" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">no bulb</text>
-<text x="73.5" y="389.2" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">ROOM</text>
-<text x="73.5" y="401.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">empty</text>
-<text x="133.0" y="389.2" font-size="8.3" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">CORRIDOR</text>
-<text x="133.0" y="401.8" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">the pillar</text>
-<text x="133.0" y="412.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">line</text>
-<text x="199.5" y="389.2" font-size="11.8" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">BATHROOM</text>
-<text x="199.5" y="401.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">dry</text>
-<text x="87.5" y="459.2" font-size="13" text-anchor="middle" fill="#8a6d1f" font-weight="bold" font-style="normal">HALL</text>
-<text x="87.5" y="471.8" font-size="9" text-anchor="middle" fill="#8a6d1f" font-weight="normal" font-style="italic">drawing&#x27;s choice</text>
-<text x="185.5" y="459.2" font-size="12.0" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">ANTON REYES</text>
-<text x="185.5" y="471.8" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">mattress</text>
-<text x="185.5" y="482.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">one bag</text>
-<text x="185.5" y="493.1" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">nothing on the walls</text>
-<text x="140.0" y="571.2" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">DEAD KITCHEN</text>
-<text x="140.0" y="583.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">dry sink</text>
-<text x="140.0" y="594.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">stove ripped out</text>
-<text x="140.0" y="605.1" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">the stair down: 4 steps, then water</text>
+<text x="140.0" y="151.4" font-size="13" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">FRONT ROOM</text>
+<text x="140.0" y="164.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">rubble to the waist</text>
+<text x="140.0" y="175.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">windows boarded with plywood</text>
+<text x="105.0" y="291.4" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">MIDDLE ROOM</text>
+<text x="105.0" y="304.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">empty</text>
+<text x="203.0" y="291.4" font-size="7.8" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">FRONT STAIR</text>
+<text x="203.0" y="304.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">no bulb</text>
+<text x="73.5" y="389.4" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">ROOM</text>
+<text x="73.5" y="402.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">empty</text>
+<text x="133.0" y="389.4" font-size="8.3" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">CORRIDOR</text>
+<text x="133.0" y="402.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">the pillar</text>
+<text x="133.0" y="413.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">line</text>
+<text x="199.5" y="389.4" font-size="11.8" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">BATHROOM</text>
+<text x="199.5" y="402.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">dry</text>
+<text x="87.5" y="459.4" font-size="13" text-anchor="middle" fill="#8a6d1f" font-weight="bold" font-style="normal">HALL</text>
+<text x="87.5" y="472.4" font-size="9" text-anchor="middle" fill="#8a6d1f" font-weight="normal" font-style="italic">drawing&#x27;s choice</text>
+<text x="185.5" y="459.4" font-size="12.0" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">ANTON REYES</text>
+<text x="185.5" y="472.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">mattress</text>
+<text x="185.5" y="483.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">one bag</text>
+<text x="185.5" y="494.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">nothing on the walls</text>
+<text x="140.0" y="571.4" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">DEAD KITCHEN</text>
+<text x="140.0" y="584.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">dry sink</text>
+<text x="140.0" y="595.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">stove ripped out</text>
+<text x="140.0" y="606.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">the stair down: 4 steps, then water</text>
 <text x="162.4" y="715.4" font-size="13" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">PORCH</text>
-<text x="138.6" y="95.2" font-size="12.3" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">FRONT LANDING</text>
-<text x="138.6" y="107.8" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">the coal plate is here</text>
+<text x="138.6" y="95.4" font-size="12.3" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">FRONT LANDING</text>
+<text x="138.6" y="108.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">the coal plate is here</text>
 <rect x="158.2" y="526.4" width="53.2" height="25.2" fill="#cfc3a8" stroke="#2b2520" stroke-width="1"/>
 <line x1="184.8" y1="539.0" x2="249.2" y2="523.0" stroke="#6a2c6e" stroke-width="0.8" stroke-dasharray="2 2"/>
 <text x="252.0" y="526.4" font-size="10" text-anchor="start" fill="#6a2c6e" font-weight="normal" font-style="italic">3 m from the stair down</text>
@@ -170,9 +182,9 @@
 <line x1="0.0" y1="750.4" x2="364.0" y2="750.4" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
 <line x1="0.0" y1="778.4" x2="364.0" y2="778.4" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
 <rect x="0.0" y="0.0" width="364.0" height="72.8" fill="#d9d2c3" opacity="0.7"/>
-<text x="182.0" y="22.4" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T</text>
+<text x="182.0" y="17.0" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T</text>
 <rect x="0.0" y="739.2" width="364.0" height="44.8" fill="#d9d2c3" opacity="0.7"/>
-<text x="182.0" y="761.6" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
+<text x="182.0" y="756.2" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
 <rect x="42.0" y="134.4" width="196.0" height="140.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
 <rect x="42.0" y="274.4" width="126.0" height="98.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
 <rect x="168.0" y="274.4" width="70.0" height="98.0" fill="url(#stair)" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
@@ -197,35 +209,35 @@
 <line x1="61.6" y1="554.4" x2="95.2" y2="554.4" stroke="#f4ecd8" stroke-width="6"/>
 <line x1="123.2" y1="666.4" x2="151.2" y2="666.4" stroke="#f4ecd8" stroke-width="6"/>
 <text x="123.2" y="687.4" font-size="10" text-anchor="start" fill="#6a2c6e" font-weight="bold" font-style="normal">back door</text>
-<text x="140.0" y="151.2" font-size="13" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">THE BAND</text>
-<text x="140.0" y="163.8" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">amplifiers · balcony window</text>
-<text x="140.0" y="174.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">mattresses nailed to the walls</text>
-<text x="105.0" y="291.2" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">MIDDLE ROOM</text>
-<text x="105.0" y="303.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">sofas, a large table</text>
-<text x="203.0" y="291.2" font-size="7.8" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">FRONT STAIR</text>
-<text x="203.0" y="303.8" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">no bulb</text>
-<text x="73.5" y="389.2" font-size="8.4" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">SIDE ROOM</text>
-<text x="73.5" y="401.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">no window</text>
-<text x="73.5" y="412.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">the only</text>
-<text x="73.5" y="423.1" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">private</text>
-<text x="73.5" y="433.7" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">room</text>
-<text x="133.0" y="389.2" font-size="8.3" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">CORRIDOR</text>
-<text x="133.0" y="401.8" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">the pillar</text>
-<text x="133.0" y="412.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">line</text>
-<text x="199.5" y="389.2" font-size="11.8" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">BATHROOM</text>
-<text x="199.5" y="401.8" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">the only tap</text>
-<text x="87.5" y="459.2" font-size="13" text-anchor="middle" fill="#8a6d1f" font-weight="bold" font-style="normal">HALL</text>
-<text x="87.5" y="471.8" font-size="9" text-anchor="middle" fill="#8a6d1f" font-weight="normal" font-style="italic">drawing&#x27;s choice</text>
-<text x="185.5" y="459.2" font-size="13" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">BAILEY</text>
-<text x="185.5" y="471.8" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">cardboard boxes</text>
-<text x="140.0" y="571.2" font-size="13" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">KITCHEN</text>
-<text x="140.0" y="583.8" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">the only water out in the building</text>
-<text x="140.0" y="594.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">sink · stove</text>
-<text x="140.0" y="605.1" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">everybody passes through here</text>
+<text x="140.0" y="151.4" font-size="13" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">THE BAND</text>
+<text x="140.0" y="164.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">amplifiers · balcony window</text>
+<text x="140.0" y="175.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">mattresses nailed to the walls</text>
+<text x="105.0" y="291.4" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">MIDDLE ROOM</text>
+<text x="105.0" y="304.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">sofas, a large table</text>
+<text x="203.0" y="291.4" font-size="7.8" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">FRONT STAIR</text>
+<text x="203.0" y="304.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">no bulb</text>
+<text x="73.5" y="389.4" font-size="8.4" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">SIDE ROOM</text>
+<text x="73.5" y="402.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">no window</text>
+<text x="73.5" y="413.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">the only</text>
+<text x="73.5" y="424.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">private</text>
+<text x="73.5" y="435.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">room</text>
+<text x="133.0" y="389.4" font-size="8.3" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">CORRIDOR</text>
+<text x="133.0" y="402.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">the pillar</text>
+<text x="133.0" y="413.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">line</text>
+<text x="199.5" y="389.4" font-size="11.8" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">BATHROOM</text>
+<text x="199.5" y="402.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">the only tap</text>
+<text x="87.5" y="459.4" font-size="13" text-anchor="middle" fill="#8a6d1f" font-weight="bold" font-style="normal">HALL</text>
+<text x="87.5" y="472.4" font-size="9" text-anchor="middle" fill="#8a6d1f" font-weight="normal" font-style="italic">drawing&#x27;s choice</text>
+<text x="185.5" y="459.4" font-size="13" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">BAILEY</text>
+<text x="185.5" y="472.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">cardboard boxes</text>
+<text x="140.0" y="571.4" font-size="13" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">KITCHEN</text>
+<text x="140.0" y="584.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">the only water out in the building</text>
+<text x="140.0" y="595.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">sink · stove</text>
+<text x="140.0" y="606.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">everybody passes through here</text>
 <text x="162.4" y="715.4" font-size="13" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">PORCH</text>
-<text x="140.0" y="117.6" font-size="12.2" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">BALCONY · condemned</text>
+<text x="140.0" y="117.8" font-size="12.2" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">BALCONY · condemned</text>
 <rect x="163.8" y="502.6" width="53.2" height="25.2" fill="#cfc3a8" stroke="#2b2520" stroke-width="1"/>
-<text x="198.8" y="519.2" font-size="10" text-anchor="start" fill="#6a2c6e" font-weight="normal" font-style="italic"></text>
+<text x="198.4" y="519.2" font-size="10" text-anchor="start" fill="#6a2c6e" font-weight="normal" font-style="italic"></text>
 <rect x="43.4" y="625.8" width="8.4" height="8.4" fill="#2b2520"/>
 <line x1="47.6" y1="630.0" x2="249.2" y2="623.8" stroke="#6a2c6e" stroke-width="0.8" stroke-dasharray="2 2"/>
 <text x="252.0" y="627.2" font-size="10" text-anchor="start" fill="#6a2c6e" font-weight="normal" font-style="italic">THE SCHEDULE</text>
@@ -276,9 +288,9 @@
 <line x1="0.0" y1="750.4" x2="364.0" y2="750.4" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
 <line x1="0.0" y1="778.4" x2="364.0" y2="778.4" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
 <rect x="0.0" y="0.0" width="364.0" height="72.8" fill="#d9d2c3" opacity="0.7"/>
-<text x="182.0" y="22.4" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T</text>
+<text x="182.0" y="17.0" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T</text>
 <rect x="0.0" y="739.2" width="364.0" height="44.8" fill="#d9d2c3" opacity="0.7"/>
-<text x="182.0" y="761.6" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
+<text x="182.0" y="756.2" font-size="12" text-anchor="middle" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
 <rect x="42.0" y="134.4" width="196.0" height="140.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
 <rect x="42.0" y="274.4" width="126.0" height="98.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
 <rect x="168.0" y="274.4" width="70.0" height="98.0" fill="url(#stair)" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
@@ -302,31 +314,31 @@
 <text x="47.6" y="543.2" font-size="10" text-anchor="start" fill="#6a2c6e" font-weight="bold" font-style="normal">her door, locked</text>
 <line x1="123.2" y1="666.4" x2="151.2" y2="666.4" stroke="#f4ecd8" stroke-width="6"/>
 <text x="123.2" y="687.4" font-size="10" text-anchor="start" fill="#6a2c6e" font-weight="bold" font-style="normal">back door</text>
-<text x="140.0" y="151.2" font-size="13" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">FRONT ROOM</text>
-<text x="140.0" y="163.8" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">three, four mattresses</text>
-<text x="140.0" y="174.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">people coming and going</text>
-<text x="105.0" y="291.2" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">MIDDLE ROOM</text>
-<text x="105.0" y="303.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">washing dries here in</text>
-<text x="105.0" y="314.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">winter</text>
-<text x="203.0" y="291.2" font-size="7.8" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">FRONT STAIR</text>
-<text x="203.0" y="303.8" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">no bulb</text>
-<text x="73.5" y="389.2" font-size="8.4" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">SIDE ROOM</text>
-<text x="73.5" y="401.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">no window</text>
-<text x="133.0" y="389.2" font-size="8.3" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">CORRIDOR</text>
-<text x="133.0" y="401.8" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">the pillar</text>
-<text x="133.0" y="412.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">line</text>
-<text x="199.5" y="389.2" font-size="11.8" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">BATHROOM</text>
-<text x="199.5" y="401.8" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">dry</text>
-<text x="87.5" y="459.2" font-size="13" text-anchor="middle" fill="#8a6d1f" font-weight="bold" font-style="normal">HALL</text>
-<text x="87.5" y="471.8" font-size="9" text-anchor="middle" fill="#8a6d1f" font-weight="normal" font-style="italic">drawing&#x27;s choice</text>
-<text x="185.5" y="459.2" font-size="13" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">BACK ROOM</text>
-<text x="185.5" y="471.8" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">not decided</text>
-<text x="140.0" y="571.2" font-size="13" text-anchor="middle" fill="#1f4a7a" font-weight="bold" font-style="normal">RENEE GALVEZ</text>
-<text x="140.0" y="583.8" font-size="9" text-anchor="middle" fill="#1f4a7a" font-weight="normal" font-style="italic">the old kitchen · nobody cooked up here</text>
-<text x="140.0" y="594.4" font-size="9" text-anchor="middle" fill="#1f4a7a" font-weight="normal" font-style="italic">window over the alley: she sees the whole</text>
-<text x="140.0" y="605.1" font-size="9" text-anchor="middle" fill="#1f4a7a" font-weight="normal" font-style="italic">wooden stair</text>
+<text x="140.0" y="151.4" font-size="13" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">FRONT ROOM</text>
+<text x="140.0" y="164.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">three, four mattresses</text>
+<text x="140.0" y="175.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">people coming and going</text>
+<text x="105.0" y="291.4" font-size="13" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">MIDDLE ROOM</text>
+<text x="105.0" y="304.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">washing dries here in</text>
+<text x="105.0" y="315.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">winter</text>
+<text x="203.0" y="291.4" font-size="7.8" text-anchor="middle" fill="#6a2c6e" font-weight="bold" font-style="normal">FRONT STAIR</text>
+<text x="203.0" y="304.4" font-size="9" text-anchor="middle" fill="#6a2c6e" font-weight="normal" font-style="italic">no bulb</text>
+<text x="73.5" y="389.4" font-size="8.4" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">SIDE ROOM</text>
+<text x="73.5" y="402.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">no window</text>
+<text x="133.0" y="389.4" font-size="8.3" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">CORRIDOR</text>
+<text x="133.0" y="402.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">the pillar</text>
+<text x="133.0" y="413.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">line</text>
+<text x="199.5" y="389.4" font-size="11.8" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">BATHROOM</text>
+<text x="199.5" y="402.4" font-size="9" text-anchor="middle" fill="#2b2520" font-weight="normal" font-style="italic">dry</text>
+<text x="87.5" y="459.4" font-size="13" text-anchor="middle" fill="#8a6d1f" font-weight="bold" font-style="normal">HALL</text>
+<text x="87.5" y="472.4" font-size="9" text-anchor="middle" fill="#8a6d1f" font-weight="normal" font-style="italic">drawing&#x27;s choice</text>
+<text x="185.5" y="459.4" font-size="13" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">BACK ROOM</text>
+<text x="185.5" y="472.4" font-size="9" text-anchor="middle" fill="#3d6b35" font-weight="normal" font-style="italic">not decided</text>
+<text x="140.0" y="571.4" font-size="13" text-anchor="middle" fill="#1f4a7a" font-weight="bold" font-style="normal">RENEE GALVEZ</text>
+<text x="140.0" y="584.4" font-size="9" text-anchor="middle" fill="#1f4a7a" font-weight="normal" font-style="italic">the old kitchen · nobody cooked up here</text>
+<text x="140.0" y="595.4" font-size="9" text-anchor="middle" fill="#1f4a7a" font-weight="normal" font-style="italic">window over the alley: she sees the whole</text>
+<text x="140.0" y="606.4" font-size="9" text-anchor="middle" fill="#1f4a7a" font-weight="normal" font-style="italic">wooden stair</text>
 <text x="173.6" y="715.4" font-size="10.6" text-anchor="middle" fill="#3d6b35" font-weight="bold" font-style="normal">PORCH · top of the stair</text>
-<text x="140.0" y="117.6" font-size="8.2" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">BALCONY · nobody steps on it</text>
+<text x="140.0" y="117.8" font-size="8.2" text-anchor="middle" fill="#2b2520" font-weight="bold" font-style="normal">BALCONY · nobody steps on it</text>
 <rect x="201.6" y="632.8" width="22.4" height="22.4" fill="none" stroke="#2b2520" stroke-width="1.5" stroke-dasharray="4 2"/>
 <line x1="212.8" y1="644.0" x2="249.2" y2="623.8" stroke="#2b2520" stroke-width="0.8" stroke-dasharray="2 2"/>
 <text x="252.0" y="627.2" font-size="10" text-anchor="start" fill="#2b2520" font-weight="normal" font-style="italic">attic hatch, and the roof</text>

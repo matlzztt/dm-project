@@ -75,7 +75,7 @@ invented to make its numbers close.
     |     |                              |           |
     |     |         * YOU ARE HERE *     |           |
     |     |                              |           |
-    |     |  (south half still roofed)   |  S end    |
+    |     |  (north half still roofed)   |  S end    |
     |     +------------------------------+           |
     ==================== rail embankment ==============
     ~~~~~~~~~~~~~~~~~~ THE CUT ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -131,7 +131,7 @@ invented to make its numbers close.
 
 | Destination | Direction | Distance | On foot | Visible from the gate? |
 |---|---|---|---|---|
-| **The Foundry gate** | north | ~300 m across the yard | **8–10 min** in the dark and fog | — |
+| **The Foundry gate** | north | ~150 m across the yard *(was ~300 m; corrected 2026-11-22)* | **8–10 min** in the dark and fog | — |
 | **Tattoo parlour** | north, 2 blocks | ~600 m from the gate | **~20 min** total | yes, it's the only light |
 | **Cellphone shop / loan shark** | same block as the parlour | ~600 m from the gate | **~20 min** total | the shopfront, yes |
 | **Church** | north and west, 4 blocks | ~700 m from the gate | **~20 min** total | no |
@@ -179,8 +179,8 @@ end** **[printed]**, and that only works in a long, empty shed.
 
 | Where | What's there |
 |---|---|
-| **North half** | No roof. Open sky. Sand beds with birch saplings **[printed]**. Where you wake up |
-| **South half** | **Roof still standing.** Darker, drier, and the only continuous cover on the site *[invented — the source only says "half the roof". For a harder first night, take this half away too and leave no shelter in the building at all]* |
+| **North half** | **Roof still standing.** Darker, drier, and the only continuous cover on the site. **This is "the warehouse"** of session 1: huge window panels in the roof, the second man on top, Hoffer found inside *[invented — the source only says "half the roof". Swapped from the south half on 2026-11-22, Matheus's decision]* |
+| **South half** | No roof. Open sky. Sand beds with birch saplings **[printed]**. Where you wake up |
 | **Under the floor** | Cable galleries and service ducts. The source says whatever was worth taking **is in the walls and under the floor** **[printed]** — so they exist, they're open, and somebody has already been in them |
 | **Walls** | Vertical tears where conduit was pulled out **[printed]** |
 
@@ -190,6 +190,36 @@ open, all stripped. **The dogs live in one of them.**
 
 **Exits:** the gate, the holes in the fence, and the embankment — climbable, but
 it leaves you standing on the tracks.
+
+**The site drawn to scale, on the police nights (2026-11-22).** Generated from
+[`../maps/foundry-site.yaml`](../maps/foundry-site.yaml). It shows Tuesday to
+Thursday of the police week: the officers, generator and lights at the gate,
+the tape, the tent, the patrol car, and the Noise count from *Under the Pour
+Floor*. Player version, without the GM layer:
+[`foundry-site.handout.svg`](../maps/foundry-site.handout.svg).
+
+![The Foundry on the police nights, GM plan](../maps/foundry-site.gm.svg)
+
+What the drawing found, for Matheus:
+
+- **The warehouse is the pour floor's north half, and that half is the roofed
+  one. Decided by Matheus, 2026-11-22.** Session 1 was played with Andreas
+  throwing both bodies from the fence onto *the warehouse* roof, and one going
+  through its window panels (raw log, `sessions/001-dossie.md`). For that throw
+  to be believable, each body lands no more than ~100 m from the fence. So the
+  roofed half moved north, ~30 m from the fence, and the open half with the
+  sand beds is now the south one, where they woke. The check measures the
+  throws at ~76 m and ~78 m.
+- **The walk to the gate is ~150 m, not ~300 m.** The old figure could not fit
+  in a ~210 m site. With the roof north, the walk from where they woke to the
+  gate measures ~150 m. The 8–10 minutes in the dark and fog stays. The table
+  above is corrected.
+- *Under the Pour Floor*'s site map is redrawn to match, and its hatch now sits
+  at the south end, under open sky, far from the tape.
+- **The holes in the south are breaches in a brick wall.** This plan puts brick
+  on the rail side, and the quest puts holes on the south and east. The drawing
+  keeps both: two holes in the east fence, two breaches in the south wall. Their
+  positions are the drawing's choice.
 
 ---
 
@@ -369,7 +399,7 @@ when they do.
 | **To not be asked who you are** | Church | And not searched |
 | **To stand around for hours unexplained** | Parlour | As long as you're "waiting" |
 | **To arrive at 3 a.m. unexplained** | Squat | Somebody is always awake |
-| **Cover from the sun** | Foundry, south half; or any interior | See the note on the Foundry's plan |
+| **Cover from the sun** | Foundry, north half (taped Tuesday to Thursday); or any interior | See the note on the Foundry's plan |
 | **A phone** | Cellphone shop (counter) | 2000–2010: a landline, and the shop's handsets |
 | **Food (for mortals)** | Church, Tuesdays | |
 | **A vehicle** | Club car park; the Foundry at night | |

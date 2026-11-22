@@ -83,18 +83,17 @@ Foundry". What matters tonight:*
    STREET  (Duchesne's car, engine off, somewhere along here)
    ==============[ NW GATE: tape · 2 officers · generator · lights ]=====
    |                                                                   |
-   |   office block                 [ TAPED SHED · tent ]              |
-   |                                      60 m                         |
+   |   office block      ~30 m from the fence                          |
    |          +---------------- POUR FLOOR (120 x 40 m) -----------+   |
-   |          |  north half: no roof, sand beds, saplings          |   |
-   |          |                                                    |   |
-   |          |  south half: roofed, dark                          |   |
+   |          |  north half = THE WAREHOUSE: roofed, taped, lit    |   |
+   |          |  tent inside · the second body on the roof         |   |
+   |          |                     60 m                           |   |
+   |          |  south half: no roof, sand beds, saplings          |   |
    |          |      [ HATCH ] -> cable galleries, ~1.5 m high     |   |
    |          +----------------------------------------------------+   |
    |                                                                   |
-   |   warehouse  (the second body is on this roof)                    |
-   |                                                                   |
-   ====[ hole ]=========[ hole ]======= rail embankment ===============
+   ====[ breach ]=======[ breach ]===== rail embankment ================
+                                                 (and 2 holes in the east fence)
 ```
 
 - **The officers stay at the gate.** It is cold, they have a generator and a
@@ -102,8 +101,10 @@ Foundry". What matters tonight:*
   something.
 - **The holes in the fence** are on the south and east sides. Everybody uses them
   and nobody repairs them *(floor plans)*.
-- **The hatch** into the galleries is at the south, roofed end of the pour floor.
-  *(Invented 2026-11-17. The galleries are printed; the hatch is ours.)*
+- **The hatch** into the galleries is at the south end of the pour floor, under
+  open sky, as far from the taped warehouse as the floor allows. *(Invented
+  2026-11-17. The galleries are printed; the hatch is ours. Moved from "the
+  south, roofed end" on 2026-11-22, when the roofed half became the north one.)*
 - **The galleries** run under the whole floor. Brick, about 1.5 metres high, wet
   in places, with side ducts too narrow to turn round in. Nobody stands up
   straight down there.
@@ -189,8 +190,8 @@ two streets away.**
 
 ### STEP 2 · Crossing the site · *~20 min*
 
-Three hundred metres of dark yard, with the lit gate to the north. Let them plan
-the route. A **Stealth** roll is fair for anyone who walks in the open. Failure
+About seventy metres of dark yard from the south fence to the hatch, with the
+lit gate and the taped warehouse to the north. Let them plan the route. A **Stealth** roll is fair for anyone who walks in the open. Failure
 is Noise +1, not discovery.
 
 **What they can see from the yard:** the tape, the tent, two figures and a

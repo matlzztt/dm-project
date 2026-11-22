@@ -41,6 +41,7 @@ Every element has a `src`, and its label colour shows it:
 | `decided` | Matheus's call, recorded in the chronicle |
 | `invented` | invented in `places/floor-plans.md` |
 | `derived` | follows from the plan by geometry |
+| `played` | happened at the table, from a session record or raw log |
 | `placed` | a position chosen for the drawing; the prose does not say |
 
 `placed` matters. It marks where the drawing made a choice the text never
@@ -52,6 +53,23 @@ made, so nobody later reads it as a fact.
 |---|---|
 | [`squat-sub-basement`](squat-sub-basement.yaml) | `places/floor-plans.md`, "The Squat's sub-basement" |
 | [`squat-floors`](squat-floors.yaml) | `places/floor-plans.md`, "The Squat's floor plans" §§1-4 |
+| [`foundry-site`](foundry-site.yaml) | `places/floor-plans.md`, "The Foundry", plus the session 1 record, the day between and session 2 prep for the police |
+
+## Site plans
+
+A site is drawn the same way at a smaller scale, set by the view's `scale`
+(pixels per metre) and `grid` (metres). Extra pieces for sites:
+
+- A room with `container: true` holds other rooms, so it is left out of the
+  overlap check. `sides:` draws each side as `fence` or `wall`.
+- `areas:` are circles, such as `light` around a lamp.
+- `paths:` are lines: `tape`, `police` (a walk), `patrol` (a car's route),
+  `route`, `tunnel` and `sound`.
+- `panel:` is text beside the drawing, for what the night is. A line can be
+  `layer: gm`.
+- Markers outside every room (a car on the street) need `outside: true`.
+- Claims `area` and `inside` check a size in m² and that a point lies in a room.
+- `auto_legend: true` lists only the provenance colours the map uses.
 
 ## A building with several floors
 
