@@ -302,6 +302,14 @@ had it taken away from him, and he is angry about it."*
 - **The club** is still their best hunting ground, and it is the only room in
   reach that keeps a recording.
 
+
+---
+
+## Ghosts · *if Jonas looks (added 2026-11-21)*
+
+**None that matter tonight.** The club is new, rich and loud; the veil is **Thick**
+(the Density of the Veil table (Player's Guide pp.86-88)). *Whatever happened to people here is not written yet.*
+
 ---
 
 *Provenance. **Printed:** Braden's, Jie Lin's, Ybarra's and Justin's lines and

@@ -28,6 +28,9 @@ entities:
 
 # Session 2 — prep: the first night of police
 
+> **At the table, use [`002-handout.md`](002-handout.md)**: this prep and all five
+> quests condensed into one file. This file and the quests are the sources.
+
 > **PREPARED, NOT PLAYED.** Everything here is a plan. When the session is
 > played, write the record from your log as `002-<name>.md`, and delete this
 > file or keep it beside the record as the plan. **Do not copy lines from here
@@ -49,7 +52,7 @@ stays at rung 3.
 
 **The four quests are written for this night** (2026-11-17,
 [`../quests/README.md`](../quests/README.md)). This file runs the start of the
-night: waking, Renee, the street, the hunt. **The quests run the rest.** Whatever
+night: waking, Renee, Anton, what comes to them, the hunt. **The quests run the rest.** Whatever
 the table chases after §5, open the quest for it:
 
 | If they go to | Open | From |
@@ -58,6 +61,7 @@ the table chases after §5, open the quest for it:
 | Beto's van, the Foundry, the roof | [Under the Pour Floor](../quests/quest.foundry-under-the-pour-floor.md) | 22:00 |
 | the parlour, Rick, Ybarra | [The Back Room](../quests/quest.parlour-the-back-room.md) | 20:00 |
 | the club, to hunt | [Make Me Like You](../quests/quest.nightclub-make-me-like-you.md) | ~22:00 |
+| **the dead** (Jonas, Oblivion's Sight) | [The Second Man](../quests/quest.foundry-the-second-man.md) | early, at the Squat |
 | **the flooded basement, door 1** (Andreas) | [The Other Side of the Door](../quests/quest.squat-the-other-side-of-the-door.md) | any time before ~04:30 |
 
 ---
@@ -67,7 +71,7 @@ the table chases after §5, open the quest for it:
 | Check | Why |
 |---|---|
 | **Leonor's predator type** | still blank on her sheet. Scene 3 needs it |
-| **Andreas's Hunger** | his sheet says 0. In session 1 he made two Rouse Checks to mend his arm *(core pp.218-219)*. Decide whether 0 already counts them |
+| ~~**Andreas's Hunger**~~ | **Decided 2026-11-21: Hunger 2** before his dusk Rouse Check. His arm finished mending in the day, and it cost (§1d) |
 | **Index card:** *Zwei — Physical. Andreas — Repulsive (−2)* | the two Banes, so they do not get lost mid-scene *(core pp.79, 84)* |
 | **Read the four quests once** | the table will follow one or two of them. Each is the only file you need for its part of the night |
 
@@ -77,104 +81,239 @@ the table chases after §5, open the quest for it:
 | ------------------- | --------- | ----------- | :------------: | ----------------------------------------------------------------------------- |
 | **Zwei**            | Malkavian | Scene Queen |       0        | Bond with Leona **2/3**                                                       |
 | **Leona**           | Toreador  | Scene Queen |       0        | Bond with Zwei **2/3**. One more drink is a Blood wedding *(core pp.233-234)* |
-| **Andreas Maller**  | Nosferatu | Trapdoor    |  0 *(check)*   | Bond with Jonas **1/3**. Eats only men                                        |
+| **Andreas Maller**  | Nosferatu | Trapdoor    |  **2**         | Bond with Jonas **1/3**. Eats only men                                        |
 | **Jonas**           | Hecata    | Grim Reaper |       1        | Bond with Andreas 1/3. **Has never killed**                                   |
 | **Leonor Sinclair** | Ventrue   | *open*      |       0        |                                                                               |
 
 ---
 
-## 1 · Cold open — Nikodem in the tunnel *(optional, 3 minutes, narrated)*
+## 1 · Waking *(15–20 minutes — the first scene)*
 
-*From interlude §4 [3]. The players cannot act in it. Read it, then cut to them.*
+> **Rewritten 2026-11-21 on Matheus's brief.** No cold open: the table already
+> leans toward the cellar, and they should find what is down there themselves.
+> The opening is **atmosphere and their own bodies**, and then **the night comes
+> to them** (§4). Read-aloud blocks are prepared English. The voice at the table
+> is yours.
 
-One o'clock in the afternoon. A man in a good coat walks down the stair at the
-corner, into a brick tunnel under the pavement. The sun comes down the stair
-behind him and stops halfway. He has a key. He walks forty metres in the dark,
-opens a steel door, and looks at something for a long time.
+**The rule underneath:** *"Every night a vampire rises from day-sleep they must
+make a Rouse Check. If failing this Rouse Check would raise the vampire's Hunger
+above 5, a failure sends the vampire into torpor instead"* *(core p.219)*. **This
+is their first day sleep in a bed**, and the first time they wake knowing what
+they are.
 
-Then he walks back up into the daylight faster than he came down.
+### 1a · The day ends *(read aloud, to everyone)*
 
-**Why play it:** it tells the table that the cellar has an owner and a second way
-in, without telling them anything they can use tonight. **Do not name him.** If
-they meet Nikodem later, let them recognise the coat.
+> Nothing. That is the first thing. No dream, no time, no dark even — just
+> nothing, and then the nothing ends.
+>
+> It does not feel like waking. It feels like being started. Something heavy and
+> cold in your chest, thick as old honey, that was not moving, begins to move.
+> You did not breathe all day. You remember that now, and you do not breathe now
+> either, until you decide to.
+>
+> Mattresses on a bare floor. A sheet nailed over the window. Somewhere below, a
+> bass line through two floors of brick. And then, far off and coming closer, a
+> siren.
+
+*(Printed, if anyone asks what happened to them in the day: "During the day,
+vampire Blood becomes quiescent, even gelid" — core p.219.)*
+
+### 1b · The siren *(read aloud)*
+
+> It winds up through the Kettle, then stops at the corner below. Through the
+> sheet over the window, the light comes in: red, then blue, then red, sliding
+> across the ceiling, across the mattresses, across your hands. It goes. Then it
+> comes back.
+>
+> Nobody in this building has heard a police car stop on this street before.
+> You can tell, because the whole building has gone quiet to listen.
+
+**It does not stop all night.** Cars cruise the six blocks every twenty minutes or
+so. **Every time a scene goes quiet, put the red and blue on a wall.**
+
+### 1c · The Rouse Check *(one each, roll it, then read)*
+
+**Before they roll:**
+
+> The cold thing in your chest has to be pushed. You feel the Blood reach for
+> something to burn, and find a little, and take it.
+
+**On a success** (Hunger stays):
+
+> Warmth, from the centre out. Your fingers. Your face. You are here.
+
+**On a failure** (Hunger +1):
+
+> It takes more than it should. The warmth arrives late and thin, and behind it
+> something else wakes up with you, and it is not you. You hear a heart. Not
+> yours. Somewhere in this building, a floor down, someone is asleep, and you can
+> hear their heart, and you are counting.
+
+**What each Hunger feels like, if they ask** *(our words, for the table)*:
+
+| Hunger | It feels like |
+|---|---|
+| 1 | you notice heartbeats in a quiet room |
+| 2 | you can smell people through a closed door |
+| 3 | you stop following what people say; you watch their necks |
+| 4 | every warm body is a decision you have to keep making |
+| 5 | you are not deciding any more |
+
+### 1d · Andreas — the arm, and the face *(read to Abel)*
+
+**Matheus, 2026-11-21: Andreas is hungrier than the others.** His arm did not
+finish mending in session 1; the Blood finished it during the day, and the bill
+comes due now. **He starts the night at Hunger 2**, before his Rouse Check. *(This
+answers the old open question: the two mending checks did raise his Hunger. Core
+pp.218-219: mending costs Rouse Checks.)*
+
+> Your arm woke before you did. All day, in the nothing, something was working in
+> the elbow — slow, patient, bone moving against bone, settling back where it
+> belonged. You did not feel it then. You feel it now: the joint whole, clean,
+> stiff. And empty. Whatever did the work was paid for out of you.
+
+**Then his face.** The Nosferatu Embrace is printed as gradual: *"the Blood of the
+horror gradually deforms the struggling tissues of the human body… Weeks of pain
+result in deformities"* *(core p.81)*. **Matheus: by the end of this week he will be
+monstrously unrecognisable. Tonight, part of his upper lip is gone.**
+
+> Something is wrong with your mouth. You touch it. The skin of your upper lip is
+> thin, then soft, then not there — your fingertip finds the edge of your teeth
+> where a lip used to cover them. It does not hurt. That is the worst part. It
+> does not hurt at all.
+
+**Let the others see it.** Somebody will. *(The Repulsive Flaw, −2, applies from
+now on: core p.84. Write it on the index card.)*
+
+### 1e · Jonas — the one who has not killed *(read to Jupiter)*
+
+**The printed fact underneath:** draining a human to death is the **"only way to
+reach Hunger 0"** *(core p.212)*. On the first night, four of them did it. Jonas did
+not.
+
+> The others woke quiet. Not full — quiet. Like something in them was settled.
+> You remember the alley. You remember the sound the second man stopped making,
+> and how the others looked after: still, and calm, and finished.
+>
+> You did not do that. You stopped. And what you feel tonight is not only thirst.
+> It is the shape of that stillness, the one you turned away from. You want to
+> know what it is like for it to be over. Not the blood. The end of it.
+
+**Do not push him toward a kill.** Let him sit in it. The Squat is downstairs (§5).
 
 ---
 
-## 2 · Waking *(10 minutes)*
+## 2 · Renee *(15 minutes — she comes up, and she is not fine)*
 
-**Five Rouse Checks at dusk**, one each. Nobody fed last night. Swapping blood
-between them only moved Hunger around *(core p.213)*.
+**Matheus, 2026-11-21:** she tries to pretend she is fine with all of it, and then
+**she breaks.** Five vampires like her, as lost as she is. The police. Her hunting
+ground taped off. The balance of two years gone in a night.
 
-**Zwei:** if her Rouse Check raises her Hunger, that is the moment for her
-Compulsion, **Delusion** *(core p.210: −2 to Dexterity, Manipulation, Composure
-and Wits for the scene)*. This is the bill from the vision, arriving late, and it
-is suggestion 2 in the session 1 record. She wakes with the city still in her
-head.
+**Play it in three beats. Do not rush the first.**
 
-**What they can see from the third-floor window:** a white glow to the south,
-over the Foundry. A generator they can hear. A marked car on the corner, which
-they may not have seen in this district before.
+**Beat 1 — fine.** She knocks properly. Apologises for the hour. Smiles. Too
+composed, every word chosen.
 
-**Jonas** wakes hungriest. Do not push him. The table will see it.
+> *"Good evening. I hope you slept. I just wanted to say — it's fine. These things
+> happen. We'll work it out."*
+
+**Beat 2 — the list.** She keeps talking, a little faster each sentence. She does
+not ask anything. She lists:
+
+> *"There's a police car on the corner. There's a tent at the Foundry. I hunt at
+> the Foundry. I can't hunt at the Foundry. There are seven of us in one building
+> now. Seven. It was two. It was fine with two. Was I supposed to have been told?
+> Was somebody supposed to tell me?"*
+
+**Beat 3 — the break.** The smile goes. **She does not shout at them. She falls
+apart in front of them**: she cannot stand still, she cannot finish a sentence,
+she presses her hands flat on the wall as if the building were moving. She says the
+thing she has never said to anyone:
+
+> *"I don't know what I'm doing. I've never known. I've been pretending somebody was
+> watching for two years so I'd behave, and nobody was, and now you're here and you
+> don't know either."*
+
+**Then Anton is on the stairs** (§3), and she stops, and pulls herself back
+together in front of him, badly.
+
+**What this leaves:** she is ashamed. **She will be colder next time**, and
+polite again, and she will never mention tonight. **She does not ask them to
+leave.** She is more afraid of being alone with this than of sharing it.
 
 ---
 
-## 3 · Renee knocks *(15 minutes — the opening scene)*
+## 3 · Anton *(on the stairs — and the friendliness is a red herring)*
 
-*From interlude §6.2 and Renee's file.*
+**On the surface:** warm, steady, helpful. He calms Renee with a hand on her arm.
+He jokes with Andreas about the elbow — *"See? Good as new."* He offers what he
+offered on Monday: help, explanations, the building's ways. **Play him as the
+nicest person in the Kettle.**
 
-She knocks properly, apologises for the hour, and asks one question:
+**Underneath, two things the table should not see yet:**
 
-> **"Was I supposed to have been told?"**
+### 3a · Tonight he reports upward
 
-She does not mean *did you do this*. She means it as procedure: a rule was broken
-and she was not informed. **She has already decided the five did it, and she is
-right.** Andreas moved the bodies onto the Foundry, and one was found this morning.
+**Anton is Blood Bound to the shark** and does not know it *(the operation §5)*.
+Monday night, strangers waded the water and touched door 1. Tonight there are five
+of them upstairs and police on the corner. **He has to tell someone.**
 
-**Anton is beside her, and wants the opposite thing.** He offers help at once,
-sincerely and too generously. **The only help he owns is the Squat's hunting**,
-and it is the one thing he cannot afford to share. Renee watches him offer it.
+**The shark cannot use a telephone** *(Player's Guide p.29)* **and never comes to the
+Kettle.** So Anton's report goes one of two ways. **Pick one before the session:**
 
-| | Renee | Anton |
+| Option | How | Cost to the chronicle |
 |---|---|---|
-| **Feels** | she was right: there were rules, and they broke one in a night | his world just got bigger, and being needed is how he survives it |
-| **Does** | cold, correct, quiet. Never shouts | offers, explains, teaches |
-| **Weak point** | she has no authority to call on, and the players can say so | he is offering food that belongs to two people |
+| **The ghoul** *(recommended)* | at about **23:00** Anton goes out by the back stair. At the call box on the corner he waits. A car pulls up, engine running, for two minutes. He leans to the window, talks, and walks back | keeps the shark off the map, and keeps the **compartmentation**: Anton and Nikodem never meet *(floor plans)*. The ghoul has no name, face or gender *(open, Matheus's)* |
+| **Nikodem** | they meet somewhere neither is supposed to be | **breaks the compartmentation** the whole operation is built on. Use it only if you want the operation to start cracking tonight |
 
-**This is the first time Anton and Renee have disagreed in front of anyone.**
-Let it happen in the stairwell, in front of all five.
+**This is an opportunity that comes to them, not a clue they hunt.** If anyone is
+at the north window, or on the back stair, or just coming home, **they see it**: the
+friendly man from the stairs, at a call box at eleven at night, leaning into a car
+that does not turn its lights off. **Do not explain it.**
 
-**What they can learn here, if they ask:**
-- A body was found at the Foundry this morning, and the police came.
-- **Renee hunted the Foundry. She cannot now.** She has one ground left: this building.
-- Anton hunts only this building.
+### 3b · He will keep them away from Cal
 
-**What they cannot learn here:** anything about the cellar. Anton changes the
-subject without knowing he is doing it.
+**Only if they bring up the cellar.** Do not volunteer it.
 
-> **The trap, set and not sprung.** Hunting in the Squat is printed at **−1
-> Difficulty**, with *"fifty percent chance the victim has heroin or oxy in their
-> blood"* *(Toolkit p.34)*. It is the easiest food in the Kettle. **Feeding here
-> tonight is a declaration of war on the only two Kindred they know.** Do not warn
-> them. Renee did this arithmetic two years ago.
+- **First, friendly:** *"Don't go down there. The water's filthy. There's nothing
+  down there but a boiler."*
+- **If they press:** the smile stays, the voice doesn't. *"I'm asking you nicely.
+  Leave the basement alone."*
+- **If they go anyway:** he is **protective to the point of aggression.** He broke
+  Andreas's elbow on Monday with Prowess *(Potence 2)* and taught him to heal it
+  after. Tonight he would not teach. **See the cellar quest, step 6: the one thing
+  that talks him down is "the boy will still be fed".**
+
+> **Why it works as a red herring:** the table met the friendly Anton who taught
+> them to heal. **They will not suspect the nicest person in the building.** Every
+> time he is kind tonight, it is true. It is also cover.
 
 ---
 
-## 4 · The street — what happened today *(10–20 minutes, player-led)*
+## 4 · What comes to them *(the rest of the night is arrivals, not searches)*
 
-Three cheap ways to learn about the day. Let them pick one. Each one gives the
-whole story with a different slant.
+**Matheus, 2026-11-21: make them the passive agent.** They do not know most of the
+district exists. **So the district finds them.** Each of these happens on its own,
+at its time, wherever the table is. **You do not need them to go looking.**
 
-| Who | Where | Costs | Gives | Extra, if they look |
+| When | Who comes | Where | What they bring | Opens |
 |---|---|---|---|---|
-| **Vic Evans** | the street, near the loan shark | one drink | **the whole day in twenty minutes**: the kids, the tape, the word *drained* | open question: did Vic see them cross the district last night? Decide before you play him |
-| **Lee Pan** | the church, at the Tuesday meal | a conversation with a delightful man | photos of the tape, the tent, the police | **image 04:12** — Donte's van at that same gate, at night. He will scroll past it |
-| **Jon Bailey** | the Squat, or loud at the tape | listening | a confident wrong theory: a developer is starting to clear the district | his notebook has a page on **them**. He will not mention it |
+| **early, in their room** | **the second man** — the mugger they killed, standing by the window. **Only Jonas can see him**, with Oblivion's Sight. He points south | the Squat | the dead are watching them | **[The Second Man](../quests/quest.foundry-the-second-man.md)** |
+| **~17:30** | **Justin**, with his dogs, on the back stair | the Squat | his police interview, performed for them with improvements: a body at the Foundry, *"drained"*, police for days. **And: "there's a free meal at the church tonight, everyone goes"** | the news, and **Quest A** |
+| **~18:30**, any time they step outside | **Rick** sees them from his board outside the church and **comes over**, quietly | the street | *"I saw you go in. Monday."* He is not threatening. He is relieved | **Quest C**, early |
+| at the meal | **Lee Pan** finds them, phone out | the church | the crime-scene photos, and image 04:12 | **Quest A** |
+| at the meal | **Nikodem** watches them, then talks to them | the church | he wonders if they are his boss's people | **Quest A** |
+| **~21:45** | **Beto** comes to the Squat's back stair, after the meal. *"Someone said the new people on the third floor are up all night."* | the Squat | his tools under the Foundry | **Quest B** |
+| **~23:00** | **Anton at the call box** (§3a), if they are home or coming home | the corner | nothing they can use. A question | — |
+| if they hunt at the club | **Braden** holds one of them back at the door | the club | *"I know what you are."* | **Quest D** |
+| **~03:30**, if they pass the parlour | **Jie Lin** steps out of the back door | the parlour | the 04:00 queue | **Quest C**, step 5 |
+| optional, any time | **two officers** knock on the Squat's front door, canvassing | the Squat | *"Who lives here?"* — and the printed answer is that **nobody keeps a list** *(Toolkit p.34)* | pressure. Use only if the night is slow |
 
-**The word to make sure they hear:** *drained*. Ordinary people are saying it.
+**If the table does nothing at all**, Justin, Rick and Beto still arrive. **That is
+enough for a session.**
 
-**What they should leave with:** a body was found at the Foundry with no blood
-in it, the police will be here for days, and people are talking.
+> **The cellar is not on this list.** Nothing comes to them from below tonight.
+> If Andreas goes down, it is his choice, and the quest for it is ready.
 
 ---
 
@@ -266,7 +405,6 @@ will do something worse and politer.
 | Question | Matters for |
 |---|---|
 | **Leonor's predator type** | §5 |
-| **Does Andreas's Hunger 0 already count his two mending checks?** | his Rouse Check at dusk |
 | **Did Vic see them cross the district last night?** (interlude §8) | whether Vic knows them when they buy him a drink |
 | **Does Justin mention the third floor to the police?** (recommendation: hold) | whether Ybarra knows their address |
 | **The second mugger's name** | whether anyone comes looking for him |
@@ -280,4 +418,4 @@ wounds (core p.212); Delusion (core p.210); the Malkavian and Nosferatu Banes
 (core pp.79, 84); Vampiric Mending (core pp.218-219); the Blood Bond and Blood
 wedding (core pp.233-234); El (Blood Sigils p.74). **Everything else is
 invented**, and comes from the adopted interlude or the person files it cites.
-The cold-open narration and the per-character nudges are new here, 2026-11-14.*
+The per-character nudges are new here, 2026-11-14. **The opening (§§1-4) was rewritten 2026-11-21 on Matheus's brief**: the cold open was cut; the waking read-alouds, Renee's break, Anton's report upward and the arrivals table are invented that day. Day sleep and the waking Rouse Check are core p.219; the gradual Nosferatu change is core p.81; Hunger 0 only by killing is core p.212.*

@@ -50,7 +50,10 @@ tools have his crew's marks on them, and four households live on this work.
 **Why he asks the coterie.** He cannot send his own men past two officers. And
 the five new people are the ones everyone has seen out at night.
 
-- **If they are anywhere near the gate at 22:00**, they see the van stop, four
+- **First, he comes to them** (added 2026-11-21, session 2 prep §4): at about
+  21:45, after the meal, Beto climbs the Squat's back stair. *"Someone said the new
+  people on the third floor are up all night."*
+- **If they are not home, and they are anywhere near the gate at 22:00**, they see the van stop, four
   men inside, nobody getting out. Beto gets out alone and walks along the fence.
   If they follow, he asks them.
 - **If they are not**, he drives the van back up to the parlour and waits at the
@@ -308,6 +311,18 @@ whether "they" were Donte's. **He believes what the coterie tells him.**
 - **Donte.** Whether [11] holds is now a live question.
 - **Duchesne.** Either they are copper thieves to him, or they are the thing he
   hunts. This night decides which.
+
+
+---
+
+## Ghosts · *if Jonas looks (added 2026-11-21)*
+
+**The veil is thin at the Foundry tonight**: *"A death recently took place here"*
+(the Density of the Veil table (Player's Guide pp.86-88)). Hoffer was found in the shed; the second man is on the warehouse roof.
+**If Jonas uses Oblivion's Sight (Player's Guide p.85; Chicago by Night p.292) on the site, the second man is standing on the warehouse
+roof, looking down at the lights.** That is
+[The Second Man](quest.foundry-the-second-man.md), and the two quests share a night
+and a Noise count.
 
 ---
 

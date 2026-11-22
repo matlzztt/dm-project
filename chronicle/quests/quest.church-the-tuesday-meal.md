@@ -37,7 +37,7 @@ main quest and does not open here (see step 3).
 
 **When.** **Session 2, Tuesday, 18:00 to about 21:30.** The meal runs six to nine,
 and the chairs go up by half past *(church file; times from the interlude §2)*. It
-is the first thing open after the coterie wakes.
+is the first thing open after the coterie wakes. **It comes to them:** at about 17:30 Justin, on the Squat's back stair, tells them *"there's a free meal at the church tonight, everyone goes"* (session 2 prep §4).
 
 **Why the table comes:**
 
@@ -306,6 +306,17 @@ within the hour.
 - **The phone.** Whoever holds it holds the crime scene, the roof, and Donte.
 - **The room.** The church is the one place in the Kettle that would be mourned.
   After tonight it either trusts them or fears them.
+
+
+---
+
+## Ghosts · *if Jonas looks (added 2026-11-21)*
+
+**Probably none, and that is the point.** the Density of the Veil table (Player's Guide pp.86-88) lists **Impenetrable** as *"No
+deaths took place here, sacred ground"*, where wraiths cannot cross. **If you rule
+the church sacred ground, it is the one room in the Kettle the dead cannot enter.**
+If the second man is following them *([The Second Man](quest.foundry-the-second-man.md))*,
+this is where he stops, at the door, and waits outside.
 
 ---
 

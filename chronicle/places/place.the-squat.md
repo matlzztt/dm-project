@@ -55,7 +55,7 @@ that stops every mortal costs a vampire nothing.
 the account.
 
 **And there is a dry way in that does not touch this building.** A second steel
-door off the boiler room opens into a forty-metre brick tunnel under the
+door off the boiler room opens into a twenty-three-metre brick tunnel under the
 pavement — period coal infrastructure, built to move fuel and boiler plant
 along the block without going through anybody's front door — ending at a barred
 gate and an area stair up to the street three doors along. *Nikodem Petrovsky
@@ -210,6 +210,6 @@ warmth. *The table will think they've found a hostage.*
 It pushes **down**, and the full ladder of triggers is already written:
 [`../hooks/the-blood-trade.md`](../hooks/the-blood-trade.md). Two routes to the
 cell and they never cross — 15 m of water through the building (Anton's) or a
-40 m dry tunnel with Nikodem's key (his). *Compartmentation, on purpose.*
+23 m dry tunnel with Nikodem's key (his). *Compartmentation, on purpose.*
 
 **Read-aloud version:** [`narration/the-squat.md`](../narration/the-squat.md).

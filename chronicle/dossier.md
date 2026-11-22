@@ -147,6 +147,8 @@ and the history of each is in [`provenance.md`](provenance.md).*
 
 # 2 · Things that can happen now
 
+**For session 2, everything is in one file:** [`sessions/002-handout.md`](sessions/002-handout.md).
+
 **Four quests for session 2**, written 2026-11-17 to replace the old five. **All
 four happen on Tuesday night**, the first night of police. The table will follow
 one or two. Anything not played still works on Wednesday or Thursday. Start from
@@ -361,7 +363,7 @@ Full plan in [`places/floor-plans.md`](places/floor-plans.md).
 - **Door 1** — 15 m of waist-deep water, from inside the building. It is how **Anton** goes in.
 - **The bar** — an iron bar across door 1 **on the dry side**. **It is Anton's**: he drops it when he goes in and lifts it when he leaves. When he is out, door 1 is only locked.
 - **Cal** — strapped to an old dentist's chair on an IV of Sanguine bags, about eleven weeks. **If freed, he stays.**
-- **Door 2** — a 40 m brick tunnel under the pavement, dry, with a gate and an area stair at the corner. It is how **Nikodem** goes in, and the key is his.
+- **Door 2** — a 23 m brick tunnel under the pavement, dry, with a gate and an area stair at the corner. It is how **Nikodem** goes in, and the key is his.
 - **The two routes never meet.** Compartmentation, on purpose.
 - **The coal chute** on the front pavement: drops into the dry side, 2.40 m, no ladder. In but not out. It is how Cal went in.
 - **In the morning the sun comes down the area stair and into the tunnel.** It never reaches him. He watches the corridor change colour.

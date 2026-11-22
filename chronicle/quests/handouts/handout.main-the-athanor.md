@@ -117,7 +117,7 @@ evidence there is a person down there and something is wrong with him.*
  [G R A T E]         ^ iron plate = coal chute
  |                     (2.40 m drop, no ladder — IN, NOT OUT)
  +== B R I C K  T U N N E L ==+        |
-   ~40 m · DRY · sun reaches |         |
+   ~23 m · DRY · sun reaches |         |
    partway in the morning [STEEL DOOR 2]|
         +------------------+------------v----+
         |  COAL VOID (dry)                   |
@@ -134,14 +134,14 @@ evidence there is a person down there and something is wrong with him.*
 | Door | Route | Key |
 |---|---|---|
 | **1 · wet** | 15 m of water, inside the building | **none — a mortal can't. A corpse doesn't breathe.** Anton's way |
-| **2 · dry** | corner stairway → gate → 40 m tunnel | **gate + steel door. Both Nikodem's.** Never enters the building |
+| **2 · dry** | corner stairway → gate → 23 m tunnel | **gate + steel door. Both Nikodem's.** Never enters the building |
 
 **The grate is bars, and it has sun.** From the open door he sees the end of the
 corridor and **watches the light change colour through the day.** *His only
 window, and the thing that would kill him.*
 
 > **If they go in with Duchesne, by day:** *Door 2 opens and the corridor is
-> bright. Forty metres of brick with stripes of light through the bars, and a man
+> bright. Twenty-three metres of brick with stripes of light through the bars, and a man
 > walking down with the sun behind him. He is not hurrying. You cannot get past
 > him — and it is not because of him.* **The only retreat is the water, fifteen
 > metres, carrying somebody.**

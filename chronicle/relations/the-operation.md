@@ -190,7 +190,7 @@ the residents repeat to each other, not something anybody went and checked.
 > is not there, door 1 is only locked, and Andreas has picked that lock once.
 
 **And there is a second door, and it is dry.** On the far side of the boiler house
-a steel door opens into a forty-metre brick tunnel under the pavement — period
+a steel door opens into a twenty-three-metre brick tunnel under the pavement — period
 work, built to move coal and boiler plant along the whole block without going
 through anybody's front door. It ends at a barred gate and a stair that climbs
 straight to the street, three doors along.

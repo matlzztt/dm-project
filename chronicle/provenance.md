@@ -1314,6 +1314,84 @@ lines), `chronicle/CLAUDE.md` §5, `quests/quest.main-the-athanor.md` (opening, 
 IV description, fates), the arc handout, `people/appearance.md`, and one corrected
 line in the adopted interlude.
 
+## Session 2's opening, rewritten (2026-11-21)
+
+**Matheus's brief:** no scene of Nikodem going down (the table should find the
+cellar themselves); open on atmosphere instead; make the players the passive agent.
+
+**Decided by Matheus:** the cold open is cut; Andreas is hungrier than the others;
+the Nosferatu change is visible tonight (part of his upper lip gone) and complete
+by the end of the week; Renee pretends to be fine and breaks; Anton is a friendly
+red herring who reports upward tonight and will defend Cal to the point of
+violence.
+
+**Printed underneath:** the waking Rouse Check and torpor on Hunger above 5 (core
+p.219); the Blood "quiescent, even gelid" by day (p.219); mending costs Rouse
+Checks (pp.218-219); the gradual Nosferatu change, "weeks of pain" (p.81); the
+Repulsive Flaw (p.84); Hunger 0 only by killing (p.212); the shark cannot use a
+telephone (Player's Guide p.29).
+
+**Invented 2026-11-21:** every read-aloud; Andreas at Hunger 2; the Hunger-feel
+table; Renee's three beats and her lines; Anton at the call box at 23:00, with the
+ghoul recommended over Nikodem to keep the compartmentation; the arrivals table
+(Justin 17:30, Rick, Beto 21:45, the optional canvass).
+
+**A word fixed on the way:** the brief said "waking from torpor". In V5 this is
+**day sleep**; torpor is what the waking Rouse Check sends you into if Hunger would
+pass 5 (core p.219). The read-alouds keep the feeling and use the right word.
+
+## The dead come into the Kettle (2026-11-21)
+
+**Matheus:** the chronicle is a World of Darkness table, and its other cornerstones
+belong here: Jonas, Renee and Anton use Oblivion, Duchesne is a kind of hunter.
+**Jonas has Oblivion's Sight** (his decision). He asked for ghost interactions in the
+session 2 quests, or a ghost quest.
+
+**Written:** [`quests/quest.foundry-the-second-man.md`](quests/quest.foundry-the-second-man.md),
+and a short *Ghosts* section in each of the five session 2 quests.
+
+**Printed, all checked in the corpus text:** Oblivion's Sight (Player's Guide p.85;
+Chicago by Night p.292, which adds that ghosts appear as they wish and often react
+with fear or anger); fetters as objects, buildings or people (PG p.85); the Density
+of the Veil table (PG pp.86-88); ghosts spying on *"those who they wish to harm"*
+(Cults of the Blood Gods p.215); the POLTERGEIST block (Cults p.216); harming a
+fetter turning a wraith toward a spectre (PG p.94); Spectre (core p.377); Summon
+Spirit and Compel Spirit (PG pp.92-94), for later.
+
+**Invented 2026-11-21:** the second man following them home; his body as his
+fetter; his not remembering his name (which keeps the open question open); his
+three wants; our limit that he can act only where the veil is thin; the frost
+writing; **Hoffer's fetter being Rick**; the church as possibly sacred ground.
+
+**Kept out on purpose:** Duchesne's brother's ghost. A child's ghost who could
+lead to his killer leads straight to the cellar, and Matheus wants the table to
+find the cellar on their own. **It is the obvious next ghost, and it is his to
+place.**
+
+## The tunnel was shortened to fit the street (2026-11-22)
+
+The sub-basement is now also drawn to scale from data, in
+[`maps/squat-sub-basement.yaml`](maps/squat-sub-basement.yaml). The script that
+draws it measures the drawing against the numbers in the prose. It found a
+contradiction that had been in the text since 2026-08-13: the coal tunnel was
+**~40 m**, and the gate at its end was **"three doors along"**. A Chicago lot is
+25 ft (7.62 m), so three doors is about 23 m. Forty metres reaches five or six
+lots.
+
+**Matheus's call: keep "three doors along", shorten the tunnel to ~23 m.** The
+tunnel's length was invented, and the three doors appear in more scenes.
+
+**Files changed:** `places/floor-plans.md`, `places/place.the-squat.md`,
+`relations/the-operation.md`, `dossier.md`, `quests/quest.main-the-athanor.md`,
+`quests/handouts/handout.main-the-athanor.md`,
+`quests/quest.squat-the-other-side-of-the-door.md`,
+`sessions/001-interlude-the-day-between.md`, and two Portuguese files where only
+the number changed: `hooks/the-blood-trade.md` and `narration/the-basement.md`.
+
+**Not changed:** `sessions/001-dossie.md`, the session-1 raw log, which still
+says ~40 m. Logs are not corrected. The entry above from 2026-08-13 also still
+says "forty-metre", because it records what was invented that day.
+
 ## Reproduce the raw draw
 
 ```bash

@@ -105,7 +105,7 @@ goteja. **A luz vai embora antes da parede do fim** — o túnel é mais comprid
 que qualquer lanterna, e essa é a impressão que ele dá: não que seja escuro,
 que seja *longo*.
 
-**Som.** Uma abóbada de quarenta metros faz duas coisas. Devolve o que vocês
+**Som.** Uma abóbada de vinte e três metros faz duas coisas. Devolve o que vocês
 falam com meio segundo de atraso, e traz a rua: passo na calçada em cima,
 carro, um portão. **Vocês ouvem o bairro andando por cima de vocês o tempo
 inteiro.**

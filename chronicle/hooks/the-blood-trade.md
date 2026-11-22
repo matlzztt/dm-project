@@ -444,7 +444,7 @@ appalling.** The boiler house is underground and dark; so is the tunnel. A vampi
 can be down there by day. But the gate at the far end is barred and opens onto the
 pavement.
 
-> *A porta 2 abre e o corredor está claro. Quarenta metros de tijolo com listras
+> *A porta 2 abre e o corredor está claro. Vinte e três metros de tijolo com listras
 > de luz caindo pelas barras, e no meio delas um homem descendo, com o sol atrás
 > dele. Ele não está com pressa. Vocês não podem passar por ele — e não é por
 > causa dele.*

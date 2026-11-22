@@ -1,0 +1,254 @@
+# The Squat's sub-basement, as data.
+#
+# Source: places/floor-plans.md, "NEW — The Squat's sub-basement" and
+# "NEW — The Squat's floor plans" §1. This file adds no facts. Where the
+# prose gives a size, the size is here; where it gives only a position
+# ("at the back", "on the left"), the position is chosen and marked
+# `src: placed` so it is visible as a drawing choice and not a fact.
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/squat-sub-basement.yaml
+#
+# Coordinates are metres. x runs along the street (negative = toward the
+# corner). y runs from the building's front wall (0) to the back wall
+# (alley side). Negative y is under the front landing and the pavement.
+#
+# src values:  printed  = printed in a V5 book (none on this plan)
+#              decided  = Matheus's call at or after the table, recorded in floor-plans.md
+#              invented = invented in floor-plans.md
+#              derived  = follows from the plan by geometry (floor-plans.md §1)
+#              placed   = position chosen for this drawing; the prose is silent
+#
+# layer: gm  = left out of the player handout.
+
+title: The Squat — sub-basement
+subtitle: GM plan · the cell
+north: none          # the chronicle never fixes compass directions here
+scale_m: 5           # length of the scale bar
+
+# Two views of the same data. The tunnel is 40 m and the cell is 7 m wide,
+# so one scale cannot show both. Both are true to their own scale bar.
+views:
+  - id: block
+    title: The block — the tunnel under the pavement
+    bounds: [-25, -5, 9, 3]        # x0, y0, x1, y1 in metres
+    scale: 30                       # pixels per metre
+    labels: [tunnel, area-stair, coal-bay, gate]   # only these
+    handout: false                  # nothing in it is player-facing
+  - id: building
+    title: The building
+    bounds: [-2.5, -5, 13.5, 22.5]
+    scale: 36
+    labels: all
+
+lot:
+  width: 7.62        # 25 ft, the period Chicago lot (floor-plans.md §1)
+  origin: 0          # this building's lot starts at x = 0
+  label_every: 1
+  street_side: top
+
+zones:               # context drawn behind the plan, not rooms
+  - id: pavement
+    label: S T R E E T   ·   pavement above
+    rect: [-25, -4.5, 34, 2.5]
+    style: street
+  - id: alley
+    label: A L L E Y
+    rect: [-2, 20.5, 11, 2]
+    style: street
+
+rooms:
+  - id: coal-bay
+    label: COAL BAY
+    notes: [under the front landing]
+    rect: [1.8, -2, 4, 2]        # x, y, w, h  -> "~2 x 4 m"
+    floor: dry
+    src: invented
+    layer: gm
+
+  - id: boiler-house
+    label: BOILER HOUSE
+    notes: [floor 40 cm higher]
+    rect: [0.3, 0, 7, 4]
+    floor: dry
+    src: invented
+    layer: gm
+
+  - id: wet
+    label: STANDING WATER ~1.10 m
+    notes: [you cannot see the bottom]
+    rect: [0.3, 4, 7, 15]        # 15 m of water, back wall at y = 19
+    floor: water
+    src: invented
+
+  - id: tunnel
+    label: BRICK TUNNEL · ~23 m · vaulted · dry
+    notes: [under the pavement · branches bricked up or collapsed]
+    rect: [-21.2, -1.75, 23, 1.5]   # shortened from 40 m on 2026-11-22 to fit "three doors along"
+    floor: dry
+    src: invented
+    layer: gm
+
+  - id: area-stair
+    label: AREA STAIR
+    notes: [up to the pavement, behind a low iron railing]
+    rect: [-22.7, -2.25, 1.5, 2.5]
+    floor: stair
+    src: invented
+    layer: gm
+
+doors:
+  - id: door-1
+    label: STEEL DOOR 1
+    between: [boiler-house, wet]
+    at: [[1.4, 4], [2.6, 4]]
+    kind: steel
+    bar: boiler-house            # the iron bar sits on this side (Anton's)
+    src: invented
+
+  - id: low-gap
+    label: low gap
+    between: [coal-bay, boiler-house]
+    at: [[3.2, 0], [4.4, 0]]
+    kind: opening
+    label_at: [4.5, -0.2]
+    src: invented
+    layer: gm
+
+  - id: door-2
+    label: STEEL DOOR 2
+    note: Nikodem's key
+    between: [tunnel, coal-bay]
+    at: [[1.8, -1.6], [1.8, -0.4]]
+    label_at: [-2.3, 0.9]
+    kind: steel
+    src: invented
+    layer: gm
+
+  - id: gate
+    label: GATE (bars)
+    note: Nikodem's key · lets in the sun
+    between: [area-stair, tunnel]
+    at: [[-21.2, -1.6], [-21.2, -0.4]]
+    label_at: [-20.6, -0.7]
+    kind: gate
+    src: invented
+    layer: gm
+
+  - id: trapdoor
+    label: TRAPDOOR
+    note: under the back porch
+    between: [wet, outside]
+    at: [[5.2, 19], [6.4, 19]]
+    kind: hatch
+    src: invented
+
+stairs:
+  - id: interior-stair
+    label: INTERIOR STAIR
+    note: from the dead kitchen · bottom 4 steps under water
+    rect: [0.6, 17.8, 3.2, 1.2]
+    up: west                     # the run climbs toward x = 0.6
+    foot: [3.8, 18.4]            # where you step into the water
+    src: placed
+
+pillars:
+  src: invented                  # "brick pillars every ~3 m"
+  points: [[3.8, 7], [3.8, 10], [3.8, 13], [3.8, 16]]
+
+markers:
+  - id: plate
+    label: iron plate above · 2.40 m drop, in not out
+    at: [5.4, -1.6]
+    label_at: [7.8, -2.6]
+    symbol: square
+    src: invented
+    layer: gm
+
+  - id: chair
+    label: dentist's chair · straps · IV
+    at: [5.2, 1.6]
+    label_at: [7.8, 1.2]
+    symbol: chair
+    src: decided                 # 2026-11-21, floor-plans.md
+    layer: gm
+
+  - id: cal
+    label: CAL
+    at: [5.6, 2.6]
+    symbol: person
+    src: decided
+    layer: gm
+
+  - id: coolbox
+    label: cool box · blood bags
+    at: [0.9, 2.3]
+    symbol: square
+    src: decided
+    layer: gm
+
+  - id: bench
+    label: bench of vials
+    at: [0.9, 3.2]
+    symbol: square
+    src: decided
+    layer: gm
+
+  - id: boiler
+    label: dead boiler
+    at: [6.5, 0.8]
+    label_at: [7.8, 0.4]
+    symbol: circle
+    src: invented
+    layer: gm
+
+  - id: tubs
+    label: washing tubs (submerged)
+    at: [1.6, 14.5]
+    symbol: square
+    src: invented
+
+  - id: cages
+    label: slatted cages, one per flat (rotten)
+    at: [6.3, 15.1]
+    label_at: [7.8, 15.1]
+    symbol: cages
+    src: invented
+
+# Every number the prose states, and what the drawing must agree with.
+# The renderer measures the drawing and reports each one.
+claims:
+  - text: "~15 m from the stair to door 1"
+    measure: distance
+    from: interior-stair.foot
+    to: door-1.mid
+    expect: 15
+    tolerance: 0.15
+
+  - text: "coal bay ~2 x 4 m"
+    measure: size
+    of: coal-bay
+    expect: [4, 2]
+    tolerance: 0.15
+
+  - text: "brick pillars every ~3 m"
+    measure: spacing
+    of: pillars
+    expect: 3
+    tolerance: 0.2
+
+  - text: "tunnel about twenty-three metres"
+    measure: length
+    of: tunnel
+    expect: 23
+    tolerance: 0.15
+
+  - text: "the building is ~19 m deep, ~7 m wide (§1)"
+    measure: size
+    of: [boiler-house, wet]
+    expect: [7, 19]
+    tolerance: 0.1
+
+  - text: "the corner area stair is three doors along"
+    measure: lots_along
+    of: gate
+    expect: 3

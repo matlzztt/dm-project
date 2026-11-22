@@ -274,7 +274,7 @@ things and he can only rule out the third:
 3. **Cal got out.**
 
 **So at about one o'clock he takes the key, walks to the corner, goes down the
-area stair and forty metres up the dry tunnel in broad daylight, and looks.** *(The
+area stair and twenty-three metres up the dry tunnel in broad daylight, and looks.** *(The
 sun comes down that stair in the morning and never reaches the far end —
 `floor-plans.md`, "And the gate gets sun". He is perfectly safe and he still
 hurries.)*
@@ -290,7 +290,7 @@ about why he wants to know, and it is the first time in eleven years he has
 initiated anything out of fear.
 
 > **This is the best scene in the interlude and the players cannot see any of
-> it.** Consider narrating it anyway, at the top of session 2, as a cold open.
+> it.** Consider narrating it anyway, at the top of session 2, as a cold open. *(Matheus decided against it, 2026-11-21: the table should find the cellar themselves.)*
 
 ### [4] **Lee Pan** — club kid, church, Sanguine
 

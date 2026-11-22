@@ -457,7 +457,7 @@ water rose over the course of a winter and stopped where it is **[invented]**.
    [ G A T E ]                            (the coal chute)
    |                                             |
    +==== B R I C K   T U N N E L ====+           |
-     ~40 m · vaulted · dry · under   |           |
+     ~23 m · vaulted · dry · under   |           |
      the pavement, linking the       |           |
      block's basements               |           |
                                      [STEEL DOOR 2]
@@ -490,6 +490,18 @@ water rose over the course of a winter and stopped where it is **[invented]**.
                               A L L E Y   (back)
 ```
 
+**The same plan, drawn to scale (2026-11-22).** It is generated from
+[`../maps/squat-sub-basement.yaml`](../maps/squat-sub-basement.yaml), which
+holds every size this section states. Edit the YAML, not the picture. The
+script also measures the drawing against the numbers in the prose, and all
+seven checks pass. **Decided 2026-11-22: the tunnel is ~23 m, not ~40 m.** The
+check found that 40 m reaches five or six lots along, while the text says
+"three doors along" (three 25 ft lots are about 23 m). Matheus kept the three
+doors and shortened the tunnel. Player version, without the GM layers:
+[`squat-sub-basement.handout.svg`](../maps/squat-sub-basement.handout.svg).
+
+![The Squat's sub-basement, GM plan](../maps/squat-sub-basement.gm.svg)
+
 **Two routes, and they don't cross.** The wet one enters through the building
 and crosses fifteen metres of water to **door 1**. The dry one enters from the
 street, three doors along, and reaches the same room from the other side,
@@ -505,7 +517,7 @@ sub-basements of the whole block, and existed to move **coal in bulk and boiler
 equipment** — boiler, grate, piping — without going through anybody's front
 door **[invented, over real period construction]**.
 
-*About forty metres, dry, headroom about a man's height, with shallow puddles
+*About twenty-three metres, dry, headroom about a man's height, with shallow puddles
 where the vault seeps.* Most of the branches that led to the other basements
 have been bricked up or collapsed. **Only one stays open**, and it is the one
 that ends at the Squat's boiler house.
@@ -527,7 +539,7 @@ operation. See the following section.
 ### And the gate gets sun
 
 The gate is bars, the area stair opens onto the pavement facing the street, and
-in the morning light comes down it and into the tunnel. It fades over the forty
+in the morning light comes down it and into the tunnel. It fades over the twenty-three
 metres and never reaches the boiler house — *but the dry escape route ends in a
 sieve of sunlight, and whoever tried to use it would have to time it with no
 clock at all.*
@@ -661,7 +673,7 @@ awake; nobody keeps a list.
 **[invented] here:** the space under the pavement and the coal chute; the
 boiler house and its raised floor; the two steel doors; the 1.10 m depth; the
 sump pump nobody reconnected; the 2.40 m drop that makes the plate an entrance
-and not an exit; the forty-metre tunnel under the pavement and the bricked-up
+and not an exit; the twenty-three-metre tunnel under the pavement and the bricked-up
 branches; the barred gate and the corner area stair; and the morning sun coming
 down it.
 
@@ -896,7 +908,7 @@ four times.**
     |  *  C A L  *                                       |
     +----------------------------------------------------+
      ^ coal plate                    ^ trapdoor under the porch
-     ^ door 2 -> 40 m tunnel -> corner gate
+     ^ door 2 -> 23 m tunnel -> corner gate
 ```
 
 **Read the front column top to bottom:** mattresses, amplifiers, rubble, Cal.

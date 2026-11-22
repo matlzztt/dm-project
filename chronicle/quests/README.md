@@ -24,6 +24,16 @@ Portuguese ([`../CLAUDE.md`](../CLAUDE.md) §3 rule 3).
 The four session 2 quests below do not open it. They touch its people (Nikodem,
 Beto, Rick), and that is where it starts.
 
+### The dead — a ghost quest for session 2
+
+| | | |
+|---|---|---|
+| **[The Second Man](quest.foundry-the-second-man.md)** | one night, built around Jonas | the second mugger, still on the warehouse roof, **follows the coterie home**. Only Jonas, with Oblivion's Sight, can see him. **What they do with his body decides what he becomes**: quiet, hostile, or a spectre. It starts on its own, early, at the Squat |
+
+**Every session 2 quest now has a short *Ghosts* section**: what Jonas sees there if
+he opens his eyes. Hoffer sits beside Rick. The church may be the one room the dead
+cannot enter.
+
 ### If they go down — the main quest's room, reached early
 
 | | | |
@@ -55,7 +65,7 @@ other two police nights, and each file says what changes if it waits.
 ### How they fit on one night
 
 ```
-16:45  wake · Renee knocks (prep §3)
+16:45  wake · Renee breaks · Anton (prep §§1-3) · 17:30 Justin brings the news (prep §4)
 18:00  ── THE TUESDAY MEAL opens ─────────────── 21:10 the alley · 21:30 Beto leaves
 20:00  ── THE BACK ROOM: Ybarra arrives ──────── 00:30 Rick · 01:00 the man on El · 03:30 Jie Lin's offer
 22:00  ── UNDER THE POUR FLOOR: Beto's van stops at the gate

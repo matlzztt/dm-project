@@ -171,9 +171,14 @@ doing sums about leaving.
 
 ## 4 · Run it — step by step
 
-### STEP 1 · The doorway · *any time before 00:30 · ~15 min*
+### STEP 1 · Rick · *any time before 00:30 · ~15 min*
 
-The coterie passes the parlour. Rick is in the doorway. **He looks at one of them
+**Where he is:** most nights Rick stands with his board outside the church until
+about two, then sleeps in the parlour doorway *(his file)*. **Tonight a uniform
+fetches him from the church at 00:30 for Ybarra.** So before that, the table finds
+him outside the church; after his interview, he is back in the parlour doorway.
+
+The coterie passes him. **He looks at one of them
 and does not shout.** He says, quietly:
 
 > *"I saw you go in. Monday. With the two from the walk-up. The policeman inside
@@ -305,6 +310,29 @@ Ybarra has gone. Jie Lin, by the back door, makes his offer: the closing queue.
   keeps the notebook.
 - **Duchesne.** He saw the man on El. What he saw the coterie do in the same
   scene decides whether rung 4 moves.
+
+
+---
+
+## Ghosts · *if Jonas looks (added 2026-11-21)*
+
+**Matt Hoffer is here.** He died two nights ago in the alley beside this building,
+and the veil there is thin (the Density of the Veil table (Player's Guide pp.86-88)). **His fetter is Rick** *(invented 2026-11-21;
+the printed rule allows a person, Player's Guide p.85)*: Hoffer bought Rick
+cigarettes every week and sat through four minutes of the theory *(Hoffer's file;
+link [1])*. **Rick was the one person he did something decent for.**
+
+**If Jonas uses Oblivion's Sight (Player's Guide p.85; Chicago by Night p.292) near Rick**, in the parlour doorway or outside the church:
+
+> Beside the old man with the board there is a young one, sitting on the step with
+> his knees up, the way you sit when you are keeping someone company. His neck is
+> open. He is not looking at you. He is listening to the old man talk, the way
+> nobody else ever has.
+
+**He does nothing.** He is not angry yet. **Rick, who says the dead are all around
+us, has one sitting next to him and does not know it.** If Jonas tells Rick, that is
+the strangest and kindest thing anyone could do for him. **It is also proof, to
+Rick, that he was right about everything.**
 
 ---
 

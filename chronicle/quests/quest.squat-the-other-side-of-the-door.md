@@ -83,7 +83,7 @@ being told.
    |                                ^ iron plate (coal chute)
    [ G A T E ]                                |
    |                                          |
-   +==== BRICK TUNNEL · 40 m · dry ====+      |
+   +==== BRICK TUNNEL · 23 m · dry ====+      |
                                 [STEEL DOOR 2]|
                      +-------------+----------v----------+
                      |  COAL BAY · dry · coal dust        |
@@ -410,6 +410,21 @@ Recorded in each entity file and in `provenance.md`:
    residents, often with heroin or oxy in it. Printed basis: core pp.211-213, 283.
 5. **Cal has been down there about eleven weeks**, not two years.
 6. **Anton goes down at about 04:30**, from session 1's timing.
+
+
+---
+
+## Ghosts · *if Jonas looks (added 2026-11-21)*
+
+**Nobody has died in the boiler house.** The veil there is ordinary. **Cal is not a
+ghost**; he is undead, with a pulse. *Keep it that way: the cellar should not
+become a ghost story. It is a story about the living.*
+
+**But the second man may be in the room**, if he followed them down
+([The Second Man](quest.foundry-the-second-man.md)). He cannot act here. He only
+watches. **He knows what Cal is**, because he can see that Cal is not alive.
+**Do not let him tell.** He cannot speak through Oblivion's Sight, and there is no
+frost to write in.
 
 ---
 

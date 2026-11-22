@@ -260,7 +260,7 @@ are exactly two ways into it, and that **they never cross**:
 | Door | Route | Cost |
 |---|---|---|
 | **Door 1 · wet** | 15 m of standing water at ~1.10 m, inside the building, from the back corridor of the first floor or the trapdoor under the porch | **a mortal cannot do it and a corpse does not breathe.** This is Anton's way |
-| **Door 2 · dry** | the corner stairwell three doors down, an iron gate, then 40 m of brick coal tunnel under the pavement | **the gate key and the steel-door key. Both are Nikodem's.** Never enters the building |
+| **Door 2 · dry** | the corner stairwell three doors down, an iron gate, then 23 m of brick coal tunnel under the pavement | **the gate key and the steel-door key. Both are Nikodem's.** Never enters the building |
 | *(the coal chute)* | *iron plate in the front pavement* | **2.40 m drop into the dry side, no ladder. In, not out.** It is how Cal went in |
 
 Full plan: [`../places/floor-plans.md`](../places/floor-plans.md). **The neighbourhood walks over the coal chute every day. Beto passes it going to work.**
@@ -411,7 +411,7 @@ they have no options. *They can absolutely lose.*
    [G R A T E]                           (the coal chute)
    |                                            |
    +==== B R I C K   T U N N E L ====+          |
-     ~40 m · vaulted · DRY · under   |          |
+     ~23 m · vaulted · DRY · under   |          |
      the pavement                    |          |
                               [STEEL DOOR 2]    |
                     +----------------+----------v---------+
@@ -436,7 +436,7 @@ they have no options. *They can absolutely lose.*
 **Ceiling 2.10 m throughout.** Nobody stands up straight in this fight.
 
 **And the grate has sun.** In the morning, light comes down the corner stairway
-and into the tunnel. It attenuates over forty metres and does not reach the
+and into the tunnel. It attenuates over twenty-three metres and does not reach the
 boiler house — *but from the open steel door he can see the end of the corridor
 and watch the light change colour through the day.* **It is the only window he
 has and it is the thing that would kill him.**
@@ -506,7 +506,7 @@ appalling.** The boiler house is underground and dark; so is the tunnel. A
 vampire can be in there during the day. **But the grate at the far end is bars,
 and it opens onto the pavement.**
 
-> *Door 2 opens and the corridor is bright. Forty metres of brick with stripes
+> *Door 2 opens and the corridor is bright. Twenty-three metres of brick with stripes
 > of light falling through the bars, and in the middle of them a man walking
 > down, with the sun behind him. He is not hurrying. You cannot get past him —
 > and it is not because of him.*

@@ -58,3 +58,20 @@ Tried to chokehold Anton Reyes from behind at the steel door; Anton's Prowess
 sheet, Superficial *(core pp.126, 264)*. Anton then taught him to call the
 Blood and mend it himself: two Rouse Checks, arm closed, **closed** as of
 session 1.
+
+## Before session 2 — Hunger, and the Bane taking shape
+
+*Matheus, 2026-11-21. Played out in the session 2 opening:
+[`../sessions/002-prep-the-first-night-of-police.md`](../sessions/002-prep-the-first-night-of-police.md) §1d.*
+
+- **He is hungrier than the others.** His arm finished mending during the day,
+  and the cost came due at waking: **Hunger 2 before his dusk Rouse Check.** This
+  settles the open question of whether the two mending checks raised his Hunger:
+  they did. *(Mending costs Rouse Checks, core pp.218-219.)*
+- **The Nosferatu change is setting in.** Printed as gradual: *"the Blood of the
+  horror gradually deforms the struggling tissues of the human body… Weeks of pain
+  result in deformities"* *(core p.81)*. **Tonight part of his upper lip is gone.
+  By the end of this week he will be monstrously unrecognisable.** The Repulsive
+  Flaw (−2) applies *(core p.84)*. **Track the change in this file**, night by
+  night, as it is played.
+

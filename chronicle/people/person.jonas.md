@@ -8,7 +8,7 @@ clan: Hecata
 predator_type: Grim Reaper
 blood_potency: 1
 humanity: 8
-disciplines: []
+disciplines: [Oblivion 1 (Oblivion's Sight)]
 source: invented
 district: district.the-kettle
 place: place.the-squat
@@ -42,3 +42,17 @@ p.213)* — they redistributed, not fed. **The printed answer for his problem is
 the Squat itself**, where he now sleeps: hunting there tests at −1 Difficulty,
 fifty percent chance the victim already has heroin or oxy in their blood
 *(Storyteller's Toolkit p.34)*.
+
+## Oblivion's Sight — he can see the dead
+
+**Matheus, 2026-11-21:** Jonas has **Oblivion's Sight** (Oblivion 1, in-clan for
+Hecata). Printed: *"The irises of their eyes are black against the white of their
+sclera, and they can now see clearly within pitch blackness, and can perceive ghosts
+who are not actively hiding their presence"*; free; one scene; **no physical contact
+with ghosts** *(Player's Guide p.85; Chicago by Night p.292)*.
+
+**Why it matters for him in particular:** he is the one who did not kill. Four of
+the coterie drained the two muggers; Jonas stopped. **He is now the only one who can
+see them.** Played out in
+[`../quests/quest.foundry-the-second-man.md`](../quests/quest.foundry-the-second-man.md).
+
