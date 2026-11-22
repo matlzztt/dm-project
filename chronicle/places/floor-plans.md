@@ -196,7 +196,10 @@ Twenty minutes to cover four hundred metres.
 
 The result is what the source describes: **three directions, twenty minutes
 each.** And it is the club, the farthest of all in effort, that is nearest of
-all in distance — and the only one visible from the gate.
+all in distance — and its glow is visible from the gate. *(Was "the only one
+visible from the gate"; corrected 2026-11-22. From the gate you also see the
+gas station's canopy across the street and the parlour's and shop's windows;
+see the table above.)*
 
 ---
 

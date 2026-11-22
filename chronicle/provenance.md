@@ -1630,7 +1630,10 @@ they are not yet played, who stands in them, the hunting rules) are tagged
 parlour is *"the only light"*. The gas station, adopted the same day, is lit
 all night directly across from the gate, so the panel now names its canopy
 first. **The same claim in `places/floor-plans.md`'s distances table was
-fixed too** (Matheus), and the table gained a row for the gas station.
+fixed too** (Matheus), and the table gained a row for the gas station. So was
+the line in *Why everything takes twenty minutes* that called the club *"the
+only one visible from the gate"*: it now says the club's glow is visible from
+the gate, with a dated note.
 
 ## Reproduce the raw draw
 
