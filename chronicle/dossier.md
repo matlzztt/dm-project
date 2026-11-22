@@ -319,7 +319,7 @@ parlour doorway. Their files place them at the first.
 **Feed on the person, not the room** — they were placed by printed supporting
 cast, not by Resonance, so an individual's and the site's almost never match.
 
-## The places — six rows
+## The places — eleven rows
 
 | Place | Res. | Who decides | Who is standing in it |
 |---|---|---|---|
@@ -329,6 +329,11 @@ cast, not by Resonance, so an individual's and the site's almost never match.
 | [**Church**](places/place.church.md) | San | the ladies | Beto · Lee · Rick |
 | [**Loan shark**](places/place.loan-shark.md) | Mel | the shark, through Paul | Paul · Vic · Frank |
 | [**Club**](places/place.nightclub.md) | San | not the Kettle — **north, and outside the basin** | Braden on the door · Ybarra in the car park · Jie Lin on the cars |
+| [**Gas station**](places/place.gas-station.md) · block 4 | Phl/Cho | the night attendant, behind the glass | nobody from the cast yet |
+| [**Dive bar**](places/place.dive-bar.md) · block 6 | Phl | the bartender | nobody from the cast yet |
+| [**Old folks' home**](places/place.old-folks-home.md) · block 1 | Mel | the night nurse, alone | nobody from the cast yet |
+| [**Park**](places/place.park.md) · block 2 | San | nobody | nobody from the cast yet |
+| [**Chemical plant**](places/place.chemical-plant.md) · block 3 | Cho | the shift foreman, then the guard | nobody from the cast yet |
 
 **Resonance → Discipline** *(core p.227)*: Choleric → Celerity, Potence ·
 Melancholy → Fortitude, Obfuscate · Phlegmatic → Auspex, Dominate · Sanguine →

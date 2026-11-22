@@ -1532,6 +1532,54 @@ lives in any of the flats yet: no tenant was invented.
 back room and over the shark's back room, and the church's second-floor front
 room is directly over the hall.
 
+## The Kettle placed on the East Side, and the six blocks laid out (2026-11-22)
+
+**Decided by Matheus:**
+
+- **The Kettle is on Chicago's East Side** *(Chicago by Night pp.67-68)*.
+  Chosen over the South Side (Lupines and −2 Resolve; Wendy Wade, a Sabbat
+  Fiend, near Blue Island, *Folios Follow-up* p.103), the West Side (the wrong
+  industry, and its story is set after 2002) and Gary or East Chicago (outside
+  Chicago's police). Recorded in `districts/district.the-kettle.md`.
+- **The basin stays as it is.** Chicago is flat; nothing was changed to explain
+  it.
+- **The six blocks are two rows of three**, with the alley-cross block in the
+  middle of the south row.
+- **The empty blocks get printed Toolkit sites, which he picks** from a short
+  list in `districts/the-six-blocks.md`. That file is a working draft. No site
+  is spent until he picks it.
+
+**Placed by the drawing:** the blocks' size (76 × 43 m, ten 25 ft lots on a
+side), the 20 m streets, the outer streets, and the slopes' new positions. The
+viaduct ramp moved north to the new far-north street.
+
+**Open, and Matheus's:** with Anarchs printed nearby, whether *"there is no one
+local to ask"* still holds.
+
+## Five printed sites, one per new block (2026-11-22)
+
+**Decided by Matheus:** adopt one Storyteller's Toolkit site for each of the
+five new blocks: `067 Old Folks' Home, Underfunded` (block 1), `069 Park` (2),
+`020 Chemical Plant` (3), `041 Gas Station` (4) and `009 Bar, Dive` (6). Each
+has a file in `places/`, frontmatter `source:` pointing at the printed site,
+and is drawn on the district map. **Spent: 11 of 100 sites** (was 6).
+
+**Printed, quoted verbatim in each file:** the supporting cast and the hunting
+rule (the site's *other systems*), from the Phase 1 records, which
+`parse_toolkit.py` checks against the PDF.
+
+**Invented, in italics in each file:** the building's look, who decides there,
+the d6 of tonight, and where a scene pushes. **Placed by the drawing:** each
+building's size and position in its block.
+
+**Not done, and Matheus's:** no person was moved into any of them. Vic Evans at
+the dive bar and Justin Kucharski at the park were suggested, not written. The
+chemical plant's printed *"mobsters disposing of corpses"* is left unused.
+
+**Caught while writing:** a draft of the chemical plant's file said Anton and
+Renee are thin-bloods. They are Caitiff, 12th and 13th generation; Cal is the
+only thin-blood. Corrected the same day, before anything else copied it.
+
 ## Reproduce the raw draw
 
 ```bash

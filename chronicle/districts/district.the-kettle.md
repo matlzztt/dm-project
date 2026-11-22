@@ -6,7 +6,7 @@ source: invented
 city: Chicago
 era: 2002
 sect_status: Anarch free zone, recently designated
-places: [place.the-foundry, place.the-squat, place.tattoo-parlor, place.church, place.loan-shark, place.nightclub]
+places: [place.the-foundry, place.the-squat, place.tattoo-parlor, place.church, place.loan-shark, place.nightclub, place.gas-station, place.dive-bar, place.old-folks-home, place.park, place.chemical-plant]
 ---
 
 # The Kettle *(invented)*
@@ -52,6 +52,37 @@ they discover they have a place in it, the better this chronicle works.
   this document, and it should arrive when you want the chronicle to turn.
   **It is vampire blood**, and the rest of that sentence is
   [`../relationships/the-operation.md`](../relations/the-operation.md).
+
+## Where it is in Chicago
+
+**Decided by Matheus, 2026-11-22: the Kettle is a pocket of Chicago's East
+Side**, the far south-east corner of the city near the Indiana line and Lake
+Calumet *(Chicago by Night pp.67-68)*. The book describes that side in the
+Kettle's own terms:
+
+> *"all the steel mill and manufacturing jobs disappeared almost overnight…
+> This part of the city simply never recovered and, after almost being
+> demolished for an airport by the Daley regime, seemed to freeze in time."*
+
+It also *"holds many of the city's Caitiff and thin-bloods, who are often left
+to their own devices"*, and *"the Nosferatu enjoy the vacant or abandoned
+industrial areas provided here"*. **Printed rules for the side:** +1 die to
+Intimidation against mortals; in lake storms, −1 die to resist frenzy *(p.67)*.
+
+The basin stays as it is (Matheus, 2026-11-22). The six blocks are two rows of
+three, with the alley-cross block in the middle of the south row, across the
+bus-stop street from the Foundry. What goes in the other five is being picked
+in [`the-six-blocks.md`](the-six-blocks.md).
+
+*Chicago by Night* is written for the present day. The decline is late 1980s
+and 1990s, so it holds for 2002. Prince Jackson, the Anarch Center and the
+Lupine borders come later and do not.
+
+**Open, and Matheus's:** the East Side has *"a large portion of old and new
+Anarch holdings"*, and the Anarchs meet at Steve's Lounge in Hegewisch *(p.67)*.
+So *"there is no one local to ask"* (below) may no longer hold. Either the
+Kettle is the scrap even the Anarchs did not want, or the Anarch neighbours are
+who comes looking, before the Camarilla does.
 
 ## Why this district and not another one
 
@@ -159,8 +190,9 @@ worse world than one that does.**
 
 ## What's here
 
-- [The six places](../places/) — church, loan shark, tattoo parlour, squat,
-  foundry, nightclub
+- [The eleven places](../places/) — church, loan shark, tattoo parlour, squat,
+  foundry, nightclub; and since 2026-11-22, one per new block: gas station,
+  dive bar, old folks' home, park, chemical plant
 - [The sixteen mortals and two Kindred](../people/)
 - [The machine](../relations/the-machine.md) — who answers to whom, and
   the play-aid map built from it

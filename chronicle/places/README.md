@@ -5,7 +5,8 @@ kind: index
 
 # The Kettle's places
 
-Six printed sites, one file each. Each file has who decides there, who is
+Eleven printed sites, one file each. The first six are below; the five added on
+2026-11-22, one per new block, have not been played yet. Each file has who decides there, who is
 standing in it, what is transacted there, and **how to run a scene there**:
 the printed hunting rule, the situation the building produces, a d6 for
 tonight, and where it pushes. [`floor-plans.md`](floor-plans.md) has the map,
@@ -19,6 +20,11 @@ the walking distances and every floor plan.
 | [Storefront Church](place.church.md) | Sanguine | Witness, and the cost |
 | [Loan Shark's "Office"](place.loan-shark.md) | Melancholy | Debt, and the paper |
 | [Nightclub](place.nightclub.md) | Sanguine | North, outside the basin |
+| [Gas Station](place.gas-station.md) | Phlegmatic · Choleric | Block 4, facing the Foundry gate. The light, and the dark around it |
+| [Dive Bar](place.dive-bar.md) | Phlegmatic | Block 6, where the bus leaves. Every regular is missed |
+| [Old Folks' Home](place.old-folks-home.md) | Melancholy | Block 1. Hunting always succeeds, and that is the problem |
+| [Park](place.park.md) | Sanguine | Block 2, at the foot of the ramp. The only open ground |
+| [Chemical Plant](place.chemical-plant.md) | Choleric | Block 3. The food is here and it hurts |
 
 ---
 

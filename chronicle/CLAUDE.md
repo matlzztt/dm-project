@@ -16,7 +16,7 @@ to write the chronicle.
 
 ## 1. What this is, in five lines
 
-A **Vampire: The Masquerade 5e** chronicle. Six blocks of Chicago in 2002 called **the Kettle**, a dead foundry, nineteen people, six places, a
+A **Vampire: The Masquerade 5e** chronicle. Six blocks of Chicago in 2002 called **the Kettle**, a dead foundry, nineteen people, eleven places, a
 fifteen-link chain of who-answers-to-whom, and an operation above it selling
 thin-blood vitae as a street drug. Matheus runs it, in Portuguese, for players
 who woke up in the foundry with no sire and no explanation.

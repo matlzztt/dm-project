@@ -30,7 +30,7 @@ don't come in until you say so.
 
 **3 · A place only comes in with a printed site behind it.** That's how the
 Kettle's own six got in, and it's what separates this district from
-invented-on-the-spot scenery. **Spent: 6 of 100 sites and 16 of 100 victims.**
+invented-on-the-spot scenery. **Spent: 11 of 100 sites and 16 of 100 victims** *(was 6; five more went into the six blocks on 2026-11-22, see [`the-six-blocks.md`](the-six-blocks.md))*.
 There's enough material left for about five more blocks before any repeats —
 but `neighbourhood.py` **doesn't know what's already spent** and will re-draw
 Nikodem if you let it. Checking against the frontmatter `source:` fields is a

@@ -55,7 +55,7 @@ reference:
 views:
   - id: district
     title: The district · the club is off the map, 400 m north of where they woke
-    bounds: [-160, -125, 205, 300]
+    bounds: [-175, -175, 210, 300]
     scale: 2.2
     grid: 10
     labels: all
@@ -68,7 +68,7 @@ views:
 
 panel:
   - { text: "The Kettle", bold: true }
-  - { text: "One block of four buildings around a cross-shaped alley, and across the bus-stop street the Foundry's eleven acres. The rest of the six blocks are not drawn." }
+  - { text: "One block of four buildings around a cross-shaped alley, and across the bus-stop street the Foundry's eleven acres. The other five blocks hold one printed site each, adopted 2026-11-22 and not yet played: the old folks' home (1), the park (2), the chemical plant (3), the gas station (4) and the dive bar (6)." }
   - { text: "The Squat and the church face the north street. The parlour and the cellphone shop face the south street, where the bus stops." }
   - { text: "From the gate you see the parlour, the only light, and the shop's window. You do not see the church or the Squat: they face the other way." }
   - " "
@@ -81,29 +81,37 @@ panel:
 
 zones:
   # the basin's walls (decided: both sides of the blocks; how far out is placed)
-  - { id: slope-north, label: "B A S I N   S L O P E", rect: [-150, -76.6, 330, 30], style: slope,
-      label_at: { district: [-75, -58], block: [-40, -48.5] } }
-  - { id: slope-west, label: "slope", rect: [-150, -46.6, 30, 63.2], style: slope }
-  - { id: slope-east, label: "slope", rect: [150, -46.6, 30, 63.2], style: slope }
-  - { id: ramp, label: "VIADUCT RAMP · up and out of the basin", rect: [5, -125, 10, 78.4], style: street,
-      label_at: { district: [58, -108], block: [17, -48.5] } }
+  - { id: slope-north, label: "B A S I N   S L O P E", rect: [-169.06, -139.2, 368.6, 30], style: slope,
+      label_at: { district: [-125, -121] } }
+  - { id: slope-west, label: "slope", rect: [-169.06, -109.2, 30, 125.2], style: slope,
+      label_at: { district: [-166, -60] } }
+  - { id: slope-east, label: "slope", rect: [169.54, -109.2, 30, 125.2], style: slope,
+      label_at: { district: [172, -60] } }
 
-  # streets
-  - { id: north-street, label: "N O R T H   S T R E E T", rect: [-120, -46.6, 270, 20], style: street,
-      label_at: { district: [-112, -29], block: [-20, -29.5] } }
-  - { id: south-street, label: "S O U T H   S T R E E T", rect: [-120, 16, 325, 20.6], style: street,
+  # streets (20 m, placed). The six blocks are two rows of three (Matheus, 2026-11-22).
+  - { id: far-north-street, label: "", rect: [-139.06, -109.2, 308.6, 20], style: street }
+  - { id: ramp, label: "VIADUCT RAMP · up and out of the basin", rect: [5, -175, 10, 65.8], style: street,
+      label_at: { district: [20, -160] } }
+  - { id: north-street, label: "N O R T H   S T R E E T", rect: [-139.06, -46.6, 308.6, 20], style: street,
+      label_at: { district: [-20, -33], block: [-20, -29.5] } }
+  - { id: south-street, label: "S O U T H   S T R E E T", rect: [-139.06, 16, 349.06, 20.6], style: street,
       label_at: { district: [-60, 34], block: [-20, 32] } }
-  - { id: west-street, label: "", rect: [-42.86, -26.6, 20, 42.6], style: street }
-  - { id: east-street, label: "", rect: [53.34, -26.6, 20, 42.6], style: street }
+  - { id: outer-west-street, label: "", rect: [-139.06, -109.2, 20, 125.2], style: street }
+  - { id: west-street, label: "", rect: [-42.86, -109.2, 20, 125.2], style: street }
+  - { id: east-street, label: "", rect: [53.34, -109.2, 20, 125.2], style: street }
+  - { id: outer-east-street, label: "", rect: [149.54, -109.2, 20, 125.2], style: street }
+
+  # the five blocks with nothing picked yet (districts/the-six-blocks.md)
+  - { id: block-1, label: "block 1", rect: [-119.06, -89.2, 76.2, 42.6], style: open, label_at: { district: [-117, -90.8] } }
+  - { id: block-2, label: "block 2", rect: [-22.86, -89.2, 76.2, 42.6], style: open, label_at: { district: [-20.9, -90.8] } }
+  - { id: block-3, label: "block 3", rect: [73.34, -89.2, 76.2, 42.6], style: open, label_at: { district: [75.3, -90.8] } }
+  - { id: block-4, label: "block 4", rect: [-119.06, -26.6, 76.2, 42.6], style: open, label_at: { district: [-117, -28.4] } }
+  - { id: block-6, label: "block 6", rect: [73.34, -26.6, 76.2, 42.6], style: open, label_at: { district: [75.3, -28.4] } }
 
   # the alley cross
   - { id: alley, label: "A L L E Y", rect: [-22.86, -5, 76.2, 4.4], style: street,
       label_at: { district: [36, -1.5] } }
   - { id: arm, label: "", rect: [7.8, -26.6, 4, 42.6], style: street }
-
-  # what is not drawn
-  - { id: rest-west, label: "rest of the six blocks · not drawn", rect: [-120, -26.6, 77.14, 42.6], style: open }
-  - { id: rest-east, label: "not drawn", rect: [73.34, -26.6, 76.66, 42.6], style: open }
 
   # south of the Foundry: the embankment and the cut, and nothing more
   - { id: rail, label: "R A I L   E M B A N K M E N T", rect: [-160, 250.6, 365, 22], style: slope }
@@ -115,6 +123,21 @@ rooms:
   - { id: church, label: CHURCH, rect: [11.8, -24, 7.6, 19], floor: dry, stroke: 2, src: decided }
   - { id: parlour, label: PARLOUR, rect: [0.3, 0, 7, 16], floor: dry, stroke: 2, src: decided }
   - { id: shop, label: SHOP, rect: [11.8, 0, 5.5, 16], floor: dry, stroke: 2, src: decided }
+
+  # the five places adopted 2026-11-22, one per new block. Sizes and
+  # positions are placed; the sites are printed (Storyteller's Toolkit).
+  - { id: gas-station, label: "GAS STATION", rect: [-100, -6, 25, 22], floor: dry, stroke: 2,
+      src: placed }
+  - { id: dive-bar, label: "DIVE BAR", rect: [81, -4, 7.6, 20], floor: dry, stroke: 2, src: placed }
+  - { id: old-folks-home, label: "OLD FOLKS' HOME", rect: [-100, -76, 30, 29.4], floor: dry, stroke: 2,
+      src: placed }
+  - { id: park, label: "PARK", rect: [-15, -89.2, 55, 42.6], floor: yard, stroke: 1, src: placed }
+  - id: chemical-plant
+    label: "CHEMICAL PLANT"
+    rect: [73.34, -89.2, 76.2, 42.6]
+    floor: yard
+    sides: { north: fence, east: fence, south: fence, west: fence }
+    src: placed
 
   - id: foundry
     label: ""
@@ -138,6 +161,10 @@ doors:
   - { id: shop-back, between: [shop, outside], at: [[11.8, 3.1], [11.8, 4.3]], kind: door, src: placed }
   - { id: church-front, between: [church, outside], at: [[17.1, -24], [18.9, -24]], kind: door, src: chronicle }
   - { id: church-back, between: [church, outside], at: [[12.4, -5], [13.6, -5]], kind: door, src: invented }
+  - { id: gas-front, between: [gas-station, outside], at: [[-92, 16], [-84, 16]], kind: opening, src: placed }
+  - { id: bar-front, between: [dive-bar, outside], at: [[83.8, 16], [85.0, 16]], kind: door, src: placed }
+  - { id: home-front, between: [old-folks-home, outside], at: [[-86, -46.6], [-84, -46.6]], kind: door, src: placed }
+  - { id: plant-gate, between: [chemical-plant, outside], at: [[140, -46.6], [146, -46.6]], kind: gate, src: placed }
   - { id: squat-front, between: [squat, outside], at: [[2.6, -26.6], [3.6, -26.6]], kind: door, src: chronicle }
   - { id: squat-back, between: [squat, squat-porch], at: [[3.2, -7.6], [4.2, -7.6]], kind: door, src: chronicle }
 
@@ -156,6 +183,7 @@ markers:
   - { id: andreas, label: "Andreas threw them from here", at: [9.8, 37.1], symbol: square,
       src: played, outside: true,
       label_at: { district: [30, 46], block: [14, 40.5] } }
+  - { id: ramp-foot, label: "", at: [10, -109.2], symbol: label, src: placed, outside: true }
   - { id: woke, label: "they woke here", at: [9.8, 154.6], symbol: star, src: played,
       label_at: [40, 160] }
   - { id: club, label: "the nightclub", at: [9.8, -245.4], symbol: star, src: decided,
@@ -173,8 +201,8 @@ paths:
   - { id: club-walk, style: route, src: placed,
       label: "the walk to the club · ~530 m · the straight line is 400 m",
       points: [[9.8, 154.6], [-86.2, 36.6], [-86.2, 26.3], [-32.86, 26.3],
-               [-32.86, -36.6], [10, -36.6], [10, -245.4]],
-      label_at: { district: [18, -92], block: [14, -40] } }
+               [-32.86, -99.2], [10, -99.2], [10, -245.4]],
+      label_at: { district: [20, -128], block: [-30, -40] } }
   - { id: bus-route, style: route, src: placed,
       label: "bus route · east",
       points: [[30, 30], [204, 30]], label_at: { district: [150, 28], block: [46, 33.5] } }
@@ -303,6 +331,57 @@ claims:
     to: foundry:andreas
     expect: 30
     at_most: true
+
+  # the six blocks
+  - text: "two rows of three blocks, about 270 x 105 m with the streets between"
+    measure: size
+    of: [block-1, block-3, block-4, block-6]
+    expect: [270, 105]
+    tolerance: 0.05
+
+  - text: "the alley-cross block is the middle of the south row: block 2 is north of it"
+    measure: distance
+    from: squat-front.mid
+    to: block-2
+    expect: 20.5
+    at_most: true
+
+  # the five places adopted 2026-11-22 (places/place.*.md)
+  - text: "the gas station faces the Foundry gate across the street (place.gas-station)"
+    measure: distance
+    from: gas-front.mid
+    to: gate.mid
+    expect: 25
+    at_most: true
+
+  - text: "the dive bar is on the south street, where the bus route leaves (place.dive-bar)"
+    measure: inside
+    what: bar-front.mid
+    within: south-street
+
+  - text: "... and the bus stop is a block west of it"
+    measure: distance
+    from: bar-front.mid
+    to: bus-stop
+    expect: 80
+    at_most: true
+
+  - text: "the park is at the foot of the viaduct ramp (place.park)"
+    measure: distance
+    from: ramp-foot
+    to: park
+    expect: 21
+    at_most: true
+
+  - text: "the chemical plant is the whole of block 3 (place.chemical-plant)"
+    measure: same_rect
+    a: chemical-plant
+    b: block-3
+
+  - text: "the old folks' home is in block 1 (place.old-folks-home)"
+    measure: inside
+    what: home-front.mid
+    within: block-1
 
   # the club (printed in the chronicle: 400 m in a straight line, ~20 minutes)
   - text: "the club is 400 m in a straight line from where they woke"
