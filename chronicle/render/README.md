@@ -1,6 +1,6 @@
 # Rendered maps
 
-One PNG per storey of each building, plus the Foundry and the district. GM
+One PNG per storey of each building, plus the sites (the Foundry, the park, the chemical plant) and the district. GM
 versions here; player versions, without the GM layers, in
 [`handout/`](handout/), with the same file names.
 
@@ -19,6 +19,11 @@ python chronicle/maps/export_png.py --handout
 | Cellphone shop | `cellphone-shop-1-ground`, `cellphone-shop-2-second`, `cellphone-shop-3-third` |
 | Storefront church | `church-1-ground`, `church-2-second`, `church-3-third` |
 | Nightclub | `nightclub-1-ground`, `nightclub-2-mezzanine`, `nightclub-3-roof` |
+| Gas station (block 4) | `gas-station` |
+| Dive bar (block 6) | `dive-bar` |
+| Old folks' home (block 1) | `old-folks-home-1-ground`, `old-folks-home-2-second`, `old-folks-home-3-third` |
+| Park (block 2) | `park` |
+| Chemical plant (block 3) | `chemical-plant` |
 | The Foundry | `foundry` |
 | The whole district | `district` |
 

@@ -28,6 +28,10 @@ for. In 2002 this is not a good year.*
 Cal became a vampire and stopped counting, this is one of the Kettle's few
 Choleric sources outside the parlour.*
 
+**Drawn to scale (2026-11-22):** [`../maps/chemical-plant.yaml`](../maps/chemical-plant.yaml), the shed, the dock, the tanks, the hut and both gates. Player version: [`chemical-plant.handout.svg`](../maps/chemical-plant.handout.svg). Every room and position on it is the drawing's choice, and it is checked against the district map.
+
+![chemical plant, GM plan](../maps/chemical-plant.gm.svg)
+
 ## Who decides what happens here
 
 *The shift foreman, during the shift. After it, the guard in the hut, who is

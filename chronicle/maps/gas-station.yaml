@@ -1,0 +1,120 @@
+# The gas station, block 4, across the south street from the Foundry gate.
+#
+# Sources:
+#   places/place.gas-station.md (Toolkit p.28: the printed cast and the
+#     hunting rule; the canopy, the two pumps, the kiosk with its slot and the
+#     dark around it are invented there)
+#   maps/district.yaml (where the lot is)
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/gas-station.yaml
+#
+# SAME COORDINATES AS district.yaml and parlour.yaml: metres, north up. The
+# lot is the district's gas-station rectangle, checked against it.
+#
+# Everything here is placed except what the place file says: two pumps under
+# a canopy, a kiosk with bulletproof glass and a slot, and dark everywhere the
+# canopy's light does not reach. The printed rule gives stealth hunting -1
+# Difficulty everywhere except under the pump lights, so the light circle is
+# the one part of the drawing the rule depends on.
+
+title: The Gas Station — block 4
+subtitle: GM plan · open all night · one bright island across the street from the Foundry gate
+handout_subtitle: the gas station, as anyone filling up sees it
+scale_m: 5
+auto_legend: true
+footprint: [-100, -6, 25, 22]
+
+reference: { file: district.yaml, as: district }
+
+views:
+  - id: lot
+    title: The lot · north up · the Foundry gate is across the street, to the south-west
+    bounds: [-106, -10, -60, 23]
+    scale: 24
+    labels: all
+
+panel:
+  - { text: "The light and the dark", bold: true }
+  - { text: "Printed: \"Stealth-based hunting tests at -1 to Difficulty everywhere except right out under the lights by the pumps\" (Toolkit p.28)." }
+  - { text: "The circle is the canopy's light. Inside it, the attendant sees you. Outside it, nobody does." }
+  - { text: "At night the kiosk door stays locked. You pay through the slot." }
+  - " "
+  - { text: "On the police nights the two officers at the Foundry gate buy their coffee here (invented).", police: true }
+
+zones:
+  - { id: street, label: "S O U T H   S T R E E T   ·   the Foundry gate is across it", rect: [-106, 16, 46, 7], style: street }
+  - { id: side-street, label: "", rect: [-106, -10, 6, 26], style: street }
+
+rooms:
+  - id: lot
+    label: ""
+    no_label: true
+    rect: [-100, -6, 25, 22]
+    floor: yard
+    container: true
+    sides: { north: fence, east: fence }
+    src: placed
+
+  - { id: store, label: STOREROOM, rect: [-100, -6, 10, 3], floor: dark, src: placed }
+  - { id: kiosk, label: KIOSK, rect: [-100, -3, 10, 4], floor: dry, src: invented,
+      notes: [behind bulletproof glass] }
+  - { id: canopy, label: CANOPY, rect: [-95, 4, 16, 8], floor: outside, src: invented,
+      label_at: [-87, 5.2] }
+
+doors:
+  - { id: entrance, between: [lot, outside], at: [[-92, 16], [-84, 16]], kind: opening, src: placed }
+  - { id: kiosk-door, label: "door · locked at night", between: [kiosk, outside], at: [[-99.4, 1], [-98.2, 1]],
+      kind: door, label_at: [-105.6, 2.8], src: placed }
+  - { id: slot, label: "THE SLOT · bulletproof glass", between: [kiosk, outside], at: [[-97.6, 1], [-90.4, 1]],
+      kind: window, label_at: [-96.5, 3.0], src: invented }
+  - { id: store-door, between: [store, kiosk], at: [[-94, -3], [-93, -3]], kind: door, src: placed }
+
+markers:
+  - { id: pump-1, label: "pump 1", at: [-91, 8], symbol: square, src: invented, label_at: [-93.6, 10.6] }
+  - { id: pump-2, label: "pump 2", at: [-83, 8], symbol: square, src: invented, label_at: [-85.6, 10.6] }
+  - { id: attendant, label: "the night attendant", at: [-95, -1], symbol: body, src: invented,
+      label_at: [-88.5, -1.6] }
+  - { id: dumpster, label: "dumpster · the dogs", at: [-77, -4], symbol: square, src: invented,
+      label_at: [-74.5, -6.5] }
+  - { id: dogs, label: "dogs", at: [-78, -1.5], symbol: body, src: invented, layer: gm }
+
+areas:
+  - { id: canopy-light, style: light, at: [-87, 8], r: 9, src: invented }
+
+claims:
+  - text: "the lot is where the district map puts it"
+    measure: same_rect
+    a: lot
+    b: district:gas-station
+
+  - text: "two pumps under the canopy"
+    measure: count
+    symbol: square
+    within: canopy
+    expect: 2
+
+  - text: "the kiosk opens on the forecourt, through the slot"
+    measure: door_between
+    a: kiosk
+    b: outside
+
+  - text: "pump 1 is under the lights, where the printed -1 does not apply"
+    measure: distance
+    from: pump-1
+    to: canopy-light
+    expect: 9
+    at_most: true
+
+  - text: "pump 2 is under the lights too"
+    measure: distance
+    from: pump-2
+    to: canopy-light
+    expect: 9
+    at_most: true
+
+  - text: "the dumpster is out of the canopy's light (more than 9 m from its centre)"
+    measure: distance
+    from: dumpster
+    to: canopy-light
+    expect: 9
+    at_least: true

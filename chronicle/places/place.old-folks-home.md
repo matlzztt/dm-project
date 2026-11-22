@@ -25,6 +25,10 @@ people who left the East Side when the mills closed.*
 
 **Feeding here.** Melancholy empowers Fortitude and Obfuscate *(core p.227)*.
 
+**Drawn to scale (2026-11-22):** [`../maps/old-folks-home.yaml`](../maps/old-folks-home.yaml), three storeys: the night desk on the ground floor, five wards of four on each floor above. Player version: [`old-folks-home.handout.svg`](../maps/old-folks-home.handout.svg). Every room and position on it is the drawing's choice, and it is checked against the district map.
+
+![old folks home, GM plan](../maps/old-folks-home.gm.svg)
+
 ## Who decides what happens here
 
 *The night nurse, alone, until six. She has more beds than she can check and

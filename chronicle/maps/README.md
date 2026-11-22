@@ -67,6 +67,8 @@ made, so nobody later reads it as a fact.
 | [`district`](district.yaml) | `places/floor-plans.md`, "Where you wake up" and its corrections, and the distances table. Same coordinates as the parlour, and checked against six other plans |
 | [`parlour-flats`](parlour-flats.yaml), [`cellphone-shop-flats`](cellphone-shop-flats.yaml), [`church-flats`](church-flats.yaml) | The second and third floors. The text says only "flats above", so every room is placed. Each is checked against its ground plan |
 | [`nightclub-upper`](nightclub-upper.yaml) | The mezzanine (`place.nightclub.md`) and the roof. Checked against the club's ground plan |
+| [`gas-station`](gas-station.yaml), [`dive-bar`](dive-bar.yaml), [`park`](park.yaml), [`chemical-plant`](chemical-plant.yaml) | The four new places in blocks 4, 6, 2 and 3: each one's `places/place.*.md`. Same coordinates as the district map, and checked against it |
+| [`old-folks-home`](old-folks-home.yaml) | Block 1, three storeys: `places/place.old-folks-home.md`. Checked against the district map, including its forty beds |
 
 ## Site plans
 
@@ -151,7 +153,7 @@ python chronicle/maps/export_png.py --handout  player versions, into chronicle/r
 ```
 
 This checks every spec, then writes one PNG per storey of each building, plus
-the Foundry and the district: 18 maps. A spec with `levels:` gives one PNG per
+the Foundry and the district: 25 maps. A spec with `levels:` gives one PNG per
 level. The PNGs are screenshots of the SVGs taken by headless Microsoft Edge at
 twice the drawing's size (set `EDGE_PATH` if Edge is elsewhere). They are
 derived, like the SVGs: edit the YAML and run it again. The list of maps is

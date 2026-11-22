@@ -1,0 +1,135 @@
+# The park, block 2, behind the Squat and the church, at the foot of the ramp.
+#
+# Sources:
+#   places/place.park.md (Toolkit p.33: the printed cast and the hunting rule.
+#     Invented there: a softball diamond with a chain-link backstop, a field
+#     house with the windows boarded, four benches, two working lights, the
+#     bleachers and the dugout from its d6)
+#   people/person.justin-kucharski.md (he walks the dogs here; Matheus,
+#     2026-11-22)
+#   maps/district.yaml (the park fills most of block 2)
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/park.yaml
+#
+# SAME COORDINATES AS district.yaml: metres, north up. The viaduct ramp
+# climbs out of the basin from the street on the north edge. The Squat and
+# the church face the north street, along the south edge.
+#
+# Every position is placed. The diamond is drawn at a real softball size:
+# 60 ft (18.3 m) between bases.
+
+title: The Park — block 2
+subtitle: GM plan · the only open ground in the Kettle · darker than the streets around it
+handout_subtitle: the park, as anyone walking a dog sees it
+scale_m: 10
+auto_legend: true
+footprint: [-15, -89.2, 55, 42.6]
+
+reference: { file: district.yaml, as: district }
+
+views:
+  - id: site
+    title: The park · north up · the ramp is north, the Squat and the church south
+    bounds: [-20, -114, 45, -40]
+    scale: 12
+    grid: 5
+    labels: all
+
+panel:
+  - { text: "Open ground", bold: true }
+  - { text: "Printed: \"Gangrel add one die to pools for hunting tests here\" (Toolkit p.33). Nobody in the coterie is Gangrel." }
+  - { text: "No walls and no doors. A scene here is a conversation you can walk away from." }
+  - { text: "Two lights work. Everything outside their circles is darker than the street." }
+  - { text: "Justin Kucharski walks the dogs here at odd hours (Matheus, 2026-11-22)." }
+
+zones:
+  - { id: far-north-street, label: "", rect: [-20, -109.2, 65, 20], style: street }
+  - { id: ramp, label: "VIADUCT RAMP · up and out, to the club", rect: [5, -114, 10, 4.8], style: street,
+      label_at: [16, -110.6] }
+  - { id: north-street, label: "N O R T H   S T R E E T   ·   the Squat and the church across it", rect: [-20, -46.6, 65, 6.6],
+      style: street }
+
+rooms:
+  - id: park
+    label: ""
+    no_label: true
+    rect: [-15, -89.2, 55, 42.6]
+    floor: yard
+    container: true
+    stroke: 1
+    src: placed
+
+  - { id: infield, label: "INFIELD", rect: [-5, -80, 18.3, 18.3], floor: open, stroke: 1, src: invented,
+      notes: [60 ft bases] }
+  - { id: field-house, label: "FIELD HOUSE", rect: [25, -62, 10, 6], floor: dark, stroke: 2, src: invented,
+      notes: [windows boarded] }
+  - { id: dugout-1, label: "", no_label: true, rect: [-12, -73, 2, 5], floor: dark, stroke: 1, src: invented }
+  - { id: dugout-2, label: "", no_label: true, rect: [-2, -59.5, 5, 2], floor: dark, stroke: 1, src: invented }
+
+doors:
+  - { id: field-house-door, between: [field-house, outside], at: [[29, -56], [31, -56]], kind: door, src: placed }
+
+markers:
+  - { id: bleachers, label: "bleachers", at: [-10, -79], symbol: square, src: invented, label_at: [-14.4, -81.2] }
+  - { id: bench-1, label: "", at: [30, -85], symbol: chair, src: invented }
+  - { id: bench-2, label: "benches", at: [34, -85], symbol: chair, src: invented, label_at: [35.5, -86.8] }
+  - { id: bench-3, label: "", at: [18, -49], symbol: chair, src: invented }
+  - { id: bench-4, label: "", at: [22, -49], symbol: chair, src: invented }
+  - { id: light-1, label: "light", at: [20, -72], symbol: circle, src: invented, label_at: [21.6, -73.8] }
+  - { id: light-2, label: "light", at: [32, -50], symbol: circle, src: invented, label_at: [33.6, -51.8] }
+  - { id: justin, label: "Justin and the dogs, at odd hours", at: [28, -78], symbol: body, src: decided,
+      label_at: [17, -95] }
+  - { id: home-plate, label: "home", at: [-4.5, -62.2], symbol: square, src: invented, label_at: [-3.8, -63.4] }
+
+areas:
+  - { id: light-1-circle, style: light, at: [20, -72], r: 8, src: invented }
+  - { id: light-2-circle, style: light, at: [32, -50], r: 8, src: invented }
+
+paths:
+  - { id: backstop, style: upper, src: invented, label: "backstop · chain-link",
+      points: [[-9, -66], [-9, -58], [-1, -58]], label_at: [-14.4, -55.6] }
+  - { id: to-squat, style: route, src: placed, label: "to the Squat's front, across the street",
+      points: [[5, -48], [5, -41]], label_at: [6, -43] }
+
+claims:
+  - text: "the park is where the district map puts it"
+    measure: same_rect
+    a: park
+    b: district:park
+
+  - text: "at the foot of the viaduct ramp"
+    measure: distance
+    from: district:ramp-foot
+    to: park
+    expect: 21
+    at_most: true
+
+  - text: "a softball diamond: 60 ft (18.3 m) between bases"
+    measure: size
+    of: infield
+    expect: [18.3, 18.3]
+    tolerance: 0.03
+
+  - text: "four benches"
+    measure: count
+    symbol: chair
+    within: park
+    expect: 4
+
+  - text: "two working lights"
+    measure: count
+    symbol: circle
+    within: park
+    expect: 2
+
+  - text: "Justin walks the dogs here (Matheus, 2026-11-22)"
+    measure: inside
+    what: justin
+    within: park
+
+  - text: "Justin is outside the nearer light's circle: darker than the street"
+    measure: distance
+    from: justin
+    to: light-1-circle
+    expect: 8
+    at_least: true

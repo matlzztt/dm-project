@@ -1594,6 +1594,31 @@ stay their main places. The bar and the park are where they are at night.
 
 **Invented, in italics:** one line each in the two places' d6 tables.
 
+## The five new places drawn to scale (2026-11-22)
+
+Each of the five places adopted the same day now has a plan in `maps/`, in the
+district map's coordinates and checked against it: `gas-station`, `dive-bar`,
+`old-folks-home` (three storeys), `park` and `chemical-plant`. They are in the
+PNG export too, GM and handout.
+
+**From the place files** (invented there, in italics), and checked on the
+drawings: the gas station's two pumps under a lit canopy and the kiosk's slot;
+the dive bar's long room, its back room with the pool table, and Vic at the
+bar; the old folks' home's three storeys, **forty beds** and one night nurse,
+and its fire-stair door; the park's diamond, field house, four benches and two
+lights, and Justin; the chemical plant's shed, loading dock, tanks, guard hut
+and back gate.
+
+**Printed:** only each place's cast and hunting rule, quoted in the side panel.
+
+**Placed by the drawing:** every room, size and position. The forty beds are
+drawn as five wards of four on the two upper floors, because a convent
+school's classrooms make wards. The park's diamond is drawn at a real softball
+size, 60 ft between bases.
+
+**Renderer:** `distance` takes `at_least`; light `areas` can be measured; and a
+`reference:` now brings in the other plan's zones and areas too.
+
 ## Reproduce the raw draw
 
 ```bash

@@ -149,7 +149,7 @@ def nearest(p, r):
 
 
 def find(spec, oid):
-    for coll in ("rooms", "doors", "stairs", "markers", "zones", "paths"):
+    for coll in ("rooms", "doors", "stairs", "markers", "zones", "paths", "areas"):
         for it in spec.get(coll, []):
             if it["id"] == oid:
                 return it
@@ -171,6 +171,8 @@ def check_claims(spec):
             got = math.dist(a, b)
             if c.get("at_most"):
                 ok = got <= c["expect"]
+            elif c.get("at_least"):
+                ok = got >= c["expect"]
             else:
                 ok = abs(got - c["expect"]) <= c["expect"] * tol
             out.append((ok, f'"{c["text"]}": drawn {got:.1f} m'))
@@ -816,7 +818,7 @@ def reference_items(spec, base_dir):
     refs = spec.get("reference") or []
     if isinstance(refs, dict):
         refs = [refs]
-    out = {coll: [] for coll in ("rooms", "doors", "stairs", "markers", "paths")}
+    out = {coll: [] for coll in ("rooms", "doors", "stairs", "markers", "paths", "zones", "areas")}
     for ref in refs:
         other = yaml.safe_load((base_dir / ref["file"]).read_text(encoding="utf-8"))
         dx, dy = ref.get("offset", [0, 0])

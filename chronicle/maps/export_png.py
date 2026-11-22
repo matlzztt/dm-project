@@ -43,6 +43,13 @@ MAPS = [
     ("nightclub-1-ground", "nightclub.yaml", None),
     ("nightclub-2-mezzanine", "nightclub-upper.yaml", "mezzanine"),
     ("nightclub-3-roof", "nightclub-upper.yaml", "roof"),
+    ("gas-station", "gas-station.yaml", None),
+    ("dive-bar", "dive-bar.yaml", None),
+    ("old-folks-home-1-ground", "old-folks-home.yaml", "ground"),
+    ("old-folks-home-2-second", "old-folks-home.yaml", "second"),
+    ("old-folks-home-3-third", "old-folks-home.yaml", "third"),
+    ("park", "park.yaml", None),
+    ("chemical-plant", "chemical-plant.yaml", None),
     ("foundry", "foundry-site.yaml", None),
     ("district", "district.yaml", None),
 ]

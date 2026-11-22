@@ -27,6 +27,10 @@ south; the husbands are not.*
 
 **Feeding here.** Phlegmatic empowers Auspex and Dominate *(core p.227)*.
 
+**Drawn to scale (2026-11-22):** [`../maps/dive-bar.yaml`](../maps/dive-bar.yaml), the long room, the back room and Vic at the bar. Player version: [`dive-bar.handout.svg`](../maps/dive-bar.handout.svg). Every room and position on it is the drawing's choice, and it is checked against the district map.
+
+![dive bar, GM plan](../maps/dive-bar.gm.svg)
+
 ## Who decides what happens here
 
 *The bartender. He has poured for the same faces for twenty years and knows

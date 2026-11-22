@@ -26,6 +26,10 @@ around it, and the viaduct ramp climbs out of the basin along its north edge.*
 
 **Feeding here.** Sanguine empowers Blood Sorcery and Presence *(core p.227)*.
 
+**Drawn to scale (2026-11-22):** [`../maps/park.yaml`](../maps/park.yaml), the diamond, the field house, the two lights and the benches. Player version: [`park.handout.svg`](../maps/park.handout.svg). Every room and position on it is the drawing's choice, and it is checked against the district map.
+
+![park, GM plan](../maps/park.gm.svg)
+
 ## Who decides what happens here
 
 *Nobody. The Park District cuts the grass twice a summer.*

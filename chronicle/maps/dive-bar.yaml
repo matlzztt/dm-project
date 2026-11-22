@@ -1,0 +1,112 @@
+# The dive bar, block 6, on the south street where the bus route leaves.
+#
+# Sources:
+#   places/place.dive-bar.md (Toolkit p.24: the printed cast and the hunting
+#     rule; the long room, the bar down one side, the Old Style sign, the
+#     jukebox and the back room with the pool table are invented there)
+#   people/person.vic-evans.md (he drinks here most nights; Matheus, 2026-11-22)
+#   maps/district.yaml (where the building is)
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/dive-bar.yaml
+#
+# SAME COORDINATES AS district.yaml: metres, north up. The front is on the
+# south street. The building is one 25 ft lot (7.6 m) by 20 m, checked
+# against the district map. One storey: the text gives no flats above.
+
+title: The Dive Bar — block 6
+subtitle: GM plan · a long dark room · every regular is missed
+handout_subtitle: the bar, as a regular sees it
+scale_m: 5
+auto_legend: true
+footprint: [81, -4, 7.6, 20]
+
+reference: { file: district.yaml, as: district }
+
+views:
+  - id: ground
+    title: Ground floor · north up · the bus stop is a block west
+    bounds: [76, -8, 94, 21]
+    scale: 32
+    labels: all
+
+panel:
+  - { text: "The regulars", bold: true }
+  - { text: "Printed: \"Folks notice if regulars go missing; someone looking into a death here gains two dice on Investigation\" (Toolkit p.24)." }
+  - { text: "Vic Evans drinks here most nights, until the bartender sends him home. He repeats what he hears to whoever buys the next round." }
+  - { text: "The +2 dice belong to whoever comes asking: Duchesne, Ybarra, or someone the Camarilla sends.", layer: gm }
+
+zones:
+  - { id: street, label: "S O U T H   S T R E E T", rect: [76, 16.6, 18, 4.4], style: street, label_at: [89.5, 20.4] }
+
+rooms:
+  - { id: bar-room, label: BAR, rect: [81, 4, 7.6, 12], floor: dark, src: invented,
+      notes: [a long dark room] }
+  - { id: toilets, label: WC, rect: [81, 1, 2.8, 3], floor: dry, src: placed }
+  - { id: passage, label: "", no_label: true, rect: [83.8, 1, 2, 3], floor: dry, src: placed }
+  - { id: store, label: KEGS, rect: [85.8, 1, 2.8, 3], floor: dry, src: placed }
+  - { id: back-room, label: BACK ROOM, rect: [81, -4, 7.6, 5], floor: dark, src: invented,
+      notes: [pool table · torn felt] }
+
+doors:
+  - { id: front-door, label: door, between: [bar-room, outside], at: [[83.8, 16], [85.0, 16]],
+      kind: door, label_at: [84.0, 19.4], src: placed }
+  - { id: front-window, label: "window · the Old Style sign", between: [bar-room, outside],
+      at: [[81.4, 16], [83.4, 16]], kind: window, label_at: [76.4, 18.0], src: invented }
+  - { id: bar-passage, between: [bar-room, passage], at: [[84.0, 4], [85.6, 4]], kind: opening, src: placed }
+  - { id: passage-back, between: [passage, back-room], at: [[84.0, 1], [85.6, 1]], kind: door, src: placed }
+  - { id: toilet-door, between: [toilets, passage], at: [[83.8, 1.8], [83.8, 3.2]], kind: door, src: placed }
+  - { id: store-door, between: [store, passage], at: [[85.8, 1.8], [85.8, 3.2]], kind: door, src: placed }
+  - { id: back-door, label: "back door · the yard", between: [back-room, outside], at: [[86.6, -4], [87.8, -4]],
+      kind: door, label_at: [88.9, -4.6], src: placed }
+
+markers:
+  - { id: bar-counter, label: "the bar, down one side", at: [87.9, 10], symbol: square, src: invented,
+      label_at: [89.2, 10.2] }
+  - { id: bartender, label: "the bartender", at: [87.3, 7.0], symbol: body, src: invented,
+      label_at: [89.2, 7.2] }
+  - { id: vic, label: "Vic, most nights", at: [86.4, 11.5], symbol: body, src: decided,
+      label_at: [89.2, 12.8] }
+  - { id: jukebox, label: "jukebox · nothing newer than the mill", at: [81.6, 13.5], symbol: square,
+      src: invented, label_at: [76.3, 14.9] }
+  - { id: pool-table, label: "", at: [84.8, -1.5], symbol: bed, src: invented }
+
+claims:
+  - text: "the front door is the district map's door on the south street"
+    measure: distance
+    from: front-door.mid
+    to: district:bar-front.mid
+    expect: 0.1
+    at_most: true
+
+  - text: "the bar room lies inside the district map's building"
+    measure: covers
+    over: district:dive-bar
+    under: bar-room
+    expect: 1.0
+
+  - text: "... and so does the back room"
+    measure: covers
+    over: district:dive-bar
+    under: back-room
+    expect: 1.0
+
+  - text: "one lot wide, ~7.6 x 20 m"
+    measure: size
+    of: [bar-room, toilets, passage, store, back-room]
+    expect: [7.6, 20]
+    tolerance: 0.02
+
+  - text: "the bar runs down one side of the long room"
+    measure: inside
+    what: bar-counter
+    within: bar-room
+
+  - text: "a back room with a pool table"
+    measure: inside
+    what: pool-table
+    within: back-room
+
+  - text: "Vic drinks here (Matheus, 2026-11-22)"
+    measure: inside
+    what: vic
+    within: bar-room

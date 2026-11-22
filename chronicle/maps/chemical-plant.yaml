@@ -1,0 +1,147 @@
+# The chemical plant, block 3, the whole block. A site plan.
+#
+# Sources:
+#   places/place.chemical-plant.md (Toolkit p.26: the printed cast and the
+#     hunting rule. Invented there: it mixes and drums industrial solvents,
+#     tanks behind a chain-link fence, a loading dock, a guard hut, one shift
+#     most nights; from its d6, a back gate where cars with Indiana plates
+#     wait after the shift)
+#   maps/district.yaml (the plant is all of block 3; its front gate is on the
+#     north street)
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/chemical-plant.yaml
+#
+# SAME COORDINATES AS district.yaml: metres, north up. The front gate is on
+# the south side, on the north street; the back gate is on the north side,
+# on the street at the foot of the basin slope.
+#
+# Every building and position here is placed.
+
+title: The Chemical Plant — block 3
+subtitle: GM plan · one shift most nights · the food is here and it hurts
+handout_subtitle: the plant, from the fence
+scale_m: 10
+auto_legend: true
+footprint: [73.34, -89.2, 76.2, 42.6]
+
+reference: { file: district.yaml, as: district }
+
+views:
+  - id: site
+    title: The site · north up · the front gate is south, on the north street
+    bounds: [68, -96, 156, -40]
+    scale: 10
+    grid: 5
+    labels: all
+
+panel:
+  - { text: "One shift, and the guard", bold: true }
+  - { text: "Printed: drinking from long-term workers here can mean heavy-metal poisoning: \"Up to 5 Superficial damage that slowly chelates out; only mend one point per night, and only after going to Hunger 5\" (Toolkit p.26)." }
+  - { text: "The guard in the hut is the safe meal. The men on the loading dock are not." }
+  - { text: "Printed: \"Alchemical scrounging tests here take -1 to Difficulty\". That matters to a thin-blood alchemist: Cal is one." }
+  - " "
+  - { text: "The printed cast includes \"mobsters disposing of corpses\". That line is left unused on purpose. Who they are is Matheus's.", layer: gm }
+
+zones:
+  - { id: far-north-street, label: "street · the basin slope beyond", rect: [68, -96, 88, 6.8], style: street }
+  - { id: north-street, label: "N O R T H   S T R E E T", rect: [68, -46.6, 88, 6.6], style: street }
+
+rooms:
+  - id: yard
+    label: ""
+    no_label: true
+    rect: [73.34, -89.2, 76.2, 42.6]
+    floor: yard
+    container: true
+    sides: { north: fence, east: fence, south: fence, west: fence }
+    src: placed
+
+  - { id: shed, label: "MIXING SHED", rect: [76, -86, 30, 18], floor: dark, stroke: 3, src: invented,
+      notes: [solvents mixed and drummed] }
+  - { id: dock, label: "LOADING DOCK", rect: [76, -68, 30, 5], floor: porch, src: invented }
+  - { id: drum-yard, label: "DRUM YARD", rect: [110, -86, 22, 13], floor: outside, src: placed }
+  - id: bund
+    label: ""
+    no_label: true
+    rect: [110, -71, 22, 8]
+    floor: yard
+    container: true
+    sides: { north: wall, east: wall, south: wall, west: wall }
+    src: placed
+  - { id: tank-1, label: T1, rect: [111.5, -69.5, 4, 5], floor: dry, stroke: 2, src: invented }
+  - { id: tank-2, label: T2, rect: [116.5, -69.5, 4, 5], floor: dry, stroke: 2, src: invented }
+  - { id: tank-3, label: T3, rect: [121.5, -69.5, 4, 5], floor: dry, stroke: 2, src: invented }
+  - { id: tank-4, label: T4, rect: [126.5, -69.5, 4, 5], floor: dry, stroke: 2, src: invented }
+  - { id: office, label: OFFICE, rect: [80, -58, 16, 9], floor: dry, stroke: 2, src: placed }
+  - { id: hut, label: HUT, rect: [137, -52, 4, 3.5], floor: dry, stroke: 2, src: invented,
+      label_at: [139, -53] }
+
+doors:
+  - { id: front-gate, label: "FRONT GATE", between: [yard, outside], at: [[140, -46.6], [146, -46.6]],
+      kind: gate, label_at: [140, -43.2], src: placed }
+  - { id: back-gate, label: "BACK GATE · cars after the shift", between: [yard, outside], at: [[78, -89.2], [84, -89.2]],
+      kind: gate, label_at: [85, -90.6], src: invented }
+  - { id: dock-door, label: "roll-up door", between: [shed, dock], at: [[84, -68], [98, -68]], kind: opening,
+      label_at: [99, -66.8], src: placed }
+  - { id: office-door, between: [office, outside], at: [[87, -49], [89, -49]], kind: door, src: placed }
+  - { id: hut-door, between: [hut, outside], at: [[137, -50.8], [137, -49.6]], kind: door, src: placed }
+
+markers:
+  - { id: guard, label: "the guard, asleep with the TV on", at: [139.6, -50.2], symbol: body,
+      src: invented, label_at: [112, -55.4] }
+  - { id: crew-1, label: "third shift on the dock", at: [82, -65.5], symbol: body, src: invented,
+      label_at: [76.5, -61.3] }
+  - { id: crew-2, label: "", at: [86, -65.5], symbol: body, src: invented }
+  - { id: crew-3, label: "", at: [90, -65.5], symbol: body, src: invented }
+  - { id: leak, label: "a drum that leaks", at: [118, -80], symbol: square, src: invented,
+      label_at: [119.6, -79.6] }
+  - { id: cut, label: "fence cut, neatly", at: [149.2, -78], symbol: square, src: invented,
+      outside: true, layer: gm, label_at: [138, -75.6] }
+
+paths:
+  - { id: trucks, style: route, src: placed, label: "trucks: in at the front, out at the front",
+      points: [[143, -42], [143, -58], [100, -60], [100, -64]], label_at: [108, -61] }
+
+claims:
+  - text: "the plant is the whole of block 3"
+    measure: same_rect
+    a: yard
+    b: district:block-3
+
+  - text: "the front gate is the district map's gate on the north street"
+    measure: distance
+    from: front-gate.mid
+    to: district:plant-gate.mid
+    expect: 0.1
+    at_most: true
+
+  - text: "the guard hut is by the front gate"
+    measure: distance
+    from: hut
+    to: front-gate.mid
+    expect: 6
+    at_most: true
+
+  - text: "the back gate is on the far side from the guard: more than 60 m away"
+    measure: distance
+    from: back-gate.mid
+    to: hut
+    expect: 60
+    at_least: true
+
+  - text: "the loading dock opens off the mixing shed"
+    measure: door_between
+    a: shed
+    b: dock
+
+  - text: "the tanks stand inside the bund: the west end, T1"
+    measure: covers
+    over: bund
+    under: tank-1
+    expect: 1.0
+
+  - text: "... and the east end, T4"
+    measure: covers
+    over: bund
+    under: tank-4
+    expect: 1.0

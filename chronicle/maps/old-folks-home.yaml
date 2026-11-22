@@ -1,0 +1,181 @@
+# The old folks' home, block 1, facing the north street. Three storeys.
+#
+# Sources:
+#   places/place.old-folks-home.md (Toolkit p.32: the printed cast and the
+#     hunting rule. Invented there: a three-storey brick building that was a
+#     convent school, a ramp bolted onto the front steps, one night nurse at
+#     the desk, forty beds, two aides, and a fire-stair door that does not
+#     latch, from its d6)
+#   maps/district.yaml (where the building is)
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/old-folks-home.yaml
+#
+# SAME COORDINATES AS district.yaml: metres, north up. The front is the SOUTH
+# side, on the north street (y = -46.6); the back faces north. The building
+# is the district's 30 x 29.4 m rectangle, checked against it.
+#
+# Every room is placed. The one shape the text gives is the forty beds: a
+# convent school's classrooms make wards of four, five wards a floor on the
+# two upper floors. The second and third floors are the same, so the third
+# reuses the second's rooms with a YAML anchor.
+
+title: The Old Folks' Home — block 1
+subtitle: GM plan · a convent school once · forty beds, one night nurse
+handout_subtitle: the home, as a visitor sees it
+scale_m: 5
+auto_legend: true
+checks_title: Checks, measured on these plans and the district map
+footprint: [-100, -76, 30, 29.4]
+
+reference: { file: district.yaml, as: district }
+
+view:
+  bounds: [-103, -79, -45, -42]
+  scale: 15
+
+zones:
+  - { id: street, label: "N O R T H   S T R E E T", rect: [-103, -46.6, 58, 4.6], style: street, label_at: [-64, -43.4] }
+
+levels:
+  - id: ground
+    title: Ground floor · the night desk sees the front door
+    rooms:
+      - { id: kitchen, label: KITCHEN, rect: [-100, -76, 10, 12.5], floor: dry, src: placed }
+      - { id: day-room, label: DAY ROOM, rect: [-90, -76, 20, 12.5], floor: dry, src: placed,
+          notes: [TV · chairs in a ring] }
+      - { id: corridor, label: CORRIDOR, rect: [-100, -63.5, 30, 2.4], floor: dry, src: placed,
+          label_at: [-85, -61.8] }
+      - { id: office, label: OFFICE, rect: [-100, -61.1, 10, 14.5], floor: dry, src: placed,
+          notes: [the files] }
+      - { id: lobby, label: LOBBY, rect: [-90, -61.1, 10, 14.5], floor: dry, src: placed }
+      - { id: stair-hall, label: DESK, rect: [-80, -61.1, 5, 14.5], floor: dry, src: invented,
+          notes: [night desk] }
+      - { id: bath, label: BATH, rect: [-75, -61.1, 5, 7], floor: dry, src: placed }
+      - { id: store, label: STORE, rect: [-75, -54.1, 5, 7.5], floor: dry, src: placed,
+          notes: [the drugs cabinet] }
+    stairs:
+      - { id: stair, label: "", rect: [-79.5, -59.5, 4, 6], src: placed }
+      - { id: ramp, label: "ramp · bolted on", rect: [-91, -46.4, 8, 1.6], src: invented }
+    doors:
+      - { id: front-door, label: "FRONT DOOR", between: [lobby, outside], at: [[-86, -46.6], [-84, -46.6]],
+          kind: door, label_at: [-83.2, -43.6], src: placed }
+      - { id: lobby-desk, between: [lobby, stair-hall], at: [[-80, -52], [-80, -50.8]], kind: opening, src: placed }
+      - { id: lobby-corr, between: [lobby, corridor], at: [[-88, -61.1], [-82, -61.1]], kind: opening, src: placed }
+      - { id: office-corr, between: [office, corridor], at: [[-96, -61.1], [-94.8, -61.1]], kind: door, src: placed }
+      - { id: desk-corr, between: [stair-hall, corridor], at: [[-79, -61.1], [-76, -61.1]], kind: opening, src: placed }
+      - { id: bath-corr, between: [bath, corridor], at: [[-74, -61.1], [-72.5, -61.1]], kind: door, src: placed }
+      - { id: store-desk, between: [store, stair-hall], at: [[-75, -50], [-75, -48.8]], kind: door, src: placed }
+      - { id: kitchen-corr, between: [kitchen, corridor], at: [[-96, -63.5], [-94.8, -63.5]], kind: door, src: placed }
+      - { id: day-corr, between: [day-room, corridor], at: [[-86, -63.5], [-82, -63.5]], kind: opening, src: placed }
+      - { id: kitchen-day, between: [kitchen, day-room], at: [[-90, -72], [-90, -70.5]], kind: door, src: placed }
+      - &fire-door { id: fire-door, label: "fire stair · the door doesn't latch", between: [corridor, outside],
+          at: [[-70, -63.3], [-70, -61.3]], kind: door, label_at: [-69.4, -64.2], src: invented }
+      - { id: day-window, between: [day-room, outside], at: [[-86, -76], [-74, -76]], kind: window, src: placed }
+    markers:
+      - { id: nurse, label: "the night nurse, alone until six", at: [-77.5, -50.5], symbol: body,
+          src: invented, label_at: [-69.4, -44.0] }
+
+  - id: second
+    title: Second floor · five wards of four
+    rooms: &ward-rooms
+      - { id: ward-1, label: WARD 1, rect: [-100, -76, 10, 12.5], floor: dry, src: placed }
+      - { id: ward-2, label: WARD 2, rect: [-90, -76, 10, 12.5], floor: dry, src: placed }
+      - { id: ward-3, label: WARD 3, rect: [-80, -76, 10, 12.5], floor: dry, src: placed }
+      - { id: corridor, label: CORRIDOR, rect: [-100, -63.5, 30, 2.4], floor: dry, src: placed,
+          label_at: [-85, -61.8] }
+      - { id: ward-4, label: WARD 4, rect: [-100, -61.1, 10, 14.5], floor: dry, src: placed }
+      - { id: ward-5, label: WARD 5, rect: [-90, -61.1, 10, 14.5], floor: dry, src: placed }
+      - { id: stair-hall, label: STAIR, rect: [-80, -61.1, 5, 14.5], floor: dry, src: placed }
+      - { id: bath, label: BATH, rect: [-75, -61.1, 5, 7], floor: dry, src: placed }
+      - { id: linen, label: LINEN, rect: [-75, -54.1, 5, 7.5], floor: dry, src: placed }
+    stairs: &ward-stairs
+      - { id: stair, label: "", rect: [-79.5, -59.5, 4, 6], src: placed }
+    doors: &ward-doors
+      - { id: w1-door, between: [ward-1, corridor], at: [[-96, -63.5], [-94.8, -63.5]], kind: door, src: placed }
+      - { id: w2-door, between: [ward-2, corridor], at: [[-86, -63.5], [-84.8, -63.5]], kind: door, src: placed }
+      - { id: w3-door, between: [ward-3, corridor], at: [[-76, -63.5], [-74.8, -63.5]], kind: door, src: placed }
+      - { id: w4-door, between: [ward-4, corridor], at: [[-96, -61.1], [-94.8, -61.1]], kind: door, src: placed }
+      - { id: w5-door, between: [ward-5, corridor], at: [[-86, -61.1], [-84.8, -61.1]], kind: door, src: placed }
+      - { id: stair-corr, between: [stair-hall, corridor], at: [[-79, -61.1], [-76, -61.1]], kind: opening, src: placed }
+      - { id: bath-corr, between: [bath, corridor], at: [[-74, -61.1], [-72.5, -61.1]], kind: door, src: placed }
+      - { id: linen-stair, between: [linen, stair-hall], at: [[-75, -50], [-75, -48.8]], kind: door, src: placed }
+      - *fire-door
+      - { id: w1-window, between: [ward-1, outside], at: [[-97, -76], [-93, -76]], kind: window, src: placed }
+      - { id: w2-window, between: [ward-2, outside], at: [[-87, -76], [-83, -76]], kind: window, src: placed }
+      - { id: w3-window, between: [ward-3, outside], at: [[-77, -76], [-73, -76]], kind: window, src: placed }
+      - { id: w4-window, between: [ward-4, outside], at: [[-97, -46.6], [-93, -46.6]], kind: window, src: placed }
+      - { id: w5-window, between: [ward-5, outside], at: [[-87, -46.6], [-83, -46.6]], kind: window, src: placed }
+    markers: &ward-beds
+      - { id: b1a, label: "", at: [-97.5, -73], symbol: bed, src: invented }
+      - { id: b1b, label: "", at: [-92.5, -73], symbol: bed, src: invented }
+      - { id: b1c, label: "", at: [-97.5, -68], symbol: bed, src: invented }
+      - { id: b1d, label: "", at: [-92.5, -68], symbol: bed, src: invented }
+      - { id: b2a, label: "", at: [-87.5, -73], symbol: bed, src: invented }
+      - { id: b2b, label: "", at: [-82.5, -73], symbol: bed, src: invented }
+      - { id: b2c, label: "", at: [-87.5, -68], symbol: bed, src: invented }
+      - { id: b2d, label: "", at: [-82.5, -68], symbol: bed, src: invented }
+      - { id: b3a, label: "", at: [-77.5, -73], symbol: bed, src: invented }
+      - { id: b3b, label: "", at: [-72.5, -73], symbol: bed, src: invented }
+      - { id: b3c, label: "", at: [-77.5, -68], symbol: bed, src: invented }
+      - { id: b3d, label: "", at: [-72.5, -68], symbol: bed, src: invented }
+      - { id: b4a, label: "", at: [-97.5, -57], symbol: bed, src: invented }
+      - { id: b4b, label: "", at: [-92.5, -57], symbol: bed, src: invented }
+      - { id: b4c, label: "", at: [-97.5, -51], symbol: bed, src: invented }
+      - { id: b4d, label: "", at: [-92.5, -51], symbol: bed, src: invented }
+      - { id: b5a, label: "", at: [-87.5, -57], symbol: bed, src: invented }
+      - { id: b5b, label: "", at: [-82.5, -57], symbol: bed, src: invented }
+      - { id: b5c, label: "", at: [-87.5, -51], symbol: bed, src: invented }
+      - { id: b5d, label: "", at: [-82.5, -51], symbol: bed, src: invented }
+
+  - id: third
+    title: Third floor · the same five wards
+    rooms: *ward-rooms
+    stairs: *ward-stairs
+    doors: *ward-doors
+    markers: *ward-beds
+
+claims:
+  - text: "the building is where the district map puts it (~30 x 29.4 m)"
+    measure: size
+    of: [ground:kitchen, ground:day-room, ground:office, ground:store]
+    expect: [30, 29.4]
+    tolerance: 0.01
+
+  - text: "the front door is the district map's door on the north street"
+    measure: distance
+    from: ground:front-door.mid
+    to: district:home-front.mid
+    expect: 0.1
+    at_most: true
+
+  - text: "forty beds"
+    measure: count
+    symbol: bed
+    within: district:old-folks-home
+    expect: 40
+
+  - text: "one night nurse at the desk (the two aides are not drawn)"
+    measure: count
+    symbol: body
+    within: district:old-folks-home
+    expect: 1
+
+  - text: "three storeys on one stair: ground to second"
+    measure: same_rect
+    a: ground:stair
+    b: second:stair
+
+  - text: "... second to third"
+    measure: same_rect
+    a: second:stair
+    b: third:stair
+
+  - text: "a fire-stair door at the end of the corridor"
+    measure: door_between
+    a: corridor
+    b: outside
+
+  - text: "the night desk sees the front door: they share the lobby"
+    measure: adjacent
+    a: ground:lobby
+    b: ground:stair-hall

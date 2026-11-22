@@ -31,6 +31,10 @@ dark, and the dogs live in that dark.*
 **Feeding here.** Phlegmatic empowers Auspex and Dominate; Choleric empowers
 Celerity and Potence *(core p.227)*.
 
+**Drawn to scale (2026-11-22):** [`../maps/gas-station.yaml`](../maps/gas-station.yaml), the lot, the kiosk, the canopy and the light around the two pumps. Player version: [`gas-station.handout.svg`](../maps/gas-station.handout.svg). Every room and position on it is the drawing's choice, and it is checked against the district map.
+
+![gas station, GM plan](../maps/gas-station.gm.svg)
+
 ## Who decides what happens here
 
 *The night attendant, behind the glass, and only inside the glass. Outside it
