@@ -24,7 +24,8 @@ have: a bank, a supermarket, a police presence between shifts, or anybody who
 believes the city is coming back for it.
 
 Two years ago an exclusive nightclub opened four hundred metres away on the
-good side of the rail cut. It brought money into the postcode and none of it
+good side, up the ramp and out of the basin *(was "the good side of the rail
+cut"; the club moved north on 2026-08-24)*. It brought money into the postcode and none of it
 into the Kettle. Its patrons arrive by car at eleven and leave by car at three
 and the only Kettle residents they meet are the ones who park the cars, mix the
 drinks and take the coats. That club is the single most important thing that

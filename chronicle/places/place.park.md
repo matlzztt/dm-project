@@ -38,7 +38,7 @@ around it, and the viaduct ramp climbs out of the basin along its north edge.*
 
 | Rung | Who | Why they are here |
 |---|---|---|
-| 11 | **Justin Kucharski**, dog walker | *Walks the dogs here at odd hours; the only grass in the Kettle (Matheus, 2026-11-22)* |
+| 11 | **Justin Kucharski**, dog walker | *Walks the dogs here at odd hours; the only grass in the six blocks (Matheus, 2026-11-22)* |
 
 Full entry in [`../people/person.justin-kucharski.md`](../people/person.justin-kucharski.md).
 *The printed cast already has "dog owners drinking coffee and watching their
@@ -55,7 +55,7 @@ doors, nowhere to hide and nowhere to be cornered. A scene here is a
 conversation you can walk away from, or a meeting where both sides can see
 each other coming.
 
-*It is also the only place in the Kettle where you can see the sky properly,
+*It is also the only place in the six blocks where you can see the sky properly,
 and the ramp out of the basin starts at its edge.*
 
 ### d6 — what's happening tonight *(invented)*

@@ -31,6 +31,11 @@ south; the husbands are not.*
 
 ![dive bar, GM plan](../maps/dive-bar.gm.svg)
 
+*It closes at half past midnight on weeknights, so the regulars can make the
+last bus at 00:40. After that the parlour is the only lit door in the Kettle,
+as the parlour's quest already says.* *(Added 2026-11-22, so the new place does
+not contradict the prepared quests.)*
+
 ## Who decides what happens here
 
 *The bartender. He has poured for the same faces for twenty years and knows
@@ -67,7 +72,7 @@ hunter.
 3. A stranger in a good coat is buying rounds and asking about the Foundry.
 4. Two old men arguing about the airport plan that nearly flattened the East Side.
 5. The jukebox is stuck on one song and nobody will get up to kick it.
-6. Last call, and the last bus has already gone.
+6. Last call at half past twelve, and the regulars run for the last bus.
 
 ### If they push
 

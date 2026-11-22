@@ -66,7 +66,8 @@ steps that follow are [`../hooks/the-hunter.md`](../hooks/the-hunter.md).
 **Dawn:** he photographs the alley, and it is empty. The ground shows that
 something was dragged, and **the direction is south.**
 
-**Mid-morning:** four hundred metres south, on his own site, there is a man with
+**Mid-morning:** a hundred metres south, across the street, on his own site
+*(was "four hundred metres"; corrected 2026-11-22 to the district map)*, there is a man with
 no blood in him. He stands at the tape with forty other people and photographs
 the police. Nobody finds that strange.
 

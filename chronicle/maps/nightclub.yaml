@@ -44,7 +44,7 @@ views:
 
 panel:
   - { text: "No police here", bold: true }
-  - { text: "The Kettle has police on every corner tonight. The club is outside it, north and above the basin, 400 m in a straight line from the Foundry gate." }
+  - { text: "The Kettle has police on every corner tonight. The club is outside it, north and above the basin, 400 m in a straight line from where they woke on the pour floor." }
   - { text: "Ybarra is not in the car park tonight. He is three streets south, in the parlour's back room (quest §1).", police: true }
   - " "
   - { text: "What the building remembers", bold: true }

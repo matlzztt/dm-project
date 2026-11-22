@@ -259,7 +259,8 @@ makes a patient man move fast.
 > with nobody to tell.*
 
 **And the second conclusion is the dangerous one: there is more than one.** Two
-locations, a body carried four hundred metres, an alley cleaned. **One creature
+locations, a body carried a hundred metres *(was "four hundred"; corrected
+2026-11-22 to the district map)*, an alley cleaned. **One creature
 does not have hands enough for that.**
 
 ### [3] **Nikodem Petrovsky** — dealer, parlour, Phlegmatic
@@ -330,7 +331,8 @@ what he is afraid of is a proper search of the galleries.
 
 **So he has to decide whether to go back in tonight and pull the gear out before
 anybody else does.** With two officers on the gate, a generator running, and —
-though he does not know it — five new predators awake three blocks north.
+though he does not know it — five new predators awake a block north, across
+the street *(was "three blocks"; corrected 2026-11-22 to the district map)*.
 
 **And the paper list is in his jacket.** Cal Bremer, eleven weeks. *A man who
 refuses to be somebody who forgets is standing at a police cordon holding a list

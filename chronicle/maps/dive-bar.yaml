@@ -32,6 +32,7 @@ views:
 panel:
   - { text: "The regulars", bold: true }
   - { text: "Printed: \"Folks notice if regulars go missing; someone looking into a death here gains two dice on Investigation\" (Toolkit p.24)." }
+  - { text: "Closes at half past midnight on weeknights, before the last bus at 00:40." }
   - { text: "Vic Evans drinks here most nights, until the bartender sends him home. He repeats what he hears to whoever buys the next round." }
   - { text: "The +2 dice belong to whoever comes asking: Duchesne, Ybarra, or someone the Camarilla sends.", layer: gm }
 

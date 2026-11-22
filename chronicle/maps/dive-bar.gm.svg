@@ -141,30 +141,32 @@
 <text x="624.0" y="140.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Printed: &quot;Folks notice if regulars go missing; </text>
 <text x="624.0" y="156.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">someone looking into a death here gains two dice on </text>
 <text x="624.0" y="172.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Investigation&quot; (Toolkit p.24). </text>
-<text x="624.0" y="192.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Vic Evans drinks here most nights, until the </text>
-<text x="624.0" y="208.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">bartender sends him home. He repeats what he hears </text>
-<text x="624.0" y="224.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">to whoever buys the next round. </text>
-<text x="624.0" y="244.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">The +2 dice belong to whoever comes asking: </text>
-<text x="624.0" y="260.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Duchesne, Ybarra, or someone the Camarilla sends. </text>
-<text x="624.0" y="300.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">Label colour = where it comes from</text>
-<text x="624.0" y="320.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#1f4a7a" font-weight="normal" font-style="normal">■ decided by Matheus</text>
-<text x="624.0" y="340.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">■ invented in floor-plans.md or a quest</text>
-<text x="624.0" y="360.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="normal">■ position chosen for this drawing; the prose does not say</text>
-<text x="624.0" y="400.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">Checks, measured on this drawing</text>
-<text x="624.0" y="417.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ geometry: 5 rooms, 7 doors, no overlaps, every </text>
-<text x="624.0" y="434.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    door on its wall </text>
-<text x="624.0" y="456.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the front door is the district map&#x27;s door on the </text>
-<text x="624.0" y="473.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    south street&quot;: drawn 0.0 m </text>
-<text x="624.0" y="495.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the bar room lies inside the district map&#x27;s </text>
-<text x="624.0" y="512.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    building&quot;: 100% of bar-room lies under </text>
-<text x="624.0" y="529.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    district:dive-bar </text>
-<text x="624.0" y="551.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;... and so does the back room&quot;: 100% of back-room </text>
-<text x="624.0" y="568.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    lies under district:dive-bar </text>
-<text x="624.0" y="590.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;one lot wide, ~7.6 x 20 m&quot;: drawn 7.6 x 20.0 m </text>
-<text x="624.0" y="612.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the bar runs down one side of the long room&quot;: </text>
-<text x="624.0" y="629.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    bar-counter is inside bar-room </text>
-<text x="624.0" y="651.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;a back room with a pool table&quot;: pool-table is </text>
-<text x="624.0" y="668.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    inside back-room </text>
-<text x="624.0" y="690.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;Vic drinks here (Matheus, 2026-11-22)&quot;: vic is </text>
-<text x="624.0" y="707.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    inside bar-room </text>
+<text x="624.0" y="192.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Closes at half past midnight on weeknights, before </text>
+<text x="624.0" y="208.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">the last bus at 00:40. </text>
+<text x="624.0" y="228.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Vic Evans drinks here most nights, until the </text>
+<text x="624.0" y="244.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">bartender sends him home. He repeats what he hears </text>
+<text x="624.0" y="260.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">to whoever buys the next round. </text>
+<text x="624.0" y="280.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">The +2 dice belong to whoever comes asking: </text>
+<text x="624.0" y="296.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">Duchesne, Ybarra, or someone the Camarilla sends. </text>
+<text x="624.0" y="336.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">Label colour = where it comes from</text>
+<text x="624.0" y="356.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#1f4a7a" font-weight="normal" font-style="normal">■ decided by Matheus</text>
+<text x="624.0" y="376.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">■ invented in floor-plans.md or a quest</text>
+<text x="624.0" y="396.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="normal">■ position chosen for this drawing; the prose does not say</text>
+<text x="624.0" y="436.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">Checks, measured on this drawing</text>
+<text x="624.0" y="453.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ geometry: 5 rooms, 7 doors, no overlaps, every </text>
+<text x="624.0" y="470.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    door on its wall </text>
+<text x="624.0" y="492.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the front door is the district map&#x27;s door on the </text>
+<text x="624.0" y="509.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    south street&quot;: drawn 0.0 m </text>
+<text x="624.0" y="531.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the bar room lies inside the district map&#x27;s </text>
+<text x="624.0" y="548.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    building&quot;: 100% of bar-room lies under </text>
+<text x="624.0" y="565.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    district:dive-bar </text>
+<text x="624.0" y="587.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;... and so does the back room&quot;: 100% of back-room </text>
+<text x="624.0" y="604.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    lies under district:dive-bar </text>
+<text x="624.0" y="626.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;one lot wide, ~7.6 x 20 m&quot;: drawn 7.6 x 20.0 m </text>
+<text x="624.0" y="648.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the bar runs down one side of the long room&quot;: </text>
+<text x="624.0" y="665.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    bar-counter is inside bar-room </text>
+<text x="624.0" y="687.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;a back room with a pool table&quot;: pool-table is </text>
+<text x="624.0" y="704.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    inside back-room </text>
+<text x="624.0" y="726.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;Vic drinks here (Matheus, 2026-11-22)&quot;: vic is </text>
+<text x="624.0" y="743.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    inside bar-room </text>
 </svg>

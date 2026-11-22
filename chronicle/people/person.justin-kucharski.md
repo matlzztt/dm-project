@@ -36,7 +36,7 @@ completely separate things break at once.*
 **Where he walks the dogs** *(Matheus, 2026-11-22)*: the
 [park](../places/place.park.md) in block 2, behind the Squat, at odd hours.
 His `place:` stays the Squat, because that is where he hears things. *The park
-is the only grass in the Kettle, so anybody who wants to find Justin at night
+is the only grass in the six blocks, so anybody who wants to find Justin at night
 finds him there.*
 
 **In the machine:** answers to **Braden Cortez** — supply, unacknowledged by

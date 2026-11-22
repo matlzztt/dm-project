@@ -260,7 +260,7 @@ answers in three directions.
 |---|---|---|
 | The Foundry itself | **5** — warehouse/manufacturing district | rats and a dog, Animal Resonance only |
 | The Kettle — church, parlour, Squat, shark's | **2** — public housing projects / slum | six blocks of people nobody would miss |
-| The nightclub, over the rail cut | **6** — wealthy neighbourhood | Sanguine and thick with it, **and the people there are missed** |
+| The nightclub, up out of the basin | **6** — wealthy neighbourhood | Sanguine and thick with it, **and the people there are missed** |
 
 They have no predator type, so there is no printed hunting pool for them. The
 book's own escape hatch is in the same sentence that names the predator pool

@@ -635,7 +635,7 @@ Hunting ground Difficulty, hand-verified (core p.308):
 | Bohemian/hipster, gentrifying or blighted working-class | 3 | |
 | Healthy working-class, downtown, tourist district, airport, casino | 4 | |
 | Manufacturing, warehouse or port district; urban parkland; suburban sprawl | **5** | **the Foundry** |
-| Wealthy neighbourhood | 6 | **the nightclub, across the rail cut** |
+| Wealthy neighbourhood | 6 | **the nightclub, up out of the basin** |
 
 Modifiers from the same page: heavy police presence +1, heavy security +2, a
 festival or riot −2, minimum Difficulty always 1.

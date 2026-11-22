@@ -71,9 +71,12 @@ full of rubbish**, which is the way down. And the Squat's defining written fact
 threaten it: a man who lives here going downstairs is not an event.*
 
 **Feeding here.** Sanguine empowers Blood Sorcery and Presence *(core p.227)*.
-*It is the only Sanguine site in the Kettle that is not four hundred metres
-away behind a guest list, which is why two dead people are already living off
-it and why there is not enough of it for a third.*
+*The church, the parlour and the park carry Sanguine too, but the Squat is
+where it is easy to take: printed hunting here is −1 Difficulty (Toolkit
+p.34). That is why two dead people are already living off it and why there is
+not enough of it for a third.* *(Until 2026-11-22 this said it was "the only
+Sanguine site in the Kettle" outside the club, which the church already
+contradicted.)*
 
 ## Who decides what happens here
 

@@ -38,6 +38,14 @@ manual step.
 
 ---
 
+> **Stale in two places, noted 2026-11-22.** The club moved **north**, up the
+> viaduct ramp and out of the basin, on 2026-08-24, so it is no longer across
+> the cut and there is no bridge. And the Kettle is now **six blocks in two rows
+> of three, on Chicago's East Side** ([`the-six-blocks.md`](the-six-blocks.md)).
+> The map below and edge 2's heading still show the old layout. Edge 2's printed
+> sites and its cast (Braden, Ybarra, Jie Lin) still stand; only the direction
+> is wrong. Which exit they now hang on is Matheus's.
+
 ## The map, with exits marked
 
 ```
@@ -95,7 +103,7 @@ with an address. If you want it to stay atmosphere, don't open this one.
 
 ---
 
-## 2 · South-east, the bridge — where the money goes
+## 2 · South-east, the bridge — where the money goes *(stale: the club is north now, see the note above)*
 
 **The pressure already there:** Braden's delivered an envelope in the car park
 for eleven months. The club brought money into the postcode and none into the

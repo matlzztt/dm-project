@@ -44,7 +44,7 @@ blood, it is the lawyer.*
 
 **Not the Kettle.** *The club is owned somewhere else, managed by somebody who
 does not live within a mile of it, and it happened* to *the neighbourhood
-rather than in it — two years ago, on the good side of the rail cut, bringing
+rather than in it — two years ago, on the good side, up out of the basin, bringing
 money into the postcode and none of it into the district
 (*[`../setting/the-kettle.md`](../districts/district.the-kettle.md)*).*
 
@@ -66,7 +66,7 @@ is off the page, and the loan shark's book is the first.* See
 
 Full entries in [`../people/mortals.md`](../people/README.md). *Jie Lin is
 listed at the parlour and works here every night, which is the single most
-useful fact about him: he is the only person who crosses the rail cut in both
+useful fact about him: he is the only person who crosses between the basin and the club in both
 directions on a shift.*
 
 ## What is transacted here
@@ -107,7 +107,7 @@ first night, a Nosferatu who did not want to be seen at all.
 
 **Four cameras, covering the lounge.** *This is the loaded object in the
 building and it did not exist until a player counted them.* The club is on the
-good side of the cut, it is owned somewhere else, and it is the only room in
+good side, above the basin, it is owned somewhere else, and it is the only room in
 reach that keeps a recording. Three things sit next to that fact already:
 
 - **Bastiano Ybarra** takes an envelope in the car park monthly **and is

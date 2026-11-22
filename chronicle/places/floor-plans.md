@@ -190,9 +190,11 @@ site, in the dark, in fog, with no lighting and the building throwing your own
 sound back at you. After that, the site is too big to cut across from outside —
 the wall and the fence force you around.
 
-And the club: four hundred metres in a straight line, but **the rail cut has
-only one crossing.** You walk the wrong way to the bridge, up, across, down.
-Twenty minutes to cover four hundred metres.
+And the club: four hundred metres in a straight line, but **north, up and out
+of the basin.** You walk to the top street and climb the viaduct ramp; drawn
+on the district map, the walk from where you woke is ~530 m. *(Was "the rail
+cut has only one crossing. You walk the wrong way to the bridge, up, across,
+down." The club moved north on 2026-08-24; corrected 2026-11-22.)*
 
 The result is what the source describes: **three directions, twenty minutes
 each.** And it is the club, the farthest of all in effort, that is nearest of
@@ -468,7 +470,8 @@ rent collected in two winters **[printed]**.
 
 ### The Nightclub
 
-Across the cut, up the slope. The characters may never go in; the plan is for
+North, up the viaduct ramp and out of the basin *(was "across the cut, up the
+slope"; corrected 2026-11-22)*. The characters may never go in; the plan is for
 when they do.
 
 ```

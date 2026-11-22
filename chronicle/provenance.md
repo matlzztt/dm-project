@@ -1635,6 +1635,44 @@ the line in *Why everything takes twenty minutes* that called the club *"the
 only one visible from the gate"*: it now says the club's glow is visible from
 the gate, with a dated note.
 
+## Stale geography cleared (2026-11-22)
+
+Matheus asked for the rail-cut line fixed and for any other inconsistencies
+fixed with it. Each edit in a recovered or adopted file carries a dated
+*(was …)* note where it stands.
+
+**The club is north, up the ramp, not across the cut (moved 2026-08-24).**
+Fixed in `places/floor-plans.md` (the twenty-minutes paragraph and the
+nightclub section's first line), `districts/district.the-kettle.md`,
+`places/place.nightclub.md` (three lines), `player-guide/first-night.md`,
+`reference/rules-quickref.md`, and `maps/nightclub.yaml`, whose notes put the
+400 m *"from the Foundry gate"*: it is from where they woke.
+`districts/the-edges.md` is a working draft, so it gets a staleness note
+instead of a rewrite; which exit edge 2 now hangs on is Matheus's.
+
+**Distances measured on the district map:** Duchesne's file and the
+day-between interlude said the body was carried *"four hundred metres"*; it is
+about a hundred (bin to fence, then the throw). The interlude put the coterie
+*"three blocks north"* of the Foundry; it is one block, across the street.
+
+**Already wrong before today:** the Squat's file called it *"the only Sanguine
+site in the Kettle"* outside the club. The church is Sanguine too, and now so
+is the park. It now says the Squat is where Sanguine is easy to take (printed
+−1 Difficulty, Toolkit p.34).
+
+**Fixed in the new places, so they fit the prepared material:** the dive bar
+now closes at half past midnight on weeknights, before the last bus. The
+parlour's quest says that after 00:40 the parlour is *"the only lit door in
+the Kettle"*, and that stands. The gas station already fits: at night its door
+is locked and you pay through a slot. The park is *"the only open ground"* and
+*"the only grass"* in the six blocks, not in the Kettle: the Foundry's open
+south half is in the Kettle.
+
+**Left alone:** `floor-plans.md`'s *"from the source"* list still says *"one
+bridge"*, because it records what the original dossier said. The interlude's
+*"girls working the rail cut end"* stands: the cut is still there, south of the
+Foundry.
+
 ## Reproduce the raw draw
 
 ```bash
