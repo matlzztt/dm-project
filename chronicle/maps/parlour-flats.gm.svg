@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 1099" width="910" height="1099" font-family="Georgia, 'Times New Roman', serif">
+<defs>
+  <pattern id="water" width="14" height="10" patternUnits="userSpaceOnUse">
+    <rect width="14" height="10" fill="#9fb9c9"/>
+    <path d="M0 5 q3.5 -3 7 0 t7 0" fill="none" stroke="#7d9cb0" stroke-width="1"/>
+  </pattern>
+  <pattern id="porch" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#d8c29a"/>
+    <line x1="0" y1="0" x2="10" y2="0" stroke="#a8916a" stroke-width="1"/>
+  </pattern>
+  <pattern id="sand" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#e9dcb6"/>
+    <circle cx="3" cy="4" r="0.8" fill="#b8a77d"/><circle cx="9" cy="9" r="0.8" fill="#b8a77d"/>
+  </pattern>
+  <pattern id="roofed" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#cbbd9c"/>
+    <line x1="0" y1="10" x2="10" y2="0" stroke="#b1a27f" stroke-width="1"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+          orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/>
+  </marker>
+  <pattern id="slope" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#cfc4a8"/>
+    <line x1="0" y1="12" x2="12" y2="0" stroke="#a89a78" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="cut" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#9c927d"/>
+    <line x1="0" y1="5" x2="10" y2="5" stroke="#7d735f" stroke-width="1"/>
+  </pattern>
+  <pattern id="stair" width="8" height="8" patternUnits="userSpaceOnUse">
+    <rect width="8" height="8" fill="#e6d8b8"/>
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#2b2520" stroke-width="1"/>
+  </pattern>
+</defs>
+<rect width="910" height="1099" fill="#f4ecd8"/>
+<text x="20.0" y="40.0" font-size="22" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">The Tattoo Parlour — the flats above</text>
+<text x="20.0" y="60.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">GM plan · second and third floors · one flat per floor, every room placed</text>
+<text x="20.0" y="92.0" font-size="13" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">Second floor · flat 1</text>
+<svg x="20" y="100" width="420" height="720" viewBox="0 0 420 720" overflow="hidden">
+<rect x="0.0" y="0.0" width="420.0" height="720.0" fill="#f4ecd8"/>
+<line x1="0.0" y1="0.0" x2="0.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="30.0" y1="0.0" x2="30.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="60.0" y1="0.0" x2="60.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="90.0" y1="0.0" x2="90.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="120.0" y1="0.0" x2="120.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="150.0" y1="0.0" x2="150.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="180.0" y1="0.0" x2="180.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="210.0" y1="0.0" x2="210.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="240.0" y1="0.0" x2="240.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="270.0" y1="0.0" x2="270.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="300.0" y1="0.0" x2="300.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="330.0" y1="0.0" x2="330.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="360.0" y1="0.0" x2="360.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="390.0" y1="0.0" x2="390.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="420.0" y1="0.0" x2="420.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="0.0" x2="420.0" y2="0.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="30.0" x2="420.0" y2="30.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="60.0" x2="420.0" y2="60.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="90.0" x2="420.0" y2="90.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="120.0" x2="420.0" y2="120.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="150.0" x2="420.0" y2="150.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="180.0" x2="420.0" y2="180.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="210.0" x2="420.0" y2="210.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="240.0" x2="420.0" y2="240.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="270.0" x2="420.0" y2="270.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="300.0" x2="420.0" y2="300.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="330.0" x2="420.0" y2="330.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="360.0" x2="420.0" y2="360.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="390.0" x2="420.0" y2="390.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="420.0" x2="420.0" y2="420.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="450.0" x2="420.0" y2="450.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="480.0" x2="420.0" y2="480.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="510.0" x2="420.0" y2="510.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="540.0" x2="420.0" y2="540.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="570.0" x2="420.0" y2="570.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="600.0" x2="420.0" y2="600.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="630.0" x2="420.0" y2="630.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="660.0" x2="420.0" y2="660.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="690.0" x2="420.0" y2="690.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="720.0" x2="420.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<rect x="0.0" y="0.0" width="420.0" height="102.0" fill="#d9d2c3" opacity="0.7"/>
+<text x="210.0" y="17.0" font-size="12" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
+<rect x="294.0" y="0.0" width="126.0" height="720.0" fill="#d9d2c3" opacity="0.7"/>
+<text x="357.0" y="17.0" font-size="12" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="bold" font-style="normal"></text>
+<rect x="0.0" y="618.0" width="420.0" height="102.0" fill="#d9d2c3" opacity="0.7"/>
+<text x="210.0" y="635.0" font-size="12" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T</text>
+<rect x="69.0" y="120.0" width="132.0" height="150.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="201.0" y="120.0" width="78.0" height="150.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="69.0" y="270.0" width="108.0" height="150.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="177.0" y="270.0" width="102.0" height="150.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="69.0" y="420.0" width="171.0" height="180.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="240.0" y="420.0" width="39.0" height="180.0" fill="url(#stair)" stroke="#2b2520" stroke-width="1.5"/>
+<text x="259.5" y="412.5" font-size="10" text-anchor="middle" xml:space="preserve" fill="#6a2c6e" font-weight="bold" font-style="normal">STAIR</text>
+<line x1="243.0" y1="420.0" x2="276.0" y2="420.0" stroke="#e6d8b8" stroke-width="6"/>
+<line x1="186.0" y1="420.0" x2="231.0" y2="420.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="177.0" y1="300.0" x2="177.0" y2="336.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="180.0" y1="270.0" x2="198.0" y2="270.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="210.0" y1="270.0" x2="240.0" y2="270.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="84.0" y1="600.0" x2="225.0" y2="600.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="84.0" y1="600.0" x2="225.0" y2="600.0" stroke="#7fa6c0" stroke-width="4"/>
+<line x1="84.0" y1="600.0" x2="225.0" y2="600.0" stroke="#f4ecd8" stroke-width="1.5"/>
+<text x="84.0" y="690.0" font-size="10" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">window on the street</text>
+<line x1="90.0" y1="120.0" x2="165.0" y2="120.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="90.0" y1="120.0" x2="165.0" y2="120.0" stroke="#7fa6c0" stroke-width="4"/>
+<line x1="90.0" y1="120.0" x2="165.0" y2="120.0" stroke="#f4ecd8" stroke-width="1.5"/>
+<text x="90.0" y="108.0" font-size="10" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">window on the alley</text>
+<line x1="279.0" y1="300.0" x2="279.0" y2="360.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="279.0" y1="300.0" x2="279.0" y2="360.0" stroke="#7fa6c0" stroke-width="4"/>
+<line x1="279.0" y1="300.0" x2="279.0" y2="360.0" stroke="#f4ecd8" stroke-width="1.5"/>
+<text x="135.0" y="137.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">KITCHEN</text>
+<text x="135.0" y="150.0" font-size="9" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="italic">over the back room</text>
+<text x="240.0" y="137.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">BATH</text>
+<text x="123.0" y="287.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">BEDROOM</text>
+<text x="228.0" y="287.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">HALL</text>
+<text x="154.5" y="437.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">FRONT ROOM</text>
+<text x="154.5" y="450.0" font-size="9" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="italic">over the waiting area</text>
+</svg>
+<rect x="20" y="100" width="420" height="720" fill="none" stroke="#2b2520" stroke-opacity="0.4"/>
+<text x="470.0" y="92.0" font-size="13" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">Third floor · flat 2 · the stair ends here</text>
+<svg x="470" y="100" width="420" height="720" viewBox="0 0 420 720" overflow="hidden">
+<rect x="0.0" y="0.0" width="420.0" height="720.0" fill="#f4ecd8"/>
+<line x1="0.0" y1="0.0" x2="0.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="30.0" y1="0.0" x2="30.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="60.0" y1="0.0" x2="60.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="90.0" y1="0.0" x2="90.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="120.0" y1="0.0" x2="120.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="150.0" y1="0.0" x2="150.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="180.0" y1="0.0" x2="180.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="210.0" y1="0.0" x2="210.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="240.0" y1="0.0" x2="240.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="270.0" y1="0.0" x2="270.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="300.0" y1="0.0" x2="300.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="330.0" y1="0.0" x2="330.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="360.0" y1="0.0" x2="360.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="390.0" y1="0.0" x2="390.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="420.0" y1="0.0" x2="420.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="0.0" x2="420.0" y2="0.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="30.0" x2="420.0" y2="30.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="60.0" x2="420.0" y2="60.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="90.0" x2="420.0" y2="90.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="120.0" x2="420.0" y2="120.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="150.0" x2="420.0" y2="150.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="180.0" x2="420.0" y2="180.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="210.0" x2="420.0" y2="210.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="240.0" x2="420.0" y2="240.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="270.0" x2="420.0" y2="270.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="300.0" x2="420.0" y2="300.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="330.0" x2="420.0" y2="330.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="360.0" x2="420.0" y2="360.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="390.0" x2="420.0" y2="390.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="420.0" x2="420.0" y2="420.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="450.0" x2="420.0" y2="450.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="480.0" x2="420.0" y2="480.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="510.0" x2="420.0" y2="510.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="540.0" x2="420.0" y2="540.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="570.0" x2="420.0" y2="570.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="600.0" x2="420.0" y2="600.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="630.0" x2="420.0" y2="630.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="660.0" x2="420.0" y2="660.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="690.0" x2="420.0" y2="690.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<line x1="0.0" y1="720.0" x2="420.0" y2="720.0" stroke="#000" stroke-opacity="0.06" stroke-width="1"/>
+<rect x="0.0" y="0.0" width="420.0" height="102.0" fill="#d9d2c3" opacity="0.7"/>
+<text x="210.0" y="17.0" font-size="12" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="bold" font-style="normal">A L L E Y</text>
+<rect x="294.0" y="0.0" width="126.0" height="720.0" fill="#d9d2c3" opacity="0.7"/>
+<text x="357.0" y="17.0" font-size="12" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="bold" font-style="normal"></text>
+<rect x="0.0" y="618.0" width="420.0" height="102.0" fill="#d9d2c3" opacity="0.7"/>
+<text x="210.0" y="635.0" font-size="12" text-anchor="middle" xml:space="preserve" fill="#6b6254" font-weight="bold" font-style="normal">S T R E E T</text>
+<rect x="69.0" y="120.0" width="132.0" height="150.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="201.0" y="120.0" width="78.0" height="150.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="69.0" y="270.0" width="108.0" height="150.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="177.0" y="270.0" width="102.0" height="150.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="69.0" y="420.0" width="171.0" height="180.0" fill="#e6d8b8" stroke="#2b2520" stroke-width="4" stroke-dasharray="none"/>
+<rect x="240.0" y="420.0" width="39.0" height="180.0" fill="url(#stair)" stroke="#2b2520" stroke-width="1.5"/>
+<text x="259.5" y="412.5" font-size="10" text-anchor="middle" xml:space="preserve" fill="#6a2c6e" font-weight="bold" font-style="normal">STAIR</text>
+<line x1="243.0" y1="420.0" x2="276.0" y2="420.0" stroke="#e6d8b8" stroke-width="6"/>
+<line x1="186.0" y1="420.0" x2="231.0" y2="420.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="177.0" y1="300.0" x2="177.0" y2="336.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="180.0" y1="270.0" x2="198.0" y2="270.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="210.0" y1="270.0" x2="240.0" y2="270.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="84.0" y1="600.0" x2="225.0" y2="600.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="84.0" y1="600.0" x2="225.0" y2="600.0" stroke="#7fa6c0" stroke-width="4"/>
+<line x1="84.0" y1="600.0" x2="225.0" y2="600.0" stroke="#f4ecd8" stroke-width="1.5"/>
+<text x="84.0" y="690.0" font-size="10" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">window on the street</text>
+<line x1="90.0" y1="120.0" x2="165.0" y2="120.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="90.0" y1="120.0" x2="165.0" y2="120.0" stroke="#7fa6c0" stroke-width="4"/>
+<line x1="90.0" y1="120.0" x2="165.0" y2="120.0" stroke="#f4ecd8" stroke-width="1.5"/>
+<text x="90.0" y="108.0" font-size="10" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">window on the alley</text>
+<line x1="279.0" y1="300.0" x2="279.0" y2="360.0" stroke="#f4ecd8" stroke-width="6"/>
+<line x1="279.0" y1="300.0" x2="279.0" y2="360.0" stroke="#7fa6c0" stroke-width="4"/>
+<line x1="279.0" y1="300.0" x2="279.0" y2="360.0" stroke="#f4ecd8" stroke-width="1.5"/>
+<text x="135.0" y="137.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">KITCHEN</text>
+<text x="135.0" y="150.0" font-size="9" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="italic">over the back room</text>
+<text x="240.0" y="137.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">BATH</text>
+<text x="123.0" y="287.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">BEDROOM</text>
+<text x="228.0" y="287.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">HALL</text>
+<text x="154.5" y="437.0" font-size="13" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">FRONT ROOM</text>
+<text x="154.5" y="450.0" font-size="9" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="italic">over the waiting area</text>
+</svg>
+<rect x="470" y="100" width="420" height="720" fill="none" stroke="#2b2520" stroke-opacity="0.4"/>
+<line x1="28" y1="836" x2="178" y2="836" stroke="#2b2520" stroke-width="3"/>
+<line x1="28" y1="832" x2="28" y2="840" stroke="#2b2520" stroke-width="1.5"/>
+<line x1="58" y1="832" x2="58" y2="840" stroke="#2b2520" stroke-width="1.5"/>
+<line x1="88" y1="832" x2="88" y2="840" stroke="#2b2520" stroke-width="1.5"/>
+<line x1="118" y1="832" x2="118" y2="840" stroke="#2b2520" stroke-width="1.5"/>
+<line x1="148" y1="832" x2="148" y2="840" stroke="#2b2520" stroke-width="1.5"/>
+<line x1="178" y1="832" x2="178" y2="840" stroke="#2b2520" stroke-width="1.5"/>
+<text x="28.0" y="852.0" font-size="10" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="normal">5 m  ·  grid 1 m</text>
+<text x="20.0" y="880.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">Label colour = where it comes from</text>
+<text x="20.0" y="898.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#6a2c6e" font-weight="normal" font-style="normal">■ in the chronicle&#x27;s text before this drawing</text>
+<text x="20.0" y="916.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="normal">■ position chosen for this drawing; the prose does not say</text>
+<text x="20.0" y="950.0" font-size="12" text-anchor="start" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">Checks, measured on these plans and the ground floor</text>
+<text x="20.0" y="967.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ second: geometry: 5 rooms, 8 doors, no overlaps, every door on its wall </text>
+<text x="20.0" y="984.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ third: geometry: 5 rooms, 8 doors, no overlaps, every door on its wall </text>
+<text x="20.0" y="1001.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the flats&#x27; stair is the one on the ground plan, with its own street door&quot;: same position on both plans </text>
+<text x="20.0" y="1018.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;... and it goes on up to the third floor&quot;: same position on both plans </text>
+<text x="20.0" y="1035.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the flats sit on the building&#x27;s walls (~7 x 16 m)&quot;: drawn 7.0 x 16.0 m </text>
+<text x="20.0" y="1052.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">✓ &quot;the kitchen is over the back room: Ybarra&#x27;s room is under a kitchen floor&quot;: 100% of ground:back-room lies under </text>
+<text x="20.0" y="1069.0" font-size="11" text-anchor="start" xml:space="preserve" fill="#3d6b35" font-weight="normal" font-style="normal">    second:kitchen </text>
+</svg>

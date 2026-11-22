@@ -20,6 +20,9 @@
 # order the quest gives: the service corridor runs behind the bar, past the
 # kitchen, to the manager's office.
 #
+# The mezzanine and the roof are drawn on nightclub-upper.yaml (2026-11-22).
+# The stair up to the mezzanine and the ladder to the roof hatch are placed.
+#
 # src values:  chronicle = in the chronicle's text before this drawing
 #              played    = happened at the table
 #              invented  = invented in floor-plans.md or a quest
@@ -124,7 +127,12 @@ doors:
   - { id: service-door, label: "SERVICE DOOR · how the Kettle comes in", between: [deliveries, outside],
       at: [[11.5, 26], [13.5, 26]], kind: door, label_at: [14.2, 27.4], src: chronicle }
 
+stairs:
+  - { id: mezz-stair, label: "up to the mezzanine", rect: [6.2, 13.5, 1.4, 4.0], src: placed }
+
 markers:
+  - { id: roof-ladder, label: "ladder to the roof hatch", at: [23.0, 19.25], symbol: hatch,
+      src: placed, layer: gm, label_at: [25.5, 20.5] }
   - { id: cam-1, label: "", at: [6.8, 0.8], symbol: camera, src: placed, layer: gm }
   - { id: cam-2, label: "", at: [17.2, 0.8], symbol: camera, src: placed, layer: gm }
   - { id: cam-3, label: "", at: [6.8, 17.2], symbol: camera, src: placed, layer: gm }

@@ -20,6 +20,14 @@
           orient="auto-start-reverse">
     <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/>
   </marker>
+  <pattern id="slope" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#cfc4a8"/>
+    <line x1="0" y1="12" x2="12" y2="0" stroke="#a89a78" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="cut" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#9c927d"/>
+    <line x1="0" y1="5" x2="10" y2="5" stroke="#7d735f" stroke-width="1"/>
+  </pattern>
   <pattern id="stair" width="8" height="8" patternUnits="userSpaceOnUse">
     <rect width="8" height="8" fill="#e6d8b8"/>
     <line x1="0" y1="0" x2="0" y2="8" stroke="#2b2520" stroke-width="1"/>

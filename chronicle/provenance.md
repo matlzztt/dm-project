@@ -1469,6 +1469,69 @@ flats at the back; every room in the club except the order of the service
 corridor, the bar, the kitchen and the office; and the club's four cameras'
 positions.
 
+## The district drawn to scale (2026-11-22)
+
+[`maps/district.yaml`](maps/district.yaml) draws the block around the alley
+cross, the bus stop, the Foundry, the rail embankment and the cut, the ways
+out, and the club as a pointer off the map. It uses the parlour's coordinates
+and checks that the four buildings, the Squat's back stair, the Foundry and
+its gate sit where their own plans put them.
+
+**Decided by Matheus, the same day:**
+
+- **The block faces the Foundry across the bus-stop street.** The distances
+  table said the parlour was 2 blocks from the gate, the church 4 and the Squat
+  5 (~600–750 m). That cannot hold with the alley cross, which puts all four on
+  one block. Now: ~95–120 m from the gate in a straight line. The table in
+  `places/floor-plans.md` is corrected.
+- **Nothing is drawn beside the Foundry's east and west fences.** Not decided.
+- **The basin's slope runs down both sides of the blocks**, as the old sketch
+  has it.
+
+**Corrected to the drawing:** the sub-basement section said Nikodem *"sells
+drugs two blocks away"*. He deals at the church meal and stands in the parlour,
+both on the Squat's block, so it now says *"across the alley"*.
+
+**Open, and Matheus's:** with the block across the street, the walk from where
+they woke is ~10–13 minutes, not twenty. *"A twenty-minute walk in three
+directions"* still fits the club. Whether it stays, and what the other two
+directions are, is not decided.
+
+**Placed by the drawing:** the streets' width (20 m), the block's east end, the
+bus stop in front of the shop, the viaduct ramp's position, the walk to the
+club by the gate and the ramp, and how far out the basin slope starts. The
+corner of the block is **derived**: the Squat's tunnel gate is three lots west
+of it, so the west cross street starts there.
+
+## Every building at three storeys, and PNGs per storey (2026-11-22)
+
+Matheus asked for a map of each storey of the Squat, three maps for each of
+the other buildings, one for the Foundry and one of the district, saved as
+images. They are in [`render/`](render/README.md), made by
+`maps/export_png.py`.
+
+**Decided by Matheus:**
+
+- The parlour, the cellphone shop and the church have **three storeys**: the
+  ground floor and two flats above.
+- **The cellphone shop's flats have their own stair with its own street
+  door**, in a ~1.2 m strip on the shop's east side. Not a way in from the back
+  room. The shop room is a little narrower, and the shop and the back room
+  still have only their front and back doors.
+- **The club's three maps are the ground floor, the mezzanine and the roof.**
+
+**Placed by the drawing, every room on every upper floor:** one flat per floor
+over the same walls, with a kitchen, a bath, a bedroom, a hall and a front
+room; the windows; the club's mezzanine stair, its booths, the roof hatch and
+its ladder from the service corridor, the skylight and the AC units. The text
+says only *"flats above"* for the parlour and the church, nothing for the shop,
+and *"a mezzanine, five metres above the main floor"* for the club. Nobody
+lives in any of the flats yet: no tenant was invented.
+
+**Derived from the walls:** a flat's kitchen sits directly over the parlour's
+back room and over the shark's back room, and the church's second-floor front
+room is directly over the hall.
+
 ## Reproduce the raw draw
 
 ```bash

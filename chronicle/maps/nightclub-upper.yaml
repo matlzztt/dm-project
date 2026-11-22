@@ -1,0 +1,99 @@
+# The nightclub above the ground floor: the mezzanine, and the roof.
+#
+# Sources:
+#   places/place.nightclub.md, "The room itself": "A mezzanine, five metres
+#     above the main floor. A balcony over the lounge with a view of
+#     everything." Andreas stood on it in session 1.
+#   sessions/001-the-fourth-presence.md (Andreas on the mezzanine)
+#   Matheus, 2026-11-22: three maps for the club: ground, mezzanine, roof.
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/nightclub-upper.yaml
+#
+# SAME COORDINATES AS nightclub.yaml (north up, the main street north, the
+# service door and the car park south). The ground floor is nightclub.yaml.
+#
+# The mezzanine's outline is the one the ground plan already draws as a dashed
+# line over the lounge. Its stair, the roof hatch and everything on the roof
+# are placed. The entry, the bar and the service block are one storey high
+# under the same roof, so the mezzanine plan shows only the lounge.
+
+title: The Nightclub — the mezzanine and the roof
+subtitle: GM plan · the balcony five metres up, and the flat roof over all of it
+handout_subtitle: the mezzanine and the roof
+scale_m: 5
+auto_legend: true
+checks_title: Checks, measured on these plans and the ground floor
+footprint: [0, 0, 24, 26]
+
+reference: { file: nightclub.yaml, as: ground }
+
+view:
+  bounds: [-2, -5, 26, 30]
+  scale: 19
+
+zones:
+  - { id: main-street, label: "M A I N   S T R E E T", rect: [-2, -5, 28, 3.5], style: street }
+  - { id: car-park, label: "C A R   P A R K", rect: [6, 27.5, 20, 2.5], style: street }
+
+levels:
+  - id: mezzanine
+    title: Mezzanine · 5 m above the lounge
+    rooms:
+      - { id: void, label: "OPEN TO THE FLOOR · 5 m down", rect: [6, 0, 12, 7], floor: outside,
+          src: chronicle }
+      - { id: mezz, label: "MEZZANINE · VIP booths", rect: [6, 7, 12, 11], floor: dark,
+          src: chronicle, notes: [a view of everyone looking at everything] }
+    stairs:
+      - { id: mezz-stair, label: "stair down", rect: [6.2, 13.5, 1.4, 4.0], src: placed }
+    doors:
+      - { id: railing, label: "railing", between: [void, mezz], at: [[6.3, 7], [17.7, 7]],
+          kind: opening, label_at: [18.3, 7.4], src: chronicle }
+    markers:
+      - { id: andreas, label: "Andreas, under Obfuscate (session 1)", at: [12, 11],
+          symbol: body, src: played, layer: gm }
+      - { id: booth-1, label: "", at: [9, 16.6], symbol: square, src: placed }
+      - { id: booth-2, label: "", at: [12, 16.6], symbol: square, src: placed }
+      - { id: booth-3, label: "booths", at: [15, 16.6], symbol: square, src: placed }
+
+  - id: roof
+    title: The roof · flat, over the whole building
+    rooms:
+      - { id: roof, label: "FLAT ROOF", rect: [0, 0, 24, 26], floor: dry, container: true,
+          src: placed, notes: [a low parapet all round] }
+      - { id: skylight, label: "SKYLIGHT", rect: [9, 3.5, 6, 4], floor: outside, src: placed,
+          notes: [over the lounge] }
+    markers:
+      - { id: hatch, label: "roof hatch · ladder from the service corridor", at: [23.0, 19.25],
+          symbol: hatch, src: placed, label_at: [5, 21.5] }
+      - { id: ac-1, label: "", at: [3, 23.5], symbol: square, src: placed }
+      - { id: ac-2, label: "AC units · over the kitchen", at: [6, 23.5], symbol: square,
+          src: placed, label_at: [1, 25.2] }
+
+claims:
+  - text: "a balcony over the lounge: the mezzanine lies over the main floor"
+    measure: covers
+    over: ground:lounge
+    under: mezzanine:mezz
+    expect: 1.0
+
+  - text: "the stair up is the one on the ground plan"
+    measure: same_rect
+    a: mezzanine:mezz-stair
+    b: ground:mezz-stair
+
+  - text: "Andreas on the mezzanine is the Andreas on the ground plan's camera"
+    measure: distance
+    from: mezzanine:andreas
+    to: ground:andreas
+    expect: 0.1
+    at_most: true
+
+  - text: "the roof hatch is over the ladder in the service corridor"
+    measure: inside
+    what: roof:hatch
+    within: ground:corridor
+
+  - text: "the roof covers the whole building"
+    measure: same_rect
+    a: roof:roof
+    b: ground:footprint

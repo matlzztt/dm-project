@@ -127,15 +127,53 @@ invented to make its numbers close.
 > also why Rick, sleeping in the parlour doorway, is sitting at an interior
 > corner and not against a wall.*
 
+> ## `2026-11-22` — the district drawn to scale
+>
+> **Matheus's decision: the block faces the Foundry across the bus-stop
+> street.** The old table put the parlour 2 blocks from the gate, the church 4
+> and the Squat 5 (~600–750 m). The alley cross makes that impossible: all four
+> buildings are on one block about 43 m deep, and the Squat is ~10 m from the
+> parlour across the alley. So the table below is corrected. Also decided the
+> same day: nothing is drawn beside the Foundry's east and west fences (not
+> decided), and the basin's slope runs down both sides of the blocks.
+>
+> Generated from [`../maps/district.yaml`](../maps/district.yaml), which uses
+> the same coordinates as the parlour, shop and church plans and checks that
+> every building, the Squat's back stair, the Foundry and its gate sit exactly
+> where their own plans put them. Player version, without the coal tunnel:
+> [`district.handout.svg`](../maps/district.handout.svg).
+>
+> ![The Kettle drawn to scale, GM plan](../maps/district.gm.svg)
+>
+> What the drawing found, for Matheus:
+>
+> - **The walk from where they woke to the parlour is ~260 m, not twenty
+>   minutes.** 8–10 minutes of it is the dark site, and the street is a minute
+>   or two more. *"A twenty-minute walk in three directions"* (below) still
+>   fits the club, but no longer fits the block. Whether to keep that line, and
+>   what the other two directions are, is open.
+> - **Andreas carried the bodies ~27 m**, from the bin straight down the
+>   vertical arm and across the street to the fence. The drawing lines the
+>   spot he threw from up with the arm.
+> - **The coal tunnel's gate lands on the block's corner.** Three 25 ft lots
+>   west of the Squat is where the drawing puts the west cross street.
+> - **The walk to the club is ~530 m** if you leave by the gate and go up the
+>   viaduct ramp, against 400 m in a straight line.
+> - **Placed by the drawing:** the width of the streets (20 m), the block's
+>   east end, the bus stop's spot in front of the shop, the ramp's position,
+>   and how far out the basin slope starts. `districts/the-edges.md` still
+>   shows the club south-east across a bridge; that file predates the move
+>   north and has not been changed.
+
 ### Distances from the pour floor
 
 | Destination | Direction | Distance | On foot | Visible from the gate? |
 |---|---|---|---|---|
 | **The Foundry gate** | north | ~150 m across the yard *(was ~300 m; corrected 2026-11-22)* | **8–10 min** in the dark and fog | — |
-| **Tattoo parlour** | north, 2 blocks | ~600 m from the gate | **~20 min** total | yes, it's the only light |
-| **Cellphone shop / loan shark** | same block as the parlour | ~600 m from the gate | **~20 min** total | the shopfront, yes |
-| **Church** | north and west, 4 blocks | ~700 m from the gate | **~20 min** total | no |
-| **Squat** | north, 5 blocks | ~750 m from the gate | **~20 min** total | no |
+| **Tattoo parlour** | east, across the bus-stop street | ~95 m from the gate in a straight line, ~110 m along the street | **~10–13 min** total | yes, it's the only light |
+| **Cellphone shop / loan shark** | same block as the parlour, across the alley's arm | ~105 m straight, ~120 m along the street | **~10–13 min** total | the shopfront, yes |
+| **Church** | same block, facing the north street | ~120 m straight, ~175 m round to its front door | **~12–14 min** total | no, it faces the other way |
+| **Squat** | same block, facing the north street | ~110 m straight; ~130 m to the back stair by the alley, ~165 m round to the street door | **~12–14 min** total | no, it faces the other way |
 | **Nightclub** | **north, out and up out of the basin** *(2026-08-24)* | **400 m in a straight line** *[printed]* | **~20 min**, because you can't walk straight there | the glow, yes. The door, no |
 
 ### Why everything takes twenty minutes
@@ -270,6 +308,12 @@ El's runner. Player version:
   El's runner "runs past the back room" on his way out. To fit that, a short
   passage sits beside the bathroom.
 - The size (~7 × 16 m) is the drawing's choice. The text gives none.
+- **The flats above, drawn 2026-11-22**, because Matheus asked for every
+  building at three storeys: [`../maps/parlour-flats.gm.svg`](../maps/parlour-flats.gm.svg),
+  from [`parlour-flats.yaml`](../maps/parlour-flats.yaml). One flat per floor,
+  reached by the stair the ground plan already has. **Every room up there is
+  the drawing's choice.** The text says only "flats above". Derived from the
+  walls: the back room, where Ybarra sits, is under a flat's kitchen.
 
 ---
 
@@ -313,6 +357,15 @@ Player version: [`cellphone-shop.handout.svg`](../maps/cellphone-shop.handout.sv
   Rick sleeps in "the parlour doorway", and Paul moves him "out of the shop
   doorway". With the two doors facing each other, Rick sleeps between them.
 - The size (~5.5 × 16 m, "narrow") is the drawing's choice.
+- **The flats above, drawn 2026-11-22.** Matheus asked for every building at
+  three storeys, and chose how they are reached: **their own stair, with its own
+  street door**, not a way in from the back room. The stair takes a ~1.2 m strip
+  on the shop's east side, so the shop room is a little narrower and the charger
+  rack and the workbench moved with the wall. The shop and the back room still
+  have only their front and back doors. Plans:
+  [`../maps/cellphone-shop-flats.gm.svg`](../maps/cellphone-shop-flats.gm.svg).
+  Every room up there is the drawing's choice. Derived from the walls: a flat's
+  kitchen is directly over the shark's back room.
 
 ---
 
@@ -360,6 +413,11 @@ Player version: [`church.handout.svg`](../maps/church.handout.svg).
 - **The stair to the flats is at the back, with its own door on the alley.**
   The text says somebody lives above and gives no stair. That is the drawing's
   choice.
+- **The flats above, drawn 2026-11-22**, because Matheus asked for every
+  building at three storeys: [`../maps/church-flats.gm.svg`](../maps/church-flats.gm.svg).
+  One flat per floor, reached by that back stair. Every room up there is the
+  drawing's choice. The front room of the second-floor flat is directly over the
+  hall: *somebody lives above the one room that is never locked*.
 - **The two men in the alley are ~25 m from the police car, not thirty.** The
   thirty was invented with the quest. It was corrected in the quest, the session
   2 handout and the quests index to match the drawing.
@@ -451,6 +509,12 @@ and the tape rack. Player version:
   the kitchen, to the manager's office.
 - The four cameras' positions are the drawing's choice. That there are four,
   over the lounge, is from session 1.
+- **The mezzanine and the roof, drawn 2026-11-22**, because Matheus asked for
+  three maps of the club: ground, mezzanine, roof.
+  [`../maps/nightclub-upper.gm.svg`](../maps/nightclub-upper.gm.svg). The
+  mezzanine is the balcony over the lounge from `place.nightclub.md`, with
+  Andreas on it. Its stair, the roof hatch with its ladder from the service
+  corridor, the skylight and the AC units are the drawing's choice.
 
 ---
 
@@ -752,7 +816,8 @@ him constantly, and nobody upstairs hears anything.
 - **Find the corner area stair.** It's the good route, and finding it isn't the
   problem — it's in plain sight from the street behind a railing, and always
   has been. The problem is two locks and the fact that **the person who holds
-  the keys sells drugs two blocks away and has no idea anybody is looking**.
+  the keys sells drugs across the alley and has no idea anybody is looking**
+  *(was "two blocks away"; corrected 2026-11-22 to the district drawing)*.
   Stealing from Nikodem is cheaper than breaking two steel doors, and far more
   dangerous, because he tells somebody.
 - **Leave through the tunnel by day.** No. And its value at the table is that

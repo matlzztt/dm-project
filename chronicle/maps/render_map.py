@@ -149,7 +149,7 @@ def nearest(p, r):
 
 
 def find(spec, oid):
-    for coll in ("rooms", "doors", "stairs", "markers"):
+    for coll in ("rooms", "doors", "stairs", "markers", "zones", "paths"):
         for it in spec.get(coll, []):
             if it["id"] == oid:
                 return it
@@ -255,6 +255,16 @@ def check_claims(spec):
             gaps = [math.dist(a, b) for a, b in zip(pts, pts[1:])]
             ok = all(abs(g - c["expect"]) <= c["expect"] * tol for g in gaps)
             out.append((ok, f'"{c["text"]}": drawn {min(gaps):.1f}-{max(gaps):.1f} m'))
+        elif m == "path_length":
+            pts = find(spec, c["of"])["points"]
+            got = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+            if c.get("at_most"):
+                ok = got <= c["expect"]
+            elif c.get("at_least"):
+                ok = got >= c["expect"]
+            else:
+                ok = abs(got - c["expect"]) <= c["expect"] * tol
+            out.append((ok, f'"{c["text"]}": drawn {got:.0f} m along the line'))
         elif m == "lots_along":
             x = mid(find(spec, c["of"])["at"])[0]
             lots = math.floor((lot["origin"] - x) / lot["width"]) + 1 if x < lot["origin"] else 0
@@ -335,6 +345,14 @@ DEFS = f"""<defs>
           orient="auto-start-reverse">
     <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/>
   </marker>
+  <pattern id="slope" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#cfc4a8"/>
+    <line x1="0" y1="12" x2="12" y2="0" stroke="#a89a78" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="cut" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#9c927d"/>
+    <line x1="0" y1="5" x2="10" y2="5" stroke="#7d735f" stroke-width="1"/>
+  </pattern>
   <pattern id="stair" width="8" height="8" patternUnits="userSpaceOnUse">
     <rect width="8" height="8" fill="{DRY}"/>
     <line x1="0" y1="0" x2="0" y2="8" stroke="{INK}" stroke-width="1"/>
@@ -352,6 +370,15 @@ def draw_view(spec, view, handout):
     detail = view.get("labels", "all") == "all"
     only = None if detail else set(view["labels"])
 
+    def vis(item):
+        """Not GM-only in a handout, and in this view if it names its views."""
+        return visible(item, handout) and (not item.get("views") or view.get("id") in item["views"])
+
+    def LA(item):
+        """`label_at` is a point, or a {view id: point} map."""
+        v = item.get("label_at")
+        return v.get(view.get("id")) if isinstance(v, dict) else v
+
     def labelled(item):
         return only is None or item["id"] in only
     x0, y0, x1, y1 = view["bounds"]
@@ -364,10 +391,19 @@ def draw_view(spec, view, handout):
         c.line((x0, gy * g), (x1, gy * g), stroke="#000", stroke_opacity="0.06", stroke_width="1")
 
     for z in spec.get("zones", []):
+        if not vis(z):
+            continue
         r = rect_of(z)
-        c.rect(r, fill=STREET, opacity="0.7")
+        zfill = {"slope": "url(#slope)", "cut": "url(#cut)", "open": "none"}.get(
+            z.get("style"), STREET)
+        c.rect(r, fill=zfill, opacity="0.7",
+               **({"stroke": "#8a7f6c", "stroke_dasharray": "6 4"} if z.get("style") == "open"
+                  else {}))
         lx = (max(r[0], x0) + min(r[2], x1)) / 2
-        c.text((lx, r[1]), z["label"], size=12, colour="#6b6254", weight="bold", dy=17)
+        if LA(z):
+            c.text(LA(z), z["label"], size=12, colour="#6b6254", weight="bold")
+        else:
+            c.text((lx, r[1]), z["label"], size=12, colour="#6b6254", weight="bold", dy=17)
 
     # lot lines along the street, so "three doors along" can be read off the page
     lot = spec.get("lot")
@@ -382,7 +418,7 @@ def draw_view(spec, view, handout):
                        size=10, colour="#6b6254")
             k += 1
 
-    rooms = [r for r in spec.get("rooms", []) if visible(r, handout)]
+    rooms = [r for r in spec.get("rooms", []) if vis(r)]
     fill = {"dry": DRY, "water": "url(#water)", "stair": "url(#stair)", "porch": "url(#porch)",
             "dark": DARK, "outside": "url(#porch)", "yard": YARD, "open": "url(#sand)",
             "roofed": "url(#roofed)"}
@@ -406,7 +442,7 @@ def draw_view(spec, view, handout):
                stroke_dasharray="5 3" if r.get("floor") == "outside" else "none")
 
     for a in spec.get("areas", []):
-        if not visible(a, handout):
+        if not vis(a):
             continue
         if a["style"] == "light":
             c.circle(a["at"], a["r"] * c.s, fill="#ffd84a", fill_opacity="0.28",
@@ -416,7 +452,7 @@ def draw_view(spec, view, handout):
                      stroke_dasharray="2 4")
 
     for pth in spec.get("paths", []):
-        if not visible(pth, handout):
+        if not vis(pth):
             continue
         pts = " ".join(f"{c.X(x):.1f},{c.Y(y):.1f}" for x, y in pth["points"])
         st = pth["style"]
@@ -437,7 +473,7 @@ def draw_view(spec, view, handout):
                               stroke_linecap="round")}[st]
         c.add(f'<polyline points="{pts}" fill="none" {attrs(look)}/>')
         if pth.get("label"):
-            la = pth.get("label_at") or pth["points"][len(pth["points"]) // 2]
+            la = LA(pth) or pth["points"][len(pth["points"]) // 2]
             col = POLICE if st in ("police", "patrol", "sound") else SRC_COLOUR[pth["src"]]
             if st == "tape":
                 col = "#8a6d00"
@@ -445,7 +481,7 @@ def draw_view(spec, view, handout):
                    style="italic", dy=-4)
 
     for s in spec.get("stairs", []):
-        if visible(s, handout):
+        if vis(s):
             r = rect_of(s)
             c.rect(r, fill="url(#stair)", stroke=INK, stroke_width="1.5")
             if detail and s.get("label"):
@@ -462,7 +498,7 @@ def draw_view(spec, view, handout):
             c.rect((p[0] - 0.25, p[1] - 0.25, p[0] + 0.25, p[1] + 0.25), fill=INK)
 
     for d in spec.get("doors", []):
-        if not visible(d, handout):
+        if not vis(d):
             continue
         p, q = d["at"]
         kind = d["kind"]
@@ -485,7 +521,7 @@ def draw_view(spec, view, handout):
             continue
         m = mid(d["at"])
         vertical = abs(p[0] - q[0]) < EPS
-        if d.get("label_at"):
+        if LA(d):
             lp, anchor = d["label_at"], "start"
         elif d["id"] == "trapdoor":
             lp, anchor = (m[0], m[1] + 0.8), "middle"
@@ -527,7 +563,7 @@ def draw_view(spec, view, handout):
             continue
         cx = (rx0 + rx1) / 2
         cy = (ry0 + ry1) / 2 if r["floor"] == "water" else ry0 + 17 / c.s
-        if r.get("label_at"):
+        if LA(r):
             cx, cy = r["label_at"]
         if r.get("no_label"):
             continue
@@ -538,7 +574,7 @@ def draw_view(spec, view, handout):
         line = 0
         for n in (r.get("notes", []) if detail else []):
             if isinstance(n, dict):
-                if not visible(n, handout):
+                if not vis(n):
                     continue
                 ncol = SRC_COLOUR.get(n.get("src"), col)
                 n = n["text"]
@@ -553,7 +589,7 @@ def draw_view(spec, view, handout):
         return c
 
     for mk in spec.get("markers", []):
-        if not visible(mk, handout):
+        if not vis(mk):
             continue
         p = mk["at"]
         col = SRC_COLOUR[mk["src"]]
@@ -580,6 +616,8 @@ def draw_view(spec, view, handout):
                   f'M{c.X(p[0]) + 3:.1f} {c.Y(p[1]):.1f} l5 -4 v8 z" fill="{INK}"/>')
         elif sym == "star":
             c.text(p, "✶", size=16, colour=STEEL, dy=6)
+        elif sym == "label":
+            pass
         elif sym == "circle":
             c.circle(p, 11, fill="none", stroke=INK, stroke_width="2")
         elif sym == "chair":
@@ -601,7 +639,7 @@ def draw_view(spec, view, handout):
             c.rect((p[0] - h, p[1] - h, p[0] + h, p[1] + h), fill=INK)
         if mk.get("police"):
             col = POLICE
-        la = mk.get("label_at")
+        la = LA(mk)
         if la:
             c.line(p, (la[0] - 0.1, la[1] - 0.12), stroke=col, stroke_width="0.8",
                    stroke_dasharray="2 2")
@@ -726,7 +764,7 @@ def level_specs(spec):
     out = []
     for lv in spec["levels"]:
         ls = {"zones": spec.get("zones", []) + lv.get("zones", []), "lot": None}
-        for coll in ("rooms", "doors", "stairs", "markers"):
+        for coll in ("rooms", "doors", "stairs", "markers", "paths"):
             own = {it["id"]: it for it in lv.get(coll, [])}
             items = []
             for it in common.get(coll, []):
@@ -746,12 +784,59 @@ def merged_for_claims(spec, levels, base_dir):
     for lv, ls in levels:
         for coll in ("rooms", "doors", "stairs", "markers"):
             m[coll] += [dict(it, id=f'{lv["id"]}:{it["id"]}') for it in ls[coll]]
-    ref = spec.get("reference")
-    if ref:
-        other = yaml.safe_load((base_dir / ref["file"]).read_text(encoding="utf-8"))
-        for coll in ("rooms", "doors", "stairs", "markers"):
-            m[coll] += [dict(it, id=f'{ref["as"]}:{it["id"]}') for it in other.get(coll, [])]
+    for coll, items in reference_items(spec, base_dir).items():
+        m[coll] = m.get(coll, []) + items
     return m
+
+
+def shifted(it, dx, dy):
+    """A copy of an item moved by (dx, dy) metres."""
+    it = dict(it)
+    if "rect" in it:
+        x, y, w, h = it["rect"]
+        it["rect"] = [x + dx, y + dy, w, h]
+    if "at" in it:
+        a = it["at"]
+        it["at"] = ([[p[0] + dx, p[1] + dy] for p in a] if isinstance(a[0], list)
+                    else [a[0] + dx, a[1] + dy])
+    if "points" in it:
+        it["points"] = [[p[0] + dx, p[1] + dy] for p in it["points"]]
+    return it
+
+
+def reference_items(spec, base_dir):
+    """Items from the specs named in `reference:`, renamed `as:id`.
+
+    `reference:` is one {file, as} or a list of them. An `offset: [dx, dy]`
+    moves the other plan into this plan's coordinates, so a district can
+    check a building drawn in the building's own coordinates. The other
+    plan's footprint is added as a room called `as:footprint`. For a spec
+    with `levels:`, the `common:` items are used (the walls of every floor).
+    """
+    refs = spec.get("reference") or []
+    if isinstance(refs, dict):
+        refs = [refs]
+    out = {coll: [] for coll in ("rooms", "doors", "stairs", "markers", "paths")}
+    for ref in refs:
+        other = yaml.safe_load((base_dir / ref["file"]).read_text(encoding="utf-8"))
+        dx, dy = ref.get("offset", [0, 0])
+        common = other.get("common", {})
+        for coll in out:
+            for it in other.get(coll, []) + common.get(coll, []):
+                out[coll].append(dict(shifted(it, dx, dy), id=f'{ref["as"]}:{it["id"]}'))
+        if "footprint" in other:
+            out["rooms"].append(shifted({"id": f'{ref["as"]}:footprint',
+                                         "rect": other["footprint"]}, dx, dy))
+    return out
+
+
+LEVEL_SRC_NAMES = {"printed": "printed in a V5 book",
+                   "chronicle": "in the chronicle's text before this drawing",
+                   "decided": "decided by Matheus",
+                   "played": "happened at the table",
+                   "derived": "follows from the ground-floor plan by geometry",
+                   "invented": "invented in floor-plans.md or a quest",
+                   "placed": "position chosen for this drawing; the prose does not say"}
 
 
 def render_levels(spec, levels, results, handout):
@@ -761,8 +846,10 @@ def render_levels(spec, levels, results, handout):
         v = {"bounds": spec["view"]["bounds"], "scale": spec["view"]["scale"], "labels": "all"}
         views.append((lv, draw_view(ls, v, handout)))
     W = sum(c.w for _, c in views) + GAP * (len(views) - 1) + 2 * M
+    W = max(W, 2 * M + (300 if handout else 760))   # room for the title and the checks
     parts = [text_px(M, M + 20, spec["title"], 22, weight="bold"),
-             text_px(M, M + 40, spec["subtitle"] if not handout else "the building, for the players",
+             text_px(M, M + 40, spec["subtitle"] if not handout
+                     else spec.get("handout_subtitle", "the building, for the players"),
                      12, style="italic")]
     x, y = M, M + 60
     for lv, c in views:
@@ -778,7 +865,10 @@ def render_levels(spec, levels, results, handout):
     sy = y + 20 + h + 60
     if not handout:
         parts.append(text_px(M, sy, "Label colour = where it comes from", 12, weight="bold"))
-        legend = [("chronicle", "in the chronicle before these plans (floor-plans.md marks it [printed])"),
+        legend = [(k, LEVEL_SRC_NAMES[k]) for k in LEVEL_SRC_NAMES
+                  if any(it.get("src") == k for _, ls in levels
+                         for coll in ("rooms", "doors", "stairs", "markers", "paths")
+                         for it in ls.get(coll, []))] if spec.get("auto_legend") else [("chronicle", "in the chronicle before these plans (floor-plans.md marks it [printed])"),
                   ("decided", "decided by Matheus"),
                   ("derived", "derived from the sub-basement plan by geometry"),
                   ("invented", "invented in floor-plans.md"),
@@ -787,7 +877,8 @@ def render_levels(spec, levels, results, handout):
             sy += 18
             parts.append(text_px(M, sy, "■ " + t, 11, colour=SRC_COLOUR[k]))
         sy += 34
-        parts.append(text_px(M, sy, "Checks, measured on these drawings and the sub-basement",
+        parts.append(text_px(M, sy, spec.get("checks_title",
+                                             "Checks, measured on these drawings and the sub-basement"),
                              12, weight="bold"))
         for ok, msg in results:
             for j, ln in enumerate(wrap(msg, 120)):
@@ -815,14 +906,9 @@ def build(path):
         results += check_claims(merged_for_claims(spec, levels, p.parent))
         draw = lambda handout: render_levels(spec, levels, results, handout)
     else:
-        cs = spec
-        ref = spec.get("reference")
-        if ref:  # claims may name items in another spec, as `name:id`
-            other = yaml.safe_load((p.parent / ref["file"]).read_text(encoding="utf-8"))
-            cs = dict(spec)
-            for coll in ("rooms", "doors", "stairs", "markers"):
-                cs[coll] = spec.get(coll, []) + [dict(it, id=f'{ref["as"]}:{it["id"]}')
-                                                 for it in other.get(coll, [])]
+        cs = dict(spec)   # claims may name items in other specs, as `name:id`
+        for coll, items in reference_items(spec, p.parent).items():
+            cs[coll] = spec.get(coll, []) + items
         results = check_geometry(spec) + check_claims(cs)
         draw = lambda handout: render(spec, results, handout)
     (stem.parent / f"{stem.name}.gm.svg").write_text(draw(False), encoding="utf-8")

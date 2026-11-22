@@ -1,0 +1,88 @@
+# The cellphone shop building: the two flats above the shop.
+#
+# Sources:
+#   places/floor-plans.md, "The Cellphone Shop": "narrow ground-floor shop".
+#     The text gives no upper floors.
+#   Matheus, 2026-11-22: draw every building with three storeys, and the
+#     flats get their own stair with its own street door, not a way in from
+#     the back room.
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/cellphone-shop-flats.yaml
+#
+# SAME COORDINATES AS parlour.yaml and cellphone-shop.yaml (north up, the
+# alley north, the street south, the vertical arm west). The ground floor is
+# cellphone-shop.yaml.
+#
+# EVERY ROOM HERE IS PLACED. One flat per floor over the same walls. The stair
+# is the strip the ground plan gives it, on the east side.
+
+title: The Cellphone Shop — the flats above
+subtitle: GM plan · second and third floors · one flat per floor, every room placed
+handout_subtitle: the flats above the cellphone shop
+scale_m: 5
+auto_legend: true
+checks_title: Checks, measured on these plans and the ground floor
+footprint: [11.8, 0, 5.5, 16]
+
+reference: { file: cellphone-shop.yaml, as: ground }
+
+view:
+  bounds: [6.5, -4, 21, 20]
+  scale: 30
+
+zones:
+  - { id: alley, label: "A L L E Y", rect: [6.5, -4, 14.5, 3.4], style: street }
+  - { id: arm, label: "", rect: [7.8, -4, 4, 24], style: street }
+  - { id: street, label: "S T R E E T", rect: [6.5, 16.6, 14.5, 3.4], style: street }
+
+common:
+  rooms:
+    - { id: kitchen, label: KITCHEN, rect: [11.8, 0, 3.4, 5], floor: dry, src: placed,
+        notes: [over the back room] }
+    - { id: bath, label: BATH, rect: [15.2, 0, 2.1, 5], floor: dry, src: placed }
+    - { id: bedroom, label: BEDROOM, rect: [11.8, 5, 2.6, 5], floor: dry, src: placed }
+    - { id: hall, label: HALL, rect: [14.4, 5, 1.7, 5], floor: dry, src: placed }
+    - { id: front, label: FRONT ROOM, rect: [11.8, 10, 4.3, 6], floor: dry, src: placed }
+  stairs:
+    - { id: stair, label: STAIR, rect: [16.1, 5, 1.2, 11], src: decided }
+  doors:
+    - { id: stair-hall, between: [hall, outside], at: [[16.1, 6.0], [16.1, 7.2]], kind: opening }
+    - { id: hall-front, between: [hall, front], at: [[14.5, 10], [16.0, 10]], kind: door }
+    - { id: hall-bed, between: [hall, bedroom], at: [[14.4, 6.0], [14.4, 7.2]], kind: door }
+    - { id: hall-kitchen, between: [hall, kitchen], at: [[14.5, 5], [15.1, 5]], kind: door }
+    - { id: hall-bath, between: [hall, bath], at: [[15.3, 5], [16.0, 5]], kind: door }
+    - { id: front-window, label: "window on the street", between: [front, outside],
+        at: [[12.2, 16], [15.6, 16]], kind: window, label_at: [12.2, 19.0], src: placed }
+    - { id: kitchen-window, label: "window on the alley", between: [kitchen, outside],
+        at: [[12.3, 0], [14.6, 0]], kind: window, label_at: [12.3, -0.4], src: placed }
+    - { id: bed-window, between: [bedroom, outside], at: [[11.8, 6.0], [11.8, 8.0]], kind: window,
+        src: placed }
+
+levels:
+  - id: second
+    title: Second floor · flat 1
+  - id: third
+    title: Third floor · flat 2 · the stair ends here
+
+claims:
+  - text: "the flats' stair is the strip on the ground plan, with its own street door"
+    measure: same_rect
+    a: second:stair
+    b: ground:flats-stair
+
+  - text: "... and it goes on up to the third floor"
+    measure: same_rect
+    a: third:stair
+    b: ground:flats-stair
+
+  - text: "the flats sit on the building's walls (~5.5 x 16 m)"
+    measure: size
+    of: [second:kitchen, second:bath, second:bedroom, second:hall, second:front, second:stair]
+    expect: [5.5, 16]
+    tolerance: 0.02
+
+  - text: "the flat's kitchen is over the shark's back room"
+    measure: covers
+    over: ground:back-room
+    under: second:kitchen
+    expect: 1.0

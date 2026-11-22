@@ -64,6 +64,9 @@ made, so nobody later reads it as a fact.
 | [`church`](church.yaml) | "The Storefront Church", and *The Tuesday Meal*. Same coordinates as the parlour |
 | [`nightclub`](nightclub.yaml) | "The Nightclub", `place.nightclub.md`, and *Make Me Like You* |
 | [`foundry-site`](foundry-site.yaml) | `places/floor-plans.md`, "The Foundry", plus the session 1 record, the day between and session 2 prep for the police |
+| [`district`](district.yaml) | `places/floor-plans.md`, "Where you wake up" and its corrections, and the distances table. Same coordinates as the parlour, and checked against six other plans |
+| [`parlour-flats`](parlour-flats.yaml), [`cellphone-shop-flats`](cellphone-shop-flats.yaml), [`church-flats`](church-flats.yaml) | The second and third floors. The text says only "flats above", so every room is placed. Each is checked against its ground plan |
+| [`nightclub-upper`](nightclub-upper.yaml) | The mezzanine (`place.nightclub.md`) and the roof. Checked against the club's ground plan |
 
 ## Site plans
 
@@ -110,3 +113,50 @@ are then named `level:id`, for example `second:front` or
 
 A note can be `{text: ..., layer: gm}`, so a single line is hidden in the
 handout while the room stays.
+
+## The district, and several references
+
+`district.yaml` draws the block around the alley cross and the Foundry in
+the parlour's coordinates. It checks itself against six other plans, so
+`reference:` can be a list. Each entry can take an `offset: [dx, dy]`, which
+moves that plan into this one's coordinates:
+
+```yaml
+reference:
+  - { file: parlour.yaml, as: parlour }
+  - { file: squat-floors.yaml, as: floors, offset: [0, -26.6] }
+  - { file: foundry-site.yaml, as: foundry, offset: [-96.2, 36.6] }
+```
+
+Each referenced plan's `footprint` is available as a room called
+`as:footprint`, so `same_rect` can check that a building sits where its own
+plan puts it. For a plan with `levels:`, the `common:` items are used.
+
+More pieces, for a map with two views of very different scales:
+
+- Any item can have `views: [block]`, and is then drawn only in those views.
+- `label_at` can be one point, or a map from view id to point. A view the
+  map leaves out gets the default position.
+- Zones can have `label_at` too, and a `style` of `slope`, `cut` or `open`
+  (a dashed outline for "not drawn").
+- Marker `symbol: label` draws only the label.
+- Claim `path_length` measures a path along its points, with `at_least` or
+  `at_most`. Claims can also name zones, for example `inside` a street.
+
+## PNGs, one per storey
+
+```
+python chronicle/maps/export_png.py            GM versions, into chronicle/render/
+python chronicle/maps/export_png.py --handout  player versions, into chronicle/render/handout/
+```
+
+This checks every spec, then writes one PNG per storey of each building, plus
+the Foundry and the district: 18 maps. A spec with `levels:` gives one PNG per
+level. The PNGs are screenshots of the SVGs taken by headless Microsoft Edge at
+twice the drawing's size (set `EDGE_PATH` if Edge is elsewhere). They are
+derived, like the SVGs: edit the YAML and run it again. The list of maps is
+`MAPS` at the top of the script.
+
+A levels spec can set `auto_legend: true` (the legend lists only the
+provenance colours it uses), `checks_title`, and `handout_subtitle`.
+

@@ -20,6 +20,14 @@
           orient="auto-start-reverse">
     <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/>
   </marker>
+  <pattern id="slope" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#cfc4a8"/>
+    <line x1="0" y1="12" x2="12" y2="0" stroke="#a89a78" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="cut" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#9c927d"/>
+    <line x1="0" y1="5" x2="10" y2="5" stroke="#7d735f" stroke-width="1"/>
+  </pattern>
   <pattern id="stair" width="8" height="8" patternUnits="userSpaceOnUse">
     <rect width="8" height="8" fill="#e6d8b8"/>
     <line x1="0" y1="0" x2="0" y2="8" stroke="#2b2520" stroke-width="1"/>
@@ -134,6 +142,8 @@
 <text x="399.0" y="106.2" font-size="10" text-anchor="start" xml:space="preserve" fill="#6a2c6e" font-weight="normal" font-style="italic">the queue: advertising, not a queue</text>
 <polyline points="176.7,304.0 393.3,304.0 393.3,507.3 176.7,507.3 176.7,304.0" fill="none" stroke="#2b2520" stroke-width="2" stroke-dasharray="10 4 2 4"/>
 <text x="190.0" y="322.8" font-size="10" text-anchor="start" xml:space="preserve" fill="#6a2c6e" font-weight="normal" font-style="italic">MEZZANINE · 5 m up · VIP booths</text>
+<rect x="174.8" y="427.5" width="26.6" height="76.0" fill="url(#stair)" stroke="#2b2520" stroke-width="1.5"/>
+<text x="188.1" y="422.8" font-size="10" text-anchor="middle" xml:space="preserve" fill="#8a6d1f" font-weight="bold" font-style="normal">up to the mezzanine</text>
 <line x1="85.5" y1="171.0" x2="123.5" y2="171.0" stroke="#f4ecd8" stroke-width="6"/>
 <text x="11.4" y="125.4" font-size="10" text-anchor="start" xml:space="preserve" fill="#6a2c6e" font-weight="bold" font-style="normal">UNMARKED DOOR · Braden and the list</text>
 <line x1="171.0" y1="342.0" x2="171.0" y2="418.0" stroke="#e6d8b8" stroke-width="6"/>
@@ -154,6 +164,9 @@
 <text x="294.5" y="577.5" font-size="13" text-anchor="middle" xml:space="preserve" fill="#6a2c6e" font-weight="bold" font-style="normal">DELIVERIES</text>
 <text x="437.0" y="577.5" font-size="12.2" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="bold" font-style="normal">MANAGER&#x27;S OFFICE</text>
 <text x="437.0" y="590.5" font-size="9" text-anchor="middle" xml:space="preserve" fill="#2b2520" font-weight="normal" font-style="italic">the tape rack · a VCR</text>
+<rect x="486.4" y="529.1" width="15.2" height="15.2" fill="none" stroke="#2b2520" stroke-width="1.5" stroke-dasharray="4 2"/>
+<line x1="494.0" y1="536.8" x2="539.6" y2="558.2" stroke="#8a6d1f" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="541.5" y="560.5" font-size="10" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="italic">ladder to the roof hatch</text>
 <path d="M180.2 182.2 h9 v8 h-9 z M189.2 186.2 l5 -4 v8 z" fill="#2b2520"/>
 <text x="194.2" y="190.2" font-size="10" text-anchor="start" xml:space="preserve" fill="#8a6d1f" font-weight="normal" font-style="italic"></text>
 <path d="M377.8 182.2 h9 v8 h-9 z M386.8 186.2 l5 -4 v8 z" fill="#2b2520"/>

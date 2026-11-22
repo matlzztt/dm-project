@@ -16,6 +16,10 @@
 # The shop's size is not in the text, only "narrow". ~5.5 m wide is the
 # drawing's choice; the depth matches the parlour, on the same street.
 #
+# The flats above (Matheus, 2026-11-22) have their own stair, with its own
+# street door, in a ~1.2 m strip on the east side. The shop and the back room
+# still have only their front and back doors. The strip's width is placed.
+#
 # One position is the drawing's choice and reconciles two files: the BACK DOOR
 # opens west, onto the vertical arm, facing the parlour's back door. Rick
 # sleeps in "the parlour doorway" (his file), and Paul moves him "out of the
@@ -77,15 +81,24 @@ rooms:
   - id: shop
     label: SHOP
     notes: [the whitest light on the street]
-    rect: [11.8, 5, 5.5, 11]
+    rect: [11.8, 5, 4.3, 11]
     floor: dry
     src: chronicle
+
+  - id: flats-stair
+    label: STAIR
+    notes: [to the flats]
+    rect: [16.1, 5, 1.2, 11]
+    floor: stair
+    src: decided
 
 doors:
   - { id: shopfront, label: SHOPFRONT, between: [shop, outside], at: [[12.1, 16], [14.4, 16]],
       kind: window, label_at: [12.1, 17.4], src: chronicle }
   - { id: front-door, label: door, between: [shop, outside], at: [[14.8, 16], [16.0, 16]],
       kind: door, label_at: [14.8, 18.3], src: chronicle }
+  - { id: flats-door, label: "flats door", between: [flats-stair, outside], at: [[16.3, 16], [17.1, 16]],
+      kind: door, label_at: [16.3, 19.2], src: decided }
   - { id: back-room-door, between: [back-room, shop], at: [[13.2, 5], [14.2, 5]],
       kind: door, src: chronicle }
   - { id: back-door, label: "BACK DOOR", between: [back-room, outside], at: [[11.8, 3.1], [11.8, 4.3]],
@@ -94,11 +107,11 @@ doors:
 markers:
   - { id: display, label: phone display case, at: [12.5, 14.6], symbol: square, src: chronicle,
       label_at: [18.2, 14.4] }
-  - { id: rack, label: charger rack, at: [16.7, 12.0], symbol: square, src: chronicle,
+  - { id: rack, label: charger rack, at: [15.6, 12.0], symbol: square, src: chronicle,
       label_at: [18.2, 12.0] }
   - { id: counter, label: "COUNTER · Paul", at: [14.5, 8.0], symbol: square, src: chronicle,
       label_at: [18.2, 8.2] }
-  - { id: workbench, label: "workbench · heat gun", at: [16.6, 7.0], symbol: square,
+  - { id: workbench, label: "workbench · heat gun", at: [15.5, 7.0], symbol: square,
       src: chronicle, label_at: [18.2, 6.8] }
   - { id: table, label: "", at: [14.5, 2.4], symbol: square, src: chronicle }
   - { id: safe, label: "safe · THE NOTEBOOK", at: [16.7, 1.0], symbol: square, src: chronicle,
@@ -121,6 +134,11 @@ claims:
   - text: "front and back, nothing else: the shop opens on the street"
     measure: door_between
     a: shop
+    b: outside
+
+  - text: "the flats above have their own stair and street door (Matheus, 2026-11-22)"
+    measure: door_between
+    a: flats-stair
     b: outside
 
   - text: "front and back, nothing else: the back room opens on the alley"

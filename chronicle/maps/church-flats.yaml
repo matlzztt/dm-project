@@ -1,0 +1,92 @@
+# The storefront church building: the two flats above the hall.
+#
+# Sources:
+#   places/floor-plans.md, "The Storefront Church": "ground-floor shop with
+#     flats above. Somebody lives above the one room that is never locked."
+#   Matheus, 2026-11-22: draw every building with three storeys.
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/church-flats.yaml
+#
+# SAME COORDINATES AS parlour.yaml and church.yaml (north up, the north
+# street north, the alley south, the vertical arm west). The ground floor is
+# church.yaml.
+#
+# EVERY ROOM HERE IS PLACED. One flat per floor over the same walls. The
+# stair is the one the ground plan already has: at the back, with its own
+# door on the alley. A landing joins it to the flat's corridor.
+
+title: The Storefront Church — the flats above
+subtitle: GM plan · second and third floors · somebody lives above the room that never locks
+handout_subtitle: the flats above the church
+scale_m: 5
+auto_legend: true
+checks_title: Checks, measured on these plans and the ground floor
+footprint: [11.8, -24, 7.6, 19]
+
+reference: { file: church.yaml, as: ground }
+
+view:
+  bounds: [6.5, -28, 23, -1]
+  scale: 28
+
+zones:
+  - { id: street, label: "S T R E E T", rect: [6.5, -28, 16.5, 3.4], style: street }
+  - { id: arm, label: "", rect: [7.8, -28, 4, 27], style: street }
+  - { id: alley, label: "A L L E Y", rect: [6.5, -5, 16.5, 4], style: street }
+
+common:
+  rooms:
+    - { id: front, label: FRONT ROOM, rect: [11.8, -24, 7.6, 6], floor: dry, src: placed,
+        notes: [over the shopfront] }
+    - { id: bed-1, label: BEDROOM, rect: [11.8, -18, 3.6, 7], floor: dry, src: placed }
+    - { id: corridor, label: "", no_label: true, rect: [15.4, -18, 1.4, 13], floor: dry, src: placed }
+    - { id: bed-2, label: BEDROOM, rect: [16.8, -18, 2.6, 7], floor: dry, src: placed }
+    - { id: kitchen, label: KITCHEN, rect: [11.8, -11, 3.6, 6], floor: dry, src: placed }
+    - { id: bath, label: BATH, rect: [16.8, -11, 1.4, 4], floor: dry, src: placed }
+    - { id: landing, label: "", no_label: true, rect: [16.8, -7, 1.4, 2], floor: dry, src: placed }
+  stairs:
+    - { id: stair, label: STAIR, rect: [18.2, -11, 1.2, 6], src: placed }
+  doors:
+    - { id: front-corr, between: [front, corridor], at: [[15.5, -18], [16.7, -18]], kind: door }
+    - { id: bed1-corr, between: [bed-1, corridor], at: [[15.4, -16.5], [15.4, -15.3]], kind: door }
+    - { id: bed2-corr, between: [bed-2, corridor], at: [[16.8, -16.5], [16.8, -15.3]], kind: door }
+    - { id: kitchen-corr, between: [kitchen, corridor], at: [[15.4, -9.0], [15.4, -7.8]], kind: door }
+    - { id: bath-corr, between: [bath, corridor], at: [[16.8, -10.0], [16.8, -8.6]], kind: door }
+    - { id: landing-corr, between: [landing, corridor], at: [[16.8, -6.8], [16.8, -5.2]], kind: opening }
+    - { id: stair-landing, between: [landing, outside], at: [[18.2, -6.8], [18.2, -5.2]], kind: opening }
+    - { id: front-window, label: "windows on the street", between: [front, outside],
+        at: [[12.4, -24], [18.8, -24]], kind: window, label_at: [12.4, -24.4], src: placed }
+    - { id: kitchen-window, label: "window on the alley", between: [kitchen, outside],
+        at: [[12.3, -5], [14.9, -5]], kind: window, label_at: [12.3, -3.6], src: placed }
+    - { id: bed1-window, between: [bed-1, outside], at: [[11.8, -16.5], [11.8, -14.5]],
+        kind: window, src: placed }
+
+levels:
+  - id: second
+    title: Second floor · flat 1
+  - id: third
+    title: Third floor · flat 2 · the stair ends here
+
+claims:
+  - text: "the flats' stair is the one at the back of the ground plan"
+    measure: same_rect
+    a: second:stair
+    b: ground:flats-stair
+
+  - text: "... and it goes on up to the third floor"
+    measure: same_rect
+    a: third:stair
+    b: ground:flats-stair
+
+  - text: "the flats sit on the building's walls (~7.6 x 19 m)"
+    measure: size
+    of: [second:front, second:bed-1, second:corridor, second:bed-2, second:kitchen,
+         second:bath, second:landing, second:stair]
+    expect: [7.6, 19]
+    tolerance: 0.02
+
+  - text: "somebody lives above the one room that is never locked"
+    measure: covers
+    over: ground:hall
+    under: second:front
+    expect: 1.0

@@ -1,0 +1,319 @@
+# The Kettle: the block around the alley cross, the Foundry, and the ways out.
+#
+# Sources:
+#   places/floor-plans.md, "Where you wake up", its 2026-08-24 corrections
+#     (the club moved north; the alley is a cross), "Distances from the pour
+#     floor" and "Why everything takes twenty minutes"
+#   districts/district.the-kettle.md (the basin, the bus route, the club)
+#   districts/the-edges.md (the exits; it predates the club moving north)
+#   sessions/001-the-fourth-presence.md §3 (the bin, Andreas and the fence)
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/district.yaml
+#
+# SAME COORDINATES AS parlour.yaml, cellphone-shop.yaml and church.yaml:
+# metres, north up, x east, y south, the vertical arm of the alley at
+# x = 7.8 to 11.8. The other plans are checked against this one through
+# `reference:` with an offset:
+#   squat-*.yaml       offset (0, -26.6). Their alley starts at y = 21.6,
+#                      which lands on the church's alley edge, y = -5.
+#   foundry-site.yaml  offset (-96.2, 36.6). Its north fence is across the
+#                      bus-stop street (Matheus, 2026-11-22), and the spot
+#                      where Andreas threw the bodies lines up with the arm.
+#
+# Decided by Matheus on 2026-11-22, for this map:
+# - The block faces the Foundry across the bus-stop street. The old table
+#   ("2, 4 and 5 blocks north, ~600-750 m") cannot hold with the alley
+#   cross, and this replaces it.
+# - Nothing is drawn beside the Foundry's east and west fences: not decided.
+# - The basin's slope runs down both sides of the blocks, as the old sketch
+#   has it. How far out it is from the block is this drawing's choice.
+# - South of the Foundry: only the rail embankment and the cut. The rest is
+#   Matheus's.
+#
+# src values:  chronicle = in the chronicle's text before this drawing
+#              decided   = Matheus's call
+#              played    = happened at the table
+#              invented  = invented in floor-plans.md or a quest
+#              derived   = follows from the other plans by geometry
+#              placed    = position chosen for this drawing; the prose is silent
+
+title: The Kettle — the block, the Foundry and the ways out
+subtitle: GM plan · north up · the four buildings around the alley cross, across the street from the Foundry
+handout_subtitle: the Kettle, as you would learn it on foot
+scale_m: 50
+auto_legend: true
+footprint: [-22.86, -26.6, 76.2, 42.6]
+
+reference:
+  - { file: parlour.yaml, as: parlour }
+  - { file: cellphone-shop.yaml, as: shop }
+  - { file: church.yaml, as: church }
+  - { file: squat-floors.yaml, as: floors, offset: [0, -26.6] }
+  - { file: squat-sub-basement.yaml, as: basement, offset: [0, -26.6] }
+  - { file: foundry-site.yaml, as: foundry, offset: [-96.2, 36.6] }
+
+views:
+  - id: district
+    title: The district · the club is off the map, 400 m north of where they woke
+    bounds: [-160, -125, 205, 300]
+    scale: 2.2
+    grid: 10
+    labels: all
+  - id: block
+    title: The block around the alley cross · same data, closer
+    bounds: [-48, -52, 78, 42]
+    scale: 7
+    grid: 5
+    labels: all
+
+panel:
+  - { text: "The Kettle", bold: true }
+  - { text: "One block of four buildings around a cross-shaped alley, and across the bus-stop street the Foundry's eleven acres. The rest of the six blocks are not drawn." }
+  - { text: "The Squat and the church face the north street. The parlour and the cellphone shop face the south street, where the bus stops." }
+  - { text: "From the gate you see the parlour, the only light, and the shop's window. You do not see the church or the Squat: they face the other way." }
+  - " "
+  - { text: "The ways out", bold: true }
+  - { text: "North: the viaduct ramp, up and out of the basin. The copper leaves this way in vans, at night. The club is up there too." }
+  - { text: "East: the bus route, along the south street. The last bus is at 00:40." }
+  - { text: "Down: the Squat's coal tunnel, ~23 m under the pavement to a gate at the corner. Nikodem has the key.", layer: gm }
+  - { text: "South: the rail embankment and the cut. What lies beyond is not decided." }
+  - { text: "Beside the Foundry, east and west: not decided." }
+
+zones:
+  # the basin's walls (decided: both sides of the blocks; how far out is placed)
+  - { id: slope-north, label: "B A S I N   S L O P E", rect: [-150, -76.6, 330, 30], style: slope,
+      label_at: { district: [-75, -58], block: [-40, -48.5] } }
+  - { id: slope-west, label: "slope", rect: [-150, -46.6, 30, 63.2], style: slope }
+  - { id: slope-east, label: "slope", rect: [150, -46.6, 30, 63.2], style: slope }
+  - { id: ramp, label: "VIADUCT RAMP · up and out of the basin", rect: [5, -125, 10, 78.4], style: street,
+      label_at: { district: [58, -108], block: [17, -48.5] } }
+
+  # streets
+  - { id: north-street, label: "N O R T H   S T R E E T", rect: [-120, -46.6, 270, 20], style: street,
+      label_at: { district: [-112, -29], block: [-20, -29.5] } }
+  - { id: south-street, label: "S O U T H   S T R E E T", rect: [-120, 16, 325, 20.6], style: street,
+      label_at: { district: [-60, 34], block: [-20, 32] } }
+  - { id: west-street, label: "", rect: [-42.86, -26.6, 20, 42.6], style: street }
+  - { id: east-street, label: "", rect: [53.34, -26.6, 20, 42.6], style: street }
+
+  # the alley cross
+  - { id: alley, label: "A L L E Y", rect: [-22.86, -5, 76.2, 4.4], style: street,
+      label_at: { district: [36, -1.5] } }
+  - { id: arm, label: "", rect: [7.8, -26.6, 4, 42.6], style: street }
+
+  # what is not drawn
+  - { id: rest-west, label: "rest of the six blocks · not drawn", rect: [-120, -26.6, 77.14, 42.6], style: open }
+  - { id: rest-east, label: "not drawn", rect: [73.34, -26.6, 76.66, 42.6], style: open }
+
+  # south of the Foundry: the embankment and the cut, and nothing more
+  - { id: rail, label: "R A I L   E M B A N K M E N T", rect: [-160, 250.6, 365, 22], style: slope }
+  - { id: cut, label: "T H E   C U T   ·   south of here is not decided", rect: [-160, 272.6, 365, 27.4], style: cut }
+
+rooms:
+  - { id: squat, label: SQUAT, rect: [0.3, -26.6, 7, 19], floor: dry, stroke: 2, src: decided }
+  - { id: squat-porch, label: "", no_label: true, rect: [0.3, -7.6, 7, 2], floor: porch, src: chronicle }
+  - { id: church, label: CHURCH, rect: [11.8, -24, 7.6, 19], floor: dry, stroke: 2, src: decided }
+  - { id: parlour, label: PARLOUR, rect: [0.3, 0, 7, 16], floor: dry, stroke: 2, src: decided }
+  - { id: shop, label: SHOP, rect: [11.8, 0, 5.5, 16], floor: dry, stroke: 2, src: decided }
+
+  - id: foundry
+    label: ""
+    no_label: true
+    rect: [-96.2, 36.6, 211, 211]      # eleven acres
+    floor: yard
+    container: true
+    sides: { north: fence, east: fence, west: fence, south: wall }
+    src: chronicle
+  - { id: warehouse, label: "THE WAREHOUSE", notes: [roofed north half], rect: [-10.2, 66.6, 40, 60],
+      floor: roofed, stroke: 2, src: decided }
+  - { id: pour-south, label: "POUR FLOOR", notes: [open south half], rect: [-10.2, 126.6, 40, 60],
+      floor: open, stroke: 2, src: decided }
+
+doors:
+  - { id: gate, label: "FOUNDRY GATE · chained", between: [foundry, outside],
+      at: [[-92.2, 36.6], [-80.2, 36.6]], kind: gate, label_at: [-118, 47], src: chronicle }
+  - { id: parlour-front, between: [parlour, outside], at: [[4.3, 16], [5.6, 16]], kind: door, src: chronicle }
+  - { id: parlour-back, between: [parlour, outside], at: [[7.3, 3.1], [7.3, 4.3]], kind: door, src: placed }
+  - { id: shop-front, between: [shop, outside], at: [[14.8, 16], [16.0, 16]], kind: door, src: chronicle }
+  - { id: shop-back, between: [shop, outside], at: [[11.8, 3.1], [11.8, 4.3]], kind: door, src: placed }
+  - { id: church-front, between: [church, outside], at: [[17.1, -24], [18.9, -24]], kind: door, src: chronicle }
+  - { id: church-back, between: [church, outside], at: [[12.4, -5], [13.6, -5]], kind: door, src: invented }
+  - { id: squat-front, between: [squat, outside], at: [[2.6, -26.6], [3.6, -26.6]], kind: door, src: chronicle }
+  - { id: squat-back, between: [squat, squat-porch], at: [[3.2, -7.6], [4.2, -7.6]], kind: door, src: chronicle }
+
+stairs:
+  - { id: back-stair, label: "", rect: [0.6, -7.3, 2.3, 1.4], src: chronicle }
+
+markers:
+  - { id: bus-stop, label: "bus stop · last bus 00:40", at: [20.5, 17.4], symbol: circle,
+      src: placed, outside: true, label_at: { district: [70, 22], block: [26, 25] } }
+  - { id: rick, label: "Rick sleeps here", at: [8.6, 2.6], symbol: body, src: decided,
+      outside: true, views: [block], label_at: [24, 1.5] }
+  - { id: bin, label: "the bin (session 0's bodies)", at: [9.8, 10.0], symbol: square,
+      src: played, outside: true, views: [block], label_at: [24, 9.5] }
+  - { id: corner, label: "the corner · coal-tunnel gate", at: [-22.86, -26.6], symbol: label,
+      src: derived, outside: true, layer: gm, views: [block], label_at: [-46, -42] }
+  - { id: andreas, label: "Andreas threw them from here", at: [9.8, 37.1], symbol: square,
+      src: played, outside: true,
+      label_at: { district: [30, 46], block: [14, 40.5] } }
+  - { id: woke, label: "they woke here", at: [9.8, 154.6], symbol: star, src: played,
+      label_at: [40, 160] }
+  - { id: club, label: "the nightclub", at: [9.8, -245.4], symbol: star, src: decided,
+      outside: true }
+
+paths:
+  - { id: rick-view, style: police, src: decided, label: "", views: [block],
+      points: [[8.6, 2.0], [8.6, -4.0], [3.2, -6.0]] }
+  - { id: andreas-walk, style: coterie, src: played,
+      label: "Andreas, obfuscated, with the bodies (session 1)",
+      points: [[9.8, 10.8], [9.8, 36.0]], label_at: { district: [30, 56], block: [14, 33] } }
+  - { id: tunnel, style: tunnel, src: invented, layer: gm, views: [block],
+      label: "coal tunnel · ~23 m",
+      points: [[1.8, -27.6], [-21.2, -27.6]], label_at: [-21, -31] }
+  - { id: club-walk, style: route, src: placed,
+      label: "the walk to the club · ~530 m · the straight line is 400 m",
+      points: [[9.8, 154.6], [-86.2, 36.6], [-86.2, 26.3], [-32.86, 26.3],
+               [-32.86, -36.6], [10, -36.6], [10, -245.4]],
+      label_at: { district: [18, -92], block: [14, -40] } }
+  - { id: bus-route, style: route, src: placed,
+      label: "bus route · east",
+      points: [[30, 30], [204, 30]], label_at: { district: [150, 28], block: [46, 33.5] } }
+
+claims:
+  # the buildings sit where their own plans put them
+  - text: "the parlour is where the parlour plan puts it"
+    measure: same_rect
+    a: parlour
+    b: parlour:footprint
+
+  - text: "the cellphone shop is where its plan puts it"
+    measure: same_rect
+    a: shop
+    b: shop:footprint
+
+  - text: "the church is where its plan puts it"
+    measure: same_rect
+    a: church
+    b: church:footprint
+
+  - text: "the Squat is where its plans put it"
+    measure: same_rect
+    a: squat
+    b: floors:footprint
+
+  - text: "the Squat's back stair is where its plans put it"
+    measure: same_rect
+    a: back-stair
+    b: floors:porch-stair
+
+  - text: "the Foundry is where its site plan puts it"
+    measure: same_rect
+    a: foundry
+    b: foundry:footprint
+
+  - text: "the Foundry gate is where the site plan puts it"
+    measure: distance
+    from: gate.mid
+    to: foundry:gate.mid
+    expect: 0.1
+    at_most: true
+
+  # which street each building faces (Matheus, 2026-11-22)
+  - text: "the parlour faces the south street, the bus-stop street"
+    measure: inside
+    what: parlour-front.mid
+    within: south-street
+
+  - text: "the cellphone shop faces the south street"
+    measure: inside
+    what: shop-front.mid
+    within: south-street
+
+  - text: "the Squat faces the north street"
+    measure: inside
+    what: squat-front.mid
+    within: north-street
+
+  - text: "the church faces the north street (set back ~2.6 m, as on its plan)"
+    measure: distance
+    from: church-front.mid
+    to: north-street
+    expect: 3
+    at_most: true
+
+  - text: "the bus stop is on the south street"
+    measure: inside
+    what: bus-stop
+    within: south-street
+
+  # the alley cross
+  - text: "Rick, at the parlour's back door, sees the Squat's back stair across the alley"
+    measure: distance
+    from: parlour:rick
+    to: back-stair
+    expect: 12
+    at_most: true
+
+  - text: "the coal tunnel's gate is at the corner, three doors along"
+    measure: distance
+    from: basement:gate.mid
+    to: corner
+    expect: 2.5
+    at_most: true
+
+  # the Foundry, and the distances table as corrected 2026-11-22
+  - text: "the walk from where they woke to the gate is ~150 m"
+    measure: distance
+    from: foundry:woke
+    to: gate.mid
+    expect: 150
+    tolerance: 0.15
+
+  - text: "the gate to the parlour door: ~95 m in a straight line"
+    measure: distance
+    from: gate.mid
+    to: parlour-front.mid
+    expect: 95
+    tolerance: 0.1
+
+  - text: "the gate to the shop door: ~105 m in a straight line"
+    measure: distance
+    from: gate.mid
+    to: shop-front.mid
+    expect: 105
+    tolerance: 0.1
+
+  - text: "the gate to the Squat's street door: ~110 m in a straight line"
+    measure: distance
+    from: gate.mid
+    to: squat-front.mid
+    expect: 110
+    tolerance: 0.1
+
+  - text: "the gate to the church door: ~120 m in a straight line"
+    measure: distance
+    from: gate.mid
+    to: church-front.mid
+    expect: 120
+    tolerance: 0.1
+
+  - text: "Andreas went from the bin down the arm to the fence: ~30 m"
+    measure: distance
+    from: bin
+    to: foundry:andreas
+    expect: 30
+    at_most: true
+
+  # the club (printed in the chronicle: 400 m in a straight line, ~20 minutes)
+  - text: "the club is 400 m in a straight line from where they woke"
+    measure: distance
+    from: foundry:woke
+    to: club
+    expect: 400
+    tolerance: 0.05
+
+  - text: "you can't walk straight there: the walk is longer than 400 m"
+    measure: path_length
+    of: club-walk
+    expect: 400
+    at_least: true

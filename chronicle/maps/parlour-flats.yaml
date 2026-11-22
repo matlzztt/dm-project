@@ -1,0 +1,89 @@
+# The tattoo parlour building: the two flats above the shop.
+#
+# Sources:
+#   places/floor-plans.md, "The Tattoo Parlour": "ground-floor shop with flats
+#     above". That is all the text says about them.
+#   Matheus, 2026-11-22: draw every building with three storeys.
+#
+# Render:  python chronicle/maps/render_map.py chronicle/maps/parlour-flats.yaml
+#
+# SAME COORDINATES AS parlour.yaml (north up, the alley north, the bus-stop
+# street south, the vertical arm east). The ground floor is parlour.yaml.
+#
+# EVERY ROOM HERE IS PLACED. The text names no tenant, no room and no layout.
+# The flats are drawn as one flat per floor over the same walls, the way the
+# Squat is, and the stair is the one the ground plan already has: front,
+# east side, with its own street door. Nothing in these two plans is a fact
+# about the chronicle until Matheus uses it.
+
+title: The Tattoo Parlour — the flats above
+subtitle: GM plan · second and third floors · one flat per floor, every room placed
+handout_subtitle: the flats above the parlour
+scale_m: 5
+auto_legend: true
+checks_title: Checks, measured on these plans and the ground floor
+footprint: [0.3, 0, 7, 16]
+
+reference: { file: parlour.yaml, as: ground }
+
+view:
+  bounds: [-2, -4, 12, 20]
+  scale: 30
+
+zones:
+  - { id: alley, label: "A L L E Y", rect: [-2, -4, 14, 3.4], style: street }
+  - { id: arm, label: "", rect: [7.8, -4, 4.2, 24], style: street }
+  - { id: street, label: "S T R E E T", rect: [-2, 16.6, 14, 3.4], style: street }
+
+common:
+  rooms:
+    - { id: kitchen, label: KITCHEN, rect: [0.3, 0, 4.4, 5], floor: dry, src: placed,
+        notes: [over the back room] }
+    - { id: bath, label: BATH, rect: [4.7, 0, 2.6, 5], floor: dry, src: placed }
+    - { id: bedroom, label: BEDROOM, rect: [0.3, 5, 3.6, 5], floor: dry, src: placed }
+    - { id: hall, label: HALL, rect: [3.9, 5, 3.4, 5], floor: dry, src: placed }
+    - { id: front, label: FRONT ROOM, rect: [0.3, 10, 5.7, 6], floor: dry, src: placed,
+        notes: [over the waiting area] }
+  stairs:
+    - { id: stair, label: STAIR, rect: [6.0, 10, 1.3, 6], src: chronicle }
+  doors:
+    - { id: stair-hall, between: [hall, outside], at: [[6.1, 10], [7.2, 10]], kind: opening }
+    - { id: hall-front, between: [hall, front], at: [[4.2, 10], [5.7, 10]], kind: door }
+    - { id: hall-bed, between: [hall, bedroom], at: [[3.9, 6.0], [3.9, 7.2]], kind: door }
+    - { id: hall-kitchen, between: [hall, kitchen], at: [[4.0, 5], [4.6, 5]], kind: door }
+    - { id: hall-bath, between: [hall, bath], at: [[5.0, 5], [6.0, 5]], kind: door }
+    - { id: front-window, label: "window on the street", between: [front, outside],
+        at: [[0.8, 16], [5.5, 16]], kind: window, label_at: [0.8, 19.0], src: placed }
+    - { id: kitchen-window, label: "window on the alley", between: [kitchen, outside],
+        at: [[1.0, 0], [3.5, 0]], kind: window, label_at: [1.0, -0.4], src: placed }
+    - { id: hall-window, between: [hall, outside], at: [[7.3, 6.0], [7.3, 8.0]], kind: window,
+        src: placed }
+
+levels:
+  - id: second
+    title: Second floor · flat 1
+  - id: third
+    title: Third floor · flat 2 · the stair ends here
+
+claims:
+  - text: "the flats' stair is the one on the ground plan, with its own street door"
+    measure: same_rect
+    a: second:stair
+    b: ground:flats-stair
+
+  - text: "... and it goes on up to the third floor"
+    measure: same_rect
+    a: third:stair
+    b: ground:flats-stair
+
+  - text: "the flats sit on the building's walls (~7 x 16 m)"
+    measure: size
+    of: [second:kitchen, second:bath, second:bedroom, second:hall, second:front]
+    expect: [7, 16]
+    tolerance: 0.02
+
+  - text: "the kitchen is over the back room: Ybarra's room is under a kitchen floor"
+    measure: covers
+    over: second:kitchen
+    under: ground:back-room
+    expect: 1.0
